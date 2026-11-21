@@ -681,6 +681,31 @@ STUCK58_P = {"B": dict(lean=-25.0, pitch=-26.0, turn=-28.0, thigh=(26.0, 40.0), 
              "C": dict(lean=9.0, pitch=-38.0, turn=-22.0, thigh=(36.0, 58.0), shin=(26.0, 4.0))}.get(STUCK58, {})
 # (C's first trial, the far thigh 14 degrees and the near one 60 under level: the far thigh came through a girl's skirt as a patch of skin)
 STUCK58_P.update(__import__("json").loads(_os44.environ.get("TPDB_STUCK58_P", "{}")))
+# v0.59 (TPDB_STUCK59; vision/flaws_v058.md R1 and K3): the same child (seesaw_stuck_call), while STUCK58 is "O". "O": v0.58's, upright, the
+# far fist on the handle and the near arm stretched toward the man with a flat hand. "B": she asks to be let down as a small child asks to
+# be lifted: the trunk leans toward the man over the handle, both arms are stretched forward and down to him past the handle, the far arm
+# above the near one so that a side view shows two arms, both hands open with the fingers spread; the head is held up and turned three
+# quarters to the viewer; the hips, the seat and the two hanging legs are "O"'s; and the open mouth is larger than the calling face's
+# (a mouth drawn over it, on a child's head, for this pose only: _mouth59). "C": the same arms, hands and mouth on a child who sits nearly
+# upright, as "O" does, for a reader to whom a child leaning out over the handle is a child tipping off her seat: the arms are then
+# level, the far one at the chin and the near one close over the handle's top.
+#   lean, pitch, turn: the trunk's lean and the head's pitch and turn (lo_sit_hang's); near, far: the two arms' directions (x toward the
+#   figure's left, y back, z up); palm: the open hands' palms, as (toward the figure's middle, back, up); mouth: how much wider and taller
+#   than the calling face's mouth, and how far lower in its own half heights (None: the face's own mouth alone)
+# The bench (vision/isolation_v059.md; 18 readings an arm, six readers each with three pictures in one arm) TOOK "B": she is said to be
+# stuck or kept up in 17 readings of 18 and by 6 readers of 6 (O 11 of 18 and 4 of 6, C 13 of 18 and 5 of 6), the word "stuck" stands in
+# the description itself in 6 (O none, C 5), and "the tilt is what one would expect" in 2 (O 10, C 4). No reading in any arm has her
+# falling or slipping. What B and C both bring: a happy reading of the wide mouth beside the frightened one in the unsure section (B 17
+# of 18, C 16, O 3), and a doubt whether she still grips the handle (B 3, C 4).
+STUCK59 = _os44.environ.get("TPDB_STUCK59", "B")
+# (B's first trial had the arms 17 and 38 degrees under level: in a picture the near hand lay at the top of the handle, where "O"'s arm was
+# read as holding it. At 8 and 26 degrees grass shows between the near hand and the handle and the far arm passes under the chin. C's first
+# trial, the trunk at "O"'s 6 degrees and the arms 11 degrees over level and 8 under: the far arm crossed the chin and the mouth)
+STUCK59_P = {"B": dict(lean=24.0, pitch=-8.0, turn=-42.0, near=(-0.10, -1.0, -0.50), far=(0.10, -1.0, -0.15), palm=(1.0, 0.0, 0.25),
+                       mouth=(1.45, 1.15, 0.10)),
+             "C": dict(lean=11.0, pitch=-8.0, turn=-42.0, near=(-0.10, -1.0, -0.25), far=(0.10, -1.0, 0.03), palm=(1.0, 0.0, 0.25),
+                       mouth=(1.45, 1.15, 0.10))}.get(STUCK59, {})
+STUCK59_P.update(__import__("json").loads(_os44.environ.get("TPDB_STUCK59_P", "{}")))
 # v0.58 (TPDB_RIDE58; vision/flaws_v057.md O2; the scene's switch RIDE): "B" adds the pose seesaw_high, the child on the raised end of a
 # seesaw at play: the thighs along the plank that falls away ahead, the shins hanging, both fists on the handle, upright, the head level.
 # (The raised child sat as on a bench, pose `sit`, the thighs level over a plank that falls 16 degrees: "sits slightly above the see-saw
@@ -707,11 +732,25 @@ def _sit_hang58(P, q):
         P.rig.aim_dir(f"foot_{sd}", (0, -0.45, -1))
 
 
-def lo_sit_hang(P, head_pitch=-10.0, head_turn=-40.0, hang58=None):
+def _sit_ask59(P, q):
+    """v0.59 (TPDB_STUCK59): lo_sit_hang's own seat and hanging legs (the hips, the feet and the toes where v0.14 set them, so that the scene
+    seats her as it did), under a trunk that leans q["lean"] degrees toward the other end and a head at q["pitch"] and q["turn"]."""
+    J, S, s = P.J, P.S, P.s
+    drop = J["hip"] * S - J["knee"] * S
+    P.torso(drop=drop, back=0.04 * S * s, lean=q["lean"], head_pitch=q["pitch"], head_turn=q["turn"])
+    P.place_legs({"L": (0.03, -0.16 * s, -0.14 * s), "R": (-0.03, -0.04 * s, -0.20 * s)}, hint=(0, -1, 0.6))
+    for sd in ("L", "R"):
+        P.rig.aim_dir(f"foot_{sd}", (0, -0.45, -1))
+
+
+def lo_sit_hang(P, head_pitch=-10.0, head_turn=-40.0, hang58=None, ask59=None):
     """v0.14: stuck high up: the legs hanging straight down, toes pointing down, one foot a little ahead, the
     head turned toward the viewer and level (the head bowed over the handle showed only the hair at 90 degrees,
     and knees bent with the feet tucked read as sitting comfortably: "nothing looks wrong there").
-    hang58 (v0.58): the angles of _sit_hang58, which then draws the posture."""
+    hang58 (v0.58): the angles of _sit_hang58, which then draws the posture.
+    ask59 (v0.59): STUCK59_P, for _sit_ask59, which then draws the posture."""
+    if ask59 is not None:
+        return _sit_ask59(P, ask59)
     if hang58 is not None:
         return _sit_hang58(P, hang58)
     J, S, s = P.J, P.S, P.s
@@ -2372,6 +2411,40 @@ def up_grip_bar58(P):
     P.panchor("handle", (P.grip("L") + P.grip("R")) / 2)
 
 
+def _mouth59(P, m):
+    """v0.59 (TPDB_STUCK59): a larger open mouth for this pose alone, drawn over the calling face's (face.py's m_ooh, whose place, turn and
+    size it takes from that object as the head is now posed): m[0] times as wide, m[1] times as tall, its middle m[2] of its half height
+    lower. It shows with the pose whatever the expression, so the pose is for the calling face."""
+    upd()
+    src = next((o for o in bpy.data.objects
+                if o.name.split(".")[0].endswith("_m_ooh") and not o.name.split(".")[0].endswith("_p_m_ooh")), None)
+    if src is None:
+        return
+    ob = ellipsoid("mouth59", (0, 0, 0), (1, 1, 1), "throat")
+    ob.matrix_world = src.matrix_world @ Matrix.Translation((0.0, -0.5, -m[2])) @ Matrix.Diagonal((m[0], 1.6, m[1], 1.0))
+    upd()
+    P.prop("mouth59", ob, "head")
+
+
+def up_ask_down59(P):
+    """v0.59 (TPDB_STUCK59 "B", "C"): both arms stretched out toward whoever sits on the other end, the far arm above the near one so that a
+    side view shows two, both hands open with the fingers spread and the palms toward each other. Nothing holds the handle, whose place
+    (v0.57's, where the scene draws it: up_grip_bar58) is kept as the prop anchor. And the larger mouth (_mouth59)."""
+    upd()
+    u, q = P.u, STUCK59_P
+    P.arms({"R": (P.lm("sh_R") + nrm(q["near"]) * P.A * 0.98, (-1, 0.3, -0.5)), "L": (P.lm("sh_L") + nrm(q["far"]) * P.A * 0.98, (1, 0.3, -0.5))})
+    px, py, pz = q["palm"]
+    P.hand("R", "open", palm=(px, py, pz))
+    P.hand("L", "open", palm=(-px, py, pz))
+    pel = P.lm("pelvis")
+    r = (P.lm("chest") - pel).length
+    c0 = pel + Vector((0.0, -math.sin(math.radians(6.0)), math.cos(math.radians(6.0)))) * r
+    P.panchor("handle", c0 + Vector(CALL56_P["handle"]) * u)
+    if q.get("mouth") and P.c.spec.get("age") == "child":
+        # (a child's face only, which is whom the seesaw casts up there: on a bearded man the larger mouth lay on the beard)
+        _mouth59(P, q["mouth"])
+
+
 def up_grip_handle(P):
     """Both hands gripping a handle just in front of the chest, holding on tight."""
     u = P.u
@@ -2618,7 +2691,7 @@ UPPER = {
     "hold_ball": up_hold_ball, "kite": up_kite, "balloon": up_balloon, "paint": up_paint, "photo": up_photo,
     "flowers": up_flowers, "feed_birds": up_feed_birds, "walk_dog": up_walk_dog, "fish": up_fish,
     "bucket_hat": up_bucket_hat, "trowel": up_trowel, "empty_cone": up_empty_cone, "empty_cone_low": up_empty_cone_low,
-    "sweep_dinner_fork": up_sweep_dinner_fork, "sweep_giant_fork": up_sweep_giant_fork, "spade_pat": up_spade_pat, "feed_birds_low": up_feed_birds_low, "grip_handle": up_grip_handle, "grip_bar58": up_grip_bar58, "grip_call": up_grip_call, "grip_reach": up_grip_reach, "balloon_reach": up_balloon_reach, "read_open": up_read_open, "read_open_hi": lambda P: up_read_open(P, dz=SIT55_P["book"]),
+    "sweep_dinner_fork": up_sweep_dinner_fork, "sweep_giant_fork": up_sweep_giant_fork, "spade_pat": up_spade_pat, "feed_birds_low": up_feed_birds_low, "grip_handle": up_grip_handle, "grip_bar58": up_grip_bar58, "ask_down59": up_ask_down59, "grip_call": up_grip_call, "grip_reach": up_grip_reach, "balloon_reach": up_balloon_reach, "read_open": up_read_open, "read_open_hi": lambda P: up_read_open(P, dz=SIT55_P["book"]),
 }
 
 # v0.18: the reading walker's head bent 20 degrees, not 30 (bent further, the dark-haired woman's face was hidden: "no
@@ -2765,8 +2838,12 @@ ACTIONS = [
     ("seesaw_stuck", "sit_dangle", {}, "grip_handle", "up high on a seesaw, holding on", ["sit", "seesaw"]),
     # (v0.58, TPDB_STUCK58: leaning back on both fists, or feeling for the ground with a foot; TPDB_LOWSIT58: the low rider's thighs along the pad;
     # TPDB_RIDE58: seesaw_high, the raised child of a seesaw at play)
+    # (v0.59, TPDB_STUCK59: both arms held out to the man, the trunk leaning to him over the handle; the entry after it is v0.58's, for "O")
+    *([("seesaw_stuck_call", "sit_hang", {"ask59": dict(STUCK59_P)}, "ask_down59",
+        "stuck up in the air, both arms held out to be let down, calling out", ["sit", "seesaw"])] if STUCK59 != "O" and STUCK58 == "O" else [
     ("seesaw_stuck_call", "sit_hang", {"hang58": dict(STUCK58_P)} if STUCK58 != "O" else {},
      "grip_bar58" if STUCK58 != "O" else "grip_call" if CALL44 == "A" else "grip_handle", "stuck up in the air, holding on tight, calling out", ["sit", "seesaw"]),
+    ]),
     *([("seesaw_high", "sit_hang", {"hang58": dict(RIDE58_P)}, "grip_bar58", "up on the raised end of a seesaw, holding the handle", ["sit", "seesaw"])] if RIDE58 != "O" else []),
     ("seesaw_low", "sit_low", {**SEAT57_ARGS, **LOWSIT58_ARGS}, "cross_arms", "sitting on the low end of a seesaw", ["sit", "seesaw"]),
     # v0.9

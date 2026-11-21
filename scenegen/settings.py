@@ -199,6 +199,12 @@ def _sw58(name):
     return _SCN.sw58(name)
 
 
+def _sw59(name):
+    """v0.59's switch NAME for the record being built (scene.sw59)."""
+    from . import scene as _SCN
+    return _SCN.sw59(name)
+
+
 # v0.45 (revision 43; bench round 1): SLIDE45 "B": the slide's ladder is the frame's own end, in the frame's red, its near rail running on up into the
 # hand rail over the deck (draw.slide ladder3); "O" as revision 42, a slate ladder leaning across the red upright ("drawn in front of/beside the red
 # frame", "slightly separate from/behind the red frame", "slanted and separate from the frame": three of six readers)
@@ -305,6 +311,9 @@ def build_garden(features, sky):
     # v0.58 (templates.PlayCatch._rail_clear58, the scene's switch CATCHRAIL): the fence's two rails as they are drawn above, top and bottom of
     # each and the stretches they run over (not the gate). Read by that rule only; it draws nothing
     S.anchors["fence_rails"] = {"bands": ((480, 496), (565, 581)), "spans": ((300, 1440), (1560, 1620))}
+    # v0.59 (templates.PlayCatch._foot_clear59, the scene's switch CATCHFOOT): the fence's foot line, where its boards and its gate meet the
+    # grass, and the stretch it runs over. Read by that rule only; it draws nothing
+    S.anchors["fence_foot"] = {"y": 615, "spans": ((300, 1620),)}
     S.anchors["balloon_max_y"] = 265      # a loose balloon's string ends well above the fence top, not on it
     S.anchors["no_float"] = [(1442, 432, 1558, 615)]      # the gate: nothing hangs in the air in front of it
     S.anchors["gate_knob"] = (1540, 525)                  # revision 34: no head beside it (it read as "a hair bun", twice)
@@ -585,6 +594,9 @@ def build_playground(features, sky):
     # height (its top bar is fence_top's line). Read by that rule only; it draws nothing
     S.anchors["fence_rails"] = {"bands": tuple((rtop + (618 - rtop) * f_, rtop + (618 - rtop) * f_ + 8) for f_ in ((0.36, 0.68) if _rev() >= 14 else (0.55,))),
                                 "spans": ((-10, 1610),)}
+    # v0.59 (templates.PlayCatch._foot_clear59, the scene's switch CATCHFOOT): the railing's foot line, where its posts meet the grass. Read by
+    # that rule only; it draws nothing
+    S.anchors["fence_foot"] = {"y": 618, "spans": ((-10, 1610),)}
     tsvg, tinfo = D.tree_with_branch(1460, 700, sz(700), side=-1, smooth=_rev() >= 6)
     S.add("tree", "Big tree", tsvg, 700, "setting", tinfo["bbox"], entity=E("There is a big tree", ["tree", "trees", "big tree"], "tree"),
           blocked=(1410, 670, 1510, 730))

@@ -1,6 +1,6 @@
 # TPDB release runbook
 
-How each release from v0.12 to v0.58 was made, written so that a fresh session can make the next one (v0.59) from this
+How each release from v0.12 to v0.59 was made, written so that a fresh session can make the next one (v0.60) from this
 repository (https://github.com/FoilMiser/Cookie-Theft-Alternative-Scene-Generator-; clone it to start). The README describes the package; this file describes the work. The scripts named here are in
 `tools/cycle/`, and the work list for the next release is the newest `vision/flaws_v0XX.md`.
 
@@ -103,6 +103,12 @@ changes (a new placement revision, step 3).
   count by reading and by reader, the readers' words for each class, and a closing paragraph on what the numbers cannot show. The second round sets two drawings of a row
   against each other with sixteen readers, two for each combination of arms, and the drawing that the last release had is one of the two wherever a new one has not beaten
   it (Lessons, v0.58). The switch is `scene.sw58(NAME)`, and `TPDB_REV58=51 TPDB_ONLY58=<names>` makes the drawings act in the last screen's records.
+- A short list can be benched in ONE round when each row's second new drawing is a control for the first (v0.59; the three `bench_*.py` as they now stand).
+  `bench_prepare.py` deals eighteen readers eight pictures each (three of a row with three arms, two of a row with two; `ROWS` and `ARM_OF`), six readers an
+  arm, a row's pictures all in one arm. The seesaw's child was read as the last release drew her, leaning with both arms out, and upright with both arms out
+  (does the lean read as tipping off?); the floating box tilted, level with a bird, and tilted with the bird (does the bird alone do it?). The switch is
+  `scene.sw59(NAME)`, and `TPDB_REV59=52 TPDB_ONLY59=<names>` makes the drawings act in the last screen's records. A picture in which the new drawing
+  touches something by chance (the sun's ray at the bird's beak) is left out of the bench and looked for again in the carry-over.
 - `python tools/cycle/crops.py OUT.png [SCALE] NAME:substr[:pad] ...` cuts named elements out of built pictures onto one sheet (`CROP_DIRS` for other folders):
   the flagged pictures of the last screen at full size, before anything is drawn.
 - The age bench, whenever heads, proportions or marks of age change, reads whole scenes (v0.50). Build each trial cast into its own folder
@@ -1036,3 +1042,26 @@ python tools/cycle/make_scorers.py 1-22,23-44,45-66,67-87   # scorer_a..d.txt an
 - A sentence of counts is checked against the file that holds them before it is packed. v0.57's README said two readers where the scores had three, and it was found a day
   later while the spec section was written. For every count in the README's text there is a script that prints it (`strict_count.py`, `retest.py`, `who_cmp.py`, the gate):
   read the sentence beside the printout, and the scorers' notes for any sentence about what readers said.
+- Read the code's own record before drawing what the list proposes (v0.59). Two of the list's three rows rested on a premise that did not hold, and each worker
+  found it before drawing: the level box that the list asked for was `BOX41` "L", benched in v0.41 and not taken, and the two owners that the list had placed
+  "without a figure's rules" passed every one of them. A comment that quotes a reader is a bench already run; a rule's own counters say whether it is asked. The
+  worker's brief should say so in its first lines, and should ask for what each earlier bench found, in a line each.
+- When the proposal has lost before, draw the next thing and keep the proposal as a control. The floating box had no sign that it stays where it is; a bird at rest
+  on it was one. The bench then had the bird on the level box and on the tilted one, and the tilted one showed that the bird alone does nothing (falling beside
+  floating in 18 readings of 18). What that bench cannot say is what the level box alone would do now: say so, and do not credit the bird.
+- A drawing that its bench did not take must not ship as another setting's fallback. The worker drew the level box with its bird and, for the street, where there is
+  no open sky, the bird on the tilted box: which was arm C, not taken. Read every branch of a new drawing against the bench's arms before the release cast is built.
+- A like-for-like screen measures the readers and the scorers. 127 of v0.59's 139 pictures were v0.58's to the pixel. Item scores held (one item of an event in
+  1,340), and beside them the scorers' hedge flags rose from 58 to 72, their logged oddities from 20 to 39, and the strict count fell from 64 to 63 on two flags for a
+  template nobody had touched. Report a flag count and an oddity count with the scorers' own spread, and never as a release's gain or loss.
+- A new rule can refuse a record of the last release, and the carry-over says which. The bird on the box may not touch the sun or a cloud; one probe's box hung
+  under the sun and came back FAILED. Force the same templates on another seed (`extra_probes.py`), with a seed base that the last release's extra probes did not
+  use (v0.58's were 58700 and 59700: a second run from 59700 skips the name that exists and is easy to misread in the log).
+- Check a claim about pictures against their scores before it is written, for the pictures you only looked at as well. "Both read in full" was written of the two
+  new probes from memory of the gate; one of them had two zeros on setting items. `retest.py` and a four-line loop over `scores.json` take a minute.
+- A worker cannot write a report file: the harness refuses it. Its report is its last message. Copy it into the running notes at once, since a summary of the
+  conversation keeps less of it than the notes do.
+- Workers can be stopped and resumed. When the work has to pause, stop each worker (its edits are single replacements, so a file is whole), see that the modules
+  import, and write in the notes where each stood; to go on, send each a message that names where it was and asks it to check its last edit first. Both resumed
+  workers finished from their own context. A background command that holds the machine awake and ends at the hour of resumption is both the timer and the guard
+  against idle sleep.

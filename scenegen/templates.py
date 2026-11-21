@@ -426,6 +426,11 @@ class HoseWater(T):
             # revision 31: no hose spraying in the wind, whose arc of water does not bend ("the wind is strong enough to blow a cap off,
             # but the hose water is not bent by it"); a rule in place(), so records of earlier revisions rebuild as they were
             return False
+        if "hose_reel" not in sc.S.anchors:
+            # v0.59: as BlockedHose.place: in a forced set beside the frying pan, the can, the upward water or the sprinkler the garden
+            # has no reel (planner._plan), and the first spot that fitted stopped the build with KeyError: 'hose_reel'. Refused. (No
+            # switch: without a reel this place raised or found no spot and returned False, so no record changes.)
+            return False
         F = sc.S.anchors["flowers"]
         ep = sc.eid("hoser")
         cands = [(F["stand_left"][0] + dx, F["stand_left"][1] + dy) for dx in (40, 80, 120, 0) for dy in (10, 40, 70)]
@@ -1482,6 +1487,20 @@ class PlayCatch(T):
             return True
         return all(by + g <= y0 or by - g >= y1 for y0, y1 in A["bands"])
 
+    def _foot_clear59(self, bez, t, r):
+        """v0.59 (the scene's switch CATCHFOOT of sw59; vision/flaws_v058.md, the last line of its last section): the ball's disc keeps
+        CATCHRAIL58_GAP units clear of the fence's foot line too, where the boards or the railing's posts meet the grass (settings'
+        anchor fence_foot). Kept off the rails by CATCHRAIL, the ball of the flat flight lies across that line a little more often.
+        As with the rails, a spot where it would is passed over and nothing is drawn differently. "O": v0.58's, no rule."""
+        A = self.sc.S.anchors.get("fence_foot")
+        if A is None:
+            return True
+        bx, by = bez(t)
+        g = r + float(CATCHRAIL58_GAP)
+        if not any(x0 - g <= bx <= x1 + g for x0, x1 in A["spans"]):
+            return True
+        return abs(by - A["y"]) >= g
+
     @staticmethod
     def _cat_span57(fl, yl):
         """(CATCHLINE) The stretch of the fence's top that lies within CATCHLINE57_CAT units of the flight `fl`, as (x0, x1), or None."""
@@ -1547,6 +1566,8 @@ class PlayCatch(T):
             if SCN.sw57("CATCHLINE") != "O" and not self._line_clear57(pa, pb, bez, t, r):
                 continue
             if SCN.sw58("CATCHRAIL") != "O" and not self._rail_clear58(bez, t, r):
+                continue
+            if SCN.sw59("CATCHFOOT") != "O" and not self._foot_clear59(bez, t, r):
                 continue
             if not sc.fits((bx - r * 2, by - r * 2, bx + r * 2, by + r * 2), limit=0.02, ignore=(ea, eb)):
                 continue
@@ -3856,6 +3877,13 @@ class BlockedHose(T):
 
     def place(self):
         sc = self.sc
+        if "hose_reel" not in sc.S.anchors:
+            # v0.59 (vision/flaws_v058.md, "Not done"): a forced set that holds this beside the frying pan, the can, the upward water or
+            # the sprinkler. The planner takes the reel out of a garden that holds one of those (planner._plan, revisions 17 and 19: no
+            # reel beside a can), each of them claims the reel so that a free plan never draws the pair, and a forced set is not asked:
+            # the next line then stopped the build with KeyError: 'hose_reel'. No reel, no hose: the layout is refused. (No switch: a
+            # build that reached here without a reel raised, so no record exists that could come this way.)
+            return False
         rx, ry = sc.S.anchors["hose_reel"]
         sc.S.elements = [e_ for e_ in sc.S.elements if e_["id"] != "hose_tail"]
         ep, ea = sc.eid("hoseman"), sc.eid("hoseanimal")
@@ -5747,6 +5775,11 @@ def _sprinkler_place56(self):
     if not rows:
         return False
     spray56 = SCN.sw56("SPRAY") != "O"
+    # v0.59 (the scene's switch SPRAY of sw59, draw.SPRAY59; vision/flaws_v058.md O5): "B": two of the three arcs end on the parcel, the
+    # longest on its lid and drawn over it, the middle one on its near side, and the drops are where they land. "O": v0.58's arcs, the
+    # longest ending under the lid's near corner and two on the grass short of the parcel. Nothing is placed anew: the sprinkler's box,
+    # the parcel's and every zone are v0.58's. (It is drawn with v0.56's white-cored arcs only.)
+    spray59 = spray56 and SCN.sw59("SPRAY") != "O"
     dist = self.k3(170, 250, 340)
     cands = []
     for (yr, xl, xr) in rows:
@@ -5772,7 +5805,10 @@ def _sprinkler_place56(self):
         if not (on_path(A, px - 37 * s, py, margin=4) and on_path(A, px + 37 * s, py, margin=4) and on_path(A, px + 49 * s, py - 12 * s, margin=2)):
             continue
         lid = (px + (6 - toward * 31) * s, py - 56 * s)        # the lid's near edge
-        spr, arcs, sbb = D.sprinkler(X, Y, s * self.k3(1.25, 1.0, 0.85), toward, dist, land=lid, solid=True, v56=spray56)
+        if spray59:
+            spr, arcs, sbb, over59, top59, side59 = D.sprinkler59(X, Y, s * self.k3(1.25, 1.0, 0.85), toward, dist, lid, (px, py), s)
+        else:
+            spr, arcs, sbb = D.sprinkler(X, Y, s * self.k3(1.25, 1.0, 0.85), toward, dist, land=lid, solid=True, v56=spray56)
         pk, pbb = D.parcel56(px, py, s, label_side=toward)
         if not (sc.fits(sbb, limit=0.08) and sc.fits(pbb, limit=0.05)):
             continue
@@ -5837,7 +5873,10 @@ def _sprinkler_place56(self):
         sc.keepout.append((sbb[0] - 10, sbb[1], sbb[2] + 10, sbb[3] + 8))
         sc.keepout.append(side)
         sc.sprayzones.append(((min(sbb[0], pbb[0]) - 10, min(sbb[1], pbb[1]), max(sbb[2], pbb[2]) + 10, max(sbb[3], pbb[3]) + 14), Y))
-        wet = D.wet_marks56(px, py, s, near=-toward)
+        if spray59:
+            wet = over59 + D.wet_marks59(px, py, s, -toward, top59, side59)
+        else:
+            wet = D.wet_marks56(px, py, s, near=-toward)
         puddle = D.ell(px - toward * 27 * s, py + 3 * s, 25 * s, 6 * s, C["water_light"], D.OW * 0.5)
         pbb = (pbb[0] - 18 * s, pbb[1] - 12 * s, pbb[2] + 18 * s, pbb[3] + 10 * s)
         ep = sc.svg(sc.eid("package"), "Parcel on the path", puddle + pk + wet, py, pbb, "scored")
@@ -6017,6 +6056,8 @@ class WindyHat(T):
                     dw = (bb[2] if want > 0 else bb[0] - 300 * s, bb[1] - 40 * s, bb[2] + 300 * s if want > 0 else bb[0], Y + 10)
                     if any(k_ != ep and (sc.overlap(gb, q.bbox()) > 0 or sc.overlap(dw, q.bbox()) > 0) for k_, q in sc.assets.items()):
                         continue
+                    if SCN.sw59("WINDCLEAR") != "O" and not self._calm_clear59(bb, want, s, Y):
+                        continue        # v0.59 (WINDCLEAR): no empty swing seat and no washing downwind of the cap
                     self.downwind = dw
                     self.gustband = gb
             ok = sc.gaze_ok(p, (bb[0] - 40, bb[1] - 40, bb[2] + 40, bb[3] + 40))
@@ -6065,6 +6106,26 @@ class WindyHat(T):
             return True
         return False
 
+
+    # v0.59 (vision/flaws_v058.md O3; the scene's switch WINDCLEAR of sw59, "O": v0.58's, no rule). The things of the setting that hang and
+    # would show a gust (WIND59_CALM: an empty swing's seat, the washing on the line) are kept out of the wind's way as far as a rule of
+    # this template can: none in the air and on the ground WIND59_AHEAD units (at the figure's scale) downwind of the cap, where revision
+    # 12 already lets nobody stand for 300, and no pair of wind lines in the sky within WIND59_OVER units of one, side to side. In v0.58's
+    # picture 64 the cap flew at an empty swing 82 units ahead of it with a pair of lines in the sky straight above the swing, and in 116
+    # at the washing, 214 units ahead. Nothing is drawn differently. (A reader's book, the third thing remarked on, was 700 units upwind of
+    # the cap and 290 from the nearest wind mark: no rule of place reaches that.)
+    WIND59_CALM = ("swing_seat", "laundry")
+    WIND59_AHEAD = float(__import__("os").environ.get("TPDB_WIND59_AHEAD", "450"))
+    WIND59_OVER = float(__import__("os").environ.get("TPDB_WIND59_OVER", "100"))
+
+    def _calm59(self):
+        """(WINDCLEAR) The boxes of the setting's hanging things that are drawn at rest."""
+        return [e["bbox"] for e in self.sc.S.elements if e["id"] in self.WIND59_CALM and e.get("bbox") and e.get("svg")]
+
+    def _calm_clear59(self, bb, want, s, Y):
+        """(WINDCLEAR) No empty swing seat and no washing in the box downwind of the cap's box bb, from above the cap to the ground."""
+        z = (bb[2], bb[1] - 40 * s, bb[2] + self.WIND59_AHEAD * s, Y + 10) if want > 0 else (bb[0] - self.WIND59_AHEAD * s, bb[1] - 40 * s, bb[0], Y + 10)
+        return self.sc.setting_clear(z, only=self.WIND59_CALM)
 
     def blow_laundry(self, want):
         """Revision 12: the jeans and towel on the garden line swung out downwind, with wind lines above the line; an
@@ -6116,6 +6177,8 @@ class WindyHat(T):
                 continue
             if any(abs(x - a) < 330 for a, _ in drawn):
                 continue
+            if SCN.sw59("WINDCLEAR") != "O" and any(b_[0] - self.WIND59_OVER <= x <= b_[2] + self.WIND59_OVER for b_ in self._calm59()):
+                continue        # v0.59 (WINDCLEAR): no wind lines in the sky straight over an empty swing seat or the washing
             L = 64
             svg = ""
             for dx, dy in ((0, 0), (want * 26, 20)):
@@ -7494,7 +7557,49 @@ class FloatingBox(T):
                 # revision 39: level, with the draws kept (tilted, it was "tilted as if tumbling", and its unsure sections offered "falling or
                 # thrown in", two pictures of three)
                 tilt_ = 0.0
+            # v0.59 (the scene's switch BOX of sw59; vision/flaws_v058.md R2: "floating/falling" in the description itself, twice in five
+            # pictures). The list asked for a level box with its underside showing over open sky: that is BOX41 "L", read on v0.41's bench and
+            # not taken (above), and a shadow on the grass far below the box was "a shadow with nothing above it" (revision 11). What no
+            # drawing of the box has had is a sign that it stays where it is. "B": level, the draws kept, and a bird at rest on its top
+            # (draw.box_bird59). "C": the bird on v0.58's tilted box. "D": level and nothing else, which is BOX41 "L" again, for an arm
+            # of a bench. "O": v0.58's box.
+            # A level box hangs in open sky or keeps its tilt. In the garden it is above the treetops already (revision 11). In the park
+            # it hung across the horizon, where v0.41's level box "sits at the far end of the path", and with a bird on it it is a box on
+            # the far lawn: there it now hangs clear above the hills and the far trees, as in the garden. The street has no open sky
+            # under the picture's top, and a level box before a shop front could be fixed to it: there "B" and "D" keep v0.58's tilt.
+            # In a record of revision 53 the rules below are asked of the box with its bird; in v0.58's records, built again for a bench
+            # (TPDB_REV59=52), of v0.58's box, so that every picture comes back on its own plan (the bird stands 30 units above that box).
+            box59 = SCN.sw59("BOX")
+            sky59 = "fence_top" in sc.S.anchors
+            if box59 in ("B", "D") and not sky59:
+                far59 = [e["bbox"][1] for e in sc.S.elements if e["id"] in ("hills", "tree_line") and e.get("bbox")]
+                if sc.S.id == "park" and far59:
+                    lift = max(lift, Y - (min(far59) - 40 - 26 * k))
+                    sky59 = True
+            if box59 == "B" and not sky59:
+                # (the coordinator's, after the bench: in the street "B" is v0.58's box, tilted and with no bird. A bird on the tilted
+                # box is "C", which the bench did not take: falling beside floating in 18 readings of 18, and "the bird carries the
+                # box" offered in 5)
+                box59 = "O"
+            if box59 in ("B", "D") and sky59:
+                tilt_ = 0.0
             svg, bb = D.floating_crate(X, Y, k, lift=lift, col=col_, tilt=tilt_, ground_shadow=SCN.PLACEMENT_REV < 11 or lift < 160 * s)
+            if box59 in ("B", "C"):
+                # the bird looks away from the box's side face, or the other way where the sun or a cloud would touch it (neither is
+                # in a rule of the box: the sun's ray ended at the beak in v0.58's picture 65 built again). With both ways taken
+                # the place is refused in a record of revision 53, and the first way is drawn in v0.58's. (3 units of air round the
+                # bird: with 10 a garden set with washing, a kicked ball and a perched bird placed on 0 seeds of 12 for 3, the
+                # garden's box hanging just under the clouds and the sun; with 3, on 3.)
+                for f59 in (-1, 1, 0):
+                    bird59, bbb59 = D.box_bird59(X, Y, k, lift=lift, tilt=tilt_, f=f59 or -1)
+                    if f59 == 0 or sc.setting_clear((bbb59[0] - 3, bbb59[1] - 3, bbb59[2] + 3, bbb59[3]), only=("sun", "clouds_white", "clouds_dark")):
+                        break
+                if f59 == 0 and SCN.PLACEMENT_REV >= 53:
+                    continue
+                svg = bird59 + svg
+                bbb59 = (min(bb[0], bbb59[0]), min(bb[1], bbb59[1]), max(bb[2], bbb59[2]), bb[3])
+                if SCN.PLACEMENT_REV >= 53:
+                    bb = bbb59
             if bb[1] < 40 or not sc.fits((bb[0], bb[1], bb[2], Y), limit=0.03):
                 continue
             if SCN.PLACEMENT_REV >= 4 and not sc.air_clear((bb[0] - 12, bb[1] - 12, bb[2] + 12, bb[3] + 12), 4):
@@ -7534,7 +7639,10 @@ class FloatingBox(T):
                         continue
                     sc.airzones.append(_HandZone56(hz))
                 sc.airzones.append(zone)
-            eb = sc.svg(sc.eid("floatbox"), "Box floating in the air", svg, Y, bb, "scored")
+            if box59 in ("B", "C"):
+                eb = sc.svg(sc.eid("floatbox"), "Box floating in the air", svg, Y, bbb59, "scored")
+            else:
+                eb = sc.svg(sc.eid("floatbox"), "Box floating in the air", svg, Y, bb, "scored")
             # (revision 27: "a box": readers call it cardboard, and two scorers raised the key's "wooden")
             self.ent("There is a box" if SCN.PLACEMENT_REV >= 27 else "There is a wooden box", ["box", "crate", "wooden box", "cardboard box"] if SCN.PLACEMENT_REV >= 27 else ["box", "crate", "wooden box"], "box", [eb])
             self.contra("Something is wrong with the box",
@@ -7789,6 +7897,8 @@ class SquareWheel(T):
                 svg, bb = D.bicycle(X, Y, sb, square=True, col=col, f=ff, wide=True, held56=True)
                 if not sc.fits(p.bbox(), limit=0.12) or not sc.lanes_ok(p):
                     continue
+                if SCN.sw59("OWNER") != "O" and not self._owner_ok59(p, bb):
+                    continue        # v0.59 (OWNER): the owner's own ground, and a flown kite's string
             if not self._ground56(bb):
                 continue
             own = getattr(sc, "placing", None)
@@ -7811,6 +7921,48 @@ class SquareWheel(T):
                         ["something's wrong with the wheels", "funny wheels", "weird bike"], ["square wheels", "the wheels aren't round", "it can't roll"], "wheel", [ew])
             return True
         return False
+
+    # ---- v0.59 (vision/flaws_v058.md R3; the scene's switch OWNER of sw59): the two owners, the bicycle's (_bike56) and the barrow's (_barrow58)
+    # Both were already tested as a figure of an event is: scene.fits takes the figure from the box it is given (library.Placed.bbox), so
+    # the pond's shore (revisions 10, 19, 45 and 50), the house's edges, the lamp post, the washing and the lanes all held for them. Two
+    # things did not. "G": the owner's own ground point, which lies beside the spot that was drawn for the wheel, is one that Scene.spots
+    # would offer a figure: walkable (the bicycle's owner was not asked) and nobody's feet there. "S": the owner and the wheeled thing keep
+    # OWNER59_GAP off a flown kite's string AS IT IS DRAWN (_kite_string59): scene.fits (revision 9) tests the string's chord, and the curve
+    # hangs up to 36 units off it. "B": both. "O": v0.58's, neither.
+    # (Scene.spots also keeps a spot 110 units inside the picture's sides. Asked of the owner as well, OWNER59_SIDE, that cost the one seed
+    #  of twelve in a park with an angler and a kite whose pusher stands 52 units from the side, and it is no rule of a figure that an
+    #  event places beside another: left at 0.)
+    OWNER59_SIDE = float(__import__("os").environ.get("TPDB_OWNER59_SIDE", "0"))
+    OWNER59_GAP = 14.0      # (what FlyKite keeps between its string and the things placed before it, revision 8)
+
+    def _kite_string59(self):
+        """The points of a flown kite's string as FlyKite.place draws it: a curve from the reel to the bridle, bent to the kite's side and
+        down. scene.strings keeps its two ends. (The kite caught in a tree lays its line in a scored element whose box nothing may
+        stand in, scene.fits: it needs no rule here.)"""
+        sc = self.sc
+        if not any(t.id == "fly_kite" for t in sc.templates):
+            return []
+        out = []
+        for (sx, sy), (bx, by) in getattr(sc, "strings", []):
+            want = 1 if bx >= sx else -1
+            cx_, cy_ = (sx + bx) / 2 + want * 40, (sy + by) / 2 + 60
+            out += [((1 - t) ** 2 * sx + 2 * (1 - t) * t * cx_ + t * t * bx, (1 - t) ** 2 * sy + 2 * (1 - t) * t * cy_ + t * t * by)
+                    for t in (k / 120 for k in range(121))]
+        return out
+
+    def _owner_ok59(self, p, bb):
+        """v0.59 (OWNER): the placed owner p and the box bb of what the owner wheels pass the two rules of the comment above."""
+        sc = self.sc
+        mode = SCN.sw59("OWNER")
+        if mode in ("B", "G"):
+            if not self.OWNER59_SIDE <= p.X <= D.W - self.OWNER59_SIDE or not sc.S.walkable(p.X, p.Y) or not sc.feet_free(p.X, p.Y):
+                return False
+        if mode in ("B", "S"):
+            g = self.OWNER59_GAP
+            pts = self._kite_string59()
+            if any(b[0] - g <= x <= b[2] + g and b[1] - g <= y <= b[3] + g for b in (p.bbox(), bb) for x, y in pts):
+                return False
+        return True
 
     # ---- v0.58 (the scene's switch BARROW, "H" and "HC"; the comment on BARROW58H): the wheelbarrow wheeled by a grown figure
     def _owner58(self):
@@ -7855,6 +8007,8 @@ class SquareWheel(T):
             svg, bb = D.wheelbarrow_held58(X, Y, sb, ff, far=(far[0] - near[0], far[1] - near[1]), wheel58=wheel, tray=tray)
             if not sc.S.walkable(p.X, p.Y) or not sc.fits(p.bbox(), limit=0.12) or not sc.lanes_ok(p):
                 continue
+            if SCN.sw59("OWNER") != "O" and not self._owner_ok59(p, bb):
+                continue        # v0.59 (OWNER): the owner's own ground, and a flown kite's string
             if not self._ground56(bb):
                 continue
             # (the barrow's own lane: the ground ahead of its wheel is kept as clear as the ground ahead of a walker's foot, scene.lanes_ok,

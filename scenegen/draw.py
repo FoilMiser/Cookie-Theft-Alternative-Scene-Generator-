@@ -793,6 +793,50 @@ def floating_crate(x, y, s=1.0, lift=0.0, col=None, tilt=12.0, ground_shadow=Tru
     return svg + g, (x - w / 2 - pad, yb - h - pad, x + w / 2 + 16 * s + pad, yb + 14 * s + pad)
 
 
+# v0.59 (the scene's switch BOX, templates.FloatingBox; vision/flaws_v058.md R2): a bird at rest on the box that hangs in the air. A box in
+# the sky is "floating/falling" because nothing in the picture says that it stays where it is: the tilt does not make it fall (v0.41's
+# bench: level, it was still "a box falling or being thrown" to two readers of three) and a shadow far below it was "a shadow with nothing
+# above it" (revision 11). A bird perches on things that keep still. It stands on the box's top a little behind the front edge, so the
+# edge hides its feet, as the box is seen from below; wings folded, beak shut, looking along the box. Grey-blue, so that it is neither of
+# the cast's songbirds (red and blue), with their cream belly, yellow beak and orange legs. `size`: of the box's scale (at 0.8 it was a
+# dark blob in a picture at half size; at 1.15 it is two thirds of the box's width, 30 px long there, and the cast's own birds are as long
+# as this box is wide); `at`: units from the box's middle along its top; `sink`: units of the legs behind the edge.
+BIRD59 = dict(body="#55657d", wing="#3d475a", belly="#f2deb6", beak="#f2c230", leg="#f08a2c", size=1.15, at=-6.0, sink=5.0)
+
+
+def box_bird59(x, y, s=1.0, lift=0.0, tilt=0.0, f=-1):
+    """v0.59 (BIRD59): the bird on the top of floating_crate(x, y, s, lift, tilt=tilt), drawn before the box (it stands behind the
+    front's top edge) and upright whatever the box's tilt. f: the way it looks (-1 away from the box's side face). Returns its svg and
+    its own box."""
+    b = BIRD59
+    h = 70 * s
+    yb = y - lift
+    a = math.radians(tilt)
+    dx, dy = -f * b["at"] * s, -h / 2 + b["sink"] * s       # the foot point, from the box's middle, before the box is turned
+    bx = x + dx * math.cos(a) - dy * math.sin(a)
+    by = yb - h / 2 + dx * math.sin(a) + dy * math.cos(a)
+    u = b["size"] * s
+    ow = 1.5 * u + 1.2
+
+    def X(d):
+        return bx + f * d * u
+
+    def Y(d):
+        return by - d * u
+    svg = ""
+    for d in (-3.0, 3.5):
+        svg += stroke(poly_d([(X(d), Y(11)), (X(d), Y(0))]), b["leg"], 2.0 * u, ow * 0.45)
+    svg += poly([(X(-9), Y(23)), (X(-30), Y(32)), (X(-28), Y(23)), (X(-10), Y(14))], b["body"], ow)
+    parts = ((X(0), Y(20), 17 * u, 12.5 * u, -f * 8.0), (X(11), Y(30), 9.5 * u, 9.5 * u, 0.0))
+    svg += "".join(ell(cx, cy, rx, ry, b["body"], 2 * ow, rot) for cx, cy, rx, ry, rot in parts)
+    svg += "".join(ell(cx, cy, rx, ry, b["body"], 0, rot) for cx, cy, rx, ry, rot in parts)
+    svg += poly([(X(19.5), Y(34)), (X(30), Y(30)), (X(19.5), Y(27))], b["beak"], ow * 0.55)        # (after the head: under its outline only the tip showed)
+    svg += ell(X(6), Y(13.5), 8.5 * u, 5.0 * u, b["belly"], 0, -f * 8.0)
+    svg += ell(X(-4), Y(21), 11 * u, 7 * u, b["wing"], ow * 0.5, f * 14.0)
+    svg += f'<circle cx="{X(14):.1f}" cy="{Y(32):.1f}" r="{1.9 * u:.1f}" fill="{OUT}"/>'
+    return svg, (min(X(-30), X(30)) - ow, Y(40) - ow, max(X(-30), X(30)) + ow, by)
+
+
 def crate(x, y, s=1.0, lift=0.0, col=None):
     """Wooden box with its ground point at (x, y); lift > 0 floats it that many px above its shadow."""
     col = col or C["wood_light"]
@@ -1163,6 +1207,12 @@ def _sw58(name):
     return scn.sw58(name) if scn is not None and hasattr(scn, "sw58") else "O"
 
 
+def _sw59(name):
+    """v0.59: the scene's switch NAME (scenegen.scene.sw59), as _sw58 is for v0.58's."""
+    scn = sys.modules.get("scenegen.scene")
+    return scn.sw59(name) if scn is not None and hasattr(scn, "sw59") else "O"
+
+
 def _splat28(x, y, s, col, lump):
     """v0.28: ice cream that has hit the ground and burst: a lobed splat lying flat, no dome, with flecks thrown clear of it and the sprinkles still on it."""
     rim = ((180, 47), (152, 27), (126, 42), (96, 24), (66, 40), (36, 26), (6, 48), (-24, 29), (-52, 40), (-88, 25), (-122, 39), (-154, 28))
@@ -1376,6 +1426,73 @@ def sprinkler(x, y, s=1.0, toward=1, reach=260, land=None, solid=False, v56=Fals
         arcs += f'<path d="M {P(x, y - 38 * s)} Q {P((x + ex) / 2, y - h * s)} {P(ex, ey)}" fill="none" stroke="{C["water"]}" stroke-width="{3.5 * s + 1:.1f}" stroke-dasharray="{10 * s:.1f} {8 * s:.1f}" stroke-linecap="round"/>'
     far = land[0] if land is not None else x + toward * reach * s
     return svg, arcs, (min(x, far) - 10, y - 200 * s, max(x, far) + 10, y)
+
+
+# v0.59 (the scene's switch SPRAY of sw59, templates._sprinkler_place56; vision/flaws_v058.md O5): the water lands ON the parcel. In v0.58
+# the longest arc's end lay under the parcel, which is drawn after the spray, so the arc stopped at the lid's corner, and the other two
+# came down on the grass 60 and 110 units short of it: "the arcs land just short of it on the grass, so it could also be read as the edge
+# of the spray only splashing it." Now the longest arc comes down on the lid, `lid` units in from its near edge, and its last stretch is
+# drawn over the parcel; the middle arc ends on the parcel's near side, `side` units above its foot (on the side face where that face is
+# seen, at the front's near edge where it is not); the shortest still falls on the grass, at `short` of the way to the lid's near edge,
+# where it fell before. The sprinkler, its hose, its box and the parcel are where they were.
+SPRAY59 = dict(lid=22.0, side=34.0, short=0.55)
+
+
+def sprinkler59(x, y, s, toward, reach, land, box, bs):
+    """v0.59 (SPRAY59): sprinkler(x, y, s, toward, reach, land=land, solid=True, v56=True) with two of its three arcs ending on the parcel
+    parcel56(*box, bs). Returns the sprinkler, the arcs (drawn with it, before the parcel), the sprinkler's box as it was, the stretches
+    of the arcs that lie over the parcel (drawn after it), and the two points where water meets the parcel: on the lid and on the near side."""
+    svg, _, bb = sprinkler(x, y, s, toward, reach, land=land, solid=True, v56=True)
+    px, py = box
+    top = (px + (6 - toward * (37 - SPRAY59["lid"])) * bs, py - 56 * bs)
+    side = (px - 36 * bs, py - SPRAY59["side"] * bs) if toward > 0 else (px + 43 * bs, py - SPRAY59["side"] * bs)
+    q0 = (x, y - 38 * s)
+    arcs = over = ""
+
+    widths = ((OUT, 5.0 * s + 3.0), (C["water_light"], 5.0 * s), (C["white"], 2.2 * s))
+
+    def strokes(d_, cap="round"):
+        return "".join(f'<path d="{d_}" fill="none" stroke="{c_}" stroke-width="{w_:.1f}" stroke-linecap="{cap}"/>' for c_, w_ in widths)
+    for h, q2, onto in ((150, side, toward < 0), (190, top, True), (120, (x + (land[0] - x) * SPRAY59["short"], y + 4 * s), None)):
+        q1 = ((x + q2[0]) / 2, y - h * s)
+        if onto is None:
+            arcs += drops(q2[0], q2[1] - 12 * s, s * 0.7, 2, 14)        # (the arc that comes down on the grass, a few drops bouncing)
+        arcs += strokes(f"M {P(*q0)} Q {P(*q1)} {P(*q2)}")
+
+        def at(t):
+            u = 1 - t
+            return u * u * q0[0] + 2 * u * t * q1[0] + t * t * q2[0], u * u * q0[1] + 2 * u * t * q1[1] + t * t * q2[1]
+        for t in (0.58, 0.76):
+            qx, qy = at(t)
+            arcs += circ(qx + toward * 4 * s, qy - 9 * s, 2.8 * s, C["white"], OW * 0.45)
+        if onto:
+            # the arc's last stretch again, over the parcel: from 7 units before the parcel's near edge to the arc's end (every stroke
+            # with a flat start, so that nothing shows where it begins, and a round end drawn as a disc)
+            edge = px - toward * 37 * bs if toward > 0 else px + 49 * bs
+            t0 = 0.99
+            while t0 > 0.5 and (edge - at(t0)[0]) * toward < 7 * bs:
+                t0 -= 0.01
+            d_ = f"M {P(*at(t0))} Q {P(q1[0] + (q2[0] - q1[0]) * t0, q1[1] + (q2[1] - q1[1]) * t0)} {P(*q2)}"
+            for c_, w_ in widths:
+                over += f'<path d="{d_}" fill="none" stroke="{c_}" stroke-width="{w_:.1f}" stroke-linecap="butt"/>'
+                over += f'<circle cx="{q2[0]:.1f}" cy="{q2[1]:.1f}" r="{w_ / 2:.1f}" fill="{c_}"/>'
+    return svg, arcs, bb, over, top, side
+
+
+def wet_marks59(x, y, s, near, top, side, w=74, h=50):
+    """v0.59 (SPRAY59): wet_marks56's marks with the drops where the water now meets the parcel: three bouncing off the lid round the point
+    `top`, where the longest arc comes down, and two off the near side at `side`, where the middle one ends. The drip down the near third
+    of the front is wet_marks56's. Its dashed line of water running off the near corner is left out: the middle arc now ends there."""
+    svg = ""
+    for dx, dy, r in ((-near * 11, -6, 3.0), (-near * 4, -15, 2.6), (near * 14, -4, 2.4)):
+        svg += circ(top[0] + dx * s, top[1] + dy * s, r * s, C["white"], OW * 0.45)
+    for dx, dy, r in ((near * 9, 3, 2.6), (near * 4, 13, 2.2)):
+        svg += circ(side[0] + dx * s, side[1] + dy * s, r * s, C["white"], OW * 0.45)
+    fx = x + near * 0.31 * w * s
+    svg += f'<path d="M {P(fx, y - 0.98 * h * s)} L {P(fx, y - 0.60 * h * s)}" stroke="{C["water_light"]}" stroke-width="{3.4 * s:.1f}" stroke-linecap="round"/>'
+    svg += f'<path d="M {P(fx, y - 0.94 * h * s)} L {P(fx, y - 0.70 * h * s)}" stroke="{C["white"]}" stroke-width="{1.3 * s:.1f}" stroke-linecap="round"/>'
+    svg += circ(fx, y - 0.60 * h * s + 2 * s, 2.8 * s, C["water_light"], 0)
+    return svg
 
 
 def wet_marks(x, y, s=1.0, w=74, h=50):

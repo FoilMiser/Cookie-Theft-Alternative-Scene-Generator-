@@ -1,29 +1,31 @@
-"""(v0.58's own script: its rows, arms and paths are written in. Edit them.)
-bench_prepare.py : v0.58's whole-picture bench (vision/isolation_v058/bench). v0.57's pictures in up to three arms:
-  O  as v0.57 screened them (scenes, probes): the screen's own reading (arm S, printed by bench_tally.py) stands beside these;
-  B  built again on the record's own plan with the trial cast and v0.58's drawings of the scene (tools/cycle/bench_build.py B);
+"""(v0.59's own script: its rows, arms and paths are written in. Edit them.)
+bench_prepare.py : v0.59's whole-picture bench (vision/isolation_v059/bench). v0.58's pictures in up to three arms:
+  O  as v0.58 screened them (scenes, probes): the screen's own reading (arm S, printed by bench_tally.py) stands beside these;
+  B  built again on the record's own plan with the trial cast and v0.59's drawings of the scene (tools/cycle/bench_build.py B);
   C  the alternatives, for the rows that have one (bench_build.py C).
-The design is v0.57's second round from the start (RUNBOOK, Lessons, v0.57): A READER HAS A ROW'S PICTURES IN ONE ARM ONLY, so that a
-reader's habit of naming or doubting a thing is counted once, and the arms cross between the rows (reader i has row r in arm (i + r) mod 3).
-Fifteen readers of eight pictures: two of each row with three arms, one of each row with two. Every picture of a three-arm row is read
-twice in each arm where the row has five pictures. No reader has a scene twice. Writes the blind pictures under shuffled numbers, the map
-outside the folder (tpdb_work/v058/maps/bench_map.json, with each picture's row), and one prompt a reader: the screen's own reader prompt."""
+One round, as v0.58's second: A READER HAS A ROW'S PICTURES IN ONE ARM ONLY, so that a reader's habit of naming or doubting a thing is
+counted once, and the arms cross between the rows (ARM_OF below). Eighteen readers of eight pictures: three of the heavy seesaw, three of
+the floating box, two of the sprinkler. No reader has a scene twice. Writes the blind pictures under shuffled numbers, the map outside
+the folder (tpdb_work/v059/maps/bench_map.json, with each picture's row), and one prompt a reader: the screen's own reader prompt.
+BENCH_ROWS can name the arms of a row (heavy=OBC,box=OB,spray=OB)."""
 import collections, json, os, random, shutil
 ROOT = "E:/Cognitive_Test_Scene_Creator"
 os.chdir(ROOT)
-OUT, MAP, PR, W = "vision/isolation_v058/bench", "tpdb_work/v058/maps/bench_map.json", "tpdb_work/v058/bench_prompts", "tpdb_work/v058/bench/"
-km = json.load(open("vision/v057/key_map.json"))
-N_READERS = 15
-ROWS3 = collections.OrderedDict([            # rows with arms O, B, C: v0.57's pictures (numbers of its screen), two a reader
-    ("barrow", [38, 40, 130, 28, 49]),
-    ("heavy", [9, 15, 24, 52, 90]),
-    ("kite", [21, 64, 76, 97, 115, 136]),
+OUT, MAP, PR, W = "vision/isolation_v059/bench", "tpdb_work/v059/maps/bench_map.json", "tpdb_work/v059/bench_prompts", "tpdb_work/v059/bench/"
+km = json.load(open("vision/v058/key_map.json"))
+N_READERS = 18
+# row: [v0.58's pictures (numbers of its screen), arms, pictures a reader]
+ROWS = collections.OrderedDict([
+    ("heavy", [[128, 134, 28, 54, 88], "OBC", 3]),
+    ("box", [[117, 15, 22, 57], "OBC", 3]),          # (pic_65 left out: with the bird, the sun's lowest ray ends at its beak)
+    ("spray", [[102, 41, 53, 79, 85], "OB", 2]),
 ])
-ROWS2 = collections.OrderedDict([            # rows with arms O, B: one a reader
-    ("plain", [7, 58, 73, 79, 96]),
-    ("catch", [101, 134]),
-])
-allp = [p for v in list(ROWS3.values()) + list(ROWS2.values()) for p in v]
+for kv in os.environ.get("BENCH_ROWS", "").split(","):
+    if "=" in kv:
+        ROWS[kv.split("=")[0]][1] = kv.split("=")[1]
+# the arm of reader i (from 0) in each row: the heavy seesaw's by threes, the box's by blocks of three, the spray's crossed with both
+ARM_OF = {"heavy": lambda i, m: i % m, "box": lambda i, m: (i // 3) % m, "spray": lambda i, m: (i + i // 6) % m}
+allp = [p for v in ROWS.values() for p in v[0]]
 assert len(allp) == len(set(allp)), "a picture serves one row"
 
 
@@ -38,21 +40,14 @@ def src(n, arm):
 
 
 readers = [[] for _ in range(N_READERS)]
-for ri, (row, pics) in enumerate(ROWS3.items()):
-    for ai, arm in enumerate("OBC"):
-        mine = [i for i in range(N_READERS) if "OBC"[(i + ri) % 3] == arm]
+for row, (pics, arms, k) in ROWS.items():
+    for ai, arm in enumerate(arms):
+        mine = [i for i in range(N_READERS) if ARM_OF[row](i, len(arms)) == ai]
+        assert abs(len(mine) - N_READERS / len(arms)) < 1, (row, arm, len(mine))
         for j, i in enumerate(mine):
-            for k in (0, 1):
-                p = pics[(2 * j + k + 2 * ai) % len(pics)]
+            for t in range(k):
+                p = pics[(k * j + t + ai) % len(pics)]
                 readers[i].append((name(p), arm, row, p))
-for ri, (row, pics) in enumerate(ROWS2.items()):
-    arm_of = (lambda i: "B" if i % 2 == 0 else "O") if ri == 0 else (lambda i: "B" if (i // 2) % 2 == 0 else "O")
-    seen = collections.Counter()
-    for i in range(N_READERS):
-        arm = arm_of(i)
-        p = pics[seen[arm] % len(pics)]
-        seen[arm] += 1
-        readers[i].append((name(p), arm, row, p))
 out_rows = []
 for i, r in enumerate(readers, 1):
     assert len(r) == 8 and len({x[0] for x in r}) == 8, (i, r)
@@ -60,7 +55,7 @@ for i, r in enumerate(readers, 1):
         s = src(n, arm)
         assert os.path.exists(s), s
         out_rows.append({"name": n, "pick": "pic_%02d" % p, "arm": arm, "reader": i, "src": s, "rows": [row]})
-rng = random.Random(5858)
+rng = random.Random(5959)
 rng.shuffle(out_rows)
 if os.path.exists(OUT + "/blind"):
     raise SystemExit("blind folder exists: " + OUT)
@@ -83,7 +78,8 @@ for rd in range(1, N_READERS + 1):
     assert "/v09/" not in t and (sz == 7 or " 7 " not in h + t)
     open(f"{PR}/reader_{rd}.txt", "w", encoding="utf-8", newline="\n").write(
         h + "Images (open each with the Read tool):\n" + "\n".join(f"{ROOT}/{OUT}/blind/{p}.png" for p in mine) + "\n\n" + t)
-print(len(set(r["name"] for r in out_rows)), "pictures of v0.57;", len(out_rows), "readings", dict(collections.Counter(r["arm"] for r in out_rows)), "by", N_READERS, "readers")
-print("by row and arm:", {row: dict(collections.Counter(r["arm"] for r in out_rows if row in r["rows"])) for row in list(ROWS3) + list(ROWS2)})
+print(len(set(r["name"] for r in out_rows)), "pictures of v0.58;", len(out_rows), "readings", dict(collections.Counter(r["arm"] for r in out_rows)), "by", N_READERS, "readers")
+print("by row and arm:", {row: dict(collections.Counter(r["arm"] for r in out_rows if row in r["rows"])) for row in ROWS})
+print("readers by row and arm:", {row: dict(collections.Counter(a for (rd, a) in {(r["reader"], r["arm"]) for r in out_rows if row in r["rows"]})) for row in ROWS})
 print("readings a picture and arm:", dict(collections.Counter(collections.Counter((r["name"], r["arm"]) for r in out_rows).values())))
-print("a reader's arms by row:", {i: "".join(sorted({(r["rows"][0][0] + r["arm"]) for r in out_rows if r["reader"] == i})) for i in (1, 2, 3)})
+print("arms of the first six readers (heavy, box, spray):", {i: "".join(next(r["arm"] for r in out_rows if r["reader"] == i and row in r["rows"]) for row in ROWS) for i in range(1, 7)})

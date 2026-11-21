@@ -1,16 +1,16 @@
-"""(v0.58's own script: its two releases are written in. Edit them.)
-retest.py : v0.58's screen beside v0.57's, item for item, in three groups of the pictures that were carried over (vision/v058/carry_over.json,
-from tools/cycle/carry_over.py and the count of pixels that differ): those that are v0.57's to the pixel (a second reading), those
+"""(v0.59's own script: its two releases are written in. Edit them.)
+retest.py : v0.59's screen beside v0.58's, item for item, in three groups of the pictures that were carried over (vision/v059/carry_over.json,
+from tools/cycle/carry_over.py and the count of pixels that differ): those that are v0.58's to the pixel (a second reading), those
 that were drawn again or moved with the same templates (what the new drawings changed in the reading), and the rest. Items are matched by
 their text, since a redrawn picture may number its items otherwise."""
 import collections, json, os
 ROOT = "E:/Cognitive_Test_Scene_Creator"
 os.chdir(ROOT)
-kmN = json.load(open("vision/v058/key_map.json")); kmP = json.load(open("vision/v057/key_map.json"))
+kmN = json.load(open("vision/v059/key_map.json")); kmP = json.load(open("vision/v058/key_map.json"))
 invN = {v: k for k, v in kmN.items()}; invP = {v: k for k, v in kmP.items()}
-sN = json.load(open("vision/v058/scores.json", encoding="utf-8")); sP = json.load(open("vision/v057/scores.json", encoding="utf-8"))
-kN = json.load(open("vision/v058/keys.json")); kP = json.load(open("vision/v057/keys.json"))
-carry = json.load(open("vision/v058/carry_over.json"))
+sN = json.load(open("vision/v059/scores.json", encoding="utf-8")); sP = json.load(open("vision/v058/scores.json", encoding="utf-8"))
+kN = json.load(open("vision/v059/keys.json")); kP = json.load(open("vision/v058/keys.json"))
+carry = json.load(open("vision/v059/carry_over.json"))
 
 
 def val(x):

@@ -506,7 +506,48 @@ class PlacementError(Exception):
 # tilt and missing ground shadow are benches already run, the windy hat, the upward water, the dog at the door); the grown figures
 # called young first (the scorers now write the word into a field of its own); the seep at the hose's reel; the fence's foot line,
 # which the ball lies across a little more often now that it keeps off the rails.
-PLACEMENT_REV = 52
+# revision 53 (v0.59): the list of v0.58's screen (vision/flaws_v058.md), each rule and each drawing of the scene behind a switch of its
+# own (sw59, below: "O" is v0.58's), the drawings read blind in v0.58's own pictures built again before they went into scenes (144
+# readings in one round, a reader's pictures of a thing all of one arm: vision/isolation_v059.md).
+#   R1, the heavy seesaw's child (0.967; not said to be stuck in two pictures of five). The cast's, not the scene's: castlib
+#   TPDB_STUCK59 "B", the pose seesaw_stuck_call. She leans to the man over the handle and holds both arms out to him, hands open, the
+#   mouth wider. Stuck or kept up in 17 readings of 18 and to six readers of six ("Because he is heavier, she is stuck up high."), for
+#   11 of 18 and four of six with v0.58's child ("Nothing looks wrong; the seesaw tilts the way you would expect."). The scene asks
+#   for the same pose and expression, and the item's text is unchanged.
+#   R2, the floating box (1.00, with "floating/falling" in the description itself in two pictures of five). BOX ("B"): the box is
+#   level and a small bird is at rest on its top (templates.FloatingBox.place, draw.box_bird59; the bird is part of the box's element
+#   and no item). The list had asked for the level box alone: that was BOX41 "L" (v0.41), still falling or thrown to two readers of
+#   three. A bird perches on what keeps still. A falling, thrown or flying reading beside the floating one in 22 readings of 22 of the
+#   tilted box (in the description itself in 15), in 18 of 18 with the bird on the tilted box ("C": "It could be falling, or just
+#   floating.") and in 2 of 18 with the bird on the level box, neither in the description. What the level box brings back is v0.13's
+#   worry, in the unsure section of 11 readings of 18 and answered there ("It might be read as far away on the trees, but it is drawn
+#   against the sky."). Rules that go with it: in a park the level box hangs clear above the hills and the far trees; in a street the
+#   box keeps its tilt (no open sky; a level box before a shop front could be fixed to it); the bird looks the other way when the sun
+#   or a cloud would touch it, and the place is refused when both ways touch; the box's own rules are asked of the box with its bird.
+#   "D" (level, no bird) and "C" stay behind the switch.
+#   R3, the two owners (the barrow's pusher of v0.58 and the bicycle's owner of v0.56). The list had them placed without a figure's
+#   rules; they were not (scene.fits reads the figure from its box: the shore rule of revision 50 was asked of the pusher 165 times
+#   while one picture was built). OWNER ("B"): what was missing. The owner's own ground point is walkable and passes feet_free, and
+#   the owner's box and the wheeled thing's box keep 14 units off a flown kite's string AS DRAWN (templates.SquareWheel._owner_ok59,
+#   _kite_string59): fits tests the straight line between the string's ends (revision 9) and FlyKite draws a curve up to 36 units off
+#   it. In the park where a reader remarked on the string behind the pusher's head the line was 23 units from her box and the curve 1.
+#   Ten of v0.58's eleven pictures with a square wheel are the same to the pixel; that park moves on its own seed. No seed lost in nine
+#   sets of twelve. "G" (the ground part alone) and "S" (the string part alone) stay behind the switch. Not done: the same gap between
+#   line and curve holds for every figure placed after a flown kite.
+#   The fence's foot line (the last section of the list). CATCHFOOT ("B"): the thrown ball's disc keeps templates.CATCHRAIL58_GAP (10)
+#   off the line where the garden's fence and the playground's railing meet the grass (settings anchor fence_foot;
+#   templates.PlayCatch._foot_clear59), as revision 52 keeps it off the rails. v0.58's six pictures of the game are the same to the
+#   pixel; seeds of twelve 12 and 12 in a garden, 11 and 11 with a painter and a cat on the fence, 12 and 12 in a playground.
+#   A forced set that stopped the build (the same section): no switch. The planner takes the hose reel out of a garden that holds
+#   pan_watering (revision 17), water_flowers, water_upward or sprinkler_package (revision 19); BlockedHose.place and HoseWater.place
+#   read the reel's anchor in their first line and now refuse the place when it is not there. The new line runs only where the old
+#   code raised KeyError and left no record.
+#   Read or priced and NOT taken (named in SW59_DEFAULT with "O"). SPRAY: the sprinkler's longest arc on the parcel's lid and the middle
+#   one on its near side (O5). A doubt that the water reaches the parcel in none of 18 fresh readings of v0.58's drawing and in 2 of
+#   18 of the new one, both one reader's; the screen's remark was one reader's habit. WINDCLEAR: no empty swing and no washing in the
+#   blown cap's way (O3). It moves one of v0.58's five pictures, costs another its seed and a garden one seed of twelve, and cannot
+#   reach the remark it was written for: the wind is drawn across the whole picture on purpose (revisions 11 and 12).
+PLACEMENT_REV = 53
 # v0.56: the revision from which v0.56's drawings of the scene act, each behind a switch of its own (TPDB_<NAME>56: "B" the new drawing,
 # "O" the drawing as v0.55 had it). The whole-scene bench sets TPDB_REV56=49, to build v0.55's own records again with them.
 REV56 = int(__import__("os").environ.get("TPDB_REV56", "50"))
@@ -551,6 +592,22 @@ def sw58(name):
     if env.get("TPDB_ONLY58") is not None and name not in env["TPDB_ONLY58"].split(","):
         return "O"         # (a bench arm: only the named switches act)
     return env.get("TPDB_" + name + "58", SW58_DEFAULT.get(name, "B"))
+
+
+# v0.59: the revision from which v0.59's drawings of the scene act, each behind a switch of its own (TPDB_<NAME>59: "B" the new drawing,
+# "O" the drawing as v0.58 had it). A whole-picture bench sets TPDB_REV59=52, to build v0.58's own records again with them.
+REV59 = int(__import__("os").environ.get("TPDB_REV59", "53"))
+SW59_DEFAULT = {"WINDCLEAR": "O", "SPRAY": "O"}      # a switch that is not named here is "B"; one that was not taken is named here with "O"
+
+
+def sw59(name):
+    """The value of v0.59's switch NAME for the record being built: "O" under revision REV59, else TPDB_<NAME>59 or its default."""
+    env = __import__("os").environ
+    if PLACEMENT_REV < REV59:
+        return "O"
+    if env.get("TPDB_ONLY59") is not None and name not in env["TPDB_ONLY59"].split(","):
+        return "O"         # (a bench arm: only the named switches act)
+    return env.get("TPDB_" + name + "59", SW59_DEFAULT.get(name, "B"))
 
 
 EDGE49 = __import__("os").environ.get("TPDB_EDGE49", "B")      # "O": revision 45's 4 px

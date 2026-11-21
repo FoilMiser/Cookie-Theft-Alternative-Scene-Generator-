@@ -49,52 +49,47 @@ DESCR = {
 }
 
 # the screens the page compares: the current one and the one before it
-PREV, CUR = "v057", "v058"
+PREV, CUR = "v058", "v059"
 
-# v0.58: the brief was the list of the screen of v0.57 (vision/flaws_v057.md). The drawings and rules of the scene are behind scene.sw58 (placement
-# revision 52) and four poses of the cast behind TPDB_<NAME>58 (builder 0.58.0); two blind benches read each one first, a reader in one arm only
-# (vision/isolation_v058.md). The release is like for like again: the records of v0.57 were built again one by one, and the screen is vision/flaws_v058.md
+# v0.59: the brief was the list of the screen of v0.58 (vision/flaws_v058.md). The drawings and rules of the scene are behind scene.sw59 (placement
+# revision 53) and one pose of the cast behind TPDB_STUCK59 (builder 0.59.0); one blind bench read each drawing first, a reader in one arm only
+# (vision/isolation_v059.md). The release is like for like a third time: the records of v0.58 were built again one by one, and the screen is vision/flaws_v059.md
 REDRAWN_NOTES = {
-    "square_wheel": "The wheelbarrow is wheeled by a grown figure, a hand on each handle, as the bicycle is held by its owner. Two new wheels were drawn first and changed nothing: in 30 fresh readings the square wheel stood in no description. Wheeled, it is in the description in 9 bench readings of 16 for none of 16 parked, and unseen in none for 4. 1.00 in eleven pictures, six of them wheeled barrows, for 0.967: 'The odd thing is the wheelbarrow: its wheel is drawn as a square with an X/spokes inside rather than a round wheel, which would not roll.' One reader of the six keeps the wheel to the unsure section.",
-    "kite_in_tree": "The child holds the reel in a lowered hand and raises the other arm toward the kite. On the bench the kite was stuck with nothing beside it in 24 readings of 34, for 7 of 16 with the reel held up. In the screen it reads 1.00 in six pictures with a hedge in three, as many as before: 'it could also be read as flying just in front of the tree, but it overlaps the branches and the string is slack and looped on the ground, which suggests stuck.' The reel lying on the grass read a little better and was not taken: no reader could then say what the child holds.",
-    "seesaw_heavy": "The man sits with his thighs along the pad of his seat and his shins upright. Off his seat in 1 bench reading of 68, for 6 of 15, and no reader of the screen doubts it. The child is the one v0.57 drew, after two new poses of her read worse. 0.967 in five pictures, for 1.00: one reader gives his weight and leaves open whether she is stuck: 'The man sits on the low end, which rests near the ground, and the girl is up on the raised end holding the handle, which fits the heavier person being lower.' First on the next list.",
-    "seesaw": "The child on the raised end sits on her pad with her thighs along the plank, both fists on the handle and her legs hanging. Off or above her seat in none of 8 bench readings, for 3 of 12. 1.00 in five pictures, as it was, with no oddity.",
-    "play_catch": "The thrown ball keeps off the rails of a fence. Tied to the fence in none of 8 bench readings, for 3 of 9. 1.00 in six pictures, as it was.",
-    "sitting_on_air": "Not changed. 1.00 in four pictures; the fourth is the busiest garden, where it stands in the place of the wheelbarrow.",
-    "carry_bag": "Not changed, and 1.00 for 0.938 by a rule of the scorers and not by a drawing: a figure called by a word outside the names of the key has that word in a field of its own and loses nothing for it. The picture is the same to the pixel, and its reader wrote: 'In the centre, a boy or young man in a red T-shirt and blue jeans is walking to the left with a yellow shopping bag.'",
-    "paint_fence": "Not changed, and 1.00 for 0.958 by the same rule of the scorers.",
+    "seesaw_heavy": "The child leans to the man over the handle and holds both arms out to him, hands open, her mouth wider. On the bench she is stuck or kept up in 17 readings of 18 and to six readers of six, for 11 of 18 and four of six with the child v0.58 drew: 'Because he is heavier, she is stuck up high.' The remark that nothing is wrong fell from ten readings to two: 'Nothing looks wrong; the seesaw tilts the way you would expect.' 1.00 in five pictures, for 0.967, with the word stuck in the description of four. What it costs stands in the unsure sections: her wide mouth is delight or fear to almost every reader, and she no longer holds the handle.",
+    "floating_box": "The box is level and a small bird is at rest on its top. The list asked for the level box alone, which v0.41 had read and not taken; a bird perches on what keeps still. A falling, thrown or flying reading stood beside the floating one in 22 bench readings of 22 of the tilted box, in 18 of 18 with the bird on the tilted box ('It could be falling, or just floating.') and in 2 of 18 with the bird on the level one, neither in the description. 1.00 in six pictures with no second reading in any description, where two pictures of five had one: 'Up in the sky, above the fence, a cardboard box floats in mid-air with a small grey bird sitting on it — it has no support and this looks impossible.' A hidden support is offered, and answered, in every unsure section.",
+    "square_wheel": "The pusher of the barrow and the owner of the bicycle stand on walkable ground and keep off the string of a flown kite as it is drawn. One picture of eleven moves: the park where a reader had remarked on the string behind the head of the pusher. 1.00 in eleven pictures, as it was; of the six wheeled barrows the wheel is wrong in the description of four.",
+    "play_catch": "The thrown ball keeps off the line where a fence meets the grass, as it keeps off the rails. The six pictures of v0.58 are the same to the pixel. 1.00, as it was.",
+    "sprinkler_package": "Not changed. New arcs that come down on the parcel were drawn and read: a doubt that the water reaches it in 2 bench readings of 18, for none of 18 fresh readings of the old drawing. 1.00 in seven pictures.",
+    "windy_hat": "Not changed. A rule that keeps a swing and the washing out of the way of the cap was written, priced and left: it moves pictures and cannot reach the remark, since the wind is drawn across the whole picture on purpose. 1.00 in five pictures; three readers remark on the wind.",
+    "cat_stalks_bird": "Not changed, and 0.958 for 1.00: one reader of four set walking beside stalking, in a picture that is the same to the pixel and read in full twice before: '- The cat on the fence could be stalking the bird or just walking.' First on the next list.",
+    "jump": "Not changed. 1.00 in five pictures, with two of the five full marks beside another reading: '- The girl in pink could be cheering, jumping for joy, or waving to someone.' With those two halved it is the one template under 0.9.",
 }
 
-# the next list: every template under 0.9, and every one that fails the gate. v0.58 has none of either; the list for v0.59 is vision/flaws_v058.md
+# the next list: every template under 0.9, and every one that fails the gate. v0.59 has none of either; the list for v0.60 is vision/flaws_v059.md
 WEAK_NOTES = {}
-SCREEN_NOTE = ("The v0.58 screen read the set pictures and enough probe pictures that every template appeared in at least three "
+SCREEN_NOTE = ("The v0.59 screen read the set pictures and enough probe pictures that every template appeared in at least three "
                "screened pictures, and every angle an animal is drawn at in at least two. "
-               "1,442 of 1,458 items had full marks and none was misread. All 64 templates pass the gate, as in v0.57, and 63 of them read 1.00. "
-               "The square wheel, at 0.967 in v0.57, reads 1.00 in eleven pictures, six of them wheelbarrows that a grown figure wheels. "
-               "The heavy seesaw, at 1.00 in v0.57, reads 0.967: one reader of five left open whether the child is stuck. "
-               "Fifteen of the 16 items under full marks are the clouds or a tree that a reader left out. Nothing was mended, swapped or read again after the screen. "
-               "The release is like for like: of the 136 pictures of v0.57, 113 came back to the pixel, 22 were drawn again or moved, and one was replaced. "
-               "In the 113, 1,136 of 1,175 items have the score they had, and 37 of the 39 others are the clouds or a tree. "
-               "Two benches read every drawing before it went into scenes, 248 readings of whole pictures, each reader with the pictures of a thing in one arm only. "
-               "Two templates read 1.00 for 0.94 and 0.96 by a new rule of the scorers and not by a drawing: a man called a boy no longer costs a half mark. "
-               "With the 3 full marks halved that stand beside another reading in the description itself, all 64 pass; with the 58 halved as well that have another reading only in the unsure section, which is what v0.57 counted, 55 pass, for 54. "
+               "1,435 of 1,469 items had full marks and none was misread. All 64 templates pass the gate, as in v0.58 and v0.57, and 63 of them read 1.00. "
+               "The heavy seesaw, at 0.967 in v0.58, reads 1.00 in five pictures, and the child is said to be stuck in every one. "
+               "The floating box reads 1.00 in six pictures with no second reading in any description, where two pictures of five had one. "
+               "The stalking cat, at 1.00 in v0.58, reads 0.958: one reader of four set walking beside stalking, in a picture that did not change. "
+               "Thirty-three of the 34 items under full marks are the clouds or a tree that a reader left out. Nothing was mended, swapped or read again after the screen. "
+               "The release is like for like a third time: of the 138 pictures of v0.58, 127 came back to the pixel, the whole set among them, ten were drawn again or moved, and one was replaced. "
+               "In the 127, 1,296 of 1,340 items have the score they had, and 43 of the 44 others are the clouds or a tree. "
+               "One bench read every drawing before it went into scenes, 144 readings of whole pictures, each reader with the pictures of a thing in one arm only. "
+               "On pictures that did not change, what the scorers add beside the scores moved: their flags for a hedge rose from 58 to 72 and the oddities they logged from 20 to 39. "
+               "With the 4 full marks halved that stand beside another reading in the description itself, 63 of the 64 pass: a child with both arms up was cheering or waving to two readers of five. "
                "AI readers describe exhaustively, so the screen filters illegible drawing but cannot rank the templates by difficulty, which is the job of the pilot.")
 
 
-FIXES = [("crop:probes_v057/T3_garden_s23030.png@720,640,1100,900>probes/T3_garden_s23030.png@570,600,1030,1000", "The wheelbarrow with a square wheel",
-          "v0.57: parked on the grass, its wheel hedged as a stylised one or not seen. v0.58: wheeled by a grown figure. In the description in 9 bench readings of 16, for none of 16: 'Its wheel is a square, not a round wheel, so it could not roll properly.'"),
-         ("crop:scenes_v057/T2_playground_s042.png@100,560,520,1000>scenes/T2_playground_s042.png@100,560,520,1000", "The child of the kite in the tree",
-          "v0.57: the reel held up before the chest, as one holds it who is flying a kite. v0.58: the reel in a lowered hand, the other arm raised toward the kite. Stuck with nothing beside it in 24 bench readings of 34, for 7 of 16; in the screen a hedge in three pictures of six, as before."),
-         ("crop:probes_v057/T3_playground_s23742.png@940,560,1420,920>probes/T3_playground_s23742.png@940,560,1420,920", "The man on the heavy seesaw",
-          "v0.57: his feet far out ahead, one long limb across the plank; in front of his seat to nine bench readers of ten. v0.58: thighs along the pad, shins upright. Off his seat in 1 bench reading of 68. The child is not changed: two new poses of her read worse."),
-         ("crop:probes_v057/T3_playground_s23703.png@940,560,1430,910>probes/T3_playground_s23703.png@940,560,1430,910", "The raised rider of the seesaw",
-          "v0.57: sitting as on a bench over a plank that falls away. v0.58: on her pad, both fists on the handle, legs hanging: 'A smaller girl in a pink outfit sits on the raised right end holding her handle, with her legs dangling.'"),
-         ("crop:probes_v057/T3_garden_s23012.png@520,410,1020,810>probes/T3_garden_s23012.png@520,500,1020,900", "The ball and the fence",
-          "v0.57: the flat ball at the height of a rail of the fence. v0.58: the ball keeps off the rails, and the game stands further forward. Tied to the fence in none of 8 bench readings, for 3 of 9."),
-         ("crop:scenes_v057/T4_garden_s552986.png@200,560,640,900>scenes/T4_garden_s552986.png@380,640,780,1000", "The busiest garden",
-          "v0.57: the wheelbarrow with a square wheel, parked. v0.58: the garden has no room for a figure at the barrow, and a woman who sits on nothing stands in its place, read in full."),
-         ("person.dev__seesaw_low_look__worried__y090", "The grown rider on the low end",
-          "v0.57: the feet 34 cm ahead of the hips and apart. v0.58: the thighs side by side along the pad, rising to the knee, and the near shin upright under it.")]
+FIXES = [("crop:probes_v058/T3_playground_s23742.png@940,560,1420,920>probes/T3_playground_s23742.png@940,560,1420,920", "The child on the heavy seesaw",
+          "v0.58: upright, one arm stretched toward the man; not said to be stuck in two pictures of five. v0.59: leaning to him, both arms held out, the mouth wider. Stuck or kept up in 17 bench readings of 18, for 11 of 18: 'Because the man is so much heavier, the girl is stuck up high.'"),
+         ("crop:probes_v058/T3_garden_s23061.png@480,120,960,440>probes/T3_garden_s23061.png@480,120,960,440", "The floating box",
+          "v0.58: tilted, alone in the sky; floating or falling in the description of two pictures of five. v0.59: level, with a small bird at rest on its top. No falling reading in the description in 18 bench readings of 18, and none in the six pictures of the screen."),
+         ("crop:probes_v058/T3_park_s57702.png@380,560,1500,1010>probes/T3_park_s57702.png@380,560,1500,1010", "The barrow and the string of the kite",
+          "v0.58: the pusher stands with her head at the string of the kite, which a reader remarked on. v0.59: an owner keeps 14 units off the string as it is drawn; the barrow is turned round and nobody remarks on the string."),
+         ("person.nia__seesaw_stuck_call__calling__y090", "The child stuck on the raised end",
+          "v0.58: upright, the far fist on the handle and the near arm stretched out with a flat hand. v0.59: the trunk leans 24 degrees over the handle and both arms are held out past it, hands open; the hips, the seat and the hanging legs are the same.")]
 
 
 
