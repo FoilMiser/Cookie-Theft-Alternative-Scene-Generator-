@@ -1,6 +1,6 @@
 # TPDB release runbook
 
-How each release from v0.12 to v0.59 was made, written so that a fresh session can make the next one (v0.60) from this
+How each release from v0.12 to v0.60 was made, written so that a fresh session can make the next one (v0.61) from this
 repository (https://github.com/FoilMiser/Cookie-Theft-Alternative-Scene-Generator-; clone it to start). The README describes the package; this file describes the work. The scripts named here are in
 `tools/cycle/`, and the work list for the next release is the newest `vision/flaws_v0XX.md`.
 
@@ -107,7 +107,7 @@ changes (a new placement revision, step 3).
   `bench_prepare.py` deals eighteen readers eight pictures each (three of a row with three arms, two of a row with two; `ROWS` and `ARM_OF`), six readers an
   arm, a row's pictures all in one arm. The seesaw's child was read as the last release drew her, leaning with both arms out, and upright with both arms out
   (does the lean read as tipping off?); the floating box tilted, level with a bird, and tilted with the bird (does the bird alone do it?). The switch is
-  `scene.sw59(NAME)`, and `TPDB_REV59=52 TPDB_ONLY59=<names>` makes the drawings act in the last screen's records. A picture in which the new drawing
+  `scene.sw59(NAME)`, and `TPDB_REV59=52 TPDB_ONLY59=<names>` makes the drawings act in the last screen's records (v0.60: `scene.sw60`, `TPDB_REV60=53`, `TPDB_ONLY60`). A picture in which the new drawing
   touches something by chance (the sun's ray at the bird's beak) is left out of the bench and looked for again in the carry-over.
 - `python tools/cycle/crops.py OUT.png [SCALE] NAME:substr[:pad] ...` cuts named elements out of built pictures onto one sheet (`CROP_DIRS` for other folders):
   the flagged pictures of the last screen at full size, before anything is drawn.
@@ -997,7 +997,7 @@ python tools/cycle/make_scorers.py 1-22,23-44,45-66,67-87   # scorer_a..d.txt an
   caught, in new pictures, who threw the ball was asked. Build a rule's new pictures on several casts and settings, and build each twice on one seed, with the old drawing too.
 - A like-for-like release carries records over one by one (`carry_over.py`), each from its own regeneration data, and leaves the priors. Run it dry on a trial cast and a scratch
   library (`CARRY_CAST`, `CARRY_LIB`) as soon as the drawings exist: it says which pictures a drawing moves and which cells it costs before the bench has chosen. The library
-  rendered from the new cast differed from the last in single pixels of three variants, and seventeen pictures differ from the last release's by a few pixels for that alone:
+  rendered from the new cast differed from the last in single pixels of three variants (by a check that compared outlines only; see the last lessons), and seventeen pictures differ from the last release's by a few pixels for that alone:
   count the pixels (`tools/cycle/carry_px.py`) and say so, and do not call a picture the same that is not.
 - A drawing that keeps ground clear is paid for in tier 4. The kite's string on the grass cost the tier-4 park its seed, and its own set placed on none of twelve seeds where it had placed on two. And a tier-4 cell is
   not always one that can have an isomorph: the first new park held three inferences of one class, which no second setting can cast, and 260 tries from the other cells placed
@@ -1065,3 +1065,17 @@ python tools/cycle/make_scorers.py 1-22,23-44,45-66,67-87   # scorer_a..d.txt an
   import, and write in the notes where each stood; to go on, send each a message that names where it was and asks it to check its last edit first. Both resumed
   workers finished from their own context. A background command that holds the machine awake and ends at the hour of resumption is both the timer and the guard
   against idle sleep.
+- Compare two RGBA renders on all four channels (v0.60). `ImageChops.difference(a, b).getbbox()` looks at the ALPHA channel only, so a new face inside the same outline
+  came out as "no change". Use `getbbox(alpha_only=False)`. The library check had this fault in v0.57, v0.58 and v0.59, and wrong counts were published three times.
+  When a check says that nothing changed, test it once on a change you know is there.
+- Write down which model reads the screen. v0.60's readers wrote 473 words a description where v0.59's wrote 342, named every cloud and logged six times the oddities, on
+  122 pictures that did not change. The `opus` setting had most likely moved to another model, and nothing recorded it. Before comparing any count with the last screen,
+  compare the two screens on the unchanged pictures (`tools/cycle/same_pictures.py` is the model). If they differ, only the item scores compare.
+- A new drawing can win its bench and bring a new fault that only the screen shows. The star jump won with nobody calling it floating in 12 readings, and three screen
+  readings of five use that word. The tap won, and four screen readings of five find its place odd (two of 12 on the bench). Put both in the release's documents and first on the next list.
+- Check the scenes' count by hand before a document says "four of four". v0.60's draft said that four hose pictures were drawn again; the fifth (`T3_garden_s23014`,
+  which the bench gave to the cat) has a hose too, and its reader also remarks on the tap.
+- Do not add two groups of readers together. Two digests pooled the old drawing's fresh readings with v0.59's own screen ("13 of 17"). The two groups wrote differently, so the
+  documents give the bench's own readings of the old drawing only ("8 of 12").
+- Check every sentence about what readers said before packaging, not after. Three releases in a row had a sentence corrected after the push. v0.60 has a step of its own for it.
+- Give the prompts of scorers no promise they cannot keep. All six say that they counted the items by hand; `tools/cycle/merge_scores.py` checks every item id and every score by script.

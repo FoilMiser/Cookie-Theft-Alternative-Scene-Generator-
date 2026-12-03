@@ -1822,6 +1822,22 @@ STALK56_B = dict(hip=0.18, chest=0.20, fl=0.035, fr=-0.13, fz=0.0, bl=-0.085, br
                  tail=((0, 1.0, -0.16), (0, 1.0, -0.05), (0, 1.0, 0.08)))
 STALK56_P = dict(STALK56_A if STALK56 == "A" else STALK56_B)
 STALK56_P.update(json.loads(os.environ.get("TPDB_STALK56_P", "{}")))
+# v0.60 (TPDB_STALK60; vision/flaws_v059.md R1): the stalking cat's hips are high, its legs long and its head above its shoulders, and it is a cat
+# walking past beside a cat hunting. "B": a lower creep, the hips and the chest down, the back nearly level, the head (but for the ears) at or under the
+# line of the back and level on the bird, the near forepaw reaching a little off the ground, the other legs bent, the tail low. "C": gathered to pounce,
+# the chest and the elbows down, the rump up over coiled hind legs, the head low over the forepaws, the tail raised in a curve. "O": v0.59's
+# The bench (vision/isolation_v060.md; 18 readings and nine readers an arm) TOOK "B" over "O": a stalking word with no hedge in 12 readings of
+# 18, for 7; any doubt of what the cat does in 3, for 8; walking as a doubt in 1, for 4. "C" was not read: its paws are hidden on a fence.
+STALK60 = os.environ.get("TPDB_STALK60", "B")
+# (hip and chest: how far back and how far down; a leg: y its paw's place fore and aft, z its height, and the directions leg() takes)
+STALK60_B = dict(hip=(0.0, 0.160), chest=(0.0, 0.190), neck=(0, -1.0, -0.32), pitch=0.0, tail=((0, 1.0, -0.30), (0, 1.0, -0.08), (0, 1.0, 0.22)),
+                 fL=dict(y=-0.110, hint=(0, 1, 0.1), pastern=(0, -0.20, -1)), fR=dict(y=-0.395, z=0.035, hint=(0, 1, -0.1), pastern=(0, -0.90, -0.60), paw=(0, -1, -0.35)),
+                 bL=dict(y=0.140, hint=(0, -1, 0.0), cannon=(0, -0.30, -1)), bR=dict(y=0.300, hint=(0, -1, 0.3), cannon=(0, -0.25, -1)))
+STALK60_C = dict(hip=(-0.05, 0.100), chest=(0.0, 0.225), neck=(0, -1.0, -0.10), pitch=0.0, tail=((0, 1.0, 0.20), (0, 0.75, 0.85), (0, 0.05, 1.0)),
+                 fL=dict(y=-0.350, hint=(0, 1, 0.15), pastern=(0, -1, -0.20)), fR=dict(y=-0.310, hint=(0, 1, 0.15), pastern=(0, -1, -0.20)),
+                 bL=dict(y=0.045, hint=(0, -1, 0.3), cannon=(0, -0.5, -1)), bR=dict(y=0.120, hint=(0, -1, 0.3), cannon=(0, -0.5, -1)))
+STALK60_P = dict(STALK60_C if STALK60 == "C" else STALK60_B)
+STALK60_P.update(json.loads(os.environ.get("TPDB_STALK60_P", "{}")))
 # v0.56 (TPDB_SLEEP56; I C4): the sleeping dog's muzzle pointed down at the ground between its paws and its closed eyes were two angled
 # strokes, and it was a dog lying down sniffing or chewing beside a dog asleep. "B" (sleep_paws_turn, the dogs): curled, the trunk bent
 # round toward the viewer, the head laid down level with the chin on the forepaws, the tail brought forward round the haunch to the paws,
@@ -2246,6 +2262,20 @@ def make_quadruped_poses48(rig, S, kind, A):
     def stalk_paw():
         # stalking, frozen mid-step: the belly low, the head low and level on the prey, the tail low, the four paws apart along the ground,
         # the near forepaw reaching forward a little off the ground (v0.47, TPDB_STALK47: the paws' places)
+        if STALK60 != "O":
+            # v0.60 (TPDB_STALK60): see the switch
+            q = STALK60_P
+            torso(hip=(hip_y + q["hip"][0], hip_z - q["hip"][1]), chest=(chest_y + q["chest"][0], chest_z - q["chest"][1]),
+                  hip_pitch=q.get("hip_pitch", 0.0), spine_scale=q.get("spine_scale"))
+            look(neck=tuple(q["neck"]), pitch=q["pitch"], turn=q.get("turn", 0.0))
+            tail(*[tuple(t) for t in q["tail"]])
+            for sd in ("L", "R"):
+                f, h = q["f" + sd], q["b" + sd]
+                fore(sd, f["y"], z=f.get("z", 0.0), x=f.get("x"), hint=tuple(f.get("hint", (0, 1, -0.3))), pastern=tuple(f.get("pastern", (0, -0.16, -1))),
+                     paw=tuple(f.get("paw", (0, -1, 0))))
+                hind(sd, h["y"], z=h.get("z", 0.0), x=h.get("x"), hint=tuple(h.get("hint", (0, -1, 0.3))), cannon=tuple(h.get("cannon", (0, -0.28, -1))),
+                     paw=tuple(h.get("paw", (0, -1, 0))))
+            return
         if STALK56 != "O":
             # v0.56 (TPDB_STALK56): crouched, the body lowered and level, the legs bent under it, the head low and stretched out (see the switch)
             q = STALK56_P

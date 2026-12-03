@@ -547,7 +547,30 @@ class PlacementError(Exception):
 #   18 of the new one, both one reader's; the screen's remark was one reader's habit. WINDCLEAR: no empty swing and no washing in the
 #   blown cap's way (O3). It moves one of v0.58's five pictures, costs another its seed and a garden one seed of twelve, and cannot
 #   reach the remark it was written for: the wind is drawn across the whole picture on purpose (revisions 11 and 12).
-PLACEMENT_REV = 53
+# revision 54 (v0.60): the list of v0.59's screen (vision/flaws_v059.md). Each drawing of the scene sits behind a switch of its own
+# (sw60, below: "O" is v0.59's), and was read blind in v0.59's own pictures, built again, before it went into scenes (144 readings in
+# one round; a reader sees a thing in one drawing only: vision/isolation_v060.md).
+#   Two changes belong to the scene and the planner:
+#   SEEP ("C"), the stopped hose. v0.56 drew drips and a small puddle at the hose's reel to show that the water is on. All 12 readings of
+#   that drawing see the drips, and 8 of the 12 use the word leak, 6 of them only as a possibility. It stood beside the dog as a second fault. Now there is a tap with a red
+#   handle on the house wall and a short hose from it to the reel (draw.py, beside tap_seep). The dog is said
+#   plainly to stop the water, with the word leak nowhere, in 10 readings of 12 ("O" 2, "B", a pool under the nozzle, 7). Without the
+#   test for a leak it is 9 ("O"), 9 ("B") and 10 ("C"), so the gain is the missing leak. "B" stays behind the switch.
+#   What "C" costs: the tap stands close to the corner of the wall. Two bench readings of 12 and four screen readings of five find its place odd.
+#   Forced sets (planner.choose): two templates of a forced set that claim the same thing are refused at once, where the planner used to
+#   try fourteen layouts a seed before it failed. No switch: the test runs from revision 54, and a set it refuses could never be built.
+#   Three changes belong to the cast (castlib), each a pose or a face drawn again:
+#   TPDB_SCARED60 "B", the child stuck on the heavy seesaw: v0.59's pose with a frightened face. A happy word for her in 1 reading of 12
+#   (O: 8), a fear word without a hedge in 9 (O: none). She still holds nothing.
+#   TPDB_JUMP60 "C", the jump for joy: a wide star, both arms and both legs spread. The jump stands alone, with no other reading beside
+#   it, in 8 readings of 12 (O: 1). What it costs: the child hangs higher above its shadow. Nobody on the bench calls that floating; in
+#   the screen two readings of five say that floating is possible and a third says "floating a little".
+#   TPDB_STALK60 "B", the stalking cat: a lower creep, the head level with the back. A stalking word with no hedge in 12 readings of 18
+#   (O: 7); any doubt of what the cat does in 3 (O: 8).
+#   Written and NOT taken (named in SW60_DEFAULT with "O"). ONEBIRD: no floating box in a picture that holds a perched, a thief or a
+#   stalked bird. No reader has been confused, and it cuts the plans that hold the box from 51 to 20 of 1,200. Looked at and left: the
+#   kite's string for every figure (no figure of any record stands within 14 units of it; the closest is 40) and the wind.
+PLACEMENT_REV = 54
 # v0.56: the revision from which v0.56's drawings of the scene act, each behind a switch of its own (TPDB_<NAME>56: "B" the new drawing,
 # "O" the drawing as v0.55 had it). The whole-scene bench sets TPDB_REV56=49, to build v0.55's own records again with them.
 REV56 = int(__import__("os").environ.get("TPDB_REV56", "50"))
@@ -608,6 +631,22 @@ def sw59(name):
     if env.get("TPDB_ONLY59") is not None and name not in env["TPDB_ONLY59"].split(","):
         return "O"         # (a bench arm: only the named switches act)
     return env.get("TPDB_" + name + "59", SW59_DEFAULT.get(name, "B"))
+
+
+# v0.60: the revision from which v0.60's drawings of the scene act, each behind a switch of its own (TPDB_<NAME>60: "B" the new drawing,
+# "O" the drawing as v0.59 had it). A whole-picture bench sets TPDB_REV60=53, to build v0.59's own records again with them.
+REV60 = int(__import__("os").environ.get("TPDB_REV60", "54"))
+SW60_DEFAULT = {"ONEBIRD": "O", "SEEP": "C"}      # a switch that is not named here is "B"; one that was not taken is named here with "O"
+
+
+def sw60(name):
+    """The value of v0.60's switch NAME for the record being built: "O" under revision REV60, else TPDB_<NAME>60 or its default."""
+    env = __import__("os").environ
+    if PLACEMENT_REV < REV60:
+        return "O"
+    if env.get("TPDB_ONLY60") is not None and name not in env["TPDB_ONLY60"].split(","):
+        return "O"         # (a bench arm: only the named switches act)
+    return env.get("TPDB_" + name + "60", SW60_DEFAULT.get(name, "B"))
 
 
 EDGE49 = __import__("os").environ.get("TPDB_EDGE49", "B")      # "O": revision 45's 4 px

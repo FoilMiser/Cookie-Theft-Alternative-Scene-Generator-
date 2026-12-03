@@ -1,17 +1,18 @@
-"""(v0.59's own script: its rows and paths are written in.)
-bench_tally.py [ROW ...] : v0.59's whole-picture bench. For every row (default: all) writes tpdb_work/v059/bench/tally_<row>.txt: for each
-reading of a picture that serves the row, by arm (S the reading v0.58's own screen had of the picture, O a fresh reading of the same
-picture, B the trial cast and v0.59's drawings, C the alternatives) and then by reader, the sentences of the free description, the
+"""(v0.60's own script: its rows and paths are written in.)
+bench_tally.py [ROW ...] : v0.60's whole-picture bench. For every row (default: all) writes tpdb_work/v060/bench/tally_<row>.txt: for each
+reading of a picture that serves the row, by arm (S the reading v0.59's own screen had of the picture, O a fresh reading of the same
+picture, B the trial cast and v0.60's drawings, C the alternatives) and then by reader, the sentences of the free description, the
 inventory lines and the lines of the unsure section that hold one of the row's words. A reader has a row's pictures in one arm only
 (bench_prepare.py), so a habit shows as one reader's lines. Prints how many readings each row has in each arm. The reading itself is done
 from those files: nothing is counted here."""
 import collections, json, os, re, sys
 ROOT = "E:/Cognitive_Test_Scene_Creator/"
-rows = json.load(open(ROOT + "tpdb_work/v059/maps/bench_map.json"))
+rows = json.load(open(ROOT + "tpdb_work/v060/maps/bench_map.json"))
 WORDS = {
-    "heavy": r"see-?saw|teeter|plank|stuck|heav|weigh|seat|handle|climb|ground|down\b|balance|purpose|teas|reach|arms?\b|lift|help|fall|slip|tip|call|shout|cry|scream|scared|afraid|worr|fright",
-    "box": r"box|crate|carton|parcel|package|float|hover|fall|drop|thrown|toss|mid-?air|in the air|sky|hang",
-    "spray": r"sprinkler|spray|arc|water|jet|box|parcel|package|carton|wet|soak|drip|puddle|short|splash",
+    "heavy": r"see-?saw|teeter|plank|stuck|heav|weigh|seat|handle|grip|hold|climb|ground|down\b|balance|purpose|teas|reach|arms?\b|lift|help|fall|slip|tip|call|shout|cry|scream|scared|afraid|worr|fright|happy|excit|delight|laugh",
+    "jump": r"jump|leap|air\b|airborne|cheer|wav(e|ing)|arms?\b|hop|bounc|danc|star|feet|shadow|joy|excit",
+    "cat": r"\bcat\b|stalk|creep|crouch|hunt|pounce|prowl|walk|sneak|bird",
+    "hose": r"hose|reel|tap|water|puddle|leak|seep|nozzle|dog|stand|drip|block|kink",
 }
 ORDER = "SOBC"
 want = sys.argv[1:] or sorted(WORDS)
@@ -44,16 +45,16 @@ for row in want:
     mine = [r for r in rows if row in r["rows"]]
     for n, pick in sorted({(r["name"], r["pick"]) for r in mine}):
         cnt[(row, "S")] += 1
-        out.append("== %s arm S (v0.58's screen, %s)" % (n, pick))
-        out += lines_of(ROOT + "vision/v058/desc_%s.md" % pick, pat)
+        out.append("== %s arm S (v0.59's screen, %s)" % (n, pick))
+        out += lines_of(ROOT + "vision/v059/desc_%s.md" % pick, pat)
     for r in sorted(mine, key=lambda r: (ORDER.index(r["arm"]), r["reader"], r["name"])):
-        f = ROOT + "vision/isolation_v059/bench/desc_%s.md" % r["pic"]
+        f = ROOT + "vision/isolation_v060/bench/desc_%s.md" % r["pic"]
         if not os.path.exists(f):
             out.append("== %s arm %s reader %d (%s): NO DESCRIPTION" % (r["name"], r["arm"], r["reader"], r["pic"]))
             continue
         cnt[(row, r["arm"])] += 1
         out.append("== %s arm %s reader %d (%s)" % (r["name"], r["arm"], r["reader"], r["pic"]))
         out += lines_of(f, pat)
-    open(ROOT + "tpdb_work/v059/bench/tally_%s.txt" % row, "w", encoding="utf-8", newline="\n").write("\n".join(out) + "\n")
+    open(ROOT + "tpdb_work/v060/bench/tally_%s.txt" % row, "w", encoding="utf-8", newline="\n").write("\n".join(out) + "\n")
 for row in want:
     print(row, {a: cnt[(row, a)] for a in ORDER if cnt[(row, a)]})

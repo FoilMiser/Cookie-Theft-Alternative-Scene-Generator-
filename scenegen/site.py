@@ -49,47 +49,41 @@ DESCR = {
 }
 
 # the screens the page compares: the current one and the one before it
-PREV, CUR = "v058", "v059"
+PREV, CUR = "v059", "v060"
 
-# v0.59: the brief was the list of the screen of v0.58 (vision/flaws_v058.md). The drawings and rules of the scene are behind scene.sw59 (placement
-# revision 53) and one pose of the cast behind TPDB_STUCK59 (builder 0.59.0); one blind bench read each drawing first, a reader in one arm only
-# (vision/isolation_v059.md). The release is like for like a third time: the records of v0.58 were built again one by one, and the screen is vision/flaws_v059.md
+# v0.60: the brief was the list of the screen of v0.59 (vision/flaws_v059.md). One drawing of the scene is behind scene.sw60 (placement revision 54)
+# and three poses of the cast behind TPDB_SCARED60, TPDB_JUMP60 and TPDB_STALK60 (builder 0.60.0); one blind bench read each first
+# (vision/isolation_v060.md). The release is like for like a fourth time, and the screen is vision/flaws_v060.md
 REDRAWN_NOTES = {
-    "seesaw_heavy": "The child leans to the man over the handle and holds both arms out to him, hands open, her mouth wider. On the bench she is stuck or kept up in 17 readings of 18 and to six readers of six, for 11 of 18 and four of six with the child v0.58 drew: 'Because he is heavier, she is stuck up high.' The remark that nothing is wrong fell from ten readings to two: 'Nothing looks wrong; the seesaw tilts the way you would expect.' 1.00 in five pictures, for 0.967, with the word stuck in the description of four. What it costs stands in the unsure sections: her wide mouth is delight or fear to almost every reader, and she no longer holds the handle.",
-    "floating_box": "The box is level and a small bird is at rest on its top. The list asked for the level box alone, which v0.41 had read and not taken; a bird perches on what keeps still. A falling, thrown or flying reading stood beside the floating one in 22 bench readings of 22 of the tilted box, in 18 of 18 with the bird on the tilted box ('It could be falling, or just floating.') and in 2 of 18 with the bird on the level one, neither in the description. 1.00 in six pictures with no second reading in any description, where two pictures of five had one: 'Up in the sky, above the fence, a cardboard box floats in mid-air with a small grey bird sitting on it — it has no support and this looks impossible.' A hidden support is offered, and answered, in every unsure section.",
-    "square_wheel": "The pusher of the barrow and the owner of the bicycle stand on walkable ground and keep off the string of a flown kite as it is drawn. One picture of eleven moves: the park where a reader had remarked on the string behind the head of the pusher. 1.00 in eleven pictures, as it was; of the six wheeled barrows the wheel is wrong in the description of four.",
-    "play_catch": "The thrown ball keeps off the line where a fence meets the grass, as it keeps off the rails. The six pictures of v0.58 are the same to the pixel. 1.00, as it was.",
-    "sprinkler_package": "Not changed. New arcs that come down on the parcel were drawn and read: a doubt that the water reaches it in 2 bench readings of 18, for none of 18 fresh readings of the old drawing. 1.00 in seven pictures.",
-    "windy_hat": "Not changed. A rule that keeps a swing and the washing out of the way of the cap was written, priced and left: it moves pictures and cannot reach the remark, since the wind is drawn across the whole picture on purpose. 1.00 in five pictures; three readers remark on the wind.",
-    "cat_stalks_bird": "Not changed, and 0.958 for 1.00: one reader of four set walking beside stalking, in a picture that is the same to the pixel and read in full twice before: '- The cat on the fence could be stalking the bird or just walking.' First on the next list.",
-    "jump": "Not changed. 1.00 in five pictures, with two of the five full marks beside another reading: '- The girl in pink could be cheering, jumping for joy, or waving to someone.' With those two halved it is the one template under 0.9.",
+    "seesaw_heavy": "The child stuck on the seesaw now has a frightened face. In the blind test, 1 of 12 descriptions offered that she could be happy, down from 8 of 12 with the old face. Nine of 12 said plainly that she is afraid; none did before. In the final screen all five readers saw fear or worry: 'she looks worried or frightened, her mouth is open'. Two of the five said that she is stuck. In the v0.59 screen all five did, but those were other readers; in the blind test, with one set of readers, plain mentions of stuck rose from 6 of 12 to 10. She still holds nothing.",
+    "jump": "The jump for joy is now a wide star. In the blind test, 8 of 12 descriptions gave a jump and no other reading, up from 1 of 12. In the final screen all five readers saw a jump, and nobody said waving. The cost: the child is higher above the ground, and three of the five readers mentioned floating as a doubt: 'floating is possible'.",
+    "cat_stalks_bird": "The cat now creeps lower, with its head level with its back. In the blind test, 12 of 18 descriptions said without any doubt that it is stalking, up from 7 of 18. One doubt came up in the final screen: 'or just walking low; stalking seems most likely'.",
+    "blocked_hose": "Many readers thought the drips at the hose reel could be a leak, so they are gone. A tap on the house wall now shows that the water is on. In the blind test, 10 of 12 descriptions said plainly that the dog stops the water and named no leak, up from 2 of 12. Leak or no leak, it is 10 of 12, up from 9. In the final screen nobody saw a leak. The cost: four of the five readers found its place odd: 'The tap seems to stand in the air next to the corner of the house, held up by the hose, rather than fixed on the wall.'",
+    "lost_balloon": "Not changed. One of seven readers did not say that the boy let go of the balloon, which took half a mark.",
 }
 
-# the next list: every template under 0.9, and every one that fails the gate. v0.59 has none of either; the list for v0.60 is vision/flaws_v059.md
+# the next list: every template under 0.9, and every one that fails the gate. v0.60 has none of either; the list for v0.61 is vision/flaws_v060.md
 WEAK_NOTES = {}
-SCREEN_NOTE = ("The v0.59 screen read the set pictures and enough probe pictures that every template appeared in at least three "
+SCREEN_NOTE = ("The v0.60 screen read the set pictures and enough probe pictures that every template appeared in at least three "
                "screened pictures, and every angle an animal is drawn at in at least two. "
-               "1,435 of 1,469 items had full marks and none was misread. All 64 templates pass the gate, as in v0.58 and v0.57, and 63 of them read 1.00. "
-               "The heavy seesaw, at 0.967 in v0.58, reads 1.00 in five pictures, and the child is said to be stuck in every one. "
-               "The floating box reads 1.00 in six pictures with no second reading in any description, where two pictures of five had one. "
-               "The stalking cat, at 1.00 in v0.58, reads 0.958: one reader of four set walking beside stalking, in a picture that did not change. "
-               "Thirty-three of the 34 items under full marks are the clouds or a tree that a reader left out. Nothing was mended, swapped or read again after the screen. "
-               "The release is like for like a third time: of the 138 pictures of v0.58, 127 came back to the pixel, the whole set among them, ten were drawn again or moved, and one was replaced. "
-               "In the 127, 1,296 of 1,340 items have the score they had, and 43 of the 44 others are the clouds or a tree. "
-               "One bench read every drawing before it went into scenes, 144 readings of whole pictures, each reader with the pictures of a thing in one arm only. "
-               "On pictures that did not change, what the scorers add beside the scores moved: their flags for a hedge rose from 58 to 72 and the oddities they logged from 20 to 39. "
-               "With the 4 full marks halved that stand beside another reading in the description itself, 63 of the 64 pass: a child with both arms up was cheering or waving to two readers of five. "
+               "1,467 of 1,469 items had full marks, two had half, and none was missed or misread. All 64 templates pass the gate, and 62 of them read 1.00. "
+               "Nothing was mended, swapped or read again after the screen. "
+               "The readers of this screen were different. 122 of its 139 pictures are the same to the pixel as in v0.59, and on them they wrote 473 words a picture, compared with 342, and left out no setting item, compared with 29. "
+               "The scorers logged 184 oddities, compared with 31. A drawing cannot cause that; most likely the model behind the readers changed. "
+               "Scores of items still compare, and they held: 1,227 of the 1,257 items on those pictures kept their score, and 29 of the other 30 are clouds or trees that are now named. "
+               "Counts of doubts and oddities do not compare with any earlier release. "
+               "With the 16 full marks halved that stand beside another reading in the description or the inventory, 61 of the 64 pass. "
                "AI readers describe exhaustively, so the screen filters illegible drawing but cannot rank the templates by difficulty, which is the job of the pilot.")
 
 
-FIXES = [("crop:probes_v058/T3_playground_s23742.png@940,560,1420,920>probes/T3_playground_s23742.png@940,560,1420,920", "The child on the heavy seesaw",
-          "v0.58: upright, one arm stretched toward the man; not said to be stuck in two pictures of five. v0.59: leaning to him, both arms held out, the mouth wider. Stuck or kept up in 17 bench readings of 18, for 11 of 18: 'Because the man is so much heavier, the girl is stuck up high.'"),
-         ("crop:probes_v058/T3_garden_s23061.png@480,120,960,440>probes/T3_garden_s23061.png@480,120,960,440", "The floating box",
-          "v0.58: tilted, alone in the sky; floating or falling in the description of two pictures of five. v0.59: level, with a small bird at rest on its top. No falling reading in the description in 18 bench readings of 18, and none in the six pictures of the screen."),
-         ("crop:probes_v058/T3_park_s57702.png@380,560,1500,1010>probes/T3_park_s57702.png@380,560,1500,1010", "The barrow and the string of the kite",
-          "v0.58: the pusher stands with her head at the string of the kite, which a reader remarked on. v0.59: an owner keeps 14 units off the string as it is drawn; the barrow is turned round and nobody remarks on the string."),
-         ("person.nia__seesaw_stuck_call__calling__y090", "The child stuck on the raised end",
-          "v0.58: upright, the far fist on the handle and the near arm stretched out with a flat hand. v0.59: the trunk leans 24 degrees over the handle and both arms are held out past it, hands open; the hips, the seat and the hanging legs are the same.")]
+FIXES = [("crop:probes_v059/T3_playground_s23742.png@1180,560,1440,760>probes/T3_playground_s23742.png@1180,560,1440,760", "The child on the heavy seesaw",
+          "Before: a wide open mouth that could mean joy or fear. Now: a frightened face. In the blind test, 1 of 12 descriptions offered that she could be happy, down from 8."),
+         ("crop:probes_v059/T3_garden_s23027.png@1000,680,1330,1000>probes/T3_garden_s23027.png@1000,680,1330,1000", "The jump for joy",
+          "Before: arms up and feet close together, read as cheering or waving. Now: a wide star. In the blind test, 8 of 12 descriptions gave a jump and nothing else, up from 1. It stands higher above the ground, which some readers called floating."),
+         ("crop:probes_v059/T3_garden_s23014.png@930,330,1290,480>probes/T3_garden_s23014.png@930,330,1290,480", "The stalking cat",
+          "Before: a creeping cat that could be just walking. Now: lower, with its head level with its back. In the blind test, 12 of 18 descriptions said without any doubt that it is stalking, up from 7."),
+         ("crop:probes_v059/T3_garden_s23060.png@120,520,560,960>probes/T3_garden_s23060.png@120,520,560,960", "The stopped hose",
+          "Before: drips and a puddle at the reel, which many readers thought a leak. Now: a tap on the wall and no drips. In the blind test, 10 of 12 descriptions named the dog and no leak, up from 2. Some readers find the place of the tap odd.")]
 
 
 

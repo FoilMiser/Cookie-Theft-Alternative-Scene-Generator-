@@ -3875,6 +3875,16 @@ class BlockedHose(T):
         else:
             self.va = sc.need(self.a, "stand", sc.rng.choice(["neutral", "happy"]), animal_yaw(sc, self.id))
 
+    # v0.60 (SEEP "C"): the tap stands on the bare strip of the house wall between the door and the corner, right above the reel: how far the
+    # middle of its plate lies from the reel's anchor
+    TAP60 = (2.0, -152.0)
+
+    def _tap60(self, rx, ry):
+        """The drawing, its depth (just in front of the house), its box and its role."""
+        tap, tb = D.wall_tap60(rx + self.TAP60[0], ry + self.TAP60[1], rx, ry - 40)
+        zh = next((e_["z"] for e_ in self.sc.S.elements if e_["id"] == "house" and "z" in e_), 781)
+        return tap, zh + 0.5, tb, "background"
+
     def place(self):
         sc = self.sc
         if "hose_reel" not in sc.S.anchors:
@@ -3937,7 +3947,19 @@ class BlockedHose(T):
                         dy_ = HOSE56_LIP * p.k
                         sc.svg(sc.eid("nozdrop"), "Drop forming at the nozzle's mouth", D.drop(tx, ty + dy_, ds, forming=True), Y + 2.1,
                                (tx - 5 * ds, ty + dy_ - 2 * ds, tx + 5 * ds, ty + dy_ + 14 * ds), "background")
-                    if SCN.sw56("SEEP") != "O":
+                    # v0.60 (the scene's switch SEEP of sw60; vision/flaws_v059.md O4): how the picture says that the tap is on. "O": v0.56's
+                    # water seeping at the reel, which readers call a leak there. "B": a wet place on the grass under the nozzle, where the
+                    # water fell until the dog stepped on the hose, and nothing at the reel. "C": a tap on the house wall, its short hose
+                    # feeding the reel, and no water but the drop at the nozzle. (Not drawn again: the hose run full and thick and no water
+                    # at the reel. v0.56's bench had the full run, HOSE56 "B", at 1 reading of 8, and no seep at 3 of 8 for 6 of 8 with it.)
+                    seep60 = SCN.sw60("SEEP")
+                    if SCN.sw56("SEEP") != "O" and seep60 == "C":
+                        sc.svg(sc.eid("tap"), "Tap on the wall, its hose feeding the reel", *self._tap60(rx, ry))
+                    elif SCN.sw56("SEEP") != "O" and seep60 != "O":
+                        wf = 1 if rx > pinch[0] else -1            # (toward the dog and the reel, the way the nozzle points in use)
+                        wet, wb = D.wet_grass60(nx + wf * 34 * s, max(Y + 6 * s, pinch[1] - 24 * s), s, wf)      # (clear of the hose and of the dog)
+                        sc.svg(sc.eid("wetgrass"), "Wet grass under the nozzle", wet, -60, wb, "background")
+                    elif SCN.sw56("SEEP") != "O":
                         # water seeping where the hose leaves the reel, and a small wet patch under it: the tap is on
                         rb = next((e_["bbox"] for e_ in sc.S.elements if e_["id"] == "hose_reel" and e_.get("bbox")), None)
                         gy = (rb[3] if rb else ry + 22) + 5
@@ -7529,8 +7551,20 @@ class FloatingBox(T):
     settings = ("garden", "park", "street")
     units, content = 1, 1
 
+    # v0.60 (the scene's switch ONEBIRD of sw60; vision/flaws_v059.md, "Not done"): the box with a bird at rest on it, in a picture where another
+    # event already has a small bird that sits or takes food. "O": v0.59's, nothing keeps the two apart. "B": the set is refused when it is
+    # cast, so a free plan draws another and a forced set fails at once. "C": the box is drawn as v0.58 had it, tilted and with no bird.
+    # In the street the box has no bird (BOX, v0.59), so the street is left alone.
+    ONEBIRD60 = ("bird_perched", "bird_steals", "cat_stalks_bird")
+
+    def _two_birds60(self):
+        sc = self.sc
+        others = [i for i in self.ONEBIRD60 if i in getattr(sc, "picked_ids", ())]
+        return others if sc.setting_id != "street" and SCN.sw59("BOX") in ("B", "C") else []
+
     def bind(self):
-        pass
+        if SCN.sw60("ONEBIRD") == "B" and self._two_birds60():
+            raise PlacementError("floating_box and %s: two small birds at rest in one picture (ONEBIRD)" % " and ".join(self._two_birds60()))
 
     def place(self):
         sc = self.sc
@@ -7570,6 +7604,8 @@ class FloatingBox(T):
             # In a record of revision 53 the rules below are asked of the box with its bird; in v0.58's records, built again for a bench
             # (TPDB_REV59=52), of v0.58's box, so that every picture comes back on its own plan (the bird stands 30 units above that box).
             box59 = SCN.sw59("BOX")
+            if SCN.sw60("ONEBIRD") == "C" and self._two_birds60():
+                box59 = "O"         # (v0.60: no second bird at rest, see ONEBIRD60)
             sky59 = "fence_top" in sc.S.anchors
             if box59 in ("B", "D") and not sky59:
                 far59 = [e["bbox"][1] for e in sc.S.elements if e["id"] in ("hills", "tree_line") and e.get("bbox")]

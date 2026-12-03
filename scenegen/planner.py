@@ -18,7 +18,7 @@ from . import scene as SCN
 from .scene import PlacementError, Scene
 from .settings import FEATURES, build as build_setting
 
-GENERATOR_VERSION = "0.59.0"
+GENERATOR_VERSION = "0.60.0"
 
 # how many template instances (scene load) and inference units each tier uses
 TIER_PLAN = {
@@ -131,6 +131,12 @@ def choose(tier, setting, rng, forced=None):
                 c = TP.ALL_TEMPLATES[tid]
                 if not feasible(c, setting, sky):
                     raise PlacementError(f"{tid} not feasible in {setting}")
+                if SCN.PLACEMENT_REV >= 54 and any(r in used_res for r in c.exclusive):
+                    # revision 54 (v0.60): two templates of a forced set that claim one thing can never be placed together (the stopped hose
+                    # and the frying pan both claim the hose's reel): say so at once, where fourteen layouts a seed were tried and failed
+                    r_ = next(r for r in c.exclusive if r in used_res)
+                    o_ = next(p.id for p in picked if r_ in p.exclusive)
+                    raise PlacementError(f"forced set cannot work: {o_} and {tid} both claim {r_!r}")
                 take(c)
         return picked, sky
     # choose the inference templates so their prior inference completeness suits the tier's band

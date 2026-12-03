@@ -1184,6 +1184,30 @@ def tap_seep(x, y, ground_y, s=1.0, f=1):
     return svg, (min(x, x + f * 34 * s) - 2 * s, y, max(x, x + f * 34 * s) + 2 * s, ground_y + 6 * s)
 
 
+def wet_grass60(x, y, s=1.0, f=1):
+    """v0.60 (templates.BlockedHose, the scene's switch SEEP of sw60, "B"): the wet place on the grass under the dry nozzle, where the water
+    fell until the dog stood on the hose: a small flat pool and a few drops lying about it, strewn toward the side f (the way the nozzle points
+    when it is in use). Nothing at the reel."""
+    svg = ell(x + f * 6 * s, y, 46 * s, 9.5 * s, C["grass_dark"], 0)
+    svg += shape(f"M {P(x - f * 27 * s, y + 0.5 * s)} Q {P(x - f * 23 * s, y - 6.5 * s)} {P(x - f * 4 * s, y - 5 * s)} Q {P(x + f * 10 * s, y - 8 * s)} {P(x + f * 22 * s, y - 2.5 * s)} "
+                 f"Q {P(x + f * 31 * s, y + 2 * s)} {P(x + f * 16 * s, y + 5 * s)} Q {P(x - f * 6 * s, y + 8 * s)} {P(x - f * 27 * s, y + 0.5 * s)} Z", C["water_light"], OW * 0.5)
+    for dx, dy, r in ((36, -5, 3.4), (43, 2.5, 2.6), (32, 6.5, 2.4), (-33, -4.5, 2.4)):
+        svg += ell(x + f * dx * s, y + dy * s, r * 1.5 * s, r * s, C["water_light"], OW * 0.4)
+    return svg, (min(x - f * 40 * s, x + f * 52 * s), y - 10 * s, max(x - f * 40 * s, x + f * 52 * s), y + 10 * s)
+
+
+def wall_tap60(x, y, reel_x, reel_y):
+    """v0.60 (templates.BlockedHose, the scene's switch SEEP of sw60, "C"): a tap on the house wall with its lever turned, and the short hose that
+    feeds the reel hanging full from its spout. No water anywhere but the drop at the nozzle. (x, y) is the middle of the tap's plate on the wall."""
+    svg = hose_path([(x, y + 16), (x + 2, y + 40), ((x + reel_x) / 2 + 3, (y + 16 + reel_y) / 2), (reel_x + 1, reel_y - 18), (reel_x, reel_y)], 0.9)
+    svg += circ(x, y, 10, C["gray"], OW * 0.7)                                        # the plate on the wall
+    svg += rect(x - 5.5, y - 4, 11, 21, C["gray"], 3, OW * 0.7)                       # the body and the spout
+    svg += rect(x - 7.5, y + 12, 15, 8, C["yellow"], 2, OW * 0.6)                     # the hose's coupling on the spout
+    svg += rect(x - 2.5, y - 14, 5, 11, C["gray"], 1, OW * 0.6)                       # the stem
+    svg += rect(x - 16, y - 20, 32, 8, C["red"], 4, OW * 0.7)                         # the handle
+    return svg, (min(x - 17, reel_x - 8), y - 22, max(x + 17, reel_x + 10), reel_y)
+
+
 # v0.28 bench (isolation_v028.md): "O" keeps the scoop in a puddle ("a pink hat or a pink frisbee", "flying saucer"); "A" a flat splat; "B" a splat with a low melted lump
 SPLAT28 = "A"
 
@@ -1211,6 +1235,12 @@ def _sw59(name):
     """v0.59: the scene's switch NAME (scenegen.scene.sw59), as _sw58 is for v0.58's."""
     scn = sys.modules.get("scenegen.scene")
     return scn.sw59(name) if scn is not None and hasattr(scn, "sw59") else "O"
+
+
+def _sw60(name):
+    """v0.60: the scene's switch NAME (scenegen.scene.sw60), as _sw59 is for v0.59's."""
+    scn = sys.modules.get("scenegen.scene")
+    return scn.sw60(name) if scn is not None and hasattr(scn, "sw60") else "O"
 
 
 def _splat28(x, y, s, col, lump):

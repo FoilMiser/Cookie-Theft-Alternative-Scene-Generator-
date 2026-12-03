@@ -644,6 +644,37 @@ def lo_lie(P):
     rig.aim_dir("head", (0, 1, 0.12))
 
 
+# v0.60 (TPDB_JUMP60; vision/flaws_v059.md R2): the child jumping for joy (jump_tuck). "O": v0.59's, the legs almost straight and little spread,
+# the feet 0.18 of the figure's scale over the ground. "B": a leap: one knee drawn up in front, the other leg bent and swept back, both feet
+# well off the ground and the two legs unlike each other. (Both knees bent alike lost three times: low, and with the feet tucked behind,
+# as kneeling, v0.6 and v0.7; and lifted 0.26 with the knees out, as a squat in mid-air that floats, v0.16.) "C": a wide star, both legs
+# straight and far out to the sides with the toes pointed down, lifted a little more than "O".
+#   lift: how far the hips are raised (of the figure's scale S); thigh, shin, foot: the directions of each leg's three parts (x toward the
+#   figure's left, y back, z up), L and R; lean, pitch: the trunk and the head
+# The bench (vision/isolation_v060.md; 12 readings and six readers an arm) TOOK "C": the jump stands with nothing beside it in 8 readings of
+# 12, for 4 of 12 with "B" and 1 of 12 with "O". Beside "O": cheering 11 of 12, waving 4; beside "B": running, 5 of 12, from four readers of
+# six; beside "C": playing 4, cheering 3, no waving and no running. Nobody has the child floating in any arm.
+JUMP60 = _os44.environ.get("TPDB_JUMP60", "C")
+JUMP60_P = {"B": dict(lift=0.17, lean=0.0, pitch=10.0, thigh={"L": (0.42, -0.82, -0.38), "R": (-0.42, 0.10, -0.90)},
+                      shin={"L": (-0.04, 0.46, -0.89), "R": (-0.20, 0.94, -0.06)}, foot={"L": (0.0, -0.10, -0.99), "R": (-0.10, 0.85, -0.50)}),
+            "C": dict(lift=0.24, lean=0.0, pitch=10.0, thigh={"L": (0.54, -0.06, -0.84), "R": (-0.54, -0.06, -0.84)},
+                      shin={"L": (0.66, 0.06, -0.75), "R": (-0.66, 0.06, -0.75)}, foot={"L": (0.62, -0.40, -0.68), "R": (-0.62, -0.40, -0.68)})}.get(JUMP60, {})
+JUMP60_P.update(__import__("json").loads(_os44.environ.get("TPDB_JUMP60_P", "{}")))
+
+
+def lo_jump60(P):
+    """v0.60 (TPDB_JUMP60 "B", "C"): the jump by the directions of JUMP60_P."""
+    q = JUMP60_P
+    P.torso(lean=q["lean"], drop=-q["lift"] * P.S, head_pitch=q["pitch"])
+    for sd in ("L", "R"):
+        P.rig.aim_dir(f"thigh_{sd}", q["thigh"][sd])
+        P.rig.aim_dir(f"shin_{sd}", q["shin"][sd])
+        P.rig.aim_dir(f"foot_{sd}", q["foot"][sd])
+    if bpy.data.objects.get("SkirtLap"):
+        # (the cloth over the thighs came out under the bell's hem as two lumps)
+        P.hides.setdefault(P.cur, []).append("SkirtLap")
+
+
 def lo_jump_tuck(P):
     """v0.7: a star jump, legs straight and spread wide, feet well off the ground (with the knees bent
     and the feet low, the v0.6 jump read as kneeling, and tucked feet behind read the same way)."""
@@ -812,7 +843,7 @@ LOWER = {"stand": lo_stand, "wide": lo_wide, "walk": lo_walk, "run": lo_run, "ju
          "kick_low": lo_kick_low, "dig_lunge": lo_dig_lunge,
          "sit": lo_sit, "sit_swing": lo_sit_swing, "sit_ground": lo_sit_ground, "crouch": lo_crouch,
          "kneel": lo_kneel, "lie": lo_lie, "jump_tuck": lo_jump_tuck, "sit_dangle": lo_sit_dangle, "sit_hang": lo_sit_hang, "sit_low": lo_sit_low,
-         "sit_slide": lo_sit_slide, "throw51": lo_throw51}
+         "sit_slide": lo_sit_slide, "throw51": lo_throw51, "jump60": lo_jump60}
 
 
 # ================================================================== upper bodies (no props)
@@ -2445,6 +2476,83 @@ def up_ask_down59(P):
         _mouth59(P, q["mouth"])
 
 
+# v0.60 (TPDB_SCARED60; vision/flaws_v059.md R3): the child stuck up on the heavy seesaw (seesaw_stuck_call), while STUCK59 is "B". "O": v0.59's,
+# both arms held out and a wide open mouth drawn over the calling face's. "B": the same pose and arms with a frightened face, for this pose
+# only and on a child only: steep brows with their inner ends up, wide eyes with small pupils turned to the man, and an open mouth with its
+# corners down in place of the wide one. "C": the same face; the near fist closes on the handle and the far arm alone is held out to the man.
+#   The face is drawn over the calling face's, whose own brows and mouth lie under patches of skin (the cast is one flat tone, so a patch
+#   without a line does not show). The template goes on asking for "calling".
+#   brow: how far up, the tilt in degrees, how far in, and (length, depth, weight) in head units; eye: the whites' and the pupils' size
+#   against the face's own eye; look: the pupils' shift (toward the figure's left, up); mouth: half width, height, and how far its flat lower
+#   edge lies under the face's mouth (None: the calling face's own small mouth); near: C's fist, forward of the chest of a rider who leans 6
+#   degrees (up_grip_bar58)
+# The bench (vision/isolation_v060.md; 12 readings and six readers an arm) TOOK "B": a happy word for her in 1 reading of 12, for 8 of 12 with
+# "O"; a fear word without a hedge in 9, for none; stuck plainly in 10, for 6 of 12. "C" settles the grip (she holds in 12 of 12; in "O" and
+# "B" she does not in 12 of 12) and nobody has her falling (6 of 12 in "B"), but she is stuck plainly in 4 of 12 and all 12 say that her one
+# arm could be pointing.
+SCARED60 = _os44.environ.get("TPDB_SCARED60", "B")
+SCARED60_P = dict(brow=(0.018, 30.0, 0.004, (0.033, 0.008, 0.0165)), eye=(1.28, 1.16, 0.60, 0.54), look=(0.006, -0.002),
+                  mouth=(0.030, 0.043, 0.030), near=(-0.05, -0.255, -0.14))
+SCARED60_P.update(__import__("json").loads(_os44.environ.get("TPDB_SCARED60_P", "{}")))
+
+
+def _face60(P, q):
+    """v0.60 (TPDB_SCARED60): the frightened face of this pose, laid over the calling face's as the head is now posed."""
+    from .core import capsule_arc
+    from .face import BROW_UP, EYE_H, EYE_W, MOUTH_DZ
+    upd()
+    f, k, dx, ez, skin = P.c.face, P.c.kh, P.c.eye_dx, P.c.eye_z, P.c.spec["skin"]
+    pb = P.rig.arm.pose.bones["head"]
+    M0 = P.rig.arm.matrix_world @ pb.matrix @ pb.bone.matrix_local.inverted()
+
+    def put(part, ob, M, line=True):
+        ob.matrix_world = M0 @ M
+        upd()
+        if not line:
+            # (a patch hides the lines behind it and draws none; left out of Line Art altogether, it let the old brows' and mouth's lines through)
+            ob.lineart.usage = "OCCLUSION_ONLY" if part.startswith("no") else "EXCLUDE"
+        P.prop(part, ob, "head")
+
+    up, tilt, inn, bsc = q["brow"]
+    for sd, sg in (("L", 1), ("R", -1)):
+        x = sg * dx
+        # (the calling face's brow, 0.016 up, under a patch of skin)
+        put(f"nobrow{sd}", ellipsoid(f"nobrow{sd}", (0, 0, 0), (1, 1, 1), skin),
+            f.frame(x, ez + (BROW_UP + 0.017) * k, 0.004 * k, scale=(0.044 * k, 0.026 * k, 0.018 * k)), line=False)
+        put(f"brow{sd}", capsule_arc(f"brow{sd}", "outline", bend=0.18),
+            f.frame(x - sg * inn * k, ez + (BROW_UP + up) * k, 0.032 * k, spin=sg * math.radians(tilt), scale=tuple(a * k for a in bsc)), line=False)
+        put(f"white{sd}", ellipsoid(f"white{sd}", (0, 0, 0), (1, 1, 1), "cream"),
+            f.frame(x, ez, 0.012 * k, scale=(EYE_W * q["eye"][0] * k, 0.010 * k, EYE_H * q["eye"][1] * k)))
+        put(f"pupil{sd}", ellipsoid(f"pupil{sd}", (0, 0, 0), (1, 1, 1), "outline"),
+            f.frame(x + q["look"][0] * k, ez + q["look"][1] * k, 0.026 * k, scale=(EYE_W * q["eye"][2] * k, 0.005 * k, EYE_H * q["eye"][3] * k)), line=False)
+    if q.get("mouth"):
+        mz, (w, h, low) = ez + MOUTH_DZ * k, q["mouth"]
+        put("nomouth", ellipsoid("nomouth", (0, 0, 0), (1, 1, 1), skin), f.frame(0, mz - 0.012 * k, 0.004 * k, scale=(0.031 * k, 0.030 * k, 0.046 * k)), line=False)
+        put("mouth60", half_ellipsoid("mouth60", "throat", keep="upper"), f.frame(0, mz - low * k, 0.028 * k, scale=(w * k, 0.012 * k, h * k)))
+
+
+def up_ask_down60(P):
+    """v0.60 (TPDB_SCARED60 "B", "C"): up_ask_down59's arms ("C": the near fist on the handle), and the frightened face on a child."""
+    upd()
+    u, q = P.u, STUCK59_P
+    pel = P.lm("pelvis")
+    r = (P.lm("chest") - pel).length
+    c0 = pel + Vector((0.0, -math.sin(math.radians(6.0)), math.cos(math.radians(6.0)))) * r
+    far = (P.lm("sh_L") + nrm(q["far"]) * P.A * 0.98, (1, 0.3, -0.5))
+    px, py, pz = q["palm"]
+    if SCARED60 == "C":
+        P.arms({"R": (c0 + Vector(SCARED60_P["near"]) * u, (-1, 0.3, -0.7)), "L": far})
+        P.hand("L", "open", palm=(-px, py, pz))
+        P.panchor("handle", P.grip("R"))
+    else:
+        P.arms({"R": (P.lm("sh_R") + nrm(q["near"]) * P.A * 0.98, (-1, 0.3, -0.5)), "L": far})
+        P.hand("R", "open", palm=(px, py, pz))
+        P.hand("L", "open", palm=(-px, py, pz))
+        P.panchor("handle", c0 + Vector(CALL56_P["handle"]) * u)
+    if P.c.spec.get("age") == "child":
+        _face60(P, SCARED60_P)
+
+
 def up_grip_handle(P):
     """Both hands gripping a handle just in front of the chest, holding on tight."""
     u = P.u
@@ -2691,7 +2799,7 @@ UPPER = {
     "hold_ball": up_hold_ball, "kite": up_kite, "balloon": up_balloon, "paint": up_paint, "photo": up_photo,
     "flowers": up_flowers, "feed_birds": up_feed_birds, "walk_dog": up_walk_dog, "fish": up_fish,
     "bucket_hat": up_bucket_hat, "trowel": up_trowel, "empty_cone": up_empty_cone, "empty_cone_low": up_empty_cone_low,
-    "sweep_dinner_fork": up_sweep_dinner_fork, "sweep_giant_fork": up_sweep_giant_fork, "spade_pat": up_spade_pat, "feed_birds_low": up_feed_birds_low, "grip_handle": up_grip_handle, "grip_bar58": up_grip_bar58, "ask_down59": up_ask_down59, "grip_call": up_grip_call, "grip_reach": up_grip_reach, "balloon_reach": up_balloon_reach, "read_open": up_read_open, "read_open_hi": lambda P: up_read_open(P, dz=SIT55_P["book"]),
+    "sweep_dinner_fork": up_sweep_dinner_fork, "sweep_giant_fork": up_sweep_giant_fork, "spade_pat": up_spade_pat, "feed_birds_low": up_feed_birds_low, "grip_handle": up_grip_handle, "grip_bar58": up_grip_bar58, "ask_down59": up_ask_down59, "ask_down60": up_ask_down60, "grip_call": up_grip_call, "grip_reach": up_grip_reach, "balloon_reach": up_balloon_reach, "read_open": up_read_open, "read_open_hi": lambda P: up_read_open(P, dz=SIT55_P["book"]),
 }
 
 # v0.18: the reading walker's head bent 20 degrees, not 30 (bent further, the dark-haired woman's face was hidden: "no
@@ -2834,13 +2942,17 @@ ACTIONS = [
     ("sweep_giant_fork", "wide", {"lean": 20, "head_pitch": -24}, "sweep_giant_fork", "sweeping with a giant dinner fork", ["chore", "misuse"]),
     ("sand_build", "kneel", {}, "spade_pat", "building a sandcastle", ["play", "low"]),
     ("feed_birds_low", "stand", {"lean": 16, "head_pitch": -40}, "feed_birds_low", "feeding the birds", ["birds"]),
-    ("jump_tuck", "jump_tuck", {}, "cheer", "doing a star jump for joy", ["move", "airborne", "emotion"]),
+    # (v0.60, TPDB_JUMP60: a leap, or a wide star; "jump60" is not one of build_cast's SEATED47, so a skirt keeps its standing bell)
+    ("jump_tuck", "jump_tuck" if JUMP60 == "O" else "jump60", {}, "cheer",
+     "leaping into the air for joy" if JUMP60 == "B" else "doing a star jump for joy", ["move", "airborne", "emotion"]),
     ("seesaw_stuck", "sit_dangle", {}, "grip_handle", "up high on a seesaw, holding on", ["sit", "seesaw"]),
     # (v0.58, TPDB_STUCK58: leaning back on both fists, or feeling for the ground with a foot; TPDB_LOWSIT58: the low rider's thighs along the pad;
     # TPDB_RIDE58: seesaw_high, the raised child of a seesaw at play)
     # (v0.59, TPDB_STUCK59: both arms held out to the man, the trunk leaning to him over the handle; the entry after it is v0.58's, for "O")
-    *([("seesaw_stuck_call", "sit_hang", {"ask59": dict(STUCK59_P)}, "ask_down59",
-        "stuck up in the air, both arms held out to be let down, calling out", ["sit", "seesaw"])] if STUCK59 != "O" and STUCK58 == "O" else [
+    # (v0.60, TPDB_SCARED60: the same with a frightened face; "C": one hand on the handle)
+    *([("seesaw_stuck_call", "sit_hang", {"ask59": dict(STUCK59_P)}, "ask_down59" if SCARED60 == "O" else "ask_down60",
+        "stuck up in the air, both arms held out to be let down, calling out" if SCARED60 != "C" else
+        "stuck up in the air, holding on with one hand, the other arm held out to be let down, calling out", ["sit", "seesaw"])] if STUCK59 != "O" and STUCK58 == "O" else [
     ("seesaw_stuck_call", "sit_hang", {"hang58": dict(STUCK58_P)} if STUCK58 != "O" else {},
      "grip_bar58" if STUCK58 != "O" else "grip_call" if CALL44 == "A" else "grip_handle", "stuck up in the air, holding on tight, calling out", ["sit", "seesaw"]),
     ]),

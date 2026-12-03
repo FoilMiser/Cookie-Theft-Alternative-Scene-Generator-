@@ -1,11 +1,11 @@
-"""(v0.59's own script, kept in tools/cycle as the model for the next whole-picture bench: its arms and paths are written in. Edit them.)
-bench_build.py ARM name,name,... [SLICE/OF] : v0.59's whole-picture bench. Builds v0.58's pictures again, each on its own record's plan only
-(same base seed, same forced set, revision 52; an isomorph through its source), into tpdb_work/v059/bench/sc_ARM, with v0.59's drawings of
-the scene made to act at revision 52 (TPDB_REV59=52) and nothing else: TPDB_ONLY59 names the switches of the arm, so that a picture stays
-where it was unless a new drawing's own box or rule moves it. An arm is its switches, its cast and the poses that its cast draws anew
-(ARMS below). Arm O changes nothing (a check that a record rebuilds as it was).
+"""(v0.60's own script, kept in tools/cycle as the model for the next whole-picture bench: its arms and paths are written in. Edit them.)
+bench_build.py ARM name,name,... [SLICE/OF] : v0.60's whole-picture bench. Builds v0.59's pictures again, each on its own record's plan only
+(same base seed, same forced set, revision 53; an isomorph through its source), into tpdb_work/v060/bench/sc_ARM, with v0.60's drawings of
+the scene made to act at revision 53 (TPDB_REV60=53) and nothing else: TPDB_ONLY60 names the switches of the arm (BENCH_DRAW), so that a
+picture stays where it was unless a new drawing's own box or rule moves it. An arm is its switches, its cast and the poses that its cast
+draws anew (ARMS below). Arm O changes nothing (a check that a record rebuilds as it was).
 A picture that does not place on its record's own plan is reported as FAILED and left out. The library of an arm starts as a copy of
-lib058 without the variants whose drawing changed; they render on demand from the arm's cast. With SLICE/OF (2/5) only every OFth picture
+lib059 without the variants whose drawing changed; they render on demand from the arm's cast. With SLICE/OF (2/5) only every OFth picture
 from the SLICEth is built, so that several runs can share an arm."""
 import json, os, re, shutil, sys, time
 ROOT = "E:/Cognitive_Test_Scene_Creator"
@@ -14,19 +14,16 @@ arm, picks = sys.argv[1], [p for p in sys.argv[2].split(",") if p]
 if len(sys.argv) > 3:
     a_, n_ = (int(x) for x in sys.argv[3].split("/"))
     picks = picks[a_ - 1::n_]
-W = "tpdb_work/v059/bench/"
-C58 = "assets/cast/out058"
-G = "tpdb_work/v059/g_child/"
+W = "tpdb_work/v060/bench/"
+C59 = "assets/cast/out059"
 # arm: (environment, cast folder, poses the cast draws anew, library folder's name)
-DRAW = os.environ.get("BENCH_DRAW", "BOX,SPRAY")
-POSES59 = ["seesaw_stuck_call"]
+DRAW = os.environ.get("BENCH_DRAW", "SEEP")
+POSES60 = ["seesaw_stuck_call", "jump_tuck", "stalk_paw"]
 ARMS = {
-    "O": [{}, C58, [], "O"],
-    # B: the trial cast (g_child/cast: out058 with the child families built again with TPDB_STUCK59=B: the child on the heavy seesaw
-    # leans to the man and holds both arms out to him) and the drawings of the scene (the floating box, the sprinkler's arcs);
-    # C: the alternatives (cast g_child/cast_C: the same arms on a child who sits upright; the box's second drawing)
-    "B": [{"TPDB_REV59": "52", "TPDB_ONLY59": DRAW}, G + "cast", POSES59, "B"],
-    "C": [{"TPDB_REV59": "52", "TPDB_ONLY59": DRAW, "TPDB_BOX59": "C"}, G + "cast_C", POSES59, "C"],
+    "O": [{}, C59, [], "O"],
+    # B, C: the trial casts that hold every worker's B or C drawing (tpdb_work/v060/bench/cast_B, cast_C) and the drawings of the scene
+    "B": [{"TPDB_REV60": "53", "TPDB_ONLY60": DRAW}, W + "cast_B", POSES60, "B"],
+    "C": [{"TPDB_REV60": "53", "TPDB_ONLY60": DRAW, "TPDB_SEEP60": "C"}, W + "cast_C", POSES60, "C"],
 }
 env, cast_dir, poses, libname = ARMS[arm]
 os.environ.update(env)
@@ -43,13 +40,13 @@ lib_dir, out = W + "lib_" + libname, W + "sc_" + arm
 if not os.path.exists(lib_dir):
     os.makedirs(lib_dir, exist_ok=True)
     n = k = 0
-    for f in os.listdir("assets/cast/lib058"):
+    for f in os.listdir("assets/cast/lib059"):
         if f.startswith("."):
             continue
         if changed(f):
             k += 1
             continue
-        shutil.copy2("assets/cast/lib058/" + f, lib_dir + "/" + f); n += 1
+        shutil.copy2("assets/cast/lib059/" + f, lib_dir + "/" + f); n += 1
     print("seeded", lib_dir, n, "files, left out", k, flush=True)
 os.makedirs(out, exist_ok=True)
 from scenegen.library import Library
@@ -59,7 +56,7 @@ from scenegen.batch import build_isomorph
 from scenegen.planner import plan
 from scenegen.scene import PlacementError
 lib = Library(cast_dir=cast_dir, lib_dir=lib_dir)
-km = json.load(open("vision/v058/key_map.json"))
+km = json.load(open("vision/v059/key_map.json"))
 for pic in picks:
     name = km.get(pic, pic)
     if os.path.exists(f"{out}/{name}.json"):
