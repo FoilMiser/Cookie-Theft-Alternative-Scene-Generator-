@@ -28,10 +28,11 @@ from .scene import PlacementError
 # the batch, the least-used templates left these busiest cells only combinations that cannot be placed
 # (v0.7: in the garden they were all hose, flower-bed and fence events competing for one corner)
 LOCAL_VARIETY = {("playground", 4), ("garden", 4), ("street", 4)}
-SHOWCASE = [("garden", 1, 11), ("garden", 2, 12), ("garden", 3, 13), ("garden", 4, 14),
-            ("park", 1, 21), ("park", 2, 22), ("park", 3, 23), ("park", 4, 24),
-            ("street", 1, 31), ("street", 2, 32), ("street", 3, 133), ("street", 4, 34),
-            ("playground", 1, 41), ("playground", 2, 42), ("playground", 3, 43), ("playground", 4, 47)]
+# v0.61: new first seeds. The old ones (11 to 47) had stood since the first releases, so a new set kept starting from the same plans.
+SHOWCASE = [("garden", 1, 6111), ("garden", 2, 6112), ("garden", 3, 6113), ("garden", 4, 6114),
+            ("park", 1, 6121), ("park", 2, 6122), ("park", 3, 6123), ("park", 4, 6124),
+            ("street", 1, 6131), ("street", 2, 6132), ("street", 3, 6133), ("street", 4, 6134),
+            ("playground", 1, 6141), ("playground", 2, 6142), ("playground", 3, 6143), ("playground", 4, 6144)]
 
 
 def iso_key(c):

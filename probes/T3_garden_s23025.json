@@ -6,8 +6,8 @@
  "seed": 23025,
  "mirror": true,
  "versions": {
-  "generator": "0.60.0",
-  "cast_builder": "0.60.0",
+  "generator": "0.61.0",
+  "cast_builder": "0.61.0",
   "weights": "spec-starting-v1",
   "salience_ref": {
    "mu": -4.65,
@@ -56,23 +56,24 @@
   }
  },
  "features": [
-  "flowers"
+  "flowers",
+  "swing"
  ],
  "templates": [
   {
-   "id": "sitting_on_air",
+   "id": "pan_watering",
    "kind": "contradiction",
    "event": "e1",
    "units": 1
   },
   {
-   "id": "water_flowers",
+   "id": "swing",
    "kind": "event",
    "event": "e2",
    "units": 0
   },
   {
-   "id": "jump",
+   "id": "paint_fence",
    "kind": "event",
    "event": "e3",
    "units": 0
@@ -83,204 +84,7 @@
   {
    "id": "i01",
    "type": "action",
-   "text": "A grandfather is watering the flowers",
-   "accepted": {
-    "who": [
-     "grandfather",
-     "grandpa",
-     "old man",
-     "older man",
-     "man"
-    ],
-    "what": [
-     "watering the flowers",
-     "watering the plants",
-     "watering the garden",
-     "watering can"
-    ]
-   },
-   "key": "flowers",
-   "elements": [
-    "waterer_1",
-    "water_2"
-   ],
-   "cues": [],
-   "effect": [],
-   "chain": 0,
-   "animate": true,
-   "domain": null,
-   "template": "water_flowers",
-   "event": "e2",
-   "features": {
-    "type": "action",
-    "chain": 0,
-    "animate": true,
-    "s": 0.011,
-    "r": 0,
-    "d": 0.0,
-    "f": 0.64,
-    "a": 3.11,
-    "zipf_raw": 4.64,
-    "aoa_raw": 3.11,
-    "domain": null,
-    "area_px": 15528
-   },
-   "b": -1.337,
-   "p0": 0.792,
-   "pm1": 0.583,
-   "aoi_cells": [
-    "MC",
-    "BC",
-    "BR"
-   ]
-  },
-  {
-   "id": "i02",
-   "type": "action",
-   "text": "A man is sitting and having a drink",
-   "accepted": {
-    "who": [
-     "man",
-     "guy",
-     "father",
-     "dad",
-     "person"
-    ],
-    "what": [
-     "sitting and having a drink",
-     "sitting",
-     "having a drink",
-     "drinking"
-    ]
-   },
-   "key": "sitting",
-   "elements": [
-    "airsitter_3"
-   ],
-   "cues": [],
-   "effect": [],
-   "chain": 0,
-   "animate": true,
-   "domain": null,
-   "template": "sitting_on_air",
-   "event": "e1",
-   "features": {
-    "type": "action",
-    "chain": 0,
-    "animate": true,
-    "s": 0.084,
-    "r": 0,
-    "d": 0.0,
-    "f": 0.86,
-    "a": 3.47,
-    "zipf_raw": 4.86,
-    "aoa_raw": 3.47,
-    "domain": null,
-    "area_px": 17212
-   },
-   "b": -1.44,
-   "p0": 0.808,
-   "pm1": 0.608,
-   "aoi_cells": [
-    "BC"
-   ]
-  },
-  {
-   "id": "i03",
-   "type": "contradiction_notice",
-   "text": "Something is wrong with how the person is sitting",
-   "accepted": [
-    "something odd about how they're sitting",
-    "that person looks strange",
-    "something's missing"
-   ],
-   "key": "chair",
-   "elements": [
-    "airsitter_3"
-   ],
-   "cues": [
-    "airsitter_3"
-   ],
-   "effect": [
-    "airsitter_3"
-   ],
-   "chain": 0,
-   "animate": false,
-   "domain": "physical",
-   "template": "sitting_on_air",
-   "event": "e1",
-   "features": {
-    "type": "contradiction_notice",
-    "chain": 0,
-    "animate": false,
-    "s": 0.084,
-    "r": 0,
-    "d": 0.0,
-    "f": 0.0,
-    "a": 4.47,
-    "zipf_raw": 4.69,
-    "aoa_raw": 3.43,
-    "domain": "physical",
-    "area_px": 17212
-   },
-   "b": -0.102,
-   "p0": 0.525,
-   "pm1": 0.289,
-   "aoi_cells": [
-    "BC"
-   ]
-  },
-  {
-   "id": "i04",
-   "type": "contradiction_explain",
-   "text": "The person is sitting on nothing: there is no chair or bench under them",
-   "accepted": [
-    "sitting on nothing",
-    "there's no chair",
-    "sitting in the air",
-    "invisible chair",
-    "nothing to sit on"
-   ],
-   "key": "chair",
-   "elements": [
-    "airsitter_3"
-   ],
-   "cues": [
-    "airsitter_3"
-   ],
-   "effect": [
-    "airsitter_3"
-   ],
-   "chain": 1,
-   "animate": false,
-   "domain": "physical",
-   "template": "sitting_on_air",
-   "event": "e1",
-   "features": {
-    "type": "contradiction_explain",
-    "chain": 1,
-    "animate": false,
-    "s": 0.084,
-    "r": 0,
-    "d": 0.0,
-    "f": 0.0,
-    "a": 4.47,
-    "zipf_raw": 4.69,
-    "aoa_raw": 3.43,
-    "domain": "physical",
-    "area_px": 17212
-   },
-   "b": 1.098,
-   "p0": 0.25,
-   "pm1": 0.109,
-   "aoi_cells": [
-    "BC"
-   ]
-  },
-  {
-   "id": "i05",
-   "type": "action",
-   "text": "A girl is jumping for joy",
+   "text": "A girl is on the swing",
    "accepted": {
     "who": [
      "girl",
@@ -290,43 +94,246 @@
      "daughter"
     ],
     "what": [
-     "jumping",
-     "jumping for joy",
-     "excited",
-     "happy",
-     "cheering"
+     "on the swing",
+     "swinging",
+     "playing on the swing",
+     "sitting on a swing"
     ]
    },
-   "key": "jumping",
+   "key": "swing",
    "elements": [
-    "jumper_4"
+    "swinger_1"
    ],
    "cues": [],
    "effect": [],
    "chain": 0,
    "animate": true,
    "domain": null,
-   "template": "jump",
+   "template": "swing",
+   "event": "e2",
+   "features": {
+    "type": "action",
+    "chain": 0,
+    "animate": true,
+    "s": -0.482,
+    "r": 0,
+    "d": 0.0,
+    "f": 0.34,
+    "a": 4.16,
+    "zipf_raw": 4.34,
+    "aoa_raw": 4.16,
+    "domain": null,
+    "area_px": 7756
+   },
+   "b": -1.001,
+   "p0": 0.731,
+   "pm1": 0.5,
+   "aoi_cells": [
+    "ML",
+    "BL"
+   ]
+  },
+  {
+   "id": "i02",
+   "type": "action",
+   "text": "A man is watering the flowers",
+   "accepted": {
+    "who": [
+     "man",
+     "guy",
+     "father",
+     "dad",
+     "person"
+    ],
+    "what": [
+     "watering the flowers",
+     "watering the plants",
+     "pouring water"
+    ]
+   },
+   "key": "flowers",
+   "elements": [
+    "waterer_3",
+    "water_4"
+   ],
+   "cues": [],
+   "effect": [],
+   "chain": 0,
+   "animate": true,
+   "domain": null,
+   "template": "pan_watering",
+   "event": "e1",
+   "features": {
+    "type": "action",
+    "chain": 0,
+    "animate": true,
+    "s": 0.119,
+    "r": 0,
+    "d": 0.0,
+    "f": 0.64,
+    "a": 3.11,
+    "zipf_raw": 4.64,
+    "aoa_raw": 3.11,
+    "domain": null,
+    "area_px": 18092
+   },
+   "b": -1.391,
+   "p0": 0.801,
+   "pm1": 0.597,
+   "aoi_cells": [
+    "MC",
+    "MR",
+    "BC",
+    "BR"
+   ]
+  },
+  {
+   "id": "i03",
+   "type": "contradiction_notice",
+   "text": "Something is wrong with what the person is watering with",
+   "accepted": [
+    "something odd about the pan",
+    "that's strange",
+    "the watering can is wrong"
+   ],
+   "key": "pan",
+   "elements": [
+    "waterer_3"
+   ],
+   "cues": [
+    "waterer_3",
+    "sparecan_5"
+   ],
+   "effect": [
+    "waterer_3"
+   ],
+   "chain": 0,
+   "animate": false,
+   "domain": "functional",
+   "template": "pan_watering",
+   "event": "e1",
+   "features": {
+    "type": "contradiction_notice",
+    "chain": 0,
+    "animate": false,
+    "s": 0.022,
+    "r": 1,
+    "d": 0.0,
+    "f": 0.0,
+    "a": 4.47,
+    "zipf_raw": 4.39,
+    "aoa_raw": 4.72,
+    "domain": "functional",
+    "area_px": 15780
+   },
+   "b": -0.171,
+   "p0": 0.543,
+   "pm1": 0.304,
+   "aoi_cells": [
+    "MC",
+    "MR",
+    "BC"
+   ]
+  },
+  {
+   "id": "i04",
+   "type": "contradiction_explain",
+   "text": "The person is watering the flowers with a frying pan instead of a watering can",
+   "accepted": [
+    "watering with a frying pan",
+    "using a pan to water",
+    "a pan isn't for watering"
+   ],
+   "key": "pan",
+   "elements": [
+    "waterer_3"
+   ],
+   "cues": [
+    "waterer_3",
+    "sparecan_5"
+   ],
+   "effect": [
+    "waterer_3"
+   ],
+   "chain": 1,
+   "animate": false,
+   "domain": "functional",
+   "template": "pan_watering",
+   "event": "e1",
+   "features": {
+    "type": "contradiction_explain",
+    "chain": 1,
+    "animate": false,
+    "s": 0.022,
+    "r": 1,
+    "d": 0.0,
+    "f": 0.0,
+    "a": 4.47,
+    "zipf_raw": 4.39,
+    "aoa_raw": 4.72,
+    "domain": "functional",
+    "area_px": 15780
+   },
+   "b": 1.029,
+   "p0": 0.263,
+   "pm1": 0.116,
+   "aoi_cells": [
+    "MC",
+    "MR",
+    "BC"
+   ]
+  },
+  {
+   "id": "i05",
+   "type": "action",
+   "text": "A man is painting the fence",
+   "accepted": {
+    "who": [
+     "man",
+     "guy",
+     "father",
+     "dad",
+     "person"
+    ],
+    "what": [
+     "painting the fence",
+     "painting",
+     "paint roller",
+     "painting the wall"
+    ]
+   },
+   "key": "paint",
+   "elements": [
+    "painter_6",
+    "paintstripe_7"
+   ],
+   "cues": [],
+   "effect": [],
+   "chain": 0,
+   "animate": true,
+   "domain": null,
+   "template": "paint_fence",
    "event": "e3",
    "features": {
     "type": "action",
     "chain": 0,
     "animate": true,
-    "s": -0.39,
+    "s": 0.602,
     "r": 0,
     "d": 0.0,
-    "f": 0.23,
-    "a": 2.84,
-    "zipf_raw": 4.23,
-    "aoa_raw": 2.84,
+    "f": 0.52,
+    "a": 4.45,
+    "zipf_raw": 4.52,
+    "aoa_raw": 4.45,
     "domain": null,
-    "area_px": 8832
+    "area_px": 35760
    },
-   "b": -1.014,
-   "p0": 0.734,
-   "pm1": 0.503,
+   "b": -1.597,
+   "p0": 0.832,
+   "pm1": 0.645,
    "aoi_cells": [
-    "BL"
+    "MC",
+    "BC"
    ]
   },
   {
@@ -458,49 +465,6 @@
   {
    "id": "i09",
    "type": "entity",
-   "text": "There is a fence",
-   "accepted": [
-    "fence",
-    "wooden fence",
-    "gate"
-   ],
-   "key": "fence",
-   "elements": [
-    "fence"
-   ],
-   "cues": [],
-   "effect": [],
-   "chain": 0,
-   "animate": false,
-   "domain": null,
-   "template": "setting",
-   "event": null,
-   "features": {
-    "type": "entity",
-    "chain": 0,
-    "animate": false,
-    "s": 1.937,
-    "r": 0,
-    "d": 0.0,
-    "f": 0.21,
-    "a": 6.28,
-    "zipf_raw": 4.21,
-    "aoa_raw": 6.28,
-    "domain": null,
-    "area_px": 234816
-   },
-   "b": -1.672,
-   "p0": 0.842,
-   "pm1": 0.662,
-   "aoi_cells": [
-    "ML",
-    "MC",
-    "MR"
-   ]
-  },
-  {
-   "id": "i10",
-   "type": "entity",
    "text": "It is the back yard of a house",
    "accepted": [
     "house",
@@ -546,19 +510,19 @@
   }
  ],
  "counts": {
-  "content": 8,
+  "content": 7,
   "inference_units": 1,
   "contradictions": 1,
-  "items_total": 10
+  "items_total": 9
  },
  "predicted": {
   "theta_0": {
-   "content": 0.779,
-   "inference": 0.388
+   "content": 0.775,
+   "inference": 0.403
   },
   "theta_minus_1": {
-   "content": 0.573,
-   "inference": 0.199
+   "content": 0.567,
+   "inference": 0.21
   }
  },
  "bands": {
@@ -580,7 +544,7 @@
   },
   "clutter_band": {
    "result": false,
-   "detail": "13 drawn objects (tier band 20-30)"
+   "detail": "17 drawn objects (tier band 20-30)"
   },
   "grey": {
    "result": true,
@@ -588,10 +552,10 @@
   }
  },
  "clutter": {
-  "objects": 13,
-  "edge_density": 0.0364,
-  "png_bytes": 167704,
-  "jpeg_bytes": 169199
+  "objects": 17,
+  "edge_density": 0.0396,
+  "png_bytes": 194539,
+  "jpeg_bytes": 185450
  },
  "signature": [
   [
@@ -612,10 +576,6 @@
   ],
   [
    "contradiction_notice",
-   0
-  ],
-  [
-   "entity",
    0
   ],
   [
@@ -696,8 +656,8 @@
     1000.0
    ],
    "area_px": 81248,
-   "visible_px": 74688,
-   "occlusion": 0.081
+   "visible_px": 80796,
+   "occlusion": 0.006
   },
   {
    "id": "tree",
@@ -726,37 +686,74 @@
     618.0
    ],
    "area_px": 240904,
-   "visible_px": 234816,
-   "occlusion": 0.025
+   "visible_px": 188232,
+   "occlusion": 0.219
   },
   {
-   "id": "filler_bush_left",
-   "label": "Bush",
-   "role": "filler",
-   "z": 648,
+   "id": "paintstripe_7",
+   "label": "Freshly painted boards",
+   "role": "scored",
+   "z": 616,
    "bbox": [
-    1172.0,
-    598.0,
-    1308.0,
-    684.0
+    690.0,
+    426.0,
+    834.0,
+    618.0
    ],
-   "area_px": 8292,
-   "visible_px": 7492,
-   "occlusion": 0.096
+   "area_px": 22968,
+   "visible_px": 22612,
+   "occlusion": 0.015
   },
   {
-   "id": "filler_pots",
-   "label": "Flower pots",
-   "role": "filler",
-   "z": 700,
+   "id": "painter_6",
+   "label": "person.ben__paint__smile__y090",
+   "role": "scored",
+   "z": 716,
    "bbox": [
-    380.0,
-    596.0,
-    500.0,
-    702.0
+    798.0,
+    454.0,
+    924.0,
+    722.0
    ],
-   "area_px": 8080,
-   "visible_px": 8080,
+   "area_px": 13148,
+   "visible_px": 13148,
+   "occlusion": 0.0,
+   "asset": {
+    "variant": "person.ben__paint__smile__y090",
+    "family": "person.ben",
+    "scale": 0.4142,
+    "mirrored": true,
+    "labels": {
+     "everyday_name": "man",
+     "accepted_names": [
+      "man",
+      "guy",
+      "father",
+      "dad",
+      "person"
+     ],
+     "category": "adult_person",
+     "person": {
+      "age_group": "adult",
+      "skin_tone": "skin1",
+      "hair": "short_brown"
+     }
+    }
+   }
+  },
+  {
+   "id": "painttin_8",
+   "label": "Tin of paint",
+   "role": "prop",
+   "z": 728,
+   "bbox": [
+    920.0,
+    680.0,
+    960.0,
+    730.0
+   ],
+   "area_px": 1764,
+   "visible_px": 1764,
    "occlusion": 0.0
   },
   {
@@ -775,90 +772,23 @@
    "occlusion": 0.0
   },
   {
-   "id": "waterer_1",
-   "label": "person.tomas__water_plants__smile__y090",
+   "id": "waterer_3",
+   "label": "person.dev__water_pan__smile__y090",
    "role": "scored",
-   "z": 820,
+   "z": 835,
    "bbox": [
     966.0,
-    550.0,
-    1084.0,
-    826.0
+    556.0,
+    1162.0,
+    842.0
    ],
-   "area_px": 13904,
-   "visible_px": 13700,
-   "occlusion": 0.015,
+   "area_px": 15968,
+   "visible_px": 15780,
+   "occlusion": 0.012,
    "asset": {
-    "variant": "person.tomas__water_plants__smile__y090",
-    "family": "person.tomas",
-    "scale": 0.4528,
-    "mirrored": false,
-    "labels": {
-     "everyday_name": "grandfather",
-     "accepted_names": [
-      "grandfather",
-      "grandpa",
-      "old man",
-      "older man",
-      "man"
-     ],
-     "category": "adult_person",
-     "person": {
-      "age_group": "older_adult",
-      "skin_tone": "skin2",
-      "hair": "gray_ring"
-     }
-    }
-   }
-  },
-  {
-   "id": "flowers",
-   "label": "Flower bed",
-   "role": "setting",
-   "z": 836,
-   "bbox": [
-    1028.0,
-    694.0,
-    1282.0,
-    838.0
-   ],
-   "area_px": 25884,
-   "visible_px": 24384,
-   "occlusion": 0.058
-  },
-  {
-   "id": "water_2",
-   "label": "Water from the can",
-   "role": "scored",
-   "z": 837,
-   "bbox": [
-    1076.0,
-    708.0,
-    1160.0,
-    804.0
-   ],
-   "area_px": 1828,
-   "visible_px": 1828,
-   "occlusion": 0.0
-  },
-  {
-   "id": "airsitter_3",
-   "label": "person.dev__sit_drink__neutral__y045",
-   "role": "scored",
-   "z": 908.57,
-   "bbox": [
-    622.0,
-    666.0,
-    756.0,
-    924.0
-   ],
-   "area_px": 17212,
-   "visible_px": 17212,
-   "occlusion": 0.0,
-   "asset": {
-    "variant": "person.dev__sit_drink__neutral__y045",
+    "variant": "person.dev__water_pan__smile__y090",
     "family": "person.dev",
-    "scale": 0.4856,
+    "scale": 0.4583,
     "mirrored": false,
     "labels": {
      "everyday_name": "man",
@@ -879,24 +809,90 @@
    }
   },
   {
-   "id": "jumper_4",
-   "label": "person.nia__jump_tuck__laughing__y045",
-   "role": "scored",
-   "z": 964.95,
+   "id": "flowers",
+   "label": "Flower bed",
+   "role": "setting",
+   "z": 836,
    "bbox": [
-    188.0,
-    734.0,
-    296.0,
-    928.0
+    1028.0,
+    694.0,
+    1282.0,
+    838.0
    ],
-   "area_px": 8832,
-   "visible_px": 8832,
+   "area_px": 25884,
+   "visible_px": 24748,
+   "occlusion": 0.044
+  },
+  {
+   "id": "water_4",
+   "label": "Water from the can",
+   "role": "scored",
+   "z": 837,
+   "bbox": [
+    1128.0,
+    666.0,
+    1172.0,
+    806.0
+   ],
+   "area_px": 2312,
+   "visible_px": 2312,
+   "occlusion": 0.0
+  },
+  {
+   "id": "swinger_1_shade",
+   "label": "Shadow under the swing",
+   "role": "background",
+   "z": 843
+  },
+  {
+   "id": "swing",
+   "label": "Swing set",
+   "role": "setting",
+   "z": 846,
+   "bbox": [
+    276.0,
+    458.0,
+    568.0,
+    856.0
+   ],
+   "area_px": 35772,
+   "visible_px": 35704,
+   "occlusion": 0.002
+  },
+  {
+   "id": "swingseat_2",
+   "label": "Swing seat and ropes",
+   "role": "setting",
+   "z": 846.5,
+   "bbox": [
+    372.0,
+    474.0,
+    470.0,
+    794.0
+   ],
+   "area_px": 4728,
+   "visible_px": 3584,
+   "occlusion": 0.242
+  },
+  {
+   "id": "swinger_1",
+   "label": "person.nia__sit_swing__smile__y000",
+   "role": "scored",
+   "z": 847,
+   "bbox": [
+    372.0,
+    612.0,
+    470.0,
+    774.0
+   ],
+   "area_px": 7756,
+   "visible_px": 7756,
    "occlusion": 0.0,
    "asset": {
-    "variant": "person.nia__jump_tuck__laughing__y045",
+    "variant": "person.nia__sit_swing__smile__y000",
     "family": "person.nia",
-    "scale": 0.5065,
-    "mirrored": false,
+    "scale": 0.518,
+    "mirrored": true,
     "labels": {
      "everyday_name": "girl",
      "accepted_names": [
@@ -914,6 +910,36 @@
      }
     }
    }
+  },
+  {
+   "id": "sparecan_5",
+   "label": "Watering can standing unused on the grass",
+   "role": "scored",
+   "z": 849.47,
+   "bbox": [
+    818.0,
+    760.0,
+    952.0,
+    848.0
+   ],
+   "area_px": 5476,
+   "visible_px": 5476,
+   "occlusion": 0.0
+  },
+  {
+   "id": "filler_wheelbarrow",
+   "label": "Wheelbarrow",
+   "role": "filler",
+   "z": 975,
+   "bbox": [
+    522.0,
+    892.0,
+    704.0,
+    980.0
+   ],
+   "area_px": 8768,
+   "visible_px": 8768,
+   "occlusion": 0.0
   }
  ],
  "canvas": [
@@ -936,14 +962,14 @@
   "usage": {},
   "forced": {
    "events": [
-    "water_flowers",
-    "jump"
+    "swing",
+    "paint_fence"
    ],
    "contradictions": [
-    "sitting_on_air"
+    "pan_watering"
    ]
   },
-  "placement_rev": 54
+  "placement_rev": 55
  },
  "probe": true
 }

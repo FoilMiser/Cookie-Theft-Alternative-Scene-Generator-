@@ -7,15 +7,11 @@ sys.path.insert(0, ROOT); os.chdir(ROOT)
 from scenegen.batch import SHOWCASE
 OPEN = {("garden", 4), ("park", 4), ("street", 4), ("playground", 4)}
 # a cell built from a forced template set (regen.forced) carries this note in place of the search notes
-FORCED = {("garden", 4), ("street", 4)}
-NOTES = {("garden", 4): "v0.46's set with the man who sits on nothing in place of the wheelbarrow with a square wheel, on v0.46's seed, 552986 "
-                        "(tools/cycle/forced_cell.py, v058garden): the barrow is now wheeled by a grown figure, and with it the old set placed "
-                        "on none of twelve seeds with the band",
-         ("park", 4): "v0.57's cell, found together with its isomorph (tools/cycle/t4_cell_iso.py; base 905959, its thirty-fourth step, "
-                      "s938959): carried over from v0.57's record (tools/cycle/carry_over.py), to the pixel",
-         ("street", 4): "v0.55's street set with the dog that reads a newspaper in place of the man who sits on nothing "
-                        "(tools/cycle/forced_cell.py, v056street), on base 445887: carried over from v0.57's record, to the pixel",
-         ("playground", 4): "v0.56's cell, base 560007, its ninth step (s568007): carried over from v0.57's record, to the pixel"}
+FORCED = {("park", 4), ("street", 4), ("playground", 4)}
+NOTES = {("garden", 4): "v0.61's free search, after 22 base seeds without a cell; found once the garden bench stayed at the house in tier 4 (TIER61)",
+         ("park", 4): "a hand-picked set (tools/cycle/forced_cell.py, v061park), after free searches on 31 base seeds found none",
+         ("street", 4): "a hand-picked set (tools/cycle/forced_cell.py, v061street), after free searches on 34 base seeds found none",
+         ("playground", 4): "a hand-picked set (tools/cycle/forced_cell.py, v061play), after free searches on 42 base seeds found none"}
 recs = {}
 for f in glob.glob(f"scenes{TAG}/T*.json"):
     r = json.load(open(f))

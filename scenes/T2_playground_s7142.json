@@ -1,0 +1,1051 @@
+{
+ "name": "T2_playground_s7142",
+ "tier": 2,
+ "setting": "playground",
+ "sky": "clear",
+ "seed": 7142,
+ "mirror": true,
+ "versions": {
+  "generator": "0.61.0",
+  "cast_builder": "0.61.0",
+  "weights": "spec-starting-v1",
+  "salience_ref": {
+   "mu": -4.65,
+   "sd": 1.41,
+   "source": "Garden prototype item library (house +1.90, drip -3.22)"
+  },
+  "lexical": {
+   "wordfreq": "3.1.1",
+   "aoa_norms": "scenegen/norms/aoa_kuperman2012.tsv",
+   "aoa_sha256": "528acc57d4d5c5aed9886b2bfa455f964f5521388f83d768c250b33d0089c588",
+   "aoa_center": 4.47,
+   "zipf_lookup": {
+    "leaves": "leaf"
+   },
+   "zipf_override": {
+    "ice cream": 4.47
+   },
+   "lexical_types": [
+    "entity",
+    "action"
+   ],
+   "weights": {
+    "b0": -1.0,
+    "type": {
+     "entity": 0.0,
+     "action": 0.3,
+     "inference": 0.39,
+     "contradiction_notice": 0.58,
+     "contradiction_explain": 1.18
+    },
+    "chain": 0.6,
+    "animate": -0.8,
+    "salience": -0.5,
+    "redundancy": -0.3,
+    "separation": 1.2,
+    "frequency": -0.3,
+    "domain": {
+     "null": 0.0,
+     "physical": 0.0,
+     "biological": -0.2,
+     "functional": 0.2
+    },
+    "load": 0.12,
+    "aoa": 0.0
+   }
+  }
+ },
+ "features": [
+  "bench",
+  "swing"
+ ],
+ "templates": [
+  {
+   "id": "kite_in_tree",
+   "kind": "inference",
+   "event": "e1",
+   "units": 1
+  },
+  {
+   "id": "walk_dog",
+   "kind": "event",
+   "event": "e2",
+   "units": 0
+  },
+  {
+   "id": "wave",
+   "kind": "event",
+   "event": "e3",
+   "units": 0
+  }
+ ],
+ "scene_load": 3,
+ "items": [
+  {
+   "id": "i01",
+   "type": "action",
+   "text": "A child is holding a kite string",
+   "accepted": {
+    "who": [
+     "child",
+     "kid",
+     "boy",
+     "girl",
+     "son",
+     "daughter"
+    ],
+    "what": [
+     "holding a kite",
+     "flying a kite",
+     "pulling the string",
+     "sad",
+     "upset"
+    ]
+   },
+   "key": "kite",
+   "elements": [
+    "kitekid_1",
+    "kitestring_5"
+   ],
+   "cues": [],
+   "effect": [],
+   "chain": 0,
+   "animate": true,
+   "domain": null,
+   "template": "kite_in_tree",
+   "event": "e1",
+   "features": {
+    "type": "action",
+    "chain": 0,
+    "animate": true,
+    "s": -0.206,
+    "r": 0,
+    "d": 0.0,
+    "f": -0.45,
+    "a": 4.58,
+    "zipf_raw": 3.55,
+    "aoa_raw": 4.58,
+    "domain": null,
+    "area_px": 11448
+   },
+   "b": -0.902,
+   "p0": 0.711,
+   "pm1": 0.476,
+   "aoi_cells": [
+    "ML",
+    "BL"
+   ]
+  },
+  {
+   "id": "i02",
+   "type": "entity",
+   "text": "A kite is caught in the tree",
+   "accepted": [
+    "kite in the tree",
+    "kite",
+    "kite stuck"
+   ],
+   "key": "kite",
+   "elements": [
+    "kiteintree_2"
+   ],
+   "cues": [],
+   "effect": [],
+   "chain": 0,
+   "animate": false,
+   "domain": null,
+   "template": "kite_in_tree",
+   "event": "e1",
+   "features": {
+    "type": "entity",
+    "chain": 0,
+    "animate": false,
+    "s": -0.742,
+    "r": 0,
+    "d": 0.0,
+    "f": -0.45,
+    "a": 4.58,
+    "zipf_raw": 3.55,
+    "aoa_raw": 4.58,
+    "domain": null,
+    "area_px": 5372
+   },
+   "b": -0.134,
+   "p0": 0.533,
+   "pm1": 0.296,
+   "aoi_cells": [
+    "ML"
+   ]
+  },
+  {
+   "id": "i03",
+   "type": "inference",
+   "text": "The kite got stuck in the tree",
+   "accepted": [
+    "the kite is stuck in the tree",
+    "the kite got caught",
+    "they can't get the kite down",
+    "the kite is tangled in the branches"
+   ],
+   "key": "stuck",
+   "elements": [
+    "kiteintree_2",
+    "kitestring_5",
+    "kitekid_1"
+   ],
+   "cues": [
+    "kiteintree_2",
+    "kitestring_5",
+    "kitekid_1"
+   ],
+   "effect": [
+    "kiteintree_2"
+   ],
+   "chain": 1,
+   "animate": false,
+   "domain": null,
+   "template": "kite_in_tree",
+   "event": "e1",
+   "features": {
+    "type": "inference",
+    "chain": 1,
+    "animate": false,
+    "s": -0.742,
+    "r": 2,
+    "d": 0.283,
+    "f": 0.0,
+    "a": 4.47,
+    "zipf_raw": 4.68,
+    "aoa_raw": 3.89,
+    "domain": null,
+    "area_px": 5372
+   },
+   "b": 0.461,
+   "p0": 0.387,
+   "pm1": 0.188,
+   "aoi_cells": [
+    "ML",
+    "BL"
+   ]
+  },
+  {
+   "id": "i04",
+   "type": "action",
+   "text": "A woman is walking a dog",
+   "accepted": {
+    "who": [
+     "woman",
+     "lady",
+     "mother",
+     "mom",
+     "person"
+    ],
+    "what": [
+     "walking a dog",
+     "walking the dog",
+     "dog on a leash",
+     "taking the dog for a walk"
+    ]
+   },
+   "key": "dog",
+   "elements": [
+    "walker_6",
+    "dog_7",
+    "leash_8"
+   ],
+   "cues": [],
+   "effect": [],
+   "chain": 0,
+   "animate": true,
+   "domain": null,
+   "template": "walk_dog",
+   "event": "e2",
+   "features": {
+    "type": "action",
+    "chain": 0,
+    "animate": true,
+    "s": 0.336,
+    "r": 0,
+    "d": 0.0,
+    "f": 1.1,
+    "a": 2.8,
+    "zipf_raw": 5.1,
+    "aoa_raw": 2.8,
+    "domain": null,
+    "area_px": 24556
+   },
+   "b": -1.638,
+   "p0": 0.837,
+   "pm1": 0.654,
+   "aoi_cells": [
+    "MC",
+    "BC"
+   ]
+  },
+  {
+   "id": "i05",
+   "type": "action",
+   "text": "A grandfather is waving",
+   "accepted": {
+    "who": [
+     "grandfather",
+     "grandpa",
+     "old man",
+     "older man",
+     "man"
+    ],
+    "what": [
+     "waving",
+     "waving hello",
+     "saying hello",
+     "waving goodbye",
+     "waving at someone"
+    ]
+   },
+   "key": "waving",
+   "elements": [
+    "waver_9"
+   ],
+   "cues": [],
+   "effect": [],
+   "chain": 0,
+   "animate": true,
+   "domain": null,
+   "template": "wave",
+   "event": "e3",
+   "features": {
+    "type": "action",
+    "chain": 0,
+    "animate": true,
+    "s": 0.234,
+    "r": 0,
+    "d": 0.0,
+    "f": -0.25,
+    "a": 4.26,
+    "zipf_raw": 3.75,
+    "aoa_raw": 4.26,
+    "domain": null,
+    "area_px": 21264
+   },
+   "b": -1.182,
+   "p0": 0.765,
+   "pm1": 0.545,
+   "aoi_cells": [
+    "BR"
+   ]
+  },
+  {
+   "id": "i06",
+   "type": "entity",
+   "text": "It is a sunny day",
+   "accepted": [
+    "sun",
+    "sunny",
+    "sunshine",
+    "nice day",
+    "sunny day"
+   ],
+   "key": "sun",
+   "elements": [
+    "sun"
+   ],
+   "cues": [],
+   "effect": [],
+   "chain": 0,
+   "animate": false,
+   "domain": null,
+   "template": "setting",
+   "event": null,
+   "features": {
+    "type": "entity",
+    "chain": 0,
+    "animate": false,
+    "s": -0.092,
+    "r": 0,
+    "d": 0.0,
+    "f": 0.97,
+    "a": 3.4,
+    "zipf_raw": 4.97,
+    "aoa_raw": 3.4,
+    "domain": null,
+    "area_px": 13440
+   },
+   "b": -0.885,
+   "p0": 0.708,
+   "pm1": 0.471,
+   "aoi_cells": [
+    "TR"
+   ]
+  },
+  {
+   "id": "i07",
+   "type": "entity",
+   "text": "There is a railing around the playground",
+   "accepted": [
+    "fence",
+    "railing",
+    "playground fence"
+   ],
+   "key": "fence",
+   "elements": [
+    "fence"
+   ],
+   "cues": [],
+   "effect": [],
+   "chain": 0,
+   "animate": false,
+   "domain": null,
+   "template": "setting",
+   "event": null,
+   "features": {
+    "type": "entity",
+    "chain": 0,
+    "animate": false,
+    "s": 1.111,
+    "r": 0,
+    "d": 0.0,
+    "f": 0.21,
+    "a": 6.28,
+    "zipf_raw": 4.21,
+    "aoa_raw": 6.28,
+    "domain": null,
+    "area_px": 73320
+   },
+   "b": -1.258,
+   "p0": 0.779,
+   "pm1": 0.564,
+   "aoi_cells": [
+    "ML",
+    "MC",
+    "MR"
+   ]
+  },
+  {
+   "id": "i08",
+   "type": "entity",
+   "text": "There is a swing set",
+   "accepted": [
+    "swing",
+    "swings",
+    "swing set"
+   ],
+   "key": "swing",
+   "elements": [
+    "swing"
+   ],
+   "cues": [],
+   "effect": [],
+   "chain": 0,
+   "animate": false,
+   "domain": null,
+   "template": "setting",
+   "event": null,
+   "features": {
+    "type": "entity",
+    "chain": 0,
+    "animate": false,
+    "s": 0.246,
+    "r": 0,
+    "d": 0.0,
+    "f": 0.34,
+    "a": 4.16,
+    "zipf_raw": 4.34,
+    "aoa_raw": 4.16,
+    "domain": null,
+    "area_px": 21632
+   },
+   "b": -0.865,
+   "p0": 0.704,
+   "pm1": 0.466,
+   "aoi_cells": [
+    "MC",
+    "BC"
+   ]
+  },
+  {
+   "id": "i09",
+   "type": "entity",
+   "text": "There is a bench",
+   "accepted": [
+    "bench",
+    "seat"
+   ],
+   "key": "bench",
+   "elements": [
+    "bench"
+   ],
+   "cues": [],
+   "effect": [],
+   "chain": 0,
+   "animate": false,
+   "domain": null,
+   "template": "setting",
+   "event": null,
+   "features": {
+    "type": "entity",
+    "chain": 0,
+    "animate": false,
+    "s": -0.318,
+    "r": 0,
+    "d": 0.0,
+    "f": 0.39,
+    "a": 4.21,
+    "zipf_raw": 4.39,
+    "aoa_raw": 4.21,
+    "domain": null,
+    "area_px": 9776
+   },
+   "b": -0.598,
+   "p0": 0.645,
+   "pm1": 0.401,
+   "aoi_cells": [
+    "ML",
+    "BL"
+   ]
+  }
+ ],
+ "counts": {
+  "content": 8,
+  "inference_units": 1,
+  "contradictions": 0,
+  "items_total": 9
+ },
+ "predicted": {
+  "theta_0": {
+   "content": 0.71,
+   "inference": 0.387
+  },
+  "theta_minus_1": {
+   "content": 0.484,
+   "inference": 0.188
+  }
+ },
+ "bands": {
+  "content_count": true,
+  "inference_units": true,
+  "contradictions": true,
+  "content_completeness": true,
+  "inference_completeness": true
+ },
+ "in_tier": true,
+ "checks": {
+  "occlusion_and_size": {
+   "result": true,
+   "detail": "all scored elements visible >= 80% and >= 3% of width"
+  },
+  "legibility": {
+   "result": true,
+   "detail": "no head covered or backed by another element; no string or pole crosses a person"
+  },
+  "clutter_band": {
+   "result": true,
+   "detail": "19 drawn objects (tier band 16-24)"
+  },
+  "grey": {
+   "result": true,
+   "detail": "every scored thing stands off in grey from what is round it"
+  }
+ },
+ "clutter": {
+  "objects": 19,
+  "edge_density": 0.0369,
+  "png_bytes": 207102,
+  "jpeg_bytes": 169307
+ },
+ "signature": [
+  [
+   "action",
+   0
+  ],
+  [
+   "action",
+   0
+  ],
+  [
+   "action",
+   0
+  ],
+  [
+   "entity",
+   0
+  ],
+  [
+   "entity",
+   0
+  ],
+  [
+   "entity",
+   0
+  ],
+  [
+   "entity",
+   0
+  ],
+  [
+   "entity",
+   0
+  ],
+  [
+   "inference",
+   1
+  ]
+ ],
+ "elements": [
+  {
+   "id": "sky",
+   "label": "Sky",
+   "role": "background",
+   "z": -100
+  },
+  {
+   "id": "sun",
+   "label": "Sun",
+   "role": "setting",
+   "z": -99,
+   "bbox": [
+    1262.0,
+    12.0,
+    1458.0,
+    208.0
+   ],
+   "area_px": 13440,
+   "visible_px": 13440,
+   "occlusion": 0.0
+  },
+  {
+   "id": "clouds_white",
+   "label": "Small white clouds",
+   "role": "setting",
+   "z": -98,
+   "bbox": [
+    460.0,
+    42.0,
+    910.0,
+    154.0
+   ],
+   "area_px": 15048,
+   "visible_px": 15048,
+   "occlusion": 0.0
+  },
+  {
+   "id": "tree_line",
+   "label": "Trees behind the playground",
+   "role": "background",
+   "z": -96
+  },
+  {
+   "id": "ground",
+   "label": "Grass",
+   "role": "background",
+   "z": -90
+  },
+  {
+   "id": "fence",
+   "label": "Railing around the playground",
+   "role": "setting",
+   "z": 618,
+   "bbox": [
+    0.0,
+    482.0,
+    1600.0,
+    620.0
+   ],
+   "area_px": 91648,
+   "visible_px": 73320,
+   "occlusion": 0.2
+  },
+  {
+   "id": "filler_bush_pl2",
+   "label": "Bush",
+   "role": "filler",
+   "z": 650,
+   "bbox": [
+    1448.0,
+    606.0,
+    1568.0,
+    682.0
+   ],
+   "area_px": 6628,
+   "visible_px": 6628,
+   "occlusion": 0.0
+  },
+  {
+   "id": "filler_bin_pl",
+   "label": "Bin",
+   "role": "filler",
+   "z": 650,
+   "bbox": [
+    1012.0,
+    582.0,
+    1068.0,
+    652.0
+   ],
+   "area_px": 3212,
+   "visible_px": 3212,
+   "occlusion": 0.0
+  },
+  {
+   "id": "bench",
+   "label": "Bench",
+   "role": "setting",
+   "z": 680,
+   "bbox": [
+    344.0,
+    582.0,
+    516.0,
+    682.0
+   ],
+   "area_px": 9776,
+   "visible_px": 9776,
+   "occlusion": 0.0
+  },
+  {
+   "id": "swing_seat",
+   "label": "Empty swing seat",
+   "role": "setting",
+   "z": 689,
+   "bbox": [
+    796.0,
+    438.0,
+    864.0,
+    618.0
+   ],
+   "area_px": 2372,
+   "visible_px": 2316,
+   "occlusion": 0.024
+  },
+  {
+   "id": "swing",
+   "label": "Swing set",
+   "role": "setting",
+   "z": 690,
+   "bbox": [
+    712.0,
+    424.0,
+    948.0,
+    700.0
+   ],
+   "area_px": 21632,
+   "visible_px": 21632,
+   "occlusion": 0.0
+  },
+  {
+   "id": "tree",
+   "label": "Big tree",
+   "role": "setting",
+   "z": 700,
+   "bbox": [
+    4.0,
+    298.0,
+    276.0,
+    702.0
+   ],
+   "area_px": 57704,
+   "visible_px": 52076,
+   "occlusion": 0.098
+  },
+  {
+   "id": "limb_3",
+   "label": "Limb of the tree",
+   "role": "background",
+   "z": 700.2
+  },
+  {
+   "id": "crownleaves_4",
+   "label": "Leaves on the tree",
+   "role": "background",
+   "z": 700.3
+  },
+  {
+   "id": "kiteintree_2",
+   "label": "Kite caught in the tree",
+   "role": "scored",
+   "z": 700.5,
+   "bbox": [
+    26.0,
+    370.0,
+    150.0,
+    506.0
+   ],
+   "area_px": 5428,
+   "visible_px": 5372,
+   "occlusion": 0.01
+  },
+  {
+   "id": "slide",
+   "label": "Slide",
+   "role": "setting",
+   "z": 720,
+   "bbox": [
+    1048.0,
+    462.0,
+    1446.0,
+    726.0
+   ],
+   "area_px": 23820,
+   "visible_px": 23820,
+   "occlusion": 0.0
+  },
+  {
+   "id": "walker_6",
+   "label": "person.ana__walk_dog__smile__y090",
+   "role": "scored",
+   "z": 840.63,
+   "bbox": [
+    564.0,
+    568.0,
+    680.0,
+    846.0
+   ],
+   "area_px": 13756,
+   "visible_px": 13736,
+   "occlusion": 0.001,
+   "asset": {
+    "variant": "person.ana__walk_dog__smile__y090",
+    "family": "person.ana",
+    "scale": 0.4604,
+    "mirrored": false,
+    "labels": {
+     "everyday_name": "woman",
+     "accepted_names": [
+      "woman",
+      "lady",
+      "mother",
+      "mom",
+      "person"
+     ],
+     "category": "adult_person",
+     "person": {
+      "age_group": "adult",
+      "skin_tone": "skin2",
+      "hair": "long_dark"
+     }
+    }
+   }
+  },
+  {
+   "id": "dog_7",
+   "label": "animal.dog_01__walk__neutral__y090",
+   "role": "scored",
+   "z": 846.63,
+   "bbox": [
+    680.0,
+    714.0,
+    842.0,
+    854.0
+   ],
+   "area_px": 10332,
+   "visible_px": 10280,
+   "occlusion": 0.005,
+   "asset": {
+    "variant": "animal.dog_01__walk__neutral__y090",
+    "family": "animal.dog_01",
+    "scale": 0.4626,
+    "mirrored": false,
+    "labels": {
+     "everyday_name": "dog",
+     "accepted_names": [
+      "dog",
+      "puppy",
+      "pup"
+     ],
+     "category": "medium_animal"
+    }
+   }
+  },
+  {
+   "id": "leash_8",
+   "label": "Leash",
+   "role": "scored",
+   "z": 847.63,
+   "bbox": [
+    670.0,
+    704.0,
+    800.0,
+    758.0
+   ],
+   "area_px": 540,
+   "visible_px": 540,
+   "occlusion": 0.0
+  },
+  {
+   "id": "filler_rock_pl",
+   "label": "Rock",
+   "role": "filler",
+   "z": 940,
+   "bbox": [
+    1412.0,
+    904.0,
+    1490.0,
+    942.0
+   ],
+   "area_px": 2476,
+   "visible_px": 2476,
+   "occlusion": 0.0
+  },
+  {
+   "id": "kitekid_1",
+   "label": "person.kai__kite_lost__puzzled__y090",
+   "role": "scored",
+   "z": 959.53,
+   "bbox": [
+    372.0,
+    740.0,
+    468.0,
+    966.0
+   ],
+   "area_px": 9044,
+   "visible_px": 9016,
+   "occlusion": 0.003,
+   "asset": {
+    "variant": "person.kai__kite_lost__puzzled__y090",
+    "family": "person.kai",
+    "scale": 0.5045,
+    "mirrored": true,
+    "labels": {
+     "everyday_name": "child",
+     "accepted_names": [
+      "child",
+      "kid",
+      "boy",
+      "girl",
+      "son",
+      "daughter"
+     ],
+     "category": "child_person",
+     "person": {
+      "age_group": "child",
+      "skin_tone": "skin3",
+      "hair": "curly_dark"
+     }
+    }
+   }
+  },
+  {
+   "id": "kitestring_5",
+   "label": "Kite string",
+   "role": "scored",
+   "z": 960.03,
+   "bbox": [
+    26.0,
+    428.0,
+    398.0,
+    962.0
+   ],
+   "area_px": 2432,
+   "visible_px": 2432,
+   "occlusion": 0.0
+  },
+  {
+   "id": "waver_9",
+   "label": "person.tomas__wave__smile__y045",
+   "role": "scored",
+   "z": 965.55,
+   "bbox": [
+    1136.0,
+    640.0,
+    1264.0,
+    974.0
+   ],
+   "area_px": 21264,
+   "visible_px": 21264,
+   "occlusion": 0.0,
+   "asset": {
+    "variant": "person.tomas__wave__smile__y045",
+    "family": "person.tomas",
+    "scale": 0.5067,
+    "mirrored": true,
+    "labels": {
+     "everyday_name": "grandfather",
+     "accepted_names": [
+      "grandfather",
+      "grandpa",
+      "old man",
+      "older man",
+      "man"
+     ],
+     "category": "adult_person",
+     "person": {
+      "age_group": "older_adult",
+      "skin_tone": "skin2",
+      "hair": "gray_ring"
+     }
+    }
+   }
+  },
+  {
+   "id": "wavelines_10",
+   "label": "Motion lines by the waving hand",
+   "role": "setting",
+   "z": 966.55,
+   "bbox": [
+    1226.0,
+    646.0,
+    1278.0,
+    674.0
+   ],
+   "area_px": 144,
+   "visible_px": 144,
+   "occlusion": 0.0
+  }
+ ],
+ "canvas": [
+  1600,
+  1000
+ ],
+ "attempts": [
+  [
+   6142,
+   "could not place kite_in_tree"
+  ],
+  [
+   7142,
+   "layout 1: accepted after 0 rejected layouts"
+  ]
+ ],
+ "layout": 0,
+ "knob": 0,
+ "regen": {
+  "base_seed": 6142,
+  "max_tries": 24,
+  "placements": 14,
+  "require_band": true,
+  "usage": {
+   "birds_flying": 1,
+   "swing": 1,
+   "kick_ball": 1,
+   "kite_in_tree": 1,
+   "sweep": 1,
+   "cat_on_fence": 1,
+   "cat_stalks_bird": 2,
+   "about_to_trip": 1,
+   "lost_balloon": 1,
+   "dog_playing": 1,
+   "cat_sleeping": 1,
+   "rake": 1,
+   "ice_cream": 1,
+   "dog_sleeping": 1,
+   "picnic": 1,
+   "sprinkler_package": 1,
+   "run": 1,
+   "ducks_swimming": 1,
+   "read_bench": 1,
+   "drink_bench": 1,
+   "play_catch": 1,
+   "push_stroller": 1,
+   "walk_dog": 1,
+   "jump": 1,
+   "ice_cream_drop": 1,
+   "ball_in_tree": 1,
+   "sweep_fork": 1,
+   "carry_bag": 1,
+   "water_flowers": 1,
+   "wave": 1,
+   "fly_kite": 1,
+   "balloon": 1,
+   "carry_box": 1
+  },
+  "forced": null,
+  "placement_rev": 55
+ }
+}

@@ -6,8 +6,8 @@
  "seed": 23052,
  "mirror": false,
  "versions": {
-  "generator": "0.60.0",
-  "cast_builder": "0.60.0",
+  "generator": "0.61.0",
+  "cast_builder": "0.61.0",
   "weights": "spec-starting-v1",
   "salience_ref": {
    "mu": -4.65,
@@ -58,7 +58,7 @@
  "features": [],
  "templates": [
   {
-   "id": "floating_box",
+   "id": "square_wheel",
    "kind": "contradiction",
    "event": "e1",
    "units": 1
@@ -68,135 +68,150 @@
  "items": [
   {
    "id": "i01",
-   "type": "entity",
-   "text": "There is a box",
-   "accepted": [
-    "box",
-    "crate",
-    "wooden box",
-    "cardboard box"
-   ],
-   "key": "box",
+   "type": "action",
+   "text": "A woman is pushing a wheelbarrow",
+   "accepted": {
+    "who": [
+     "woman",
+     "lady",
+     "mother",
+     "mom",
+     "person"
+    ],
+    "what": [
+     "pushing a wheelbarrow",
+     "pushing a barrow",
+     "wheeling a wheelbarrow",
+     "pushing a cart",
+     "with a wheelbarrow",
+     "has a wheelbarrow",
+     "wheelbarrow",
+     "barrow",
+     "cart"
+    ]
+   },
+   "key": "wheelbarrow",
    "elements": [
-    "floatbox_1"
+    "owner_2",
+    "square_1"
    ],
    "cues": [],
    "effect": [],
    "chain": 0,
-   "animate": false,
+   "animate": true,
    "domain": null,
-   "template": "floating_box",
+   "template": "square_wheel",
    "event": "e1",
    "features": {
-    "type": "entity",
+    "type": "action",
     "chain": 0,
-    "animate": false,
-    "s": -0.319,
+    "animate": true,
+    "s": 0.518,
     "r": 0,
     "d": 0.0,
-    "f": 1.04,
-    "a": 4.3,
-    "zipf_raw": 5.04,
-    "aoa_raw": 4.3,
+    "f": -1.34,
+    "a": 6.78,
+    "zipf_raw": 2.66,
+    "aoa_raw": 6.78,
     "domain": null,
-    "area_px": 9760
+    "area_px": 31780
    },
-   "b": -1.033,
-   "p0": 0.737,
-   "pm1": 0.508,
+   "b": -1.237,
+   "p0": 0.775,
+   "pm1": 0.559,
    "aoi_cells": [
-    "TC"
+    "MC",
+    "BC"
    ]
   },
   {
    "id": "i02",
    "type": "contradiction_notice",
-   "text": "Something is wrong with the box",
+   "text": "Something is wrong with the wheelbarrow",
    "accepted": [
-    "the box is weird",
-    "something odd about the box",
-    "that box"
+    "something's wrong with the wheels",
+    "funny wheels",
+    "weird wheelbarrow"
    ],
-   "key": "floating",
+   "key": "wheel",
    "elements": [
-    "floatbox_1"
+    "square_1"
    ],
    "cues": [
-    "floatbox_1"
+    "square_1"
    ],
    "effect": [
-    "floatbox_1"
+    "square_1"
    ],
    "chain": 0,
    "animate": false,
    "domain": "physical",
-   "template": "floating_box",
+   "template": "square_wheel",
    "event": "e1",
    "features": {
     "type": "contradiction_notice",
     "chain": 0,
     "animate": false,
-    "s": -0.319,
+    "s": 0.063,
     "r": 0,
     "d": 0.0,
     "f": 0.0,
     "a": 4.47,
-    "zipf_raw": 4.18,
-    "aoa_raw": 5.39,
+    "zipf_raw": 4.5,
+    "aoa_raw": 4.4,
     "domain": "physical",
-    "area_px": 9760
+    "area_px": 16712
    },
-   "b": -0.141,
-   "p0": 0.535,
-   "pm1": 0.298,
+   "b": -0.332,
+   "p0": 0.582,
+   "pm1": 0.339,
    "aoi_cells": [
-    "TC"
+    "BC"
    ]
   },
   {
    "id": "i03",
    "type": "contradiction_explain",
-   "text": "The box is floating in the air with nothing holding it up",
+   "text": "The wheelbarrow has square wheels, so it could not roll",
    "accepted": [
-    "floating box",
-    "box in the air",
-    "nothing holding it up",
-    "box should fall"
+    "square wheels",
+    "the wheels aren't round",
+    "it can't roll"
    ],
-   "key": "floating",
+   "key": "wheel",
    "elements": [
-    "floatbox_1"
+    "square_1"
    ],
    "cues": [
-    "floatbox_1"
+    "square_1"
    ],
    "effect": [
-    "floatbox_1"
+    "square_1"
    ],
    "chain": 1,
    "animate": false,
    "domain": "physical",
-   "template": "floating_box",
+   "template": "square_wheel",
    "event": "e1",
    "features": {
     "type": "contradiction_explain",
     "chain": 1,
     "animate": false,
-    "s": -0.319,
+    "s": 0.063,
     "r": 0,
     "d": 0.0,
     "f": 0.0,
     "a": 4.47,
-    "zipf_raw": 4.18,
-    "aoa_raw": 5.39,
+    "zipf_raw": 4.5,
+    "aoa_raw": 4.4,
     "domain": "physical",
-    "area_px": 9760
+    "area_px": 16712
    },
-   "b": 1.059,
-   "p0": 0.258,
-   "pm1": 0.113,
+   "b": 0.868,
+   "p0": 0.296,
+   "pm1": 0.134,
    "aoi_cells": [
-    "TC"
+    "BC"
    ]
   },
   {
@@ -349,7 +364,7 @@
     "type": "entity",
     "chain": 0,
     "animate": false,
-    "s": 1.946,
+    "s": 1.941,
     "r": 0,
     "d": 0.0,
     "f": 0.21,
@@ -357,10 +372,10 @@
     "zipf_raw": 4.21,
     "aoa_raw": 6.28,
     "domain": null,
-    "area_px": 237884
+    "area_px": 236212
    },
-   "b": -1.916,
-   "p0": 0.872,
+   "b": -1.913,
+   "p0": 0.871,
    "pm1": 0.714,
    "aoi_cells": [
     "ML",
@@ -466,12 +481,12 @@
  },
  "predicted": {
   "theta_0": {
-   "content": 0.801,
-   "inference": 0.396
+   "content": 0.806,
+   "inference": 0.439
   },
   "theta_minus_1": {
-   "content": 0.605,
-   "inference": 0.205
+   "content": 0.612,
+   "inference": 0.236
   }
  },
  "bands": {
@@ -493,7 +508,7 @@
   },
   "clutter_band": {
    "result": false,
-   "detail": "11 drawn objects (tier band 20-30)"
+   "detail": "12 drawn objects (tier band 20-30)"
   },
   "grey": {
    "result": true,
@@ -501,22 +516,22 @@
   }
  },
  "clutter": {
-  "objects": 11,
-  "edge_density": 0.0329,
-  "png_bytes": 107576,
-  "jpeg_bytes": 157774
+  "objects": 12,
+  "edge_density": 0.0352,
+  "png_bytes": 136899,
+  "jpeg_bytes": 169026
  },
  "signature": [
+  [
+   "action",
+   0
+  ],
   [
    "contradiction_explain",
    1
   ],
   [
    "contradiction_notice",
-   0
-  ],
-  [
-   "entity",
    0
   ],
   [
@@ -635,8 +650,8 @@
     618.0
    ],
    "area_px": 240896,
-   "visible_px": 237884,
-   "occlusion": 0.013
+   "visible_px": 236212,
+   "occlusion": 0.019
   },
   {
    "id": "filler_bush_left",
@@ -669,21 +684,6 @@
    "occlusion": 0.0
   },
   {
-   "id": "floatbox_1",
-   "label": "Box floating in the air",
-   "role": "scored",
-   "z": 725.73,
-   "bbox": [
-    766.0,
-    210.0,
-    868.0,
-    332.0
-   ],
-   "area_px": 9760,
-   "visible_px": 9760,
-   "occlusion": 0.0
-  },
-  {
    "id": "house",
    "label": "Back of the house",
    "role": "setting",
@@ -712,6 +712,58 @@
    "area_px": 25880,
    "visible_px": 25880,
    "occlusion": 0.0
+  },
+  {
+   "id": "square_1",
+   "label": "Wheelbarrow with square wheels",
+   "role": "scored",
+   "z": 851.38,
+   "bbox": [
+    746.0,
+    702.0,
+    1000.0,
+    854.0
+   ],
+   "area_px": 17364,
+   "visible_px": 16712,
+   "occlusion": 0.038
+  },
+  {
+   "id": "owner_2",
+   "label": "person.mei__walk_dog__smile__y090",
+   "role": "scored",
+   "z": 854.32,
+   "bbox": [
+    962.0,
+    580.0,
+    1082.0,
+    860.0
+   ],
+   "area_px": 15068,
+   "visible_px": 15068,
+   "occlusion": 0.0,
+   "asset": {
+    "variant": "person.mei__walk_dog__smile__y090",
+    "family": "person.mei",
+    "scale": 0.4655,
+    "mirrored": true,
+    "labels": {
+     "everyday_name": "woman",
+     "accepted_names": [
+      "woman",
+      "lady",
+      "mother",
+      "mom",
+      "person"
+     ],
+     "category": "adult_person",
+     "person": {
+      "age_group": "adult",
+      "skin_tone": "skin4",
+      "hair": "black_bob"
+     }
+    }
+   }
   },
   {
    "id": "filler_watering_can",
@@ -749,10 +801,10 @@
   "usage": {},
   "forced": {
    "contradictions": [
-    "floating_box"
+    "square_wheel"
    ]
   },
-  "placement_rev": 54
+  "placement_rev": 55
  },
  "probe": true
 }

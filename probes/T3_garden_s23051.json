@@ -6,8 +6,8 @@
  "seed": 23051,
  "mirror": true,
  "versions": {
-  "generator": "0.60.0",
-  "cast_builder": "0.60.0",
+  "generator": "0.61.0",
+  "cast_builder": "0.61.0",
   "weights": "spec-starting-v1",
   "salience_ref": {
    "mu": -4.65,
@@ -62,10 +62,10 @@
  ],
  "templates": [
   {
-   "id": "windy_hat",
-   "kind": "inference",
+   "id": "cat_on_fence",
+   "kind": "event",
    "event": "e1",
-   "units": 1
+   "units": 0
   }
  ],
  "scene_load": 1,
@@ -73,151 +73,47 @@
   {
    "id": "i01",
    "type": "action",
-   "text": "A woman is reaching up for a hat",
-   "accepted": {
-    "who": [
-     "woman",
-     "lady",
-     "mother",
-     "mom",
-     "person"
-    ],
-    "what": [
-     "reaching for the hat",
-     "trying to catch the hat",
-     "surprised",
-     "reaching up"
-    ]
-   },
-   "key": "hat",
+   "text": "A cat is walking along the fence",
+   "accepted": [
+    "cat on the fence",
+    "cat walking",
+    "cat",
+    "cat on top of the fence"
+   ],
+   "key": "cat",
    "elements": [
-    "hatperson_1"
+    "fencecat_1"
    ],
    "cues": [],
    "effect": [],
    "chain": 0,
    "animate": true,
    "domain": null,
-   "template": "windy_hat",
+   "template": "cat_on_fence",
    "event": "e1",
    "features": {
     "type": "action",
     "chain": 0,
     "animate": true,
-    "s": -0.053,
+    "s": -0.884,
     "r": 0,
     "d": 0.0,
-    "f": 0.53,
-    "a": 3.33,
-    "zipf_raw": 4.53,
-    "aoa_raw": 3.33,
+    "f": 0.78,
+    "a": 3.68,
+    "zipf_raw": 4.78,
+    "aoa_raw": 3.68,
     "domain": null,
-    "area_px": 14192
+    "area_px": 4396
    },
-   "b": -1.513,
-   "p0": 0.82,
-   "pm1": 0.626,
+   "b": -1.172,
+   "p0": 0.764,
+   "pm1": 0.543,
    "aoi_cells": [
-    "ML",
-    "MC",
-    "BL"
+    "MR"
    ]
   },
   {
    "id": "i02",
-   "type": "entity",
-   "text": "A hat is flying through the air",
-   "accepted": [
-    "hat in the air",
-    "hat flying",
-    "flying hat",
-    "cap",
-    "hat"
-   ],
-   "key": "hat",
-   "elements": [
-    "flyinghat_3"
-   ],
-   "cues": [],
-   "effect": [],
-   "chain": 0,
-   "animate": false,
-   "domain": null,
-   "template": "windy_hat",
-   "event": "e1",
-   "features": {
-    "type": "entity",
-    "chain": 0,
-    "animate": false,
-    "s": -1.487,
-    "r": 0,
-    "d": 0.0,
-    "f": 0.53,
-    "a": 3.33,
-    "zipf_raw": 4.53,
-    "aoa_raw": 3.33,
-    "domain": null,
-    "area_px": 1880
-   },
-   "b": -0.295,
-   "p0": 0.573,
-   "pm1": 0.331,
-   "aoi_cells": [
-    "MC"
-   ]
-  },
-  {
-   "id": "i03",
-   "type": "inference",
-   "text": "The wind blew the woman's hat off",
-   "accepted": [
-    "the wind blew the hat off",
-    "it's windy",
-    "the hat blew away",
-    "the wind took the hat"
-   ],
-   "key": "wind",
-   "elements": [
-    "flyinghat_3",
-    "hatperson_1"
-   ],
-   "cues": [
-    "flyinghat_3",
-    "hatperson_1"
-   ],
-   "effect": [
-    "flyinghat_3"
-   ],
-   "chain": 2,
-   "animate": false,
-   "domain": null,
-   "template": "windy_hat",
-   "event": "e1",
-   "features": {
-    "type": "inference",
-    "chain": 2,
-    "animate": false,
-    "s": -1.487,
-    "r": 1,
-    "d": 0.117,
-    "f": 0.0,
-    "a": 4.47,
-    "zipf_raw": 4.84,
-    "aoa_raw": 3.89,
-    "domain": null,
-    "area_px": 1880
-   },
-   "b": 1.294,
-   "p0": 0.215,
-   "pm1": 0.092,
-   "aoi_cells": [
-    "ML",
-    "MC",
-    "BL"
-   ]
-  },
-  {
-   "id": "i04",
    "type": "entity",
    "text": "It is a sunny day",
    "accepted": [
@@ -260,7 +156,7 @@
    ]
   },
   {
-   "id": "i05",
+   "id": "i03",
    "type": "entity",
    "text": "There are a few white clouds",
    "accepted": [
@@ -302,7 +198,7 @@
    ]
   },
   {
-   "id": "i06",
+   "id": "i04",
    "type": "entity",
    "text": "There is a tree",
    "accepted": [
@@ -324,7 +220,7 @@
     "type": "entity",
     "chain": 0,
     "animate": false,
-    "s": 0.734,
+    "s": 0.707,
     "r": 0,
     "d": 0.0,
     "f": 0.85,
@@ -332,18 +228,18 @@
     "zipf_raw": 4.85,
     "aoa_raw": 3.57,
     "domain": null,
-    "area_px": 43040
+    "area_px": 41448
    },
-   "b": -1.502,
-   "p0": 0.818,
-   "pm1": 0.623,
+   "b": -1.488,
+   "p0": 0.816,
+   "pm1": 0.62,
    "aoi_cells": [
     "TR",
     "MR"
    ]
   },
   {
-   "id": "i07",
+   "id": "i05",
    "type": "entity",
    "text": "There is a fence",
    "accepted": [
@@ -366,7 +262,7 @@
     "type": "entity",
     "chain": 0,
     "animate": false,
-    "s": 1.873,
+    "s": 1.898,
     "r": 0,
     "d": 0.0,
     "f": 0.21,
@@ -374,11 +270,11 @@
     "zipf_raw": 4.21,
     "aoa_raw": 6.28,
     "domain": null,
-    "area_px": 214496
+    "area_px": 222176
    },
-   "b": -1.88,
-   "p0": 0.868,
-   "pm1": 0.707,
+   "b": -1.892,
+   "p0": 0.869,
+   "pm1": 0.709,
    "aoi_cells": [
     "ML",
     "MC",
@@ -386,7 +282,7 @@
    ]
   },
   {
-   "id": "i08",
+   "id": "i06",
    "type": "entity",
    "text": "It is the back yard of a house",
    "accepted": [
@@ -432,7 +328,7 @@
    ]
   },
   {
-   "id": "i09",
+   "id": "i07",
    "type": "entity",
    "text": "Clothes are hanging on the line",
    "accepted": [
@@ -459,7 +355,7 @@
     "type": "entity",
     "chain": 0,
     "animate": false,
-    "s": -0.147,
+    "s": -0.103,
     "r": 0,
     "d": 0.0,
     "f": 0.06,
@@ -467,17 +363,17 @@
     "zipf_raw": 4.06,
     "aoa_raw": 6.05,
     "domain": null,
-    "area_px": 12432
+    "area_px": 13232
    },
-   "b": -0.825,
-   "p0": 0.695,
-   "pm1": 0.456,
+   "b": -0.847,
+   "p0": 0.7,
+   "pm1": 0.462,
    "aoi_cells": [
     "MC"
    ]
   },
   {
-   "id": "i10",
+   "id": "i08",
    "type": "entity",
    "text": "There is a flower bed",
    "accepted": [
@@ -520,7 +416,7 @@
    ]
   },
   {
-   "id": "i11",
+   "id": "i09",
    "type": "entity",
    "text": "There is a bench",
    "accepted": [
@@ -542,7 +438,7 @@
     "type": "entity",
     "chain": 0,
     "animate": false,
-    "s": -0.105,
+    "s": -0.278,
     "r": 0,
     "d": 0.0,
     "f": 0.39,
@@ -550,30 +446,31 @@
     "zipf_raw": 4.39,
     "aoa_raw": 4.21,
     "domain": null,
-    "area_px": 13200
+    "area_px": 10340
    },
-   "b": -0.945,
-   "p0": 0.72,
-   "pm1": 0.486,
+   "b": -0.858,
+   "p0": 0.702,
+   "pm1": 0.465,
    "aoi_cells": [
-    "BR"
+    "BL",
+    "BC"
    ]
   }
  ],
  "counts": {
-  "content": 10,
-  "inference_units": 1,
+  "content": 9,
+  "inference_units": 0,
   "contradictions": 0,
-  "items_total": 11
+  "items_total": 9
  },
  "predicted": {
   "theta_0": {
-   "content": 0.767,
-   "inference": 0.215
+   "content": 0.781,
+   "inference": null
   },
   "theta_minus_1": {
-   "content": 0.561,
-   "inference": 0.092
+   "content": 0.576,
+   "inference": null
   }
  },
  "bands": {
@@ -585,10 +482,6 @@
  },
  "in_tier": false,
  "checks": {
-  "hatperson_1_looks_at_hat": {
-   "result": false,
-   "detail": ""
-  },
   "occlusion_and_size": {
    "result": true,
    "detail": "all scored elements visible >= 80% and >= 3% of width"
@@ -599,7 +492,7 @@
   },
   "clutter_band": {
    "result": false,
-   "detail": "17 drawn objects (tier band 20-30)"
+   "detail": "14 drawn objects (tier band 20-30)"
   },
   "grey": {
    "result": true,
@@ -607,10 +500,10 @@
   }
  },
  "clutter": {
-  "objects": 17,
-  "edge_density": 0.0388,
-  "png_bytes": 148481,
-  "jpeg_bytes": 178939
+  "objects": 14,
+  "edge_density": 0.037,
+  "png_bytes": 122857,
+  "jpeg_bytes": 168044
  },
  "signature": [
   [
@@ -648,14 +541,6 @@
   [
    "entity",
    0
-  ],
-  [
-   "entity",
-   0
-  ],
-  [
-   "inference",
-   2
   ]
  ],
  "elements": [
@@ -723,21 +608,6 @@
    "occlusion": 0.006
   },
   {
-   "id": "breeze_2",
-   "label": "Wind lines",
-   "role": "setting",
-   "z": 0,
-   "bbox": [
-    1104.0,
-    76.0,
-    1262.0,
-    116.0
-   ],
-   "area_px": 1368,
-   "visible_px": 1368,
-   "occlusion": 0.0
-  },
-  {
    "id": "tree",
    "label": "Tree behind the fence",
    "role": "setting",
@@ -749,8 +619,38 @@
     452.0
    ],
    "area_px": 44992,
-   "visible_px": 43040,
-   "occlusion": 0.043
+   "visible_px": 41448,
+   "occlusion": 0.079
+  },
+  {
+   "id": "fencecat_1",
+   "label": "animal.cat_02__walk__happy__y090",
+   "role": "scored",
+   "z": 612,
+   "bbox": [
+    1080.0,
+    340.0,
+    1186.0,
+    442.0
+   ],
+   "area_px": 4704,
+   "visible_px": 4396,
+   "occlusion": 0.065,
+   "asset": {
+    "variant": "animal.cat_02__walk__happy__y090",
+    "family": "animal.cat_02",
+    "scale": 0.3757,
+    "mirrored": false,
+    "labels": {
+     "everyday_name": "cat",
+     "accepted_names": [
+      "cat",
+      "kitten",
+      "kitty"
+     ],
+     "category": "small_animal"
+    }
+   }
   },
   {
    "id": "fence",
@@ -764,8 +664,8 @@
     618.0
    ],
    "area_px": 240904,
-   "visible_px": 214496,
-   "occlusion": 0.11
+   "visible_px": 222176,
+   "occlusion": 0.078
   },
   {
    "id": "filler_bush_left",
@@ -783,73 +683,6 @@
    "occlusion": 0.096
   },
   {
-   "id": "hatperson_1",
-   "label": "person.mei__reach_up__scared__y045",
-   "role": "scored",
-   "z": 698.07,
-   "bbox": [
-    460.0,
-    434.0,
-    572.0,
-    704.0
-   ],
-   "area_px": 14192,
-   "visible_px": 14192,
-   "occlusion": 0.0,
-   "asset": {
-    "variant": "person.mei__reach_up__scared__y045",
-    "family": "person.mei",
-    "scale": 0.4076,
-    "mirrored": false,
-    "labels": {
-     "everyday_name": "woman",
-     "accepted_names": [
-      "woman",
-      "lady",
-      "mother",
-      "mom",
-      "person"
-     ],
-     "category": "adult_person",
-     "person": {
-      "age_group": "adult",
-      "skin_tone": "skin4",
-      "hair": "black_bob"
-     }
-    }
-   }
-  },
-  {
-   "id": "flyinghat_3",
-   "label": "Hat blowing away",
-   "role": "scored",
-   "z": 699.07,
-   "bbox": [
-    532.0,
-    340.0,
-    608.0,
-    390.0
-   ],
-   "area_px": 1880,
-   "visible_px": 1880,
-   "occlusion": 0.0
-  },
-  {
-   "id": "gusts_4",
-   "label": "Wind lines and blowing leaves",
-   "role": "setting",
-   "z": 699.07,
-   "bbox": [
-    314.0,
-    372.0,
-    560.0,
-    434.0
-   ],
-   "area_px": 3368,
-   "visible_px": 3368,
-   "occlusion": 0.0
-  },
-  {
    "id": "clothesline",
    "label": "Clothesline",
    "role": "setting",
@@ -861,8 +694,8 @@
     708.0
    ],
    "area_px": 13848,
-   "visible_px": 12524,
-   "occlusion": 0.096
+   "visible_px": 13372,
+   "occlusion": 0.034
   },
   {
    "id": "laundry",
@@ -871,12 +704,12 @@
    "z": 706,
    "bbox": [
     822.0,
-    340.0,
-    998.0,
-    504.0
+    392.0,
+    952.0,
+    524.0
    ],
-   "area_px": 12432,
-   "visible_px": 12432,
+   "area_px": 13232,
+   "visible_px": 13232,
    "occlusion": 0.0
   },
   {
@@ -895,6 +728,21 @@
    "occlusion": 0.0
   },
   {
+   "id": "bench",
+   "label": "Garden bench",
+   "role": "setting",
+   "z": 790.0,
+   "bbox": [
+    368.0,
+    678.0,
+    552.0,
+    792.0
+   ],
+   "area_px": 10340,
+   "visible_px": 10340,
+   "occlusion": 0.0
+  },
+  {
    "id": "flowers",
    "label": "Flower bed",
    "role": "setting",
@@ -907,21 +755,6 @@
    ],
    "area_px": 25884,
    "visible_px": 25884,
-   "occlusion": 0.0
-  },
-  {
-   "id": "bench",
-   "label": "Garden bench",
-   "role": "setting",
-   "z": 928,
-   "bbox": [
-    1358.0,
-    804.0,
-    1562.0,
-    930.0
-   ],
-   "area_px": 13200,
-   "visible_px": 13200,
    "occlusion": 0.0
   },
   {
@@ -950,8 +783,8 @@
     704.0,
     980.0
    ],
-   "area_px": 8772,
-   "visible_px": 8772,
+   "area_px": 8768,
+   "visible_px": 8768,
    "occlusion": 0.0
   }
  ],
@@ -974,11 +807,11 @@
   "require_band": false,
   "usage": {},
   "forced": {
-   "modules": [
-    "windy_hat"
+   "events": [
+    "cat_on_fence"
    ]
   },
-  "placement_rev": 54
+  "placement_rev": 55
  },
  "probe": true
 }

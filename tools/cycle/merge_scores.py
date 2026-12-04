@@ -1,8 +1,10 @@
-import json
-D="vision/v060/"
+"""merge_scores.py FOLDER LETTERS : checks every item and score of the scorers' files and joins them into FOLDER/scores.json."""
+import json, sys
+D=sys.argv[1].rstrip("/")+"/"
+L=sys.argv[2]
 keys=json.load(open(D+"keys.json",encoding="utf-8"))
 out={}
-for x in "abcdef":
+for x in L:
     s=json.load(open(D+f"scores_{x}.json",encoding="utf-8"))
     assert not set(s)&set(out); out.update(s)
 def items(v):

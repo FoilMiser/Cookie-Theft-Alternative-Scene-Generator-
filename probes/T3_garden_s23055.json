@@ -4,10 +4,10 @@
  "setting": "garden",
  "sky": "clear",
  "seed": 23055,
- "mirror": false,
+ "mirror": true,
  "versions": {
-  "generator": "0.60.0",
-  "cast_builder": "0.60.0",
+  "generator": "0.61.0",
+  "cast_builder": "0.61.0",
   "weights": "spec-starting-v1",
   "salience_ref": {
    "mu": -4.65,
@@ -56,214 +56,78 @@
   }
  },
  "features": [
-  "feeder"
+  "bench",
+  "clothesline",
+  "flowers",
+  "laundry"
  ],
  "templates": [
   {
-   "id": "sprinkler_package",
-   "kind": "inference",
-   "event": "e1",
-   "units": 1
-  },
-  {
-   "id": "sweep",
+   "id": "drink_bench",
    "kind": "event",
-   "event": "e2",
+   "event": "e1",
    "units": 0
   }
  ],
- "scene_load": 2,
+ "scene_load": 1,
  "items": [
   {
    "id": "i01",
    "type": "action",
-   "text": "A sprinkler is spraying water",
-   "accepted": [
-    "sprinkler",
-    "water spraying",
-    "sprinkler is on"
-   ],
-   "key": "sprinkler",
-   "elements": [
-    "sprinkler_1"
-   ],
-   "cues": [],
-   "effect": [],
-   "chain": 0,
-   "animate": false,
-   "domain": null,
-   "template": "sprinkler_package",
-   "event": "e1",
-   "features": {
-    "type": "action",
-    "chain": 0,
-    "animate": false,
-    "s": 0.287,
-    "r": 0,
-    "d": 0.0,
-    "f": -0.95,
-    "a": 5.53,
-    "zipf_raw": 3.05,
-    "aoa_raw": 5.53,
-    "domain": null,
-    "area_px": 22936
-   },
-   "b": -0.319,
-   "p0": 0.579,
-   "pm1": 0.336,
-   "aoi_cells": [
-    "BL",
-    "BC",
-    "BR"
-   ]
-  },
-  {
-   "id": "i02",
-   "type": "entity",
-   "text": "A package has been left on the path",
-   "accepted": [
-    "package",
-    "box",
-    "parcel",
-    "delivery"
-   ],
-   "key": "package",
-   "elements": [
-    "package_2"
-   ],
-   "cues": [],
-   "effect": [],
-   "chain": 0,
-   "animate": false,
-   "domain": null,
-   "template": "sprinkler_package",
-   "event": "e1",
-   "features": {
-    "type": "entity",
-    "chain": 0,
-    "animate": false,
-    "s": -0.536,
-    "r": 0,
-    "d": 0.0,
-    "f": 0.46,
-    "a": 6.61,
-    "zipf_raw": 4.46,
-    "aoa_raw": 6.61,
-    "domain": null,
-    "area_px": 7184
-   },
-   "b": -0.63,
-   "p0": 0.652,
-   "pm1": 0.409,
-   "aoi_cells": [
-    "BR"
-   ]
-  },
-  {
-   "id": "i03",
-   "type": "inference",
-   "text": "The package is going to get soaked",
-   "accepted": [
-    "the package is getting wet",
-    "the box will get wet",
-    "the water will ruin the package",
-    "someone should move the package"
-   ],
-   "key": "wet",
-   "elements": [
-    "sprinkler_1",
-    "package_2"
-   ],
-   "cues": [
-    "sprinkler_1",
-    "package_2"
-   ],
-   "effect": [
-    "package_2"
-   ],
-   "chain": 1,
-   "animate": false,
-   "domain": null,
-   "template": "sprinkler_package",
-   "event": "e1",
-   "features": {
-    "type": "inference",
-    "chain": 1,
-    "animate": false,
-    "s": 0.287,
-    "r": 1,
-    "d": 0.33,
-    "f": 0.0,
-    "a": 4.47,
-    "zipf_raw": 4.54,
-    "aoa_raw": 2.47,
-    "domain": null,
-    "area_px": 22936
-   },
-   "b": 0.182,
-   "p0": 0.455,
-   "pm1": 0.235,
-   "aoi_cells": [
-    "BL",
-    "BC",
-    "BR"
-   ]
-  },
-  {
-   "id": "i04",
-   "type": "action",
-   "text": "A teenager is sweeping",
+   "text": "A grandmother is sitting on the bench with a drink",
    "accepted": {
     "who": [
-     "teenager",
-     "teen",
-     "boy",
-     "girl",
-     "kid",
-     "young person"
+     "grandmother",
+     "grandma",
+     "old woman",
+     "older woman",
+     "lady",
+     "woman"
     ],
     "what": [
-     "sweeping",
-     "sweeping the path",
-     "sweeping the ground",
-     "broom"
+     "drinking",
+     "having coffee",
+     "drinking tea",
+     "sitting on the bench",
+     "cup",
+     "mug"
     ]
    },
-   "key": "sweeping",
+   "key": "drinking",
    "elements": [
-    "sweeper_3"
+    "sitter_1"
    ],
    "cues": [],
    "effect": [],
    "chain": 0,
    "animate": true,
    "domain": null,
-   "template": "sweep",
-   "event": "e2",
+   "template": "drink_bench",
+   "event": "e1",
    "features": {
     "type": "action",
     "chain": 0,
     "animate": true,
-    "s": -0.134,
+    "s": -0.157,
     "r": 0,
     "d": 0.0,
-    "f": -0.21,
-    "a": 4.2,
-    "zipf_raw": 3.79,
-    "aoa_raw": 4.2,
+    "f": 0.71,
+    "a": 3.47,
+    "zipf_raw": 4.71,
+    "aoa_raw": 3.47,
     "domain": null,
-    "area_px": 12664
+    "area_px": 12252
    },
-   "b": -1.13,
-   "p0": 0.756,
-   "pm1": 0.532,
+   "b": -1.514,
+   "p0": 0.82,
+   "pm1": 0.626,
    "aoi_cells": [
-    "MR",
-    "BR"
+    "ML",
+    "BL"
    ]
   },
   {
-   "id": "i05",
+   "id": "i02",
    "type": "entity",
    "text": "It is a sunny day",
    "accepted": [
@@ -298,15 +162,15 @@
     "domain": null,
     "area_px": 13440
    },
-   "b": -1.005,
-   "p0": 0.732,
-   "pm1": 0.501,
+   "b": -1.125,
+   "p0": 0.755,
+   "pm1": 0.531,
    "aoi_cells": [
-    "TR"
+    "TL"
    ]
   },
   {
-   "id": "i06",
+   "id": "i03",
    "type": "entity",
    "text": "There are a few white clouds",
    "accepted": [
@@ -338,17 +202,17 @@
     "zipf_raw": 4.16,
     "aoa_raw": 3.63,
     "domain": null,
-    "area_px": 19276
+    "area_px": 19280
    },
-   "b": -0.89,
-   "p0": 0.709,
-   "pm1": 0.473,
+   "b": -1.01,
+   "p0": 0.733,
+   "pm1": 0.502,
    "aoi_cells": [
     "TC"
    ]
   },
   {
-   "id": "i07",
+   "id": "i04",
    "type": "entity",
    "text": "There is a tree",
    "accepted": [
@@ -370,7 +234,7 @@
     "type": "entity",
     "chain": 0,
     "animate": false,
-    "s": 0.733,
+    "s": 0.734,
     "r": 0,
     "d": 0.0,
     "f": 0.85,
@@ -378,62 +242,18 @@
     "zipf_raw": 4.85,
     "aoa_raw": 3.57,
     "domain": null,
-    "area_px": 43028
+    "area_px": 43040
    },
-   "b": -1.382,
-   "p0": 0.799,
-   "pm1": 0.594,
-   "aoi_cells": [
-    "TL",
-    "ML"
-   ]
-  },
-  {
-   "id": "i08",
-   "type": "entity",
-   "text": "There is a bird feeder",
-   "accepted": [
-    "bird feeder",
-    "feeder",
-    "birdhouse",
-    "bird house",
-    "bird table"
-   ],
-   "key": "feeder",
-   "elements": [
-    "feeder"
-   ],
-   "cues": [],
-   "effect": [],
-   "chain": 0,
-   "animate": false,
-   "domain": null,
-   "template": "setting",
-   "event": null,
-   "features": {
-    "type": "entity",
-    "chain": 0,
-    "animate": false,
-    "s": -0.401,
-    "r": 0,
-    "d": 0.0,
-    "f": -0.54,
-    "a": 7.29,
-    "zipf_raw": 3.46,
-    "aoa_raw": 7.29,
-    "domain": null,
-    "area_px": 8688
-   },
-   "b": -0.397,
-   "p0": 0.598,
-   "pm1": 0.354,
+   "b": -1.502,
+   "p0": 0.818,
+   "pm1": 0.623,
    "aoi_cells": [
     "TR",
     "MR"
    ]
   },
   {
-   "id": "i09",
+   "id": "i05",
    "type": "entity",
    "text": "There is a fence",
    "accepted": [
@@ -456,7 +276,7 @@
     "type": "entity",
     "chain": 0,
     "animate": false,
-    "s": 1.919,
+    "s": 1.894,
     "r": 0,
     "d": 0.0,
     "f": 0.21,
@@ -464,11 +284,11 @@
     "zipf_raw": 4.21,
     "aoa_raw": 6.28,
     "domain": null,
-    "area_px": 228904
+    "area_px": 220948
    },
-   "b": -1.782,
-   "p0": 0.856,
-   "pm1": 0.686,
+   "b": -1.89,
+   "p0": 0.869,
+   "pm1": 0.709,
    "aoi_cells": [
     "ML",
     "MC",
@@ -476,7 +296,7 @@
    ]
   },
   {
-   "id": "i10",
+   "id": "i06",
    "type": "entity",
    "text": "It is the back yard of a house",
    "accepted": [
@@ -512,17 +332,62 @@
     "domain": null,
     "area_px": 204952
    },
-   "b": -2.193,
-   "p0": 0.9,
-   "pm1": 0.767,
+   "b": -2.313,
+   "p0": 0.91,
+   "pm1": 0.788,
    "aoi_cells": [
-    "TL",
-    "ML",
-    "BL"
+    "TR",
+    "MR",
+    "BR"
    ]
   },
   {
-   "id": "i11",
+   "id": "i07",
+   "type": "entity",
+   "text": "Clothes are hanging on the line",
+   "accepted": [
+    "clothes",
+    "laundry",
+    "washing",
+    "clothesline",
+    "clothes line",
+    "towel",
+    "pants"
+   ],
+   "key": "laundry",
+   "elements": [
+    "laundry"
+   ],
+   "cues": [],
+   "effect": [],
+   "chain": 0,
+   "animate": false,
+   "domain": null,
+   "template": "setting",
+   "event": null,
+   "features": {
+    "type": "entity",
+    "chain": 0,
+    "animate": false,
+    "s": -0.103,
+    "r": 0,
+    "d": 0.0,
+    "f": 0.06,
+    "a": 6.05,
+    "zipf_raw": 4.06,
+    "aoa_raw": 6.05,
+    "domain": null,
+    "area_px": 13232
+   },
+   "b": -0.847,
+   "p0": 0.7,
+   "pm1": 0.462,
+   "aoi_cells": [
+    "MC"
+   ]
+  },
+  {
+   "id": "i08",
    "type": "entity",
    "text": "There is a flower bed",
    "accepted": [
@@ -554,31 +419,31 @@
     "zipf_raw": 4.64,
     "aoa_raw": 3.11,
     "domain": null,
-    "area_px": 25880
+    "area_px": 25884
    },
-   "b": -1.139,
-   "p0": 0.757,
-   "pm1": 0.535,
+   "b": -1.259,
+   "p0": 0.779,
+   "pm1": 0.564,
    "aoi_cells": [
-    "BL",
-    "BC"
+    "BC",
+    "BR"
    ]
   }
  ],
  "counts": {
-  "content": 10,
-  "inference_units": 1,
+  "content": 8,
+  "inference_units": 0,
   "contradictions": 0,
-  "items_total": 11
+  "items_total": 8
  },
  "predicted": {
   "theta_0": {
-   "content": 0.734,
-   "inference": 0.455
+   "content": 0.798,
+   "inference": null
   },
   "theta_minus_1": {
-   "content": 0.519,
-   "inference": 0.235
+   "content": 0.601,
+   "inference": null
   }
  },
  "bands": {
@@ -600,7 +465,7 @@
   },
   "clutter_band": {
    "result": false,
-   "detail": "15 drawn objects (tier band 20-30)"
+   "detail": "14 drawn objects (tier band 20-30)"
   },
   "grey": {
    "result": true,
@@ -608,10 +473,10 @@
   }
  },
  "clutter": {
-  "objects": 15,
-  "edge_density": 0.0415,
-  "png_bytes": 168182,
-  "jpeg_bytes": 183524
+  "objects": 14,
+  "edge_density": 0.0373,
+  "png_bytes": 136309,
+  "jpeg_bytes": 170489
  },
  "signature": [
   [
@@ -619,10 +484,6 @@
    0
   ],
   [
-   "action",
-   0
-  ],
-  [
    "entity",
    0
   ],
@@ -649,14 +510,6 @@
   [
    "entity",
    0
-  ],
-  [
-   "entity",
-   0
-  ],
-  [
-   "inference",
-   1
   ]
  ],
  "elements": [
@@ -672,9 +525,9 @@
    "role": "setting",
    "z": -99,
    "bbox": [
-    1352.0,
+    52.0,
     22.0,
-    1548.0,
+    248.0,
     218.0
    ],
    "area_px": 13440,
@@ -687,13 +540,13 @@
    "role": "setting",
    "z": -98,
    "bbox": [
-    560.0,
+    634.0,
     68.0,
-    966.0,
+    1040.0,
     202.0
    ],
-   "area_px": 19276,
-   "visible_px": 19276,
+   "area_px": 19280,
+   "visible_px": 19280,
    "occlusion": 0.0
   },
   {
@@ -714,14 +567,14 @@
    "role": "setting",
    "z": -80,
    "bbox": [
-    1254.0,
+    38.0,
     614.0,
-    1562.0,
+    346.0,
     1000.0
    ],
-   "area_px": 81244,
-   "visible_px": 70784,
-   "occlusion": 0.129
+   "area_px": 81248,
+   "visible_px": 80796,
+   "occlusion": 0.006
   },
   {
    "id": "tree",
@@ -729,13 +582,13 @@
    "role": "setting",
    "z": 440,
    "bbox": [
-    296.0,
+    1056.0,
     176.0,
-    544.0,
+    1304.0,
     452.0
    ],
-   "area_px": 44984,
-   "visible_px": 43028,
+   "area_px": 44992,
+   "visible_px": 43040,
    "occlusion": 0.043
   },
   {
@@ -744,29 +597,14 @@
    "role": "setting",
    "z": 615,
    "bbox": [
-    298.0,
+    0.0,
     426.0,
-    1600.0,
+    1302.0,
     618.0
    ],
-   "area_px": 240896,
-   "visible_px": 228904,
-   "occlusion": 0.05
-  },
-  {
-   "id": "filler_bush_mid",
-   "label": "Bush",
-   "role": "filler",
-   "z": 648,
-   "bbox": [
-    946.0,
-    602.0,
-    1074.0,
-    682.0
-   ],
-   "area_px": 7424,
-   "visible_px": 7424,
-   "occlusion": 0.0
+   "area_px": 240904,
+   "visible_px": 220948,
+   "occlusion": 0.083
   },
   {
    "id": "filler_bush_left",
@@ -774,96 +612,43 @@
    "role": "filler",
    "z": 648,
    "bbox": [
-    292.0,
+    1172.0,
     598.0,
-    428.0,
+    1308.0,
     684.0
    ],
-   "area_px": 8296,
-   "visible_px": 7496,
+   "area_px": 8292,
+   "visible_px": 7492,
    "occlusion": 0.096
   },
   {
-   "id": "feeder",
-   "label": "Bird table on a post",
+   "id": "clothesline",
+   "label": "Clothesline",
    "role": "setting",
-   "z": 652,
+   "z": 705,
    "bbox": [
-    1208.0,
-    302.0,
-    1282.0,
-    664.0
+    624.0,
+    382.0,
+    994.0,
+    708.0
    ],
-   "area_px": 8688,
-   "visible_px": 8688,
-   "occlusion": 0.0
+   "area_px": 13848,
+   "visible_px": 13372,
+   "occlusion": 0.034
   },
   {
-   "id": "filler_pots",
-   "label": "Flower pots",
-   "role": "filler",
-   "z": 700,
+   "id": "laundry",
+   "label": "Clothes hanging on the line",
+   "role": "setting",
+   "z": 706,
    "bbox": [
-    1100.0,
-    596.0,
-    1220.0,
-    702.0
+    822.0,
+    392.0,
+    952.0,
+    524.0
    ],
-   "area_px": 8080,
-   "visible_px": 8080,
-   "occlusion": 0.0
-  },
-  {
-   "id": "sweeper_3",
-   "label": "person.leo__sweep__smile__y045",
-   "role": "scored",
-   "z": 765.92,
-   "bbox": [
-    1352.0,
-    530.0,
-    1430.0,
-    794.0
-   ],
-   "area_px": 13180,
-   "visible_px": 12664,
-   "occlusion": 0.039,
-   "asset": {
-    "variant": "person.leo__sweep__smile__y045",
-    "family": "person.leo",
-    "scale": 0.4327,
-    "mirrored": false,
-    "labels": {
-     "everyday_name": "teenager",
-     "accepted_names": [
-      "teenager",
-      "teen",
-      "boy",
-      "girl",
-      "kid",
-      "young person"
-     ],
-     "category": "teen_person",
-     "person": {
-      "age_group": "teen",
-      "skin_tone": "skin1",
-      "hair": "brown_ponytail"
-     }
-    }
-   }
-  },
-  {
-   "id": "sweepheap_4",
-   "label": "What has been swept",
-   "role": "scored",
-   "z": 767.92,
-   "bbox": [
-    1378.0,
-    742.0,
-    1454.0,
-    778.0
-   ],
-   "area_px": 1420,
-   "visible_px": 1420,
+   "area_px": 13232,
+   "visible_px": 13232,
    "occlusion": 0.0
   },
   {
@@ -872,9 +657,9 @@
    "role": "setting",
    "z": 781,
    "bbox": [
-    0.0,
+    1258.0,
     118.0,
-    342.0,
+    1600.0,
     784.0
    ],
    "area_px": 204952,
@@ -882,48 +667,101 @@
    "occlusion": 0.0
   },
   {
+   "id": "bench",
+   "label": "Garden bench",
+   "role": "setting",
+   "z": 790.0,
+   "bbox": [
+    368.0,
+    678.0,
+    552.0,
+    792.0
+   ],
+   "area_px": 10340,
+   "visible_px": 7044,
+   "occlusion": 0.319
+  },
+  {
+   "id": "sitter_1",
+   "label": "person.rosa__sit_drink__content__y045",
+   "role": "scored",
+   "z": 793.0,
+   "bbox": [
+    404.0,
+    590.0,
+    516.0,
+    810.0
+   ],
+   "area_px": 12252,
+   "visible_px": 12252,
+   "occlusion": 0.0,
+   "asset": {
+    "variant": "person.rosa__sit_drink__content__y045",
+    "family": "person.rosa",
+    "scale": 0.4428,
+    "mirrored": true,
+    "labels": {
+     "everyday_name": "grandmother",
+     "accepted_names": [
+      "grandmother",
+      "grandma",
+      "old woman",
+      "older woman",
+      "lady",
+      "woman"
+     ],
+     "category": "adult_person",
+     "person": {
+      "age_group": "older_adult",
+      "skin_tone": "skin1",
+      "hair": "gray_bun"
+     }
+    }
+   }
+  },
+  {
    "id": "flowers",
    "label": "Flower bed",
    "role": "setting",
    "z": 836,
    "bbox": [
-    318.0,
+    1028.0,
     694.0,
-    572.0,
+    1282.0,
     838.0
    ],
-   "area_px": 25880,
-   "visible_px": 25880,
+   "area_px": 25884,
+   "visible_px": 25884,
    "occlusion": 0.0
   },
   {
-   "id": "sprinkler_1",
-   "label": "Sprinkler spraying",
-   "role": "scored",
-   "z": 950,
-   "bbox": [
-    0.0,
-    816.0,
-    1310.0,
-    980.0
-   ],
-   "area_px": 23076,
-   "visible_px": 22936,
-   "occlusion": 0.006
-  },
-  {
-   "id": "package_2",
-   "label": "Parcel on the path",
-   "role": "scored",
+   "id": "filler_watering_can",
+   "label": "Watering can",
+   "role": "filler",
    "z": 960,
    "bbox": [
-    1276.0,
+    362.0,
     884.0,
-    1386.0,
-    970.0
+    458.0,
+    962.0
    ],
-   "area_px": 7184,
-   "visible_px": 7184,
+   "area_px": 4404,
+   "visible_px": 4404,
+   "occlusion": 0.0
+  },
+  {
+   "id": "filler_wheelbarrow",
+   "label": "Wheelbarrow",
+   "role": "filler",
+   "z": 975,
+   "bbox": [
+    522.0,
+    892.0,
+    704.0,
+    980.0
+   ],
+   "area_px": 8768,
+   "visible_px": 8768,
    "occlusion": 0.0
   }
  ],
@@ -947,13 +785,10 @@
   "usage": {},
   "forced": {
    "events": [
-    "sweep"
-   ],
-   "modules": [
-    "sprinkler_package"
+    "drink_bench"
    ]
   },
-  "placement_rev": 54
+  "placement_rev": 55
  },
  "probe": true
 }

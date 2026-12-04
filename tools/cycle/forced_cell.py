@@ -43,6 +43,13 @@ SETS = {
     # grown figure (revision 52, BARROW "H") the barrow needs a strip of about 430 px and a tenth figure, and the set placed on 0 seeds of 12
     # with the band (parked: 5 of 12); with sitting_on_air it places on 6 of 12, the cell's own seed 552986 among them (dog_reading: 5 of 12)
     "v058garden": ["blocked_hose", "ball_in_tree", "bucket_hat", "sitting_on_air", "birds_flying", "drink_bench", "paint_fence", "sweep", "cat_on_fence"],
+    # v0.61 (new seeds and priors): the free search had failed on 34 bases in the street and 42 in the playground when these were built. The street
+    # is v056street with the bucket hat for the square wheel and the perched bird for the fed ones (measured: 6 of 14 seeds). The playground
+    # places on 1 seed of 14 (clutter and the inference band take the rest)
+    "v061street": ["bird_steals", "ball_in_tree", "ice_cream_drop", "dog_reading", "bucket_hat", "bird_perched", "carry_bag", "sweep"],
+    "v061play": ["bird_steals", "lost_balloon", "ice_cream_drop", "bucket_hat", "dog_reading", "bird_perched", "cat_sleeping", "carry_box"],
+    # v0.61's park: the free search had failed on 31 bases. v0.60's own set with the bucket hat for the ball in the tree (measured: 1 of 14 seeds in the band)
+    "v061park": ["sprinkler_package", "ducks_bread", "lost_balloon", "dog_reading", "bucket_hat", "bird_perched", "dig", "goat_grazing"],
 }
 setting, tier, name, seeds = sys.argv[1], int(sys.argv[2]), sys.argv[3], [int(x) for x in sys.argv[4].split(",")]
 forced = {"modules": [], "contradictions": [], "events": []}

@@ -6,8 +6,8 @@
  "seed": 23061,
  "mirror": false,
  "versions": {
-  "generator": "0.60.0",
-  "cast_builder": "0.60.0",
+  "generator": "0.61.0",
+  "cast_builder": "0.61.0",
   "weights": "spec-starting-v1",
   "salience_ref": {
    "mu": -4.65,
@@ -56,14 +56,15 @@
   }
  },
  "features": [
+  "bench",
   "flowers",
   "hose_reel",
   "swing"
  ],
  "templates": [
   {
-   "id": "floating_box",
-   "kind": "contradiction",
+   "id": "blocked_hose",
+   "kind": "inference",
    "event": "e1",
    "units": 1
   },
@@ -78,141 +79,8 @@
  "items": [
   {
    "id": "i01",
-   "type": "entity",
-   "text": "There is a box",
-   "accepted": [
-    "box",
-    "crate",
-    "wooden box",
-    "cardboard box"
-   ],
-   "key": "box",
-   "elements": [
-    "floatbox_1"
-   ],
-   "cues": [],
-   "effect": [],
-   "chain": 0,
-   "animate": false,
-   "domain": null,
-   "template": "floating_box",
-   "event": "e1",
-   "features": {
-    "type": "entity",
-    "chain": 0,
-    "animate": false,
-    "s": -0.271,
-    "r": 0,
-    "d": 0.0,
-    "f": 1.04,
-    "a": 4.3,
-    "zipf_raw": 5.04,
-    "aoa_raw": 4.3,
-    "domain": null,
-    "area_px": 10436
-   },
-   "b": -0.937,
-   "p0": 0.718,
-   "pm1": 0.484,
-   "aoi_cells": [
-    "TC"
-   ]
-  },
-  {
-   "id": "i02",
-   "type": "contradiction_notice",
-   "text": "Something is wrong with the box",
-   "accepted": [
-    "the box is weird",
-    "something odd about the box",
-    "that box"
-   ],
-   "key": "floating",
-   "elements": [
-    "floatbox_1"
-   ],
-   "cues": [
-    "floatbox_1"
-   ],
-   "effect": [
-    "floatbox_1"
-   ],
-   "chain": 0,
-   "animate": false,
-   "domain": "physical",
-   "template": "floating_box",
-   "event": "e1",
-   "features": {
-    "type": "contradiction_notice",
-    "chain": 0,
-    "animate": false,
-    "s": -0.271,
-    "r": 0,
-    "d": 0.0,
-    "f": 0.0,
-    "a": 4.47,
-    "zipf_raw": 4.18,
-    "aoa_raw": 5.39,
-    "domain": "physical",
-    "area_px": 10436
-   },
-   "b": -0.045,
-   "p0": 0.511,
-   "pm1": 0.278,
-   "aoi_cells": [
-    "TC"
-   ]
-  },
-  {
-   "id": "i03",
-   "type": "contradiction_explain",
-   "text": "The box is floating in the air with nothing holding it up",
-   "accepted": [
-    "floating box",
-    "box in the air",
-    "nothing holding it up",
-    "box should fall"
-   ],
-   "key": "floating",
-   "elements": [
-    "floatbox_1"
-   ],
-   "cues": [
-    "floatbox_1"
-   ],
-   "effect": [
-    "floatbox_1"
-   ],
-   "chain": 1,
-   "animate": false,
-   "domain": "physical",
-   "template": "floating_box",
-   "event": "e1",
-   "features": {
-    "type": "contradiction_explain",
-    "chain": 1,
-    "animate": false,
-    "s": -0.271,
-    "r": 0,
-    "d": 0.0,
-    "f": 0.0,
-    "a": 4.47,
-    "zipf_raw": 4.18,
-    "aoa_raw": 5.39,
-    "domain": "physical",
-    "area_px": 10436
-   },
-   "b": 1.155,
-   "p0": 0.24,
-   "pm1": 0.104,
-   "aoi_cells": [
-    "TC"
-   ]
-  },
-  {
-   "id": "i04",
    "type": "action",
-   "text": "A grandfather is sweeping",
+   "text": "A grandfather is holding a hose, looking into the nozzle",
    "accepted": {
     "who": [
      "grandfather",
@@ -220,6 +88,202 @@
      "old man",
      "older man",
      "man"
+    ],
+    "what": [
+     "holding a hose",
+     "looking at the hose",
+     "looking into the nozzle",
+     "puzzled",
+     "confused"
+    ]
+   },
+   "key": "hose",
+   "elements": [
+    "hoseman_1",
+    "hose_3"
+   ],
+   "cues": [],
+   "effect": [],
+   "chain": 0,
+   "animate": true,
+   "domain": null,
+   "template": "blocked_hose",
+   "event": "e1",
+   "features": {
+    "type": "action",
+    "chain": 0,
+    "animate": true,
+    "s": 0.41,
+    "r": 0,
+    "d": 0.0,
+    "f": -0.27,
+    "a": 5.33,
+    "zipf_raw": 3.73,
+    "aoa_raw": 5.33,
+    "domain": null,
+    "area_px": 27284
+   },
+   "b": -1.384,
+   "p0": 0.8,
+   "pm1": 0.595,
+   "aoi_cells": [
+    "MC",
+    "BL",
+    "BC"
+   ]
+  },
+  {
+   "id": "i02",
+   "type": "action",
+   "text": "The dog is standing on the hose",
+   "accepted": [
+    "dog standing on the hose",
+    "dog on the hose",
+    "stepping on the hose"
+   ],
+   "key": "dog",
+   "elements": [
+    "hoseanimal_2"
+   ],
+   "cues": [],
+   "effect": [],
+   "chain": 0,
+   "animate": true,
+   "domain": null,
+   "template": "blocked_hose",
+   "event": "e1",
+   "features": {
+    "type": "action",
+    "chain": 0,
+    "animate": true,
+    "s": -0.531,
+    "r": 0,
+    "d": 0.0,
+    "f": 1.1,
+    "a": 2.8,
+    "zipf_raw": 5.1,
+    "aoa_raw": 2.8,
+    "domain": null,
+    "area_px": 7236
+   },
+   "b": -1.325,
+   "p0": 0.79,
+   "pm1": 0.581,
+   "aoi_cells": [
+    "BL",
+    "BC"
+   ]
+  },
+  {
+   "id": "i03",
+   "type": "action",
+   "text": "No water is coming out",
+   "accepted": [
+    "no water",
+    "water isn't coming out",
+    "hose isn't working",
+    "nothing coming out",
+    "hose is dry"
+   ],
+   "key": "hose",
+   "elements": [
+    "nozzle_4"
+   ],
+   "cues": [
+    "nozzle_4",
+    "hoseman_1"
+   ],
+   "effect": [],
+   "chain": 0,
+   "animate": false,
+   "domain": null,
+   "template": "blocked_hose",
+   "event": "e1",
+   "features": {
+    "type": "action",
+    "chain": 0,
+    "animate": false,
+    "s": -1.912,
+    "r": 1,
+    "d": 0.0,
+    "f": -0.27,
+    "a": 5.33,
+    "zipf_raw": 3.73,
+    "aoa_raw": 5.33,
+    "domain": null,
+    "area_px": 1032
+   },
+   "b": 0.277,
+   "p0": 0.431,
+   "pm1": 0.218,
+   "aoi_cells": [
+    "BC"
+   ]
+  },
+  {
+   "id": "i04",
+   "type": "inference",
+   "text": "The dog is blocking the water by standing on the hose",
+   "accepted": [
+    "the dog is stepping on the hose so the water can't come out",
+    "the hose is pinched",
+    "blocking the water",
+    "that's why there's no water"
+   ],
+   "key": "water",
+   "elements": [
+    "hoseanimal_2",
+    "nozzle_4",
+    "hoseman_1"
+   ],
+   "cues": [
+    "hoseanimal_2",
+    "nozzle_4",
+    "hoseman_1"
+   ],
+   "effect": [
+    "nozzle_4"
+   ],
+   "chain": 2,
+   "animate": false,
+   "domain": null,
+   "template": "blocked_hose",
+   "event": "e1",
+   "features": {
+    "type": "inference",
+    "chain": 2,
+    "animate": false,
+    "s": -0.531,
+    "r": 2,
+    "d": 0.129,
+    "f": 0.0,
+    "a": 4.47,
+    "zipf_raw": 5.52,
+    "aoa_raw": 2.37,
+    "domain": null,
+    "area_px": 7236
+   },
+   "b": 0.65,
+   "p0": 0.343,
+   "pm1": 0.161,
+   "aoi_cells": [
+    "MC",
+    "BL",
+    "BC"
+   ]
+  },
+  {
+   "id": "i05",
+   "type": "action",
+   "text": "A grandmother is sweeping",
+   "accepted": {
+    "who": [
+     "grandmother",
+     "grandma",
+     "old woman",
+     "older woman",
+     "lady",
+     "woman"
     ],
     "what": [
      "sweeping",
@@ -230,7 +294,7 @@
    },
    "key": "sweeping",
    "elements": [
-    "sweeper_2"
+    "sweeper_7"
    ],
    "cues": [],
    "effect": [],
@@ -243,7 +307,7 @@
     "type": "action",
     "chain": 0,
     "animate": true,
-    "s": 0.151,
+    "s": 0.005,
     "r": 0,
     "d": 0.0,
     "f": -0.21,
@@ -251,18 +315,18 @@
     "zipf_raw": 3.79,
     "aoa_raw": 4.2,
     "domain": null,
-    "area_px": 18916
+    "area_px": 15408
    },
-   "b": -1.272,
-   "p0": 0.781,
-   "pm1": 0.568,
+   "b": -1.2,
+   "p0": 0.769,
+   "pm1": 0.55,
    "aoi_cells": [
     "MR",
     "BR"
    ]
   },
   {
-   "id": "i05",
+   "id": "i06",
    "type": "entity",
    "text": "It is a sunny day",
    "accepted": [
@@ -305,7 +369,7 @@
    ]
   },
   {
-   "id": "i06",
+   "id": "i07",
    "type": "entity",
    "text": "There are a few white clouds",
    "accepted": [
@@ -347,7 +411,7 @@
    ]
   },
   {
-   "id": "i07",
+   "id": "i08",
    "type": "entity",
    "text": "There is a tree",
    "accepted": [
@@ -388,7 +452,7 @@
    ]
   },
   {
-   "id": "i08",
+   "id": "i09",
    "type": "entity",
    "text": "There is a fence",
    "accepted": [
@@ -411,7 +475,7 @@
     "type": "entity",
     "chain": 0,
     "animate": false,
-    "s": 1.896,
+    "s": 1.889,
     "r": 0,
     "d": 0.0,
     "f": 0.21,
@@ -419,11 +483,11 @@
     "zipf_raw": 4.21,
     "aoa_raw": 6.28,
     "domain": null,
-    "area_px": 221680
+    "area_px": 219372
    },
-   "b": -1.771,
-   "p0": 0.855,
-   "pm1": 0.684,
+   "b": -1.768,
+   "p0": 0.854,
+   "pm1": 0.683,
    "aoi_cells": [
     "ML",
     "MC",
@@ -431,7 +495,7 @@
    ]
   },
   {
-   "id": "i09",
+   "id": "i10",
    "type": "entity",
    "text": "It is the back yard of a house",
    "accepted": [
@@ -465,7 +529,7 @@
     "zipf_raw": 5.71,
     "aoa_raw": 3.16,
     "domain": null,
-    "area_px": 204952
+    "area_px": 204948
    },
    "b": -2.193,
    "p0": 0.9,
@@ -477,7 +541,7 @@
    ]
   },
   {
-   "id": "i10",
+   "id": "i11",
    "type": "entity",
    "text": "There is a swing set",
    "accepted": [
@@ -520,7 +584,7 @@
    ]
   },
   {
-   "id": "i11",
+   "id": "i12",
    "type": "entity",
    "text": "There is a flower bed",
    "accepted": [
@@ -561,26 +625,66 @@
     "BL",
     "BC"
    ]
+  },
+  {
+   "id": "i13",
+   "type": "entity",
+   "text": "There is a bench",
+   "accepted": [
+    "bench",
+    "seat"
+   ],
+   "key": "bench",
+   "elements": [
+    "bench"
+   ],
+   "cues": [],
+   "effect": [],
+   "chain": 0,
+   "animate": false,
+   "domain": null,
+   "template": "setting",
+   "event": null,
+   "features": {
+    "type": "entity",
+    "chain": 0,
+    "animate": false,
+    "s": -0.278,
+    "r": 0,
+    "d": 0.0,
+    "f": 0.39,
+    "a": 4.21,
+    "zipf_raw": 4.39,
+    "aoa_raw": 4.21,
+    "domain": null,
+    "area_px": 10340
+   },
+   "b": -0.738,
+   "p0": 0.677,
+   "pm1": 0.435,
+   "aoi_cells": [
+    "BC"
+   ]
   }
  ],
  "counts": {
-  "content": 9,
+  "content": 12,
   "inference_units": 1,
-  "contradictions": 1,
-  "items_total": 11
+  "contradictions": 0,
+  "items_total": 13
  },
  "predicted": {
   "theta_0": {
-   "content": 0.779,
-   "inference": 0.375
+   "content": 0.748,
+   "inference": 0.343
   },
   "theta_minus_1": {
-   "content": 0.572,
-   "inference": 0.191
+   "content": 0.539,
+   "inference": 0.161
   }
  },
  "bands": {
-  "content_count": false,
+  "content_count": true,
   "inference_units": false,
   "contradictions": true,
   "content_completeness": false,
@@ -598,7 +702,7 @@
   },
   "clutter_band": {
    "result": false,
-   "detail": "16 drawn objects (tier band 20-30)"
+   "detail": "19 drawn objects (tier band 20-30)"
   },
   "grey": {
    "result": true,
@@ -606,10 +710,10 @@
   }
  },
  "clutter": {
-  "objects": 16,
-  "edge_density": 0.0389,
-  "png_bytes": 165773,
-  "jpeg_bytes": 181044
+  "objects": 19,
+  "edge_density": 0.0459,
+  "png_bytes": 214217,
+  "jpeg_bytes": 202843
  },
  "signature": [
   [
@@ -617,11 +721,15 @@
    0
   ],
   [
-   "contradiction_explain",
-   1
+   "action",
+   0
   ],
   [
-   "contradiction_notice",
+   "action",
+   0
+  ],
+  [
+   "action",
    0
   ],
   [
@@ -655,6 +763,10 @@
   [
    "entity",
    0
+  ],
+  [
+   "inference",
+   2
   ]
  ],
  "elements": [
@@ -718,8 +830,8 @@
     1000.0
    ],
    "area_px": 81244,
-   "visible_px": 70752,
-   "occlusion": 0.129
+   "visible_px": 71368,
+   "occlusion": 0.122
   },
   {
    "id": "tree",
@@ -748,8 +860,8 @@
     618.0
    ],
    "area_px": 240896,
-   "visible_px": 221680,
-   "occlusion": 0.08
+   "visible_px": 219372,
+   "occlusion": 0.089
   },
   {
    "id": "filler_bush_left",
@@ -767,21 +879,6 @@
    "occlusion": 0.096
   },
   {
-   "id": "floatbox_1",
-   "label": "Box floating in the air",
-   "role": "scored",
-   "z": 768.35,
-   "bbox": [
-    642.0,
-    206.0,
-    748.0,
-    332.0
-   ],
-   "area_px": 10436,
-   "visible_px": 10436,
-   "occlusion": 0.0
-  },
-  {
    "id": "house",
    "label": "Back of the house",
    "role": "setting",
@@ -792,8 +889,82 @@
     342.0,
     784.0
    ],
-   "area_px": 204952,
-   "visible_px": 204952,
+   "area_px": 204948,
+   "visible_px": 204948,
+   "occlusion": 0.0
+  },
+  {
+   "id": "tap_6",
+   "label": "Tap on the wall, its hose feeding the reel",
+   "role": "background",
+   "z": 781.5
+  },
+  {
+   "id": "bench",
+   "label": "Garden bench",
+   "role": "setting",
+   "z": 790.0,
+   "bbox": [
+    808.0,
+    678.0,
+    992.0,
+    792.0
+   ],
+   "area_px": 10340,
+   "visible_px": 10340,
+   "occlusion": 0.0
+  },
+  {
+   "id": "sweeper_7",
+   "label": "person.rosa__sweep__neutral__y045",
+   "role": "scored",
+   "z": 813.12,
+   "bbox": [
+    1356.0,
+    554.0,
+    1448.0,
+    846.0
+   ],
+   "area_px": 15988,
+   "visible_px": 15408,
+   "occlusion": 0.036,
+   "asset": {
+    "variant": "person.rosa__sweep__neutral__y045",
+    "family": "person.rosa",
+    "scale": 0.4502,
+    "mirrored": true,
+    "labels": {
+     "everyday_name": "grandmother",
+     "accepted_names": [
+      "grandmother",
+      "grandma",
+      "old woman",
+      "older woman",
+      "lady",
+      "woman"
+     ],
+     "category": "adult_person",
+     "person": {
+      "age_group": "older_adult",
+      "skin_tone": "skin1",
+      "hair": "gray_bun"
+     }
+    }
+   }
+  },
+  {
+   "id": "sweepheap_8",
+   "label": "What has been swept",
+   "role": "scored",
+   "z": 815.12,
+   "bbox": [
+    1336.0,
+    788.0,
+    1414.0,
+    826.0
+   ],
+   "area_px": 1520,
+   "visible_px": 1520,
    "occlusion": 0.0
   },
   {
@@ -853,43 +1024,28 @@
     888.0
    ],
    "area_px": 4264,
-   "visible_px": 4092,
-   "occlusion": 0.04
+   "visible_px": 3748,
+   "occlusion": 0.121
   },
   {
-   "id": "hose_tail",
-   "label": "End of the hose",
-   "role": "setting",
-   "z": 887,
-   "bbox": [
-    302.0,
-    842.0,
-    406.0,
-    924.0
-   ],
-   "area_px": 2004,
-   "visible_px": 2004,
-   "occlusion": 0.0
-  },
-  {
-   "id": "sweeper_2",
-   "label": "person.tomas__sweep__smile__y045",
+   "id": "hoseman_1",
+   "label": "person.tomas__hose_inspect__puzzled__y090",
    "role": "scored",
-   "z": 888.32,
+   "z": 919.9,
    "bbox": [
-    1326.0,
-    606.0,
-    1426.0,
-    924.0
+    624.0,
+    624.0,
+    754.0,
+    928.0
    ],
-   "area_px": 19624,
-   "visible_px": 18916,
-   "occlusion": 0.036,
+   "area_px": 17616,
+   "visible_px": 17248,
+   "occlusion": 0.021,
    "asset": {
-    "variant": "person.tomas__sweep__smile__y045",
+    "variant": "person.tomas__hose_inspect__puzzled__y090",
     "family": "person.tomas",
-    "scale": 0.4781,
-    "mirrored": false,
+    "scale": 0.4898,
+    "mirrored": true,
     "labels": {
      "everyday_name": "grandfather",
      "accepted_names": [
@@ -909,33 +1065,84 @@
    }
   },
   {
-   "id": "sweepheap_3",
-   "label": "What has been swept",
+   "id": "nozzle_4",
+   "label": "Dry nozzle of the hose",
    "role": "scored",
-   "z": 890.32,
+   "z": 921.9,
    "bbox": [
-    1364.0,
-    862.0,
-    1446.0,
-    902.0
+    630.0,
+    666.0,
+    690.0,
+    708.0
    ],
-   "area_px": 1680,
-   "visible_px": 1680,
+   "area_px": 1032,
+   "visible_px": 1032,
    "occlusion": 0.0
   },
   {
-   "id": "filler_watering_can",
-   "label": "Watering can",
-   "role": "filler",
-   "z": 960,
+   "id": "nozdrop_5",
+   "label": "Drop forming at the nozzle's mouth",
+   "role": "background",
+   "z": 922.0
+  },
+  {
+   "id": "hose_3",
+   "label": "Garden hose, pinched under the paw",
+   "role": "scored",
+   "z": 962.13,
    "bbox": [
-    1142.0,
-    884.0,
-    1238.0,
-    962.0
+    278.0,
+    766.0,
+    704.0,
+    992.0
    ],
-   "area_px": 4400,
-   "visible_px": 4400,
+   "area_px": 10292,
+   "visible_px": 10036,
+   "occlusion": 0.025
+  },
+  {
+   "id": "hoseanimal_2",
+   "label": "animal.dog_02__stand_hose__neutral__y090",
+   "role": "scored",
+   "z": 963.13,
+   "bbox": [
+    476.0,
+    850.0,
+    614.0,
+    970.0
+   ],
+   "area_px": 7236,
+   "visible_px": 7236,
+   "occlusion": 0.0,
+   "asset": {
+    "variant": "animal.dog_02__stand_hose__neutral__y090",
+    "family": "animal.dog_02",
+    "scale": 0.5058,
+    "mirrored": true,
+    "labels": {
+     "everyday_name": "dog",
+     "accepted_names": [
+      "dog",
+      "puppy",
+      "pup"
+     ],
+     "category": "small_animal"
+    }
+   }
+  },
+  {
+   "id": "filler_wheelbarrow",
+   "label": "Wheelbarrow",
+   "role": "filler",
+   "z": 975,
+   "bbox": [
+    896.0,
+    892.0,
+    1078.0,
+    980.0
+   ],
+   "area_px": 8772,
+   "visible_px": 8772,
    "occlusion": 0.0
   }
  ],
@@ -961,11 +1168,11 @@
    "events": [
     "sweep"
    ],
-   "contradictions": [
-    "floating_box"
+   "modules": [
+    "blocked_hose"
    ]
   },
-  "placement_rev": 54
+  "placement_rev": 55
  },
  "probe": true
 }

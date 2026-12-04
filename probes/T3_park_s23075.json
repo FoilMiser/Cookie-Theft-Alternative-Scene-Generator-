@@ -6,8 +6,8 @@
  "seed": 23075,
  "mirror": false,
  "versions": {
-  "generator": "0.60.0",
-  "cast_builder": "0.60.0",
+  "generator": "0.61.0",
+  "cast_builder": "0.61.0",
   "weights": "spec-starting-v1",
   "salience_ref": {
    "mu": -4.65,
@@ -55,128 +55,160 @@
    }
   }
  },
- "features": [],
+ "features": [
+  "no_lamp"
+ ],
  "templates": [
   {
-   "id": "photo",
-   "kind": "event",
+   "id": "ladder_nothing",
+   "kind": "contradiction",
    "event": "e1",
-   "units": 0
-  },
-  {
-   "id": "ice_cream",
-   "kind": "event",
-   "event": "e2",
-   "units": 0
+   "units": 1
   }
  ],
- "scene_load": 2,
+ "scene_load": 1,
  "items": [
   {
    "id": "i01",
-   "type": "action",
-   "text": "A child is eating an ice cream",
-   "accepted": {
-    "who": [
-     "child",
-     "kid",
-     "boy",
-     "girl",
-     "son",
-     "daughter"
-    ],
-    "what": [
-     "eating ice cream",
-     "ice cream cone",
-     "having an ice cream",
-     "eating a cone"
-    ]
-   },
-   "key": "ice cream",
+   "type": "entity",
+   "text": "There is a ladder",
+   "accepted": [
+    "ladder",
+    "a ladder",
+    "step ladder"
+   ],
+   "key": "ladder",
    "elements": [
-    "icecream_1"
+    "ladder_1"
    ],
    "cues": [],
    "effect": [],
    "chain": 0,
-   "animate": true,
+   "animate": false,
    "domain": null,
-   "template": "ice_cream",
-   "event": "e2",
+   "template": "ladder_nothing",
+   "event": "e1",
    "features": {
-    "type": "action",
+    "type": "entity",
     "chain": 0,
-    "animate": true,
-    "s": -0.313,
+    "animate": false,
+    "s": -0.049,
     "r": 0,
     "d": 0.0,
-    "f": 0.47,
-    "a": 3.33,
-    "zipf_raw": 4.47,
-    "aoa_raw": 3.33,
+    "f": 0.03,
+    "a": 4.4,
+    "zipf_raw": 4.03,
+    "aoa_raw": 4.4,
     "domain": null,
-    "area_px": 9840
+    "area_px": 14276
    },
-   "b": -1.244,
-   "p0": 0.776,
-   "pm1": 0.561,
+   "b": -0.865,
+   "p0": 0.704,
+   "pm1": 0.466,
    "aoi_cells": [
+    "TC",
+    "MC",
     "BC"
    ]
   },
   {
    "id": "i02",
-   "type": "action",
-   "text": "A woman is taking a photo",
-   "accepted": {
-    "who": [
-     "woman",
-     "lady",
-     "mother",
-     "mom",
-     "person"
-    ],
-    "what": [
-     "taking a picture",
-     "taking a photo",
-     "photographing",
-     "camera"
-    ]
-   },
-   "key": "camera",
-   "elements": [
-    "photographer_2"
+   "type": "contradiction_notice",
+   "text": "Something is wrong with the ladder",
+   "accepted": [
+    "the ladder is odd",
+    "something strange about the ladder",
+    "that ladder"
    ],
-   "cues": [],
-   "effect": [],
+   "key": "ladder",
+   "elements": [
+    "ladder_1"
+   ],
+   "cues": [
+    "ladder_1"
+   ],
+   "effect": [
+    "ladder_1"
+   ],
    "chain": 0,
-   "animate": true,
-   "domain": null,
-   "template": "photo",
+   "animate": false,
+   "domain": "physical",
+   "template": "ladder_nothing",
    "event": "e1",
    "features": {
-    "type": "action",
+    "type": "contradiction_notice",
     "chain": 0,
-    "animate": true,
-    "s": 0.1,
+    "animate": false,
+    "s": -0.049,
     "r": 0,
     "d": 0.0,
-    "f": 0.87,
-    "a": 6.0,
-    "zipf_raw": 4.87,
-    "aoa_raw": 6.0,
-    "domain": null,
-    "area_px": 17624
+    "f": 0.0,
+    "a": 4.47,
+    "zipf_raw": 4.03,
+    "aoa_raw": 4.4,
+    "domain": "physical",
+    "area_px": 14276
    },
-   "b": -1.571,
-   "p0": 0.828,
-   "pm1": 0.639,
+   "b": -0.276,
+   "p0": 0.569,
+   "pm1": 0.327,
    "aoi_cells": [
-    "BR"
+    "TC",
+    "MC",
+    "BC"
    ]
   },
   {
    "id": "i03",
+   "type": "contradiction_explain",
+   "text": "The ladder is leaning on nothing, so it should fall over",
+   "accepted": [
+    "leaning on nothing",
+    "nothing holding it up",
+    "it should fall",
+    "not against anything",
+    "ladder standing by itself"
+   ],
+   "key": "ladder",
+   "elements": [
+    "ladder_1"
+   ],
+   "cues": [
+    "ladder_1"
+   ],
+   "effect": [
+    "ladder_1"
+   ],
+   "chain": 1,
+   "animate": false,
+   "domain": "physical",
+   "template": "ladder_nothing",
+   "event": "e1",
+   "features": {
+    "type": "contradiction_explain",
+    "chain": 1,
+    "animate": false,
+    "s": -0.049,
+    "r": 0,
+    "d": 0.0,
+    "f": 0.0,
+    "a": 4.47,
+    "zipf_raw": 4.03,
+    "aoa_raw": 4.4,
+    "domain": "physical",
+    "area_px": 14276
+   },
+   "b": 0.924,
+   "p0": 0.284,
+   "pm1": 0.127,
+   "aoi_cells": [
+    "TC",
+    "MC",
+    "BC"
+   ]
+  },
+  {
+   "id": "i04",
    "type": "entity",
    "text": "It is a sunny day",
    "accepted": [
@@ -211,15 +243,15 @@
     "domain": null,
     "area_px": 13440
    },
-   "b": -1.005,
-   "p0": 0.732,
-   "pm1": 0.501,
+   "b": -1.125,
+   "p0": 0.755,
+   "pm1": 0.531,
    "aoi_cells": [
     "TR"
    ]
   },
   {
-   "id": "i04",
+   "id": "i05",
    "type": "entity",
    "text": "There are a few white clouds",
    "accepted": [
@@ -253,16 +285,16 @@
     "domain": null,
     "area_px": 16532
    },
-   "b": -0.836,
-   "p0": 0.698,
-   "pm1": 0.459,
+   "b": -0.956,
+   "p0": 0.722,
+   "pm1": 0.489,
    "aoi_cells": [
     "TL",
     "TC"
    ]
   },
   {
-   "id": "i05",
+   "id": "i06",
    "type": "entity",
    "text": "There is a path",
    "accepted": [
@@ -287,7 +319,7 @@
     "type": "entity",
     "chain": 0,
     "animate": false,
-    "s": 0.744,
+    "s": 0.863,
     "r": 0,
     "d": 0.0,
     "f": 0.71,
@@ -295,18 +327,18 @@
     "zipf_raw": 4.71,
     "aoa_raw": 6.11,
     "domain": null,
-    "area_px": 43688
+    "area_px": 51668
    },
-   "b": -1.345,
-   "p0": 0.793,
-   "pm1": 0.585,
+   "b": -1.525,
+   "p0": 0.821,
+   "pm1": 0.628,
    "aoi_cells": [
     "MR",
     "BR"
    ]
   },
   {
-   "id": "i06",
+   "id": "i07",
    "type": "entity",
    "text": "There is a pond",
    "accepted": [
@@ -339,9 +371,9 @@
     "domain": null,
     "area_px": 84244
    },
-   "b": -1.359,
-   "p0": 0.796,
-   "pm1": 0.589,
+   "b": -1.479,
+   "p0": 0.814,
+   "pm1": 0.618,
    "aoi_cells": [
     "ML",
     "MC",
@@ -350,7 +382,7 @@
    ]
   },
   {
-   "id": "i07",
+   "id": "i08",
    "type": "entity",
    "text": "There is a big tree",
    "accepted": [
@@ -383,73 +415,29 @@
     "domain": null,
     "area_px": 63700
    },
-   "b": -1.521,
-   "p0": 0.821,
-   "pm1": 0.627,
+   "b": -1.641,
+   "p0": 0.838,
+   "pm1": 0.655,
    "aoi_cells": [
     "MR",
     "BR"
    ]
-  },
-  {
-   "id": "i08",
-   "type": "entity",
-   "text": "There is a lamp post",
-   "accepted": [
-    "lamp post",
-    "lamp",
-    "street light",
-    "light post",
-    "lamppost"
-   ],
-   "key": "lamp",
-   "elements": [
-    "lamp"
-   ],
-   "cues": [],
-   "effect": [],
-   "chain": 0,
-   "animate": false,
-   "domain": null,
-   "template": "setting",
-   "event": null,
-   "features": {
-    "type": "entity",
-    "chain": 0,
-    "animate": false,
-    "s": -0.444,
-    "r": 0,
-    "d": 0.0,
-    "f": 0.05,
-    "a": 4.0,
-    "zipf_raw": 4.05,
-    "aoa_raw": 4.0,
-    "domain": null,
-    "area_px": 8176
-   },
-   "b": -0.553,
-   "p0": 0.635,
-   "pm1": 0.39,
-   "aoi_cells": [
-    "TC",
-    "MC"
-   ]
   }
  ],
  "counts": {
-  "content": 8,
-  "inference_units": 0,
-  "contradictions": 0,
+  "content": 6,
+  "inference_units": 1,
+  "contradictions": 1,
   "items_total": 8
  },
  "predicted": {
   "theta_0": {
-   "content": 0.76,
-   "inference": null
+   "content": 0.776,
+   "inference": 0.426
   },
   "theta_minus_1": {
-   "content": 0.544,
-   "inference": null
+   "content": 0.565,
+   "inference": 0.227
   }
  },
  "bands": {
@@ -461,10 +449,6 @@
  },
  "in_tier": false,
  "checks": {
-  "photographer_2_photographs_icecream_1": {
-   "result": true,
-   "detail": ""
-  },
   "occlusion_and_size": {
    "result": true,
    "detail": "all scored elements visible >= 80% and >= 3% of width"
@@ -475,7 +459,7 @@
   },
   "clutter_band": {
    "result": false,
-   "detail": "14 drawn objects (tier band 20-30)"
+   "detail": "12 drawn objects (tier band 20-30)"
   },
   "grey": {
    "result": true,
@@ -483,18 +467,18 @@
   }
  },
  "clutter": {
-  "objects": 14,
-  "edge_density": 0.0212,
-  "png_bytes": 159104,
-  "jpeg_bytes": 115447
+  "objects": 12,
+  "edge_density": 0.021,
+  "png_bytes": 134427,
+  "jpeg_bytes": 111808
  },
  "signature": [
   [
-   "action",
-   0
+   "contradiction_explain",
+   1
   ],
   [
-   "action",
+   "contradiction_notice",
    0
   ],
   [
@@ -571,8 +555,8 @@
     522.0
    ],
    "area_px": 155664,
-   "visible_px": 115096,
-   "occlusion": 0.261
+   "visible_px": 113876,
+   "occlusion": 0.268
   },
   {
    "id": "tree_line",
@@ -598,8 +582,8 @@
     1000.0
    ],
    "area_px": 51696,
-   "visible_px": 43688,
-   "occlusion": 0.155
+   "visible_px": 51668,
+   "occlusion": 0.001
   },
   {
    "id": "pond",
@@ -617,21 +601,6 @@
    "occlusion": 0.004
   },
   {
-   "id": "filler_bush_b",
-   "label": "Bush",
-   "role": "filler",
-   "z": 560,
-   "bbox": [
-    814.0,
-    526.0,
-    906.0,
-    584.0
-   ],
-   "area_px": 3880,
-   "visible_px": 3880,
-   "occlusion": 0.0
-  },
-  {
    "id": "tree_small",
    "label": "Small tree",
    "role": "setting",
@@ -644,21 +613,6 @@
    ],
    "area_px": 22556,
    "visible_px": 22556,
-   "occlusion": 0.0
-  },
-  {
-   "id": "lamp",
-   "label": "Lamp post",
-   "role": "setting",
-   "z": 640,
-   "bbox": [
-    904.0,
-    202.0,
-    956.0,
-    642.0
-   ],
-   "area_px": 8176,
-   "visible_px": 8176,
    "occlusion": 0.0
   },
   {
@@ -692,18 +646,18 @@
    "occlusion": 0.0
   },
   {
-   "id": "filler_bin",
-   "label": "Bin",
-   "role": "filler",
-   "z": 652,
+   "id": "ladder_1",
+   "label": "Ladder leaning on nothing",
+   "role": "scored",
+   "z": 717.86,
    "bbox": [
-    950.0,
-    584.0,
-    1006.0,
-    654.0
+    850.0,
+    266.0,
+    990.0,
+    726.0
    ],
-   "area_px": 3228,
-   "visible_px": 3228,
+   "area_px": 14276,
+   "visible_px": 14276,
    "occlusion": 0.0
   },
   {
@@ -722,79 +676,34 @@
    "occlusion": 0.0
   },
   {
-   "id": "icecream_1",
-   "label": "person.kai__walk_ice_cream__smile__y090",
-   "role": "scored",
-   "z": 958.68,
+   "id": "filler_rock",
+   "label": "Rock",
+   "role": "filler",
+   "z": 960,
    "bbox": [
-    698.0,
-    750.0,
-    804.0,
-    964.0
+    792.0,
+    914.0,
+    888.0,
+    962.0
    ],
-   "area_px": 9840,
-   "visible_px": 9840,
-   "occlusion": 0.0,
-   "asset": {
-    "variant": "person.kai__walk_ice_cream__smile__y090",
-    "family": "person.kai",
-    "scale": 0.5042,
-    "mirrored": true,
-    "labels": {
-     "everyday_name": "child",
-     "accepted_names": [
-      "child",
-      "kid",
-      "boy",
-      "girl",
-      "son",
-      "daughter"
-     ],
-     "category": "child_person",
-     "person": {
-      "age_group": "child",
-      "skin_tone": "skin3",
-      "hair": "curly_dark"
-     }
-    }
-   }
+   "area_px": 3740,
+   "visible_px": 3740,
+   "occlusion": 0.0
   },
   {
-   "id": "photographer_2",
-   "label": "person.ana__photo__neutral__y090",
-   "role": "scored",
-   "z": 961.75,
+   "id": "filler_bin_p2",
+   "label": "Bin",
+   "role": "filler",
+   "z": 980,
    "bbox": [
-    1112.0,
-    656.0,
-    1224.0,
-    970.0
+    30.0,
+    892.0,
+    100.0,
+    982.0
    ],
-   "area_px": 17624,
-   "visible_px": 17624,
-   "occlusion": 0.0,
-   "asset": {
-    "variant": "person.ana__photo__neutral__y090",
-    "family": "person.ana",
-    "scale": 0.5053,
-    "mirrored": true,
-    "labels": {
-     "everyday_name": "woman",
-     "accepted_names": [
-      "woman",
-      "lady",
-      "mother",
-      "mom",
-      "person"
-     ],
-     "category": "adult_person",
-     "person": {
-      "age_group": "adult",
-      "skin_tone": "skin2",
-      "hair": "long_dark"
-     }
-    }
-   }
+   "area_px": 5276,
+   "visible_px": 5276,
+   "occlusion": 0.0
   }
  ],
  "canvas": [
@@ -816,12 +725,11 @@
   "require_band": false,
   "usage": {},
   "forced": {
-   "events": [
-    "photo",
-    "ice_cream"
+   "contradictions": [
+    "ladder_nothing"
    ]
   },
-  "placement_rev": 54
+  "placement_rev": 55
  },
  "probe": true
 }

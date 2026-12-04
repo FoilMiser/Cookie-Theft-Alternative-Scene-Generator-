@@ -209,6 +209,15 @@ class _Face47(Face):
         return nrm(Vector((p.x / self.ax ** 2, p.y / self.ay ** 2, p.z / self.az ** 2)))
 
 
+# v0.61 (TPDB_DOGEYE61; vision/flaws_v060.md O16): an awake dog's "happy" face drew each eye as an arc, and thirteen readers wrote that its eyes
+# are closed. "B": in that face the eyes are open, a white with the neutral face's dark eye on it as a pupil, and the tongue stays. The sleeping
+# dog's face ("sleepy") is not touched, nor any other animal's. "O": v0.60's arcs
+#   white: the white's half width and half height against the eye's radius; pupil: the dark eye's size against the neutral face's
+DOGEYE61 = os.environ.get("TPDB_DOGEYE61", "B")
+DOGEYE61_P = dict(white=(1.45, 1.75), pupil=0.95)
+DOGEYE61_P.update(json.loads(os.environ.get("TPDB_DOGEYE61_P", "{}")))
+
+
 # ================================================================== quadrupeds
 def build_quadruped(spec):
     if ANIM48 == "B" and QUAD39 == "B" and ART39 == "B":
@@ -1783,10 +1792,19 @@ def build_quadruped48(spec):
         # face is visible"); only the sleepy cat's eyes are closed
         face.obj("smile", smile)
         expr["happy"] = expr["neutral"] | {"smile"}
+    if kind == "dog" and DOGEYE61 != "O":
+        # v0.61 (TPDB_DOGEYE61): see the switch
+        wx, wz = DOGEYE61_P["white"]
+        for sd, sg in (("L", 1), ("R", -1)):
+            face.place(f"white_{sd}", ellipsoid("white", (0, 0, 0), (1, 1, 1), "white"),
+                       face.frame(sg * eye_dx, eye_z, -0.002 * k, scale=(r_e * wx, eye_t * 0.8, r_e * wz)))
+        expr["happy"] = {"eye_L", "eye_R", "catch_L", "catch_R", "white_L", "white_R", "tongue"}
     states = {}
     for name, show in expr.items():
         st = {key_ob.name: {"hide": key not in show} for key, key_ob in face.objs.items()}
         sc = {"alert": 1.25, "sad": 1.08}.get(name, 1.0)
+        if kind == "dog" and DOGEYE61 != "O" and name == "happy":
+            sc = DOGEYE61_P["pupil"]
         for sd, sg in (("L", 1), ("R", -1)):
             st[face.objs[f"eye_{sd}"].name]["basis"] = list_m(face.frame(sg * eye_dx, eye_z, 0.0, scale=(r_e * ew * sc, eye_t, r_e * eh * sc)))
         states[name] = st
@@ -2349,10 +2367,23 @@ def make_quadruped_poses48(rig, S, kind, A):
 
 
 # ================================================================== birds
+# v0.61 (TPDB_DUCK61; vision/flaws_v060.md R4): the white duck was "duck (or white goose)" to five readers of ten. "B": a mallard drake: a green
+# head with a yellow bill, a white ring round the neck, a brown breast, a pale grey body with a grey wing and a dark tail, the neck shorter.
+# "C": a brown mallard hen: a brown body and wing, a paler brown head, an orange bill, no ring, the same shorter neck. "O": v0.60's white duck
+#   (the bench: duck and nothing else 1 of 16 readers with "O", 8 of 8 with "B", 7 of 8 with "C". "B" is taken)
+DUCK61 = os.environ.get("TPDB_DUCK61", "B")
+DUCK61_COL = {"B": dict(body="silver", head="grass_dark", breast="brown", wing="gray", tail="charcoal", bill="yellow", ring="white"),
+              "C": dict(body="wood", head="tan", breast="wood", wing="brown", tail="brown", bill="orange", ring=None)}.get(DUCK61, {})
+DUCK61_HZ = 0.248      # (the head's height: 0.27 in v0.60)
+
+
 def build_bird(spec):
     kind = spec.get("kind", "songbird")
     S = spec.get("scale", 1.0)
     duck = kind == "duck"
+    duck61 = duck and DUCK61 != "O"
+    if duck61:
+        spec = dict(spec, body=DUCK61_COL["body"], wing_col=DUCK61_COL["wing"], tail_col=DUCK61_COL["tail"], accent=DUCK61_COL["bill"])
 
     def P(x, y, z):
         return Vector((x * S, y * S, z * S))
@@ -2360,6 +2391,8 @@ def build_bird(spec):
     root = link(bpy.data.objects.new("ROOT", None))
     if duck:
         bz, hz, hy = 0.12, 0.27, -0.10
+        if duck61:
+            hz = DUCK61_HZ
     else:
         bz, hz, hy = 0.10, 0.17, -0.045
     bones = {
@@ -2374,7 +2407,20 @@ def build_bird(spec):
     rig = Rig(root, bones)
     k = S
     col, bel, acc = spec["body"], spec.get("belly", spec["body"]), spec.get("accent", "yellow")
-    if duck:
+    if duck61:
+        # v0.61 (TPDB_DUCK61): the breast is the front of the body in its own colour, the neck the head's colour down to the ring
+        hd61 = DUCK61_COL["head"]
+        # (fine meshes: the edge of the breast on a coarse one was ragged; the ring lies above the line where the neck meets the body, so that a
+        # side view shows all of it, and the neck under the ring is the breast's colour)
+        ellipsoid("Body", P(0, 0.02, bz), (0.090 * k, 0.140 * k, 0.075 * k), col, rig, "body", rot=Quaternion((1, 0, 0), -0.15), seg=96, rings=64)
+        if DUCK61_COL["breast"] != col:
+            no_isect(ellipsoid("Breast", P(0, -0.060, bz + 0.004), (0.076 * k, 0.074 * k, 0.068 * k), DUCK61_COL["breast"], rig, "body", seg=96, rings=64))
+        ellipsoid("Neck", P(0, -0.074, bz + 0.075), (0.040 * k, 0.040 * k, 0.060 * k), hd61, rig, "neck")
+        if DUCK61_COL["ring"]:
+            no_isect(ellipsoid("NeckLow", P(0, -0.0735, bz + 0.060), (0.0428 * k, 0.0428 * k, 0.040 * k), DUCK61_COL["breast"], rig, "neck"))
+            no_isect(ellipsoid("Ring", P(0, -0.075, bz + 0.076), (0.0455 * k, 0.0455 * k, 0.010 * k), DUCK61_COL["ring"], rig, "neck"))
+        hr = 0.052 * k
+    elif duck:
         ellipsoid("Body", P(0, 0.02, bz), (0.090 * k, 0.140 * k, 0.075 * k), col, rig, "body", rot=Quaternion((1, 0, 0), -0.15))
         ellipsoid("Neck", P(0, -0.07, bz + 0.08), (0.040 * k, 0.040 * k, 0.070 * k), col, rig, "neck")
         hr = 0.052 * k
@@ -2383,7 +2429,7 @@ def build_bird(spec):
         ellipsoid("Belly", P(0, -0.020, bz - 0.010), (0.044 * k, 0.045 * k, 0.040 * k), bel, rig, "body")
         hr = 0.043 * k
     hc = P(0, hy, hz)
-    ellipsoid("Head", hc, (hr, hr, hr), col, rig, "head", seg=28, rings=16)
+    ellipsoid("Head", hc, (hr, hr, hr), hd61 if duck61 else col, rig, "head", seg=28, rings=16)
     if ANIM48 == "B":
         # v0.48 (TPDB_ANIM48): no line where the head and the neck pass into the body (the duck was three outlined lumps, a head, a neck
         # and a body; a songbird a ball set on a ball). Their own outlines stay.

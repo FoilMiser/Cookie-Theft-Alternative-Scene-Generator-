@@ -6,8 +6,8 @@
  "seed": 23069,
  "mirror": true,
  "versions": {
-  "generator": "0.60.0",
-  "cast_builder": "0.60.0",
+  "generator": "0.61.0",
+  "cast_builder": "0.61.0",
   "weights": "spec-starting-v1",
   "salience_ref": {
    "mu": -4.65,
@@ -58,10 +58,10 @@
  "features": [],
  "templates": [
   {
-   "id": "lost_balloon",
-   "kind": "inference",
+   "id": "jump",
+   "kind": "event",
    "event": "e1",
-   "units": 1
+   "units": 0
   },
   {
    "id": "sweep",
@@ -75,166 +75,69 @@
   {
    "id": "i01",
    "type": "action",
-   "text": "A girl is holding balloons and reaching up for one, upset",
+   "text": "A teenager is jumping for joy",
    "accepted": {
     "who": [
+     "teenager",
+     "teen",
+     "boy",
      "girl",
-     "little girl",
-     "child",
      "kid",
-     "daughter"
+     "young person"
     ],
     "what": [
-     "reaching up",
-     "holding balloons",
-     "upset",
-     "sad",
-     "trying to catch the balloon"
+     "jumping",
+     "jumping for joy",
+     "excited",
+     "happy",
+     "cheering"
     ]
    },
-   "key": "reaching",
+   "key": "jumping",
    "elements": [
-    "balloonlost_1",
-    "heldbal_2"
+    "jumper_1"
    ],
    "cues": [],
    "effect": [],
    "chain": 0,
    "animate": true,
    "domain": null,
-   "template": "lost_balloon",
+   "template": "jump",
    "event": "e1",
    "features": {
     "type": "action",
     "chain": 0,
     "animate": true,
-    "s": -0.198,
+    "s": 0.061,
     "r": 0,
     "d": 0.0,
-    "f": 0.46,
-    "a": 4.89,
-    "zipf_raw": 4.46,
-    "aoa_raw": 4.89,
+    "f": 0.23,
+    "a": 2.84,
+    "zipf_raw": 4.23,
+    "aoa_raw": 2.84,
     "domain": null,
-    "area_px": 11572
+    "area_px": 16676
    },
-   "b": -1.299,
-   "p0": 0.786,
-   "pm1": 0.574,
+   "b": -1.359,
+   "p0": 0.796,
+   "pm1": 0.589,
    "aoi_cells": [
     "MC",
-    "MR",
     "BC"
    ]
   },
   {
    "id": "i02",
-   "type": "entity",
-   "text": "A balloon is floating up into the sky",
-   "accepted": [
-    "balloon flying away",
-    "balloon in the sky",
-    "balloon floating away",
-    "floating balloon"
-   ],
-   "key": "balloon",
-   "elements": [
-    "loosebal_3"
-   ],
-   "cues": [],
-   "effect": [],
-   "chain": 0,
-   "animate": false,
-   "domain": null,
-   "template": "lost_balloon",
-   "event": "e1",
-   "features": {
-    "type": "entity",
-    "chain": 0,
-    "animate": false,
-    "s": -1.18,
-    "r": 0,
-    "d": 0.0,
-    "f": -0.1,
-    "a": 4.37,
-    "zipf_raw": 3.9,
-    "aoa_raw": 4.37,
-    "domain": null,
-    "area_px": 2896
-   },
-   "b": -0.14,
-   "p0": 0.535,
-   "pm1": 0.297,
-   "aoi_cells": [
-    "TC",
-    "MC"
-   ]
-  },
-  {
-   "id": "i03",
-   "type": "inference",
-   "text": "The girl let go of one of the balloons",
-   "accepted": [
-    "one balloon got away",
-    "lost one of the balloons",
-    "the balloon slipped away",
-    "let go of the string",
-    "one floated away from the bunch"
-   ],
-   "key": "lost",
-   "elements": [
-    "loosebal_3",
-    "balloonlost_1",
-    "heldbal_2"
-   ],
-   "cues": [
-    "loosebal_3",
-    "balloonlost_1",
-    "heldbal_2"
-   ],
-   "effect": [
-    "loosebal_3"
-   ],
-   "chain": 1,
-   "animate": false,
-   "domain": null,
-   "template": "lost_balloon",
-   "event": "e1",
-   "features": {
-    "type": "inference",
-    "chain": 1,
-    "animate": false,
-    "s": -1.18,
-    "r": 2,
-    "d": 0.167,
-    "f": 0.0,
-    "a": 4.47,
-    "zipf_raw": 5.39,
-    "aoa_raw": 5.78,
-    "domain": null,
-    "area_px": 2896
-   },
-   "b": 0.42,
-   "p0": 0.397,
-   "pm1": 0.195,
-   "aoi_cells": [
-    "TC",
-    "MC",
-    "MR",
-    "BC"
-   ]
-  },
-  {
-   "id": "i04",
    "type": "action",
-   "text": "A woman is sweeping",
+   "text": "A grandmother is sweeping",
    "accepted": {
     "who": [
-     "woman",
+     "grandmother",
+     "grandma",
+     "old woman",
+     "older woman",
      "lady",
-     "mother",
-     "mom",
-     "person"
+     "woman"
     ],
     "what": [
      "sweeping",
@@ -245,7 +148,7 @@
    },
    "key": "sweeping",
    "elements": [
-    "sweeper_4"
+    "sweeper_2"
    ],
    "cues": [],
    "effect": [],
@@ -258,7 +161,7 @@
     "type": "action",
     "chain": 0,
     "animate": true,
-    "s": 0.235,
+    "s": 0.131,
     "r": 0,
     "d": 0.0,
     "f": -0.21,
@@ -266,18 +169,17 @@
     "zipf_raw": 3.79,
     "aoa_raw": 4.2,
     "domain": null,
-    "area_px": 21304
+    "area_px": 18396
    },
-   "b": -1.315,
-   "p0": 0.788,
-   "pm1": 0.578,
+   "b": -1.263,
+   "p0": 0.78,
+   "pm1": 0.565,
    "aoi_cells": [
-    "ML",
     "BL"
    ]
   },
   {
-   "id": "i05",
+   "id": "i03",
    "type": "entity",
    "text": "It is a sunny day",
    "accepted": [
@@ -320,7 +222,7 @@
    ]
   },
   {
-   "id": "i06",
+   "id": "i04",
    "type": "entity",
    "text": "There are a few white clouds",
    "accepted": [
@@ -362,7 +264,7 @@
    ]
   },
   {
-   "id": "i07",
+   "id": "i05",
    "type": "entity",
    "text": "There is a tree",
    "accepted": [
@@ -403,7 +305,7 @@
    ]
   },
   {
-   "id": "i08",
+   "id": "i06",
    "type": "entity",
    "text": "There is a fence",
    "accepted": [
@@ -426,7 +328,7 @@
     "type": "entity",
     "chain": 0,
     "animate": false,
-    "s": 1.927,
+    "s": 1.941,
     "r": 0,
     "d": 0.0,
     "f": 0.21,
@@ -434,11 +336,11 @@
     "zipf_raw": 4.21,
     "aoa_raw": 6.28,
     "domain": null,
-    "area_px": 231576
+    "area_px": 236032
    },
-   "b": -1.786,
-   "p0": 0.856,
-   "pm1": 0.687,
+   "b": -1.794,
+   "p0": 0.857,
+   "pm1": 0.689,
    "aoi_cells": [
     "ML",
     "MC",
@@ -446,7 +348,7 @@
    ]
   },
   {
-   "id": "i09",
+   "id": "i07",
    "type": "entity",
    "text": "It is the back yard of a house",
    "accepted": [
@@ -492,7 +394,7 @@
    ]
   },
   {
-   "id": "i10",
+   "id": "i08",
    "type": "entity",
    "text": "There is a flower bed",
    "accepted": [
@@ -536,19 +438,19 @@
   }
  ],
  "counts": {
-  "content": 9,
-  "inference_units": 1,
+  "content": 8,
+  "inference_units": 0,
   "contradictions": 0,
-  "items_total": 10
+  "items_total": 8
  },
  "predicted": {
   "theta_0": {
-   "content": 0.763,
-   "inference": 0.397
+   "content": 0.791,
+   "inference": null
   },
   "theta_minus_1": {
-   "content": 0.556,
-   "inference": 0.195
+   "content": 0.589,
+   "inference": null
   }
  },
  "bands": {
@@ -560,10 +462,6 @@
  },
  "in_tier": false,
  "checks": {
-  "balloonlost_1_looks_at_balloon": {
-   "result": false,
-   "detail": ""
-  },
   "occlusion_and_size": {
    "result": true,
    "detail": "all scored elements visible >= 80% and >= 3% of width"
@@ -574,7 +472,7 @@
   },
   "clutter_band": {
    "result": false,
-   "detail": "16 drawn objects (tier band 20-30)"
+   "detail": "15 drawn objects (tier band 20-30)"
   },
   "grey": {
    "result": true,
@@ -582,10 +480,10 @@
   }
  },
  "clutter": {
-  "objects": 16,
-  "edge_density": 0.0387,
-  "png_bytes": 170732,
-  "jpeg_bytes": 177277
+  "objects": 15,
+  "edge_density": 0.0386,
+  "png_bytes": 180005,
+  "jpeg_bytes": 179067
  },
  "signature": [
   [
@@ -619,14 +517,6 @@
   [
    "entity",
    0
-  ],
-  [
-   "entity",
-   0
-  ],
-  [
-   "inference",
-   1
   ]
  ],
  "elements": [
@@ -690,8 +580,8 @@
     1000.0
    ],
    "area_px": 81248,
-   "visible_px": 74904,
-   "occlusion": 0.078
+   "visible_px": 74584,
+   "occlusion": 0.082
   },
   {
    "id": "tree",
@@ -720,8 +610,8 @@
     618.0
    ],
    "area_px": 240904,
-   "visible_px": 231576,
-   "occlusion": 0.039
+   "visible_px": 236032,
+   "occlusion": 0.02
   },
   {
    "id": "filler_bush_mid",
@@ -739,6 +629,21 @@
    "occlusion": 0.0
   },
   {
+   "id": "filler_bush_left",
+   "label": "Bush",
+   "role": "filler",
+   "z": 648,
+   "bbox": [
+    1172.0,
+    598.0,
+    1308.0,
+    684.0
+   ],
+   "area_px": 8292,
+   "visible_px": 7492,
+   "occlusion": 0.096
+  },
+  {
    "id": "filler_pots",
    "label": "Flower pots",
    "role": "filler",
@@ -752,43 +657,6 @@
    "area_px": 8080,
    "visible_px": 8080,
    "occlusion": 0.0
-  },
-  {
-   "id": "balloonlost_1",
-   "label": "person.nia__balloon_reach__sad__y045",
-   "role": "scored",
-   "z": 753.24,
-   "bbox": [
-    940.0,
-    594.0,
-    1032.0,
-    758.0
-   ],
-   "area_px": 6268,
-   "visible_px": 6252,
-   "occlusion": 0.003,
-   "asset": {
-    "variant": "person.nia__balloon_reach__sad__y045",
-    "family": "person.nia",
-    "scale": 0.428,
-    "mirrored": true,
-    "labels": {
-     "everyday_name": "girl",
-     "accepted_names": [
-      "girl",
-      "little girl",
-      "child",
-      "kid",
-      "daughter"
-     ],
-     "category": "child_person",
-     "person": {
-      "age_group": "child",
-      "skin_tone": "skin2",
-      "hair": "puffs"
-     }
-    }
-   }
   },
   {
    "id": "house",
@@ -821,55 +689,94 @@
    "occlusion": 0.0
   },
   {
-   "id": "sweeper_4",
-   "label": "person.mei__sweep__neutral__y045",
+   "id": "jumper_1",
+   "label": "person.leo__jump_tuck__happy__y045",
    "role": "scored",
-   "z": 936.4,
+   "z": 916.81,
    "bbox": [
-    224.0,
-    640.0,
-    332.0,
-    976.0
+    774.0,
+    592.0,
+    938.0,
+    880.0
    ],
-   "area_px": 22156,
-   "visible_px": 21304,
-   "occlusion": 0.038,
+   "area_px": 16676,
+   "visible_px": 16676,
+   "occlusion": 0.0,
    "asset": {
-    "variant": "person.mei__sweep__neutral__y045",
-    "family": "person.mei",
-    "scale": 0.4959,
-    "mirrored": true,
+    "variant": "person.leo__jump_tuck__happy__y045",
+    "family": "person.leo",
+    "scale": 0.4886,
+    "mirrored": false,
     "labels": {
-     "everyday_name": "woman",
+     "everyday_name": "teenager",
      "accepted_names": [
-      "woman",
-      "lady",
-      "mother",
-      "mom",
-      "person"
+      "teenager",
+      "teen",
+      "boy",
+      "girl",
+      "kid",
+      "young person"
      ],
-     "category": "adult_person",
+     "category": "teen_person",
      "person": {
-      "age_group": "adult",
-      "skin_tone": "skin4",
-      "hair": "black_bob"
+      "age_group": "teen",
+      "skin_tone": "skin1",
+      "hair": "brown_ponytail"
      }
     }
    }
   },
   {
-   "id": "sweepheap_5",
+   "id": "sweeper_2",
+   "label": "person.rosa__sweep__neutral__y045",
+   "role": "scored",
+   "z": 929.23,
+   "bbox": [
+    216.0,
+    644.0,
+    318.0,
+    964.0
+   ],
+   "area_px": 19112,
+   "visible_px": 18396,
+   "occlusion": 0.037,
+   "asset": {
+    "variant": "person.rosa__sweep__neutral__y045",
+    "family": "person.rosa",
+    "scale": 0.4932,
+    "mirrored": true,
+    "labels": {
+     "everyday_name": "grandmother",
+     "accepted_names": [
+      "grandmother",
+      "grandma",
+      "old woman",
+      "older woman",
+      "lady",
+      "woman"
+     ],
+     "category": "adult_person",
+     "person": {
+      "age_group": "older_adult",
+      "skin_tone": "skin1",
+      "hair": "gray_bun"
+     }
+    }
+   }
+  },
+  {
+   "id": "sweepheap_3",
    "label": "What has been swept",
    "role": "scored",
-   "z": 938.4,
+   "z": 931.23,
    "bbox": [
-    208.0,
-    908.0,
-    292.0,
-    950.0
+    196.0,
+    902.0,
+    282.0,
+    942.0
    ],
-   "area_px": 1792,
-   "visible_px": 1792,
+   "area_px": 1756,
+   "visible_px": 1756,
    "occlusion": 0.0
   },
   {
@@ -898,38 +805,8 @@
     704.0,
     980.0
    ],
-   "area_px": 8772,
-   "visible_px": 8772,
-   "occlusion": 0.0
-  },
-  {
-   "id": "heldbal_2",
-   "label": "Balloons held by the child",
-   "role": "scored",
-   "z": 1499,
-   "bbox": [
-    1006.0,
-    490.0,
-    1096.0,
-    664.0
-   ],
-   "area_px": 5320,
-   "visible_px": 5320,
-   "occlusion": 0.0
-  },
-  {
-   "id": "loosebal_3",
-   "label": "Balloon floating away",
-   "role": "scored",
-   "z": 1500,
-   "bbox": [
-    886.0,
-    306.0,
-    938.0,
-    528.0
-   ],
-   "area_px": 2896,
-   "visible_px": 2896,
+   "area_px": 8768,
+   "visible_px": 8768,
    "occlusion": 0.0
   }
  ],
@@ -953,13 +830,11 @@
   "usage": {},
   "forced": {
    "events": [
+    "jump",
     "sweep"
-   ],
-   "modules": [
-    "lost_balloon"
    ]
   },
-  "placement_rev": 54
+  "placement_rev": 55
  },
  "probe": true
 }

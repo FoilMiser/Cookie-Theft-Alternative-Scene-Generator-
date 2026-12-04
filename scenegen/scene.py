@@ -570,7 +570,24 @@ class PlacementError(Exception):
 #   Written and NOT taken (named in SW60_DEFAULT with "O"). ONEBIRD: no floating box in a picture that holds a perched, a thief or a
 #   stalked bird. No reader has been confused, and it cuts the plans that hold the box from 51 to 20 of 1,200. Looked at and left: the
 #   kite's string for every figure (no figure of any record stands within 14 units of it; the closest is 40) and the wind.
-PLACEMENT_REV = 54
+# revision 55 (v0.61): the list of v0.60's screen (vision/flaws_v060.md). Each drawing of the scene sits behind a switch of its own
+# (sw61, below: "O" is v0.60's), and was read blind in v0.60's own pictures, built again, before it went into scenes (192 readings by 24
+# readers in one round, 16 by 8 in a second: vision/isolation_v061.md). "old" is v0.60's drawing, read by v0.60's screen and by the bench.
+#   SWING "B": the child swings toward us, level on the seat (templates.Swing.forward61). Read as swinging sideways by 9 of 12 readers of the
+#   old drawing, and by 1 of 8 (with a doubt) of the new. "C", the whole swing from its side: 6 of 8 found its frame odd.
+#   SWINGFRAME "B": the playground's frame is as wide as its one swing. HANDLE2 "C": the seesaw has a handle for each rider, in grey.
+#   SLIDEFOOT "C": the chute reaches the grass and shows its floor, and a child on it sits inside.
+#   TAP "B": the tap stands on a plate on the wall, farther from the corner, and the stopped hose bulges round. Its place was odd to 8 of 16
+#   readers, then to 1 of 12; the bulge was doubted by 11 of 16, then by 1 of 12. In a garden with the hose reel the door moves 55 left.
+#   THIEF "D": the thief bird at 1.15 for 1.5, the sandwich at 0.8 for 1.3, five crumbs. "B" (0.9, 0.9) ended "bird too big" (11 of 16 to 0 of
+#   12) and cost the theft (5 of 12 read "only about to"); with "D" 16 of 16 readings have the bird at the bread and 1 calls it large.
+#   DOORBENCH "B": the garden bench stands on the lawn and not at the door (not in tier 4, where the lawn is full). GLASS: grey window panes under a dark sky. PEG: bigger pegs and
+#   plain drops. PRAMAXLE, SHADE: a strut to each wheel of the pram, shadows for the pram and the watering can. BARROWSHADE: the barrow's
+#   shadow under its wheel. BLANKET: the pattern ends at the blanket's edge. HATFIT: a grown woman loses a straw hat, not a cap. HOLE: a hole
+#   half as wide and deep again. WAKE "B": a duck's ripples stay on the water.
+#   Not taken: JUMPLOW (the shadow nearer the jumping child: "dancing" in 7 of 12 readings for 2 of 12) and POINTBALL (the arm in line with
+#   the stuck ball: the ball named first in 5 of 12 descriptions for 6 of 12, and it costs places).
+PLACEMENT_REV = 55
 # v0.56: the revision from which v0.56's drawings of the scene act, each behind a switch of its own (TPDB_<NAME>56: "B" the new drawing,
 # "O" the drawing as v0.55 had it). The whole-scene bench sets TPDB_REV56=49, to build v0.55's own records again with them.
 REV56 = int(__import__("os").environ.get("TPDB_REV56", "50"))
@@ -647,6 +664,22 @@ def sw60(name):
     if env.get("TPDB_ONLY60") is not None and name not in env["TPDB_ONLY60"].split(","):
         return "O"         # (a bench arm: only the named switches act)
     return env.get("TPDB_" + name + "60", SW60_DEFAULT.get(name, "B"))
+
+
+# v0.61: the revision from which v0.61's drawings of the scene act, each behind a switch of its own (TPDB_<NAME>61: "B" the new drawing,
+# "O" the drawing as v0.60 had it). A whole-picture bench sets TPDB_REV61=54, to build v0.60's own records again with them.
+REV61 = int(__import__("os").environ.get("TPDB_REV61", "55"))
+SW61_DEFAULT = {"HANDLE2": "C", "SLIDEFOOT": "C", "THIEF": "D", "JUMPLOW": "O", "POINTBALL": "O"}      # a switch that is not named here is "B"; one that was not taken is named here with "O"
+
+
+def sw61(name):
+    """The value of v0.61's switch NAME for the record being built: "O" under revision REV61, else TPDB_<NAME>61 or its default."""
+    env = __import__("os").environ
+    if PLACEMENT_REV < REV61:
+        return "O"
+    if env.get("TPDB_ONLY61") is not None and name not in env["TPDB_ONLY61"].split(","):
+        return "O"         # (a bench arm: only the named switches act)
+    return env.get("TPDB_" + name + "61", SW61_DEFAULT.get(name, "B"))
 
 
 EDGE49 = __import__("os").environ.get("TPDB_EDGE49", "B")      # "O": revision 45's 4 px

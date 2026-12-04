@@ -21,7 +21,7 @@ OUT = f"probes{TAG}"
 NEED_T = {t: 5 for t in ("square_wheel", "seesaw_heavy", "bird_steals", "blocked_hose", "sprinkler_package", "kite_in_tree", "ladder_nothing",
                          "pan_watering", "rain_coming", "windy_hat", "floating_box", "feed_birds", "hang_laundry", "dog_sleeping", "paint_fence",
                          "plant_flowers", "ice_cream_drop", "seesaw", "swing", "ducks_bread", "photo", "picnic", "push_stroller", "lost_balloon",
-                         "jump")}
+                         "jump", "ducks_swimming", "dig")}   # v0.61: the last two (the new duck; the bigger hole)
 # v0.49: probes.py gave up nine templates. The washing: only the three tallest grown figures reach the line (the hanger's feet must stand
 # within 30 px of the posts' depth), and its groups cast a shorter one on most seeds. The others lost their three groups to a partner:
 # the storm with a watering template (not feasible under a dark sky), the begging dog and the dog that wants its walk with a second dog
@@ -97,7 +97,14 @@ GROUPS = [("hang_laundry", "garden", ["hang_laundry", "cat_on_fence", "rake"]),
           ("ducks_bread", "park", ["ducks_bread", "read_bench"]),
           ("ducks_bread", "park", ["ducks_bread", "run"]),
           ("ladder_nothing", "park", ["ladder_nothing", "walk_dog"]),
-          ("ladder_nothing", "park", ["ladder_nothing", "read_bench"])]
+          ("ladder_nothing", "park", ["ladder_nothing", "read_bench"]),
+          # v0.61: the washing again (none in three groups), and the two new fives
+          ("hang_laundry", "garden", ["hang_laundry"]),
+          ("hang_laundry", "garden", ["hang_laundry", "read_bench"]),
+          ("ducks_swimming", "park", ["ducks_swimming", "walk_dog"]),
+          ("ducks_swimming", "park", ["ducks_swimming", "run"]),
+          ("dig", "garden", ["dig", "cat_on_fence"]),
+          ("dig", "park", ["dig", "read_bench"])]
 kind_of = {c.id: k for k, lst in (("events", TT.EVENTS), ("modules", TT.MODULES), ("contradictions", TT.CONTRADICTIONS)) for c in lst}
 
 

@@ -238,6 +238,12 @@ def blanket(cx, cy, s=1.0):
     w, h = 230 * s, 70 * s
     pts = [(cx - w / 2, cy), (cx + w / 2 - 30 * s, cy - h), (cx + w / 2 + 40 * s, cy - h * 0.4), (cx - w / 2 + 70 * s, cy + h * 0.6)]
     svg = poly(pts, C["red"])
+    # v0.61 (the scene's switch BLANKET of sw61; vision/flaws_v060.md O17): the stripes' round ends stuck out past the black edge ("small white
+    # bits", pictures 29, 70, 77). "B": the stripes are cut off at the blanket's edge. "O": v0.60's stripes, not cut
+    cut61 = _sw61("BLANKET") != "O"
+    if cut61:
+        cid61 = f"bk{int(cx)}_{int(cy)}"
+        svg += f'<defs><clipPath id="{cid61}"><path d="{poly_d(pts, True)}"/></clipPath></defs><g clip-path="url(#{cid61})">'
     for t in (0.25, 0.5, 0.75):
         a = (pts[0][0] + (pts[1][0] - pts[0][0]) * t, pts[0][1] + (pts[1][1] - pts[0][1]) * t)
         b = (pts[3][0] + (pts[2][0] - pts[3][0]) * t, pts[3][1] + (pts[2][1] - pts[3][1]) * t)
@@ -245,6 +251,8 @@ def blanket(cx, cy, s=1.0):
         a = (pts[0][0] + (pts[3][0] - pts[0][0]) * t, pts[0][1] + (pts[3][1] - pts[0][1]) * t)
         b = (pts[1][0] + (pts[2][0] - pts[1][0]) * t, pts[1][1] + (pts[2][1] - pts[1][1]) * t)
         svg += line(a[0], a[1], b[0], b[1], C["white"], 6 * s)
+    if cut61:
+        svg += "</g>"
     svg += shape(poly_d(pts, True), "none")
     return svg, (min(p[0] for p in pts), min(p[1] for p in pts), max(p[0] for p in pts), max(p[1] for p in pts))
 
@@ -477,6 +485,13 @@ BIRD25 = 0.8
 PAW25 = "C"
 
 
+# v0.61 (the scene's switch BARROWSHADE of sw61; vision/flaws_v060.md O8): the middle of the barrow's shadow, in units from the wheel's middle toward
+# the handles. v0.60's middle (55 parked, 58 wheeled) left the wheel at the shadow's end or outside it ("the wheel itself stands slightly
+# outside it", "the wheel seems to float slightly", pictures 107 and 134). "B": the same oval moved under the things it belongs to: parked, the
+# wheel and the legs (-21 to 87); wheeled, the wheel and the tipped tub (-31 to 89). Its width stays BARROW_SHADOW25. "O": v0.60's place
+BARROWSHADE61 = {"parked": 40.0, "held": 30.0}
+
+
 def _wheelbarrow_stand(x, y, s, f, both, square56=None, tray=None):
     """v0.20: the wheelbarrow at rest on its wheel and legs, the tub well off the ground, the handles sloping up to the
     grips; the same footprint as before.
@@ -502,7 +517,7 @@ def _wheelbarrow_stand(x, y, s, f, both, square56=None, tray=None):
         # from its bottom made an L that two v0.22 readers saw as "a small dark boot")
         leg = lambda dx, dy: stroke(poly_d([(x + f * 82 * s + dx, tb - 2 * s + dy), (x + f * 88 * s + dx, y - 3 * s + dy)]), C["slate"], 3.6 * s)
         foot = lambda dx, dy: stroke(poly_d([(x + f * 83 * s + dx, y - 2 * s + dy), (x + f * 93 * s + dx, y - 2 * s + dy)]), C["slate"], 3.0 * s)
-    svg = shadow(x + f * 55 * s, y, BARROW_SHADOW25 * s)
+    svg = shadow(x + f * (BARROWSHADE61["parked"] if _sw61("BARROWSHADE") != "O" else 55) * s, y, BARROW_SHADOW25 * s)
     if both:
         dx, dy = -f * 4 * s, -5 * s
         svg += stroke(poly_d([(h0[0] + dx, h0[1] + dy), (h1[0] + dx, h1[1] + dy)]), C["wood"], 7 * s)
@@ -556,7 +571,7 @@ def _wheelbarrow_stand58(x, y, s, f, both, wheel58, tray=None):
     tub = [(x - f * 16 * s, tb - 46 * s), (x + f * 92 * s, tb - 46 * s), (x + f * 76 * s, tb), (x + f * 6 * s, tb)]
     h0, h1 = (x + f * 22 * s, tb - 4 * s), (x + f * 150 * s, y - (52 + p["lift"]) * s)
     leg = lambda dx, dy: stroke(poly_d([(x + f * 82 * s + dx, tb - 2 * s + dy), (x + f * 87 * s + dx, y - 1 * s + dy)]), C["slate"], 3.6 * s)
-    svg = shadow(x + f * 55 * s, y, BARROW_SHADOW25 * s)
+    svg = shadow(x + f * (BARROWSHADE61["parked"] if _sw61("BARROWSHADE") != "O" else 55) * s, y, BARROW_SHADOW25 * s)
     if both:
         dx, dy = -f * 4 * s, -5 * s
         svg += stroke(poly_d([(h0[0] + dx, h0[1] + dy), (h1[0] + dx, h1[1] + dy)]), C["wood"], 7 * s)
@@ -624,7 +639,7 @@ def wheelbarrow_held58(x, y, s=1.0, f=1, far=None, wheel58=None, tray=None):
         k = max(0.0, 1.0 - BARROW58H["grip"] * s / L)
         m = (a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k)
         return stroke(poly_d([a, b]), C["wood"], 7 * s) + (stroke(poly_d([m, b]), C["charcoal"], 7 * s) if k < 1.0 else "")
-    svg = shadow(x + f * 58 * s, y, BARROW_SHADOW25 * s)
+    svg = shadow(x + f * (BARROWSHADE61["held"] if _sw61("BARROWSHADE") != "O" else 58) * s, y, BARROW_SHADOW25 * s)
     svg += handle(h0f, gf)
     svg += stroke(poly_d([R(78.0, tb + 7.0), R(83.0, 6.0)]), C["slate"], 3.6 * s)
     svg += handle(h0, g)
@@ -1074,6 +1089,22 @@ def cap(x, y, s=1.0, col=None, rot=-20):
     return svg, (x - 36 * s, y - 34 * s, x + 60 * s, y + 12 * s)
 
 
+# v0.61 (the scene's switch HATFIT of sw61; templates.WindyHat): the hat a woman loses to the wind, where v0.60 gave everyone the baseball cap.
+# A plain straw hat seen from the side: a round crown, a flat brim and a coloured band. It takes the cap's place and returns the cap's own box,
+# so a picture is laid out the same with either
+def straw_hat61(x, y, s=1.0, col=None, rot=-20):
+    """A straw hat at (x, y), the middle of its brim; col is the band's colour."""
+    col = col or C["blue"]
+    straw = "#fbeec2"       # (a pale straw, grey 237. A deeper one, #ecc873, is grey 201, close to the sky's 208)
+    svg = f'<g transform="rotate({rot:.1f} {x:.1f} {y:.1f})">'
+    svg += ell(x, y, 47 * s, 9 * s, straw, OW * 0.8)
+    svg += shape(f"M {P(x - 25 * s, y)} L {P(x - 22 * s, y - 20 * s)} Q {P(x - 18 * s, y - 33 * s)} {P(x, y - 33 * s)} "
+                 f"Q {P(x + 18 * s, y - 33 * s)} {P(x + 22 * s, y - 20 * s)} L {P(x + 25 * s, y)} Q {P(x, y + 6 * s)} {P(x - 25 * s, y)} Z", straw, OW * 0.8)
+    svg += shape(f"M {P(x - 25 * s, y)} L {P(x - 23.5 * s, y - 10 * s)} Q {P(x, y - 4 * s)} {P(x + 23.5 * s, y - 10 * s)} L {P(x + 25 * s, y)} "
+                 f"Q {P(x, y + 6 * s)} {P(x - 25 * s, y)} Z", col, OW * 0.6) + "</g>"
+    return svg, (x - 36 * s, y - 34 * s, x + 60 * s, y + 12 * s)
+
+
 def bread_bit(x, y, s=1.0, side=1):
     """A torn piece of bread with crust, held in a beak at (x, y)."""
     s *= 1.1
@@ -1208,6 +1239,26 @@ def wall_tap60(x, y, reel_x, reel_y):
     return svg, (min(x - 17, reel_x - 8), y - 22, max(x + 17, reel_x + 10), reel_y)
 
 
+def wall_tap61(x, y, reel_x, reel_y, post=False):
+    """v0.61 (templates.BlockedHose, the scene's switch TAP): the tap that feeds the reel, seen from the side. "B": a square plate screwed to the
+    house wall and a short pipe from it to the tap. "C" (post): the pipe stands up out of the grass by the wall (base at reel_y - 12). (x, y) is
+    the middle of the plate, or of the pipe at the tap's height. The hose hangs from the spout down to the reel."""
+    tx = x + 24                                                                        # the spout, to the right of the plate
+    svg = hose_path([(tx, y + 20), (tx + 1, y + 46), ((tx + reel_x) / 2 + 2, (y + 24 + reel_y) / 2 + 8), (reel_x + 1, reel_y - 18), (reel_x, reel_y)], 0.9)
+    if post:
+        svg += ell(x, reel_y - 16, 17, 5, C["grass_dark"], 0)
+        svg += rect(x - 6, y - 12, 12, reel_y - 16 - (y - 12), C["gray"], 2, OW * 0.7)  # the pipe out of the ground
+    else:
+        svg += rect(x - 17, y - 19, 26, 38, C["gray"], 3, OW * 0.7)                     # the plate on the wall, with its two screws
+        svg += circ(x - 4, y - 13, 1.6, OUT, 0) + circ(x - 4, y + 13, 1.6, OUT, 0)
+    svg += rect(x + (4 if post else 2), y - 5, 26, 10, C["gray"], 3, OW * 0.7)          # the short pipe
+    svg += rect(tx - 6, y - 5, 12, 22, C["gray"], 3, OW * 0.7)                          # the spout, bent down
+    svg += rect(tx - 8, y + 14, 16, 8, C["yellow"], 2, OW * 0.6)                        # the hose's coupling
+    svg += rect(tx - 2.5, y - 15, 5, 11, C["gray"], 1, OW * 0.6)                        # the stem and the handle
+    svg += rect(tx - 15, y - 21, 30, 8, C["red"], 4, OW * 0.7)
+    return svg, (min(x - 19, reel_x - 8), y - 24, max(tx + 17, reel_x + 10), reel_y)
+
+
 # v0.28 bench (isolation_v028.md): "O" keeps the scoop in a puddle ("a pink hat or a pink frisbee", "flying saucer"); "A" a flat splat; "B" a splat with a low melted lump
 SPLAT28 = "A"
 
@@ -1241,6 +1292,12 @@ def _sw60(name):
     """v0.60: the scene's switch NAME (scenegen.scene.sw60), as _sw59 is for v0.59's."""
     scn = sys.modules.get("scenegen.scene")
     return scn.sw60(name) if scn is not None and hasattr(scn, "sw60") else "O"
+
+
+def _sw61(name):
+    """v0.61: the scene's switch NAME (scenegen.scene.sw61), as _sw60 is for v0.60's."""
+    scn = sys.modules.get("scenegen.scene")
+    return scn.sw61(name) if scn is not None and hasattr(scn, "sw61") else "O"
 
 
 def _splat28(x, y, s, col, lump):
@@ -1861,9 +1918,10 @@ def hose_path(pts, s=1.0, col=None):
     return stroke(d, col, 9 * s, OW * 0.8)
 
 
-def facade(x0, x1, top, base, wall, trim, awning=None, door_at=0.5, windows=2, roof=None):
-    """Front of a small two-storey building; no text anywhere."""
+def facade(x0, x1, top, base, wall, trim, awning=None, door_at=0.5, windows=2, roof=None, glass=None):
+    """Front of a small two-storey building; no text anywhere. glass (v0.61, the scene's switch GLASS): the colour of the panes."""
     w = x1 - x0
+    pane = glass or C["glass"]
     svg = rect(x0, top, w, base - top, wall, 0)
     svg += rect(x0 - 6, top - 14, w + 12, 18, roof or trim, 2)
     h = base - top
@@ -1871,7 +1929,7 @@ def facade(x0, x1, top, base, wall, trim, awning=None, door_at=0.5, windows=2, r
     for i in range(windows):
         wx = x0 + w * (i + 0.5) / windows - 34
         wy = top + h * 0.12
-        svg += rect(wx, wy, 68, 76, C["glass"], 3)
+        svg += rect(wx, wy, 68, 76, pane, 3)
     # shop window + door
     dx = x0 + w * door_at
     svg += rect(dx - 30, base - 128, 60, 128, trim, 3)
@@ -1879,7 +1937,7 @@ def facade(x0, x1, top, base, wall, trim, awning=None, door_at=0.5, windows=2, r
     sw0 = x0 + 18 if door_at > 0.5 else dx + 46
     sw1 = dx - 46 if door_at > 0.5 else x1 - 18
     if sw1 - sw0 > 60:
-        svg += rect(sw0, base - 118, sw1 - sw0, 88, C["glass"], 3) + rect(sw0 - 4, base - 30, sw1 - sw0 + 8, 10, trim, 2, OW * 0.8)
+        svg += rect(sw0, base - 118, sw1 - sw0, 88, pane, 3) + rect(sw0 - 4, base - 30, sw1 - sw0 + 8, 10, trim, 2, OW * 0.8)
     if awning:
         ay = base - 150
         n = max(3, int(w / 84))
@@ -2051,6 +2109,10 @@ def railing(y_top, y_base, x0=-10, x1=1610, step=58, col=None, mids=None):
     return svg
 
 
+# v0.61 (SLIDEFOOT "C"): how far the far side's rail lies above the near side's rim, in units (12 in "B", as before)
+SLIDE61_FLOOR = 19.0
+
+
 def slide(x, base_y, s=1.0, f=1, ladder2=False, ladder3=False):
     """Playground slide seen from the side: ladder at x, platform, chute running down toward +f.
     ladder3 (revision 43, settings.SLIDE45): the ladder is the frame's own end, in the frame's red: two rails to the ground with slate rungs between,
@@ -2066,8 +2128,22 @@ def slide(x, base_y, s=1.0, f=1, ladder2=False, ladder3=False):
     cx0, cx1 = x + f * pw, x + f * (pw + 260 * s)
     chute = [(cx0, top - 4 * s), (cx1, base_y - 26 * s), (cx1 + f * 34 * s, base_y - 22 * s), (cx1 + f * 34 * s, base_y - 10 * s),
              (cx1, base_y - 12 * s), (cx0, top + 14 * s)]
-    svg += poly(chute, C["yellow"])
-    svg += stroke(poly_d([(cx0, top - 16 * s), (cx1, base_y - 38 * s), (cx1 + f * 30 * s, base_y - 34 * s)]), C["orange"], 7 * s, OW * 0.7)
+    # v0.61 (SLIDEFOOT; vision/flaws_v060.md O10): "B" the chute runs on down until its flat end lies on the grass, where it stopped 10 units above
+    # it with nothing under it ("The bottom end of the slide stops above the grass with nothing holding it up", v060 pic_34). "C" that, and the
+    # chute's floor shows between its two sides, on which the slider sits (templates.SlidePlay). "O": v0.60's
+    foot61 = _sw61("SLIDEFOOT")
+    if foot61 != "O":
+        chute = [(cx0, top - 4 * s), (cx1, base_y - 18 * s), (cx1 + f * 34 * s, base_y - 13 * s), (cx1 + f * 34 * s, base_y),
+                 (cx1 - f * 4 * s, base_y), (cx0, top + 14 * s)]
+        up61 = 12 * s if foot61 != "C" else SLIDE61_FLOOR * s
+        rail61 = [(cx0, top - 4 * s - up61), (cx1, base_y - 18 * s - up61), (cx1 + f * 30 * s, base_y - 13 * s - up61)]
+        if foot61 == "C":
+            svg += poly([chute[0], chute[1], chute[2], (cx1 + f * 34 * s, base_y - 13 * s - up61), rail61[1], rail61[0]], C["khaki"], OW * 0.6)
+        svg += poly(chute, C["yellow"])
+        svg += stroke(poly_d(rail61), C["orange"], 7 * s, OW * 0.7)
+    else:
+        svg += poly(chute, C["yellow"])
+        svg += stroke(poly_d([(cx0, top - 16 * s), (cx1, base_y - 38 * s), (cx1 + f * 30 * s, base_y - 34 * s)]), C["orange"], 7 * s, OW * 0.7)
     # platform posts and deck
     for px in ((x + f * pw,) if ladder3 else (x, x + f * pw)):
         svg += rect(px - 6 * s, top, 12 * s, h, C["red"], 2 * s, OW * 0.8)
@@ -2112,7 +2188,7 @@ def slide(x, base_y, s=1.0, f=1, ladder2=False, ladder3=False):
     if ladder3:
         xs = [x - f * 90 * s, cx1 + f * 40 * s]
     info = {"platform": (x + f * pw / 2, top - 10 * s), "bottom": (cx1 + f * 50 * s, base_y), "depth": base_y,
-            "chute": ((cx0, top - 4 * s), (cx1, base_y - 26 * s)), "chute_poly": chute,
+            "chute": ((cx0, top - 4 * s), (cx1, base_y - (26 if foot61 == "O" else 18) * s)), "chute_poly": chute,
             "bbox": (min(xs), top - 62 * s, max(xs), base_y)}
     return svg, info
 
@@ -2123,6 +2199,10 @@ SEESAW_IN28 = 22
 
 # v0.56 (templates LOWEND; vision/flaws_v055.md R2): a rubber stop on the ground under each end of the seesaw, on which the low end rests
 SEESAW_STOP56 = dict(inn=16.0, w=24.0, half=10.6)   # how far in from the plank's end it stands, its width, and half the plank's drawn thickness, in units
+
+
+# v0.61 (HANDLE2): how far on from the end of a low rider's pad, toward the pivot, his handle's post stands, in units
+HANDLE61_AHEAD = 25.0
 
 
 def seesaw_rest(bumper, L=212):
@@ -2215,14 +2295,27 @@ def seesaw(cx, base_y, s=1.0, tilt=0.0, L=212, inset=0, ground=False, pad=False,
                 d57 = (f"M {P(*st_(g57['u1'], q57['h']))} L {P(*st_(g57['ub'] + 15, q57['h']))} Q {P(*b57)} "
                        f"{P(b57[0], b57[1] - 15 * s)} L {P(b57[0], b57[1] - (q57['back_d'] - q57['h']) * s)}")
             svg += stroke(d57, C[q57["col"]], q57["w"] * s, OW * 0.7)
+        # v0.61 (HANDLE2; vision/flaws_v060.md O4 and O20): "B" the end whose handle is not drawn (hide57) has the same handle ahead of its
+        # rider's knees, HANDLE61_AHEAD units on from the end of his pad, where he does not hide it ("black handle at the girl's end", v060
+        # pic_34). "C" that, and the handles of both ends in grey metal, against which a dark hand shows. "O": v0.60's
+        h61 = _sw61("HANDLE2")
+        col61 = C["gray"] if h61 == "C" else C["charcoal"]
+        if name in hide57 and h61 != "O":
+            g61 = seat57.get(name) if isinstance(seat57, dict) else None
+            e61 = left if name == "left" else right
+            u61 = (g61["u1"] if g61 else 92.0) + HANDLE61_AHEAD
+            px61, py61 = e61[0] + sg * u61 * s * math.cos(a), e61[1] - sg * u61 * s * math.sin(a)
+            qx61, qy61 = px61 + sg * 22 * s * math.cos(a), py61 - sg * 22 * s * math.sin(a) - 6 * s
+            svg += stroke(poly_d([(px61, py61 - 6 * s), (px61, py61 - 42 * s)]), col61, 6 * s, OW * 0.7)
+            svg += stroke(f"M {P(px61 - sg * 9 * s, py61 - 42 * s)} L {P(px61 + sg * 7 * s, py61 - 42 * s)} Q {P(qx61, py61 - 42 * s)} {P(qx61, qy61)}", col61, 6 * s, OW * 0.7)
         if name not in hide57:
-            svg += stroke(poly_d([(hx, hy - 6 * s), (hx, hy - ht * s)]), C["charcoal"], 6 * s, OW * 0.7)
-            svg += stroke(poly_d([(hx - 9 * s, hy - ht * s), (hx + 9 * s, hy - ht * s)]), C["charcoal"], 6 * s, OW * 0.7)
+            svg += stroke(poly_d([(hx, hy - 6 * s), (hx, hy - ht * s)]), col61, 6 * s, OW * 0.7)
+            svg += stroke(poly_d([(hx - 9 * s, hy - ht * s), (hx + 9 * s, hy - ht * s)]), col61, 6 * s, OW * 0.7)
         if arch[0 if name == "left" else 1] and name not in hide57:
             # (v0.50, templates.SEAT50) the handle is a grab bar: from its top it comes down to the plank ahead of the rider's knees, where it
             # shows (a rider who sits on the plank hides the post in the lap: "Neither child seems to have handles to hold", bench round 1)
             fx, fy = hx + sg * 22 * s * math.cos(a), hy - sg * 22 * s * math.sin(a) - 6 * s
-            svg += stroke(f"M {P(hx + sg * 7 * s, hy - ht * s)} Q {P(fx, hy - ht * s)} {P(fx, fy)}", C["charcoal"], 6 * s, OW * 0.7)
+            svg += stroke(f"M {P(hx + sg * 7 * s, hy - ht * s)} Q {P(fx, hy - ht * s)} {P(fx, fy)}", col61, 6 * s, OW * 0.7)
         if pad:
             # (v0.31 bench) a seat on the plank, under the rider
             nx_, ny_ = -math.sin(a) * 9 * s, -math.cos(a) * 9 * s
@@ -2373,6 +2466,14 @@ def stroller(x, y, s=1.0, f=1, grip=None, short=False, face=False):
     grip: the pusher's hands; the handle bar is drawn up to them."""
     r = 20 * s
     svg = circ(x - f * 46 * s, y - r, r, C["charcoal"]) + circ(x + f * 40 * s, y - r, r, C["charcoal"])
+    # v0.61 (two switches of sw61; vision/flaws_v060.md O5 and O19). PRAMAXLE: the wheels hung under the body with a gap and nothing between
+    # ("a gap with no visible axle or legs", pictures 44, 58, 121, 135, 138). "B": a metal strut runs from under the body to each wheel's hub, as
+    # on the wheelbarrow. "O": no struts. SHADE: the pram had no shadow while its pusher had one (44, 121). "B": one under both wheels. "O": none
+    if _sw61("PRAMAXLE") != "O":
+        for wx61, top61 in ((x - f * 46 * s, x - f * 34 * s), (x + f * 40 * s, x + f * 28 * s)):
+            svg += stroke(poly_d([(top61, y - 52 * s), (wx61, y - r)]), C["slate"], 6 * s, OW * 0.8)
+    if _sw61("SHADE") != "O":
+        svg = shadow(x - f * 3 * s, y, 132 * s) + svg
     svg += circ(x - f * 46 * s, y - r, r * 0.3, C["gray"], OW * 0.6) + circ(x + f * 40 * s, y - r, r * 0.3, C["gray"], OW * 0.6)
     body = [(x - f * 62 * s, y - 50 * s), (x + f * 58 * s, y - 50 * s), (x + f * 50 * s, y - 92 * s), (x - f * 56 * s, y - 92 * s)]
     svg += poly(body, C["teal"])

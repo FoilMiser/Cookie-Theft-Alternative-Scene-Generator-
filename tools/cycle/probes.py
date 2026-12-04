@@ -50,7 +50,7 @@ NEED = int(sys.argv[1]) if len(sys.argv) > 1 else 3
 NEED_T = {t: 5 for t in ("square_wheel", "seesaw_heavy", "bird_steals", "blocked_hose", "sprinkler_package", "kite_in_tree", "ladder_nothing",
                          "pan_watering", "rain_coming", "windy_hat", "floating_box", "feed_birds", "hang_laundry", "dog_sleeping", "paint_fence",
                          "plant_flowers", "ice_cream_drop", "seesaw", "swing", "ducks_bread", "photo", "picnic", "push_stroller", "lost_balloon",
-                         "jump")}
+                         "jump", "ducks_swimming", "dig")}   # v0.61: the last two (the new duck; the bigger hole)
 need = lambda t: max(NEED, NEED_T.get(t, 0))
 cnt = collections.Counter()
 for f in glob.glob(f"scenes{TAG}/T*.json") + glob.glob(OUT + "/T*.json"):

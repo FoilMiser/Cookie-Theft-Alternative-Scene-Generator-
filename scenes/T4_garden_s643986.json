@@ -1,0 +1,2216 @@
+{
+ "name": "T4_garden_s643986",
+ "tier": 4,
+ "setting": "garden",
+ "sky": "clear",
+ "seed": 643986,
+ "mirror": false,
+ "versions": {
+  "generator": "0.61.0",
+  "cast_builder": "0.61.0",
+  "weights": "spec-starting-v1",
+  "salience_ref": {
+   "mu": -4.65,
+   "sd": 1.41,
+   "source": "Garden prototype item library (house +1.90, drip -3.22)"
+  },
+  "lexical": {
+   "wordfreq": "3.1.1",
+   "aoa_norms": "scenegen/norms/aoa_kuperman2012.tsv",
+   "aoa_sha256": "528acc57d4d5c5aed9886b2bfa455f964f5521388f83d768c250b33d0089c588",
+   "aoa_center": 4.47,
+   "zipf_lookup": {
+    "leaves": "leaf"
+   },
+   "zipf_override": {
+    "ice cream": 4.47
+   },
+   "lexical_types": [
+    "entity",
+    "action"
+   ],
+   "weights": {
+    "b0": -1.0,
+    "type": {
+     "entity": 0.0,
+     "action": 0.3,
+     "inference": 0.39,
+     "contradiction_notice": 0.58,
+     "contradiction_explain": 1.18
+    },
+    "chain": 0.6,
+    "animate": -0.8,
+    "salience": -0.5,
+    "redundancy": -0.3,
+    "separation": 1.2,
+    "frequency": -0.3,
+    "domain": {
+     "null": 0.0,
+     "physical": 0.0,
+     "biological": -0.2,
+     "functional": 0.2
+    },
+    "load": 0.12,
+    "aoa": 0.0
+   }
+  }
+ },
+ "features": [
+  "bench",
+  "feeder",
+  "flowers",
+  "hose_reel"
+ ],
+ "templates": [
+  {
+   "id": "ball_in_tree",
+   "kind": "inference",
+   "event": "e1",
+   "units": 1
+  },
+  {
+   "id": "blocked_hose",
+   "kind": "inference",
+   "event": "e2",
+   "units": 1
+  },
+  {
+   "id": "dog_reading",
+   "kind": "contradiction",
+   "event": "e3",
+   "units": 1
+  },
+  {
+   "id": "sitting_on_air",
+   "kind": "contradiction",
+   "event": "e4",
+   "units": 1
+  },
+  {
+   "id": "read_bench",
+   "kind": "event",
+   "event": "e5",
+   "units": 0
+  },
+  {
+   "id": "birds_flying",
+   "kind": "event",
+   "event": "e6",
+   "units": 0
+  },
+  {
+   "id": "cat_on_fence",
+   "kind": "event",
+   "event": "e7",
+   "units": 0
+  },
+  {
+   "id": "paint_fence",
+   "kind": "event",
+   "event": "e8",
+   "units": 0
+  },
+  {
+   "id": "rake",
+   "kind": "event",
+   "event": "e9",
+   "units": 0
+  }
+ ],
+ "scene_load": 9,
+ "items": [
+  {
+   "id": "i01",
+   "type": "action",
+   "text": "A man is holding a hose, looking into the nozzle",
+   "accepted": {
+    "who": [
+     "man",
+     "guy",
+     "father",
+     "dad",
+     "person"
+    ],
+    "what": [
+     "holding a hose",
+     "looking at the hose",
+     "looking into the nozzle",
+     "puzzled",
+     "confused"
+    ]
+   },
+   "key": "hose",
+   "elements": [
+    "hoseman_1",
+    "hose_3"
+   ],
+   "cues": [],
+   "effect": [],
+   "chain": 0,
+   "animate": true,
+   "domain": null,
+   "template": "blocked_hose",
+   "event": "e2",
+   "features": {
+    "type": "action",
+    "chain": 0,
+    "animate": true,
+    "s": 0.472,
+    "r": 0,
+    "d": 0.0,
+    "f": -0.27,
+    "a": 5.33,
+    "zipf_raw": 3.73,
+    "aoa_raw": 5.33,
+    "domain": null,
+    "area_px": 29744
+   },
+   "b": -0.575,
+   "p0": 0.64,
+   "pm1": 0.395,
+   "aoi_cells": [
+    "MC",
+    "BL",
+    "BC"
+   ]
+  },
+  {
+   "id": "i02",
+   "type": "action",
+   "text": "The dog is standing on the hose",
+   "accepted": [
+    "dog standing on the hose",
+    "dog on the hose",
+    "stepping on the hose"
+   ],
+   "key": "dog",
+   "elements": [
+    "hoseanimal_2"
+   ],
+   "cues": [],
+   "effect": [],
+   "chain": 0,
+   "animate": true,
+   "domain": null,
+   "template": "blocked_hose",
+   "event": "e2",
+   "features": {
+    "type": "action",
+    "chain": 0,
+    "animate": true,
+    "s": -0.545,
+    "r": 0,
+    "d": 0.0,
+    "f": 1.1,
+    "a": 2.8,
+    "zipf_raw": 5.1,
+    "aoa_raw": 2.8,
+    "domain": null,
+    "area_px": 7096
+   },
+   "b": -0.478,
+   "p0": 0.617,
+   "pm1": 0.372,
+   "aoi_cells": [
+    "BL",
+    "BC"
+   ]
+  },
+  {
+   "id": "i03",
+   "type": "action",
+   "text": "No water is coming out",
+   "accepted": [
+    "no water",
+    "water isn't coming out",
+    "hose isn't working",
+    "nothing coming out",
+    "hose is dry"
+   ],
+   "key": "hose",
+   "elements": [
+    "nozzle_4"
+   ],
+   "cues": [
+    "nozzle_4",
+    "hoseman_1"
+   ],
+   "effect": [],
+   "chain": 0,
+   "animate": false,
+   "domain": null,
+   "template": "blocked_hose",
+   "event": "e2",
+   "features": {
+    "type": "action",
+    "chain": 0,
+    "animate": false,
+    "s": -1.94,
+    "r": 1,
+    "d": 0.0,
+    "f": -0.27,
+    "a": 5.33,
+    "zipf_raw": 3.73,
+    "aoa_raw": 5.33,
+    "domain": null,
+    "area_px": 992
+   },
+   "b": 1.131,
+   "p0": 0.244,
+   "pm1": 0.106,
+   "aoi_cells": [
+    "MC",
+    "BC"
+   ]
+  },
+  {
+   "id": "i04",
+   "type": "inference",
+   "text": "The dog is blocking the water by standing on the hose",
+   "accepted": [
+    "the dog is stepping on the hose so the water can't come out",
+    "the hose is pinched",
+    "blocking the water",
+    "that's why there's no water"
+   ],
+   "key": "water",
+   "elements": [
+    "hoseanimal_2",
+    "nozzle_4",
+    "hoseman_1"
+   ],
+   "cues": [
+    "hoseanimal_2",
+    "nozzle_4",
+    "hoseman_1"
+   ],
+   "effect": [
+    "nozzle_4"
+   ],
+   "chain": 2,
+   "animate": false,
+   "domain": null,
+   "template": "blocked_hose",
+   "event": "e2",
+   "features": {
+    "type": "inference",
+    "chain": 2,
+    "animate": false,
+    "s": -0.545,
+    "r": 2,
+    "d": 0.161,
+    "f": 0.0,
+    "a": 4.47,
+    "zipf_raw": 5.52,
+    "aoa_raw": 2.37,
+    "domain": null,
+    "area_px": 7096
+   },
+   "b": 1.536,
+   "p0": 0.177,
+   "pm1": 0.073,
+   "aoi_cells": [
+    "MC",
+    "BL",
+    "BC"
+   ]
+  },
+  {
+   "id": "i05",
+   "type": "action",
+   "text": "A man is reading on the bench",
+   "accepted": {
+    "who": [
+     "man",
+     "guy",
+     "father",
+     "dad",
+     "person"
+    ],
+    "what": [
+     "reading",
+     "reading a book",
+     "sitting on the bench",
+     "sitting and reading"
+    ]
+   },
+   "key": "reading",
+   "elements": [
+    "sitter_7"
+   ],
+   "cues": [],
+   "effect": [],
+   "chain": 0,
+   "animate": true,
+   "domain": null,
+   "template": "read_bench",
+   "event": "e5",
+   "features": {
+    "type": "action",
+    "chain": 0,
+    "animate": true,
+    "s": 0.137,
+    "r": 0,
+    "d": 0.0,
+    "f": 1.14,
+    "a": 4.11,
+    "zipf_raw": 5.14,
+    "aoa_raw": 4.11,
+    "domain": null,
+    "area_px": 18556
+   },
+   "b": -0.83,
+   "p0": 0.696,
+   "pm1": 0.458,
+   "aoi_cells": [
+    "BL"
+   ]
+  },
+  {
+   "id": "i06",
+   "type": "action",
+   "text": "A girl is pointing up at the tree",
+   "accepted": {
+    "who": [
+     "girl",
+     "little girl",
+     "child",
+     "kid",
+     "daughter"
+    ],
+    "what": [
+     "pointing at the tree",
+     "reaching up",
+     "looking up at the tree",
+     "sad",
+     "upset"
+    ]
+   },
+   "key": "tree",
+   "elements": [
+    "treekid_11"
+   ],
+   "cues": [],
+   "effect": [],
+   "chain": 0,
+   "animate": true,
+   "domain": null,
+   "template": "ball_in_tree",
+   "event": "e1",
+   "features": {
+    "type": "action",
+    "chain": 0,
+    "animate": true,
+    "s": -0.778,
+    "r": 0,
+    "d": 0.0,
+    "f": 0.85,
+    "a": 3.57,
+    "zipf_raw": 4.85,
+    "aoa_raw": 3.57,
+    "domain": null,
+    "area_px": 5108
+   },
+   "b": -0.286,
+   "p0": 0.571,
+   "pm1": 0.329,
+   "aoi_cells": [
+    "ML"
+   ]
+  },
+  {
+   "id": "i07",
+   "type": "entity",
+   "text": "There is a ball up in the tree",
+   "accepted": [
+    "ball in the tree",
+    "ball",
+    "ball up in the branches"
+   ],
+   "key": "ball",
+   "elements": [
+    "ballintree_8"
+   ],
+   "cues": [],
+   "effect": [],
+   "chain": 0,
+   "animate": false,
+   "domain": null,
+   "template": "ball_in_tree",
+   "event": "e1",
+   "features": {
+    "type": "entity",
+    "chain": 0,
+    "animate": false,
+    "s": -0.717,
+    "r": 0,
+    "d": 0.0,
+    "f": 1.04,
+    "a": 2.9,
+    "zipf_raw": 5.04,
+    "aoa_raw": 2.9,
+    "domain": null,
+    "area_px": 5568
+   },
+   "b": 0.127,
+   "p0": 0.468,
+   "pm1": 0.245,
+   "aoi_cells": [
+    "TL",
+    "ML"
+   ]
+  },
+  {
+   "id": "i08",
+   "type": "inference",
+   "text": "The girl's ball is stuck in the tree",
+   "accepted": [
+    "the ball got stuck in the tree",
+    "the ball is stuck",
+    "they can't get the ball down",
+    "the ball is caught in the tree"
+   ],
+   "key": "stuck",
+   "elements": [
+    "ballintree_8",
+    "treekid_11"
+   ],
+   "cues": [
+    "ballintree_8",
+    "treekid_11"
+   ],
+   "effect": [
+    "ballintree_8"
+   ],
+   "chain": 1,
+   "animate": false,
+   "domain": null,
+   "template": "ball_in_tree",
+   "event": "e1",
+   "features": {
+    "type": "inference",
+    "chain": 1,
+    "animate": false,
+    "s": -0.717,
+    "r": 1,
+    "d": 0.128,
+    "f": 0.0,
+    "a": 4.47,
+    "zipf_raw": 4.68,
+    "aoa_raw": 3.89,
+    "domain": null,
+    "area_px": 5568
+   },
+   "b": 1.282,
+   "p0": 0.217,
+   "pm1": 0.093,
+   "aoi_cells": [
+    "TL",
+    "ML"
+   ]
+  },
+  {
+   "id": "i09",
+   "type": "action",
+   "text": "A woman is painting the fence",
+   "accepted": {
+    "who": [
+     "woman",
+     "lady",
+     "mother",
+     "mom",
+     "person"
+    ],
+    "what": [
+     "painting the fence",
+     "painting",
+     "paint roller",
+     "painting the wall"
+    ]
+   },
+   "key": "paint",
+   "elements": [
+    "painter_12",
+    "paintstripe_13"
+   ],
+   "cues": [],
+   "effect": [],
+   "chain": 0,
+   "animate": true,
+   "domain": null,
+   "template": "paint_fence",
+   "event": "e8",
+   "features": {
+    "type": "action",
+    "chain": 0,
+    "animate": true,
+    "s": 0.528,
+    "r": 0,
+    "d": 0.0,
+    "f": 0.52,
+    "a": 4.45,
+    "zipf_raw": 4.52,
+    "aoa_raw": 4.45,
+    "domain": null,
+    "area_px": 32208
+   },
+   "b": -0.84,
+   "p0": 0.698,
+   "pm1": 0.46,
+   "aoi_cells": [
+    "MR",
+    "BR"
+   ]
+  },
+  {
+   "id": "i10",
+   "type": "action",
+   "text": "A dog is sitting up holding a newspaper",
+   "accepted": [
+    "dog sitting",
+    "dog with a newspaper",
+    "dog holding a paper"
+   ],
+   "key": "dog",
+   "elements": [
+    "readingdog_15",
+    "newspaper_16"
+   ],
+   "cues": [],
+   "effect": [],
+   "chain": 0,
+   "animate": true,
+   "domain": null,
+   "template": "dog_reading",
+   "event": "e3",
+   "features": {
+    "type": "action",
+    "chain": 0,
+    "animate": true,
+    "s": -0.216,
+    "r": 0,
+    "d": 0.0,
+    "f": 1.1,
+    "a": 2.8,
+    "zipf_raw": 5.1,
+    "aoa_raw": 2.8,
+    "domain": null,
+    "area_px": 11284
+   },
+   "b": -0.642,
+   "p0": 0.655,
+   "pm1": 0.411,
+   "aoi_cells": [
+    "BR"
+   ]
+  },
+  {
+   "id": "i11",
+   "type": "contradiction_notice",
+   "text": "Something is wrong with the dog",
+   "accepted": [
+    "the dog is strange",
+    "something odd about the dog",
+    "that's funny"
+   ],
+   "key": "newspaper",
+   "elements": [
+    "readingdog_15",
+    "newspaper_16"
+   ],
+   "cues": [
+    "readingdog_15",
+    "newspaper_16"
+   ],
+   "effect": [
+    "readingdog_15",
+    "newspaper_16"
+   ],
+   "chain": 0,
+   "animate": false,
+   "domain": "biological",
+   "template": "dog_reading",
+   "event": "e3",
+   "features": {
+    "type": "contradiction_notice",
+    "chain": 0,
+    "animate": false,
+    "s": -0.37,
+    "r": 1,
+    "d": 0.0,
+    "f": 0.0,
+    "a": 4.47,
+    "zipf_raw": 4.6,
+    "aoa_raw": 5.78,
+    "domain": "biological",
+    "area_px": 9080
+   },
+   "b": 0.345,
+   "p0": 0.415,
+   "pm1": 0.207,
+   "aoi_cells": [
+    "BR"
+   ]
+  },
+  {
+   "id": "i12",
+   "type": "contradiction_explain",
+   "text": "The dog is reading a newspaper, but dogs can't read",
+   "accepted": [
+    "dog reading",
+    "dogs can't read",
+    "a dog reading the paper",
+    "reading the newspaper"
+   ],
+   "key": "newspaper",
+   "elements": [
+    "readingdog_15",
+    "newspaper_16"
+   ],
+   "cues": [
+    "readingdog_15",
+    "newspaper_16"
+   ],
+   "effect": [
+    "readingdog_15",
+    "newspaper_16"
+   ],
+   "chain": 1,
+   "animate": false,
+   "domain": "biological",
+   "template": "dog_reading",
+   "event": "e3",
+   "features": {
+    "type": "contradiction_explain",
+    "chain": 1,
+    "animate": false,
+    "s": -0.37,
+    "r": 1,
+    "d": 0.0,
+    "f": 0.0,
+    "a": 4.47,
+    "zipf_raw": 4.6,
+    "aoa_raw": 5.78,
+    "domain": "biological",
+    "area_px": 9080
+   },
+   "b": 1.545,
+   "p0": 0.176,
+   "pm1": 0.073,
+   "aoi_cells": [
+    "BR"
+   ]
+  },
+  {
+   "id": "i13",
+   "type": "action",
+   "text": "A teenager is sitting and having a drink",
+   "accepted": {
+    "who": [
+     "teenager",
+     "teen",
+     "boy",
+     "girl",
+     "kid",
+     "young person"
+    ],
+    "what": [
+     "sitting and having a drink",
+     "sitting",
+     "having a drink",
+     "drinking"
+    ]
+   },
+   "key": "sitting",
+   "elements": [
+    "airsitter_17"
+   ],
+   "cues": [],
+   "effect": [],
+   "chain": 0,
+   "animate": true,
+   "domain": null,
+   "template": "sitting_on_air",
+   "event": "e4",
+   "features": {
+    "type": "action",
+    "chain": 0,
+    "animate": true,
+    "s": -0.189,
+    "r": 0,
+    "d": 0.0,
+    "f": 0.86,
+    "a": 3.47,
+    "zipf_raw": 4.86,
+    "aoa_raw": 3.47,
+    "domain": null,
+    "area_px": 11724
+   },
+   "b": -0.583,
+   "p0": 0.642,
+   "pm1": 0.397,
+   "aoi_cells": [
+    "MC",
+    "BC"
+   ]
+  },
+  {
+   "id": "i14",
+   "type": "contradiction_notice",
+   "text": "Something is wrong with how the person is sitting",
+   "accepted": [
+    "something odd about how they're sitting",
+    "that person looks strange",
+    "something's missing"
+   ],
+   "key": "chair",
+   "elements": [
+    "airsitter_17"
+   ],
+   "cues": [
+    "airsitter_17"
+   ],
+   "effect": [
+    "airsitter_17"
+   ],
+   "chain": 0,
+   "animate": false,
+   "domain": "physical",
+   "template": "sitting_on_air",
+   "event": "e4",
+   "features": {
+    "type": "contradiction_notice",
+    "chain": 0,
+    "animate": false,
+    "s": -0.189,
+    "r": 0,
+    "d": 0.0,
+    "f": 0.0,
+    "a": 4.47,
+    "zipf_raw": 4.69,
+    "aoa_raw": 3.43,
+    "domain": "physical",
+    "area_px": 11724
+   },
+   "b": 0.755,
+   "p0": 0.32,
+   "pm1": 0.147,
+   "aoi_cells": [
+    "MC",
+    "BC"
+   ]
+  },
+  {
+   "id": "i15",
+   "type": "contradiction_explain",
+   "text": "The person is sitting on nothing: there is no chair or bench under them",
+   "accepted": [
+    "sitting on nothing",
+    "there's no chair",
+    "sitting in the air",
+    "invisible chair",
+    "nothing to sit on"
+   ],
+   "key": "chair",
+   "elements": [
+    "airsitter_17"
+   ],
+   "cues": [
+    "airsitter_17"
+   ],
+   "effect": [
+    "airsitter_17"
+   ],
+   "chain": 1,
+   "animate": false,
+   "domain": "physical",
+   "template": "sitting_on_air",
+   "event": "e4",
+   "features": {
+    "type": "contradiction_explain",
+    "chain": 1,
+    "animate": false,
+    "s": -0.189,
+    "r": 0,
+    "d": 0.0,
+    "f": 0.0,
+    "a": 4.47,
+    "zipf_raw": 4.69,
+    "aoa_raw": 3.43,
+    "domain": "physical",
+    "area_px": 11724
+   },
+   "b": 1.954,
+   "p0": 0.124,
+   "pm1": 0.05,
+   "aoi_cells": [
+    "MC",
+    "BC"
+   ]
+  },
+  {
+   "id": "i16",
+   "type": "action",
+   "text": "A bird is flying",
+   "accepted": [
+    "bird flying",
+    "bird in the sky",
+    "bird",
+    "flying bird"
+   ],
+   "key": "bird",
+   "elements": [
+    "flyingbird_18"
+   ],
+   "cues": [],
+   "effect": [],
+   "chain": 0,
+   "animate": true,
+   "domain": null,
+   "template": "birds_flying",
+   "event": "e6",
+   "features": {
+    "type": "action",
+    "chain": 0,
+    "animate": true,
+    "s": -1.011,
+    "r": 0,
+    "d": 0.0,
+    "f": 0.63,
+    "a": 3.52,
+    "zipf_raw": 4.63,
+    "aoa_raw": 3.52,
+    "domain": null,
+    "area_px": 3676
+   },
+   "b": -0.103,
+   "p0": 0.526,
+   "pm1": 0.29,
+   "aoi_cells": [
+    "TR"
+   ]
+  },
+  {
+   "id": "i17",
+   "type": "action",
+   "text": "A cat is walking along the fence",
+   "accepted": [
+    "cat on the fence",
+    "cat walking",
+    "cat",
+    "cat on top of the fence"
+   ],
+   "key": "cat",
+   "elements": [
+    "fencecat_19"
+   ],
+   "cues": [],
+   "effect": [],
+   "chain": 0,
+   "animate": true,
+   "domain": null,
+   "template": "cat_on_fence",
+   "event": "e7",
+   "features": {
+    "type": "action",
+    "chain": 0,
+    "animate": true,
+    "s": -0.886,
+    "r": 0,
+    "d": 0.0,
+    "f": 0.78,
+    "a": 3.68,
+    "zipf_raw": 4.78,
+    "aoa_raw": 3.68,
+    "domain": null,
+    "area_px": 4384
+   },
+   "b": -0.211,
+   "p0": 0.553,
+   "pm1": 0.312,
+   "aoi_cells": [
+    "MC"
+   ]
+  },
+  {
+   "id": "i18",
+   "type": "action",
+   "text": "A woman is raking leaves",
+   "accepted": {
+    "who": [
+     "woman",
+     "lady",
+     "mother",
+     "mom",
+     "person"
+    ],
+    "what": [
+     "raking",
+     "raking leaves",
+     "rake",
+     "cleaning up leaves",
+     "raking grass"
+    ]
+   },
+   "key": "raking",
+   "elements": [
+    "raker_20",
+    "leaves_21"
+   ],
+   "cues": [],
+   "effect": [],
+   "chain": 0,
+   "animate": true,
+   "domain": null,
+   "template": "rake",
+   "event": "e9",
+   "features": {
+    "type": "action",
+    "chain": 0,
+    "animate": true,
+    "s": 0.041,
+    "r": 0,
+    "d": 0.0,
+    "f": -1.05,
+    "a": 5.32,
+    "zipf_raw": 2.95,
+    "aoa_raw": 5.32,
+    "domain": null,
+    "area_px": 16220
+   },
+   "b": -0.125,
+   "p0": 0.531,
+   "pm1": 0.294,
+   "aoi_cells": [
+    "MR",
+    "BR"
+   ]
+  },
+  {
+   "id": "i19",
+   "type": "entity",
+   "text": "It is a sunny day",
+   "accepted": [
+    "sun",
+    "sunny",
+    "sunshine",
+    "nice day",
+    "sunny day"
+   ],
+   "key": "sun",
+   "elements": [
+    "sun"
+   ],
+   "cues": [],
+   "effect": [],
+   "chain": 0,
+   "animate": false,
+   "domain": null,
+   "template": "setting",
+   "event": null,
+   "features": {
+    "type": "entity",
+    "chain": 0,
+    "animate": false,
+    "s": -0.092,
+    "r": 0,
+    "d": 0.0,
+    "f": 0.97,
+    "a": 3.4,
+    "zipf_raw": 4.97,
+    "aoa_raw": 3.4,
+    "domain": null,
+    "area_px": 13440
+   },
+   "b": -0.165,
+   "p0": 0.541,
+   "pm1": 0.303,
+   "aoi_cells": [
+    "TR"
+   ]
+  },
+  {
+   "id": "i20",
+   "type": "entity",
+   "text": "There are a few white clouds",
+   "accepted": [
+    "clouds",
+    "white clouds",
+    "a few clouds",
+    "fluffy clouds"
+   ],
+   "key": "clouds",
+   "elements": [
+    "clouds_white"
+   ],
+   "cues": [],
+   "effect": [],
+   "chain": 0,
+   "animate": false,
+   "domain": null,
+   "template": "setting",
+   "event": null,
+   "features": {
+    "type": "entity",
+    "chain": 0,
+    "animate": false,
+    "s": 0.164,
+    "r": 0,
+    "d": 0.0,
+    "f": 0.16,
+    "a": 3.63,
+    "zipf_raw": 4.16,
+    "aoa_raw": 3.63,
+    "domain": null,
+    "area_px": 19276
+   },
+   "b": -0.05,
+   "p0": 0.512,
+   "pm1": 0.279,
+   "aoi_cells": [
+    "TC"
+   ]
+  },
+  {
+   "id": "i21",
+   "type": "entity",
+   "text": "There is a tree",
+   "accepted": [
+    "tree",
+    "trees"
+   ],
+   "key": "tree",
+   "elements": [
+    "tree"
+   ],
+   "cues": [],
+   "effect": [],
+   "chain": 0,
+   "animate": false,
+   "domain": null,
+   "template": "setting",
+   "event": null,
+   "features": {
+    "type": "entity",
+    "chain": 0,
+    "animate": false,
+    "s": 0.635,
+    "r": 0,
+    "d": 0.0,
+    "f": 0.85,
+    "a": 3.57,
+    "zipf_raw": 4.85,
+    "aoa_raw": 3.57,
+    "domain": null,
+    "area_px": 37460
+   },
+   "b": -0.492,
+   "p0": 0.621,
+   "pm1": 0.376,
+   "aoi_cells": [
+    "TL",
+    "ML"
+   ]
+  },
+  {
+   "id": "i22",
+   "type": "entity",
+   "text": "There is a bird feeder",
+   "accepted": [
+    "bird feeder",
+    "feeder",
+    "birdhouse",
+    "bird house",
+    "bird table"
+   ],
+   "key": "feeder",
+   "elements": [
+    "feeder"
+   ],
+   "cues": [],
+   "effect": [],
+   "chain": 0,
+   "animate": false,
+   "domain": null,
+   "template": "setting",
+   "event": null,
+   "features": {
+    "type": "entity",
+    "chain": 0,
+    "animate": false,
+    "s": -0.401,
+    "r": 0,
+    "d": 0.0,
+    "f": -0.54,
+    "a": 7.29,
+    "zipf_raw": 3.46,
+    "aoa_raw": 7.29,
+    "domain": null,
+    "area_px": 8688
+   },
+   "b": 0.443,
+   "p0": 0.391,
+   "pm1": 0.191,
+   "aoi_cells": [
+    "TR",
+    "MR"
+   ]
+  },
+  {
+   "id": "i23",
+   "type": "entity",
+   "text": "It is the back yard of a house",
+   "accepted": [
+    "house",
+    "home",
+    "backyard",
+    "back yard",
+    "yard",
+    "garden"
+   ],
+   "key": "house",
+   "elements": [
+    "house"
+   ],
+   "cues": [],
+   "effect": [],
+   "chain": 0,
+   "animate": false,
+   "domain": null,
+   "template": "setting",
+   "event": null,
+   "features": {
+    "type": "entity",
+    "chain": 0,
+    "animate": false,
+    "s": 1.823,
+    "r": 0,
+    "d": 0.0,
+    "f": 1.71,
+    "a": 3.16,
+    "zipf_raw": 5.71,
+    "aoa_raw": 3.16,
+    "domain": null,
+    "area_px": 200024
+   },
+   "b": -1.345,
+   "p0": 0.793,
+   "pm1": 0.585,
+   "aoi_cells": [
+    "TL",
+    "ML",
+    "BL"
+   ]
+  },
+  {
+   "id": "i24",
+   "type": "entity",
+   "text": "There is a flower bed",
+   "accepted": [
+    "flowers",
+    "flower bed",
+    "flowerbed",
+    "garden"
+   ],
+   "key": "flowers",
+   "elements": [
+    "flowers"
+   ],
+   "cues": [],
+   "effect": [],
+   "chain": 0,
+   "animate": false,
+   "domain": null,
+   "template": "setting",
+   "event": null,
+   "features": {
+    "type": "entity",
+    "chain": 0,
+    "animate": false,
+    "s": 0.373,
+    "r": 0,
+    "d": 0.0,
+    "f": 0.64,
+    "a": 3.11,
+    "zipf_raw": 4.64,
+    "aoa_raw": 3.11,
+    "domain": null,
+    "area_px": 25880
+   },
+   "b": -0.298,
+   "p0": 0.574,
+   "pm1": 0.331,
+   "aoi_cells": [
+    "BL",
+    "BC"
+   ]
+  }
+ ],
+ "counts": {
+  "content": 18,
+  "inference_units": 4,
+  "contradictions": 2,
+  "items_total": 24
+ },
+ "predicted": {
+  "theta_0": {
+   "content": 0.571,
+   "inference": 0.238
+  },
+  "theta_minus_1": {
+   "content": 0.341,
+   "inference": 0.107
+  }
+ },
+ "bands": {
+  "content_count": true,
+  "inference_units": true,
+  "contradictions": true,
+  "content_completeness": true,
+  "inference_completeness": true
+ },
+ "in_tier": true,
+ "checks": {
+  "treekid_11_looks_at_ball": {
+   "result": false,
+   "detail": ""
+  },
+  "occlusion_and_size": {
+   "result": true,
+   "detail": "all scored elements visible >= 80% and >= 3% of width"
+  },
+  "legibility": {
+   "result": true,
+   "detail": "no head covered or backed by another element; no string or pole crosses a person"
+  },
+  "clutter_band": {
+   "result": true,
+   "detail": "29 drawn objects (tier band 26-38)"
+  },
+  "grey": {
+   "result": true,
+   "detail": "every scored thing stands off in grey from what is round it"
+  }
+ },
+ "clutter": {
+  "objects": 29,
+  "edge_density": 0.0504,
+  "png_bytes": 313968,
+  "jpeg_bytes": 223813
+ },
+ "signature": [
+  [
+   "action",
+   0
+  ],
+  [
+   "action",
+   0
+  ],
+  [
+   "action",
+   0
+  ],
+  [
+   "action",
+   0
+  ],
+  [
+   "action",
+   0
+  ],
+  [
+   "action",
+   0
+  ],
+  [
+   "action",
+   0
+  ],
+  [
+   "action",
+   0
+  ],
+  [
+   "action",
+   0
+  ],
+  [
+   "action",
+   0
+  ],
+  [
+   "action",
+   0
+  ],
+  [
+   "contradiction_explain",
+   1
+  ],
+  [
+   "contradiction_explain",
+   1
+  ],
+  [
+   "contradiction_notice",
+   0
+  ],
+  [
+   "contradiction_notice",
+   0
+  ],
+  [
+   "entity",
+   0
+  ],
+  [
+   "entity",
+   0
+  ],
+  [
+   "entity",
+   0
+  ],
+  [
+   "entity",
+   0
+  ],
+  [
+   "entity",
+   0
+  ],
+  [
+   "entity",
+   0
+  ],
+  [
+   "entity",
+   0
+  ],
+  [
+   "inference",
+   1
+  ],
+  [
+   "inference",
+   2
+  ]
+ ],
+ "elements": [
+  {
+   "id": "sky",
+   "label": "Sky",
+   "role": "background",
+   "z": -100
+  },
+  {
+   "id": "sun",
+   "label": "Sun",
+   "role": "setting",
+   "z": -99,
+   "bbox": [
+    1352.0,
+    22.0,
+    1548.0,
+    218.0
+   ],
+   "area_px": 13440,
+   "visible_px": 13440,
+   "occlusion": 0.0
+  },
+  {
+   "id": "clouds_white",
+   "label": "Small white clouds",
+   "role": "setting",
+   "z": -98,
+   "bbox": [
+    560.0,
+    68.0,
+    966.0,
+    202.0
+   ],
+   "area_px": 19276,
+   "visible_px": 19276,
+   "occlusion": 0.0
+  },
+  {
+   "id": "tree_line",
+   "label": "Trees beyond the fence",
+   "role": "background",
+   "z": -96
+  },
+  {
+   "id": "ground",
+   "label": "Lawn",
+   "role": "background",
+   "z": -90
+  },
+  {
+   "id": "path",
+   "label": "Paved path to the gate",
+   "role": "setting",
+   "z": -80,
+   "bbox": [
+    1254.0,
+    614.0,
+    1562.0,
+    1000.0
+   ],
+   "area_px": 81244,
+   "visible_px": 75456,
+   "occlusion": 0.071
+  },
+  {
+   "id": "flyingbird_18",
+   "label": "animal.bird_01__fly__neutral__y090",
+   "role": "scored",
+   "z": -50,
+   "bbox": [
+    1194.0,
+    134.0,
+    1286.0,
+    226.0
+   ],
+   "area_px": 3676,
+   "visible_px": 3676,
+   "occlusion": 0.0,
+   "asset": {
+    "variant": "animal.bird_01__fly__neutral__y090",
+    "family": "animal.bird_01",
+    "scale": 0.4824,
+    "mirrored": true,
+    "labels": {
+     "everyday_name": "bird",
+     "accepted_names": [
+      "bird",
+      "robin",
+      "little bird"
+     ],
+     "category": "bird"
+    }
+   }
+  },
+  {
+   "id": "tree",
+   "label": "Tree behind the fence",
+   "role": "setting",
+   "z": 440,
+   "bbox": [
+    296.0,
+    176.0,
+    544.0,
+    452.0
+   ],
+   "area_px": 44984,
+   "visible_px": 37460,
+   "occlusion": 0.167
+  },
+  {
+   "id": "limb_9",
+   "label": "Limb of the tree",
+   "role": "background",
+   "z": 450.2
+  },
+  {
+   "id": "crownleaves_10",
+   "label": "Leaves on the tree",
+   "role": "background",
+   "z": 450.3
+  },
+  {
+   "id": "ballintree_8",
+   "label": "Ball stuck in the tree",
+   "role": "scored",
+   "z": 450.5,
+   "bbox": [
+    430.0,
+    288.0,
+    538.0,
+    368.0
+   ],
+   "area_px": 5568,
+   "visible_px": 5568,
+   "occlusion": 0.0
+  },
+  {
+   "id": "fencecat_19",
+   "label": "animal.cat_02__walk__neutral__y090",
+   "role": "scored",
+   "z": 612,
+   "bbox": [
+    624.0,
+    340.0,
+    730.0,
+    442.0
+   ],
+   "area_px": 4704,
+   "visible_px": 4384,
+   "occlusion": 0.068,
+   "asset": {
+    "variant": "animal.cat_02__walk__neutral__y090",
+    "family": "animal.cat_02",
+    "scale": 0.3757,
+    "mirrored": true,
+    "labels": {
+     "everyday_name": "cat",
+     "accepted_names": [
+      "cat",
+      "kitten",
+      "kitty"
+     ],
+     "category": "small_animal"
+    }
+   }
+  },
+  {
+   "id": "fence",
+   "label": "Wooden fence with a gate",
+   "role": "setting",
+   "z": 615,
+   "bbox": [
+    298.0,
+    426.0,
+    1600.0,
+    618.0
+   ],
+   "area_px": 240896,
+   "visible_px": 195368,
+   "occlusion": 0.189
+  },
+  {
+   "id": "paintstripe_13",
+   "label": "Freshly painted boards",
+   "role": "scored",
+   "z": 616,
+   "bbox": [
+    1180.0,
+    426.0,
+    1324.0,
+    618.0
+   ],
+   "area_px": 23156,
+   "visible_px": 19356,
+   "occlusion": 0.164
+  },
+  {
+   "id": "filler_bush_left",
+   "label": "Bush",
+   "role": "filler",
+   "z": 648,
+   "bbox": [
+    292.0,
+    598.0,
+    428.0,
+    684.0
+   ],
+   "area_px": 8296,
+   "visible_px": 7496,
+   "occlusion": 0.096
+  },
+  {
+   "id": "feeder",
+   "label": "Bird table on a post",
+   "role": "setting",
+   "z": 652,
+   "bbox": [
+    1208.0,
+    302.0,
+    1282.0,
+    664.0
+   ],
+   "area_px": 8688,
+   "visible_px": 8688,
+   "occlusion": 0.0
+  },
+  {
+   "id": "treekid_11",
+   "label": "person.nia__point_up__sad__y045",
+   "role": "scored",
+   "z": 652.08,
+   "bbox": [
+    458.0,
+    506.0,
+    526.0,
+    654.0
+   ],
+   "area_px": 5108,
+   "visible_px": 5108,
+   "occlusion": 0.0,
+   "asset": {
+    "variant": "person.nia__point_up__sad__y045",
+    "family": "person.nia",
+    "scale": 0.3906,
+    "mirrored": true,
+    "labels": {
+     "everyday_name": "girl",
+     "accepted_names": [
+      "girl",
+      "little girl",
+      "child",
+      "kid",
+      "daughter"
+     ],
+     "category": "child_person",
+     "person": {
+      "age_group": "child",
+      "skin_tone": "skin2",
+      "hair": "puffs"
+     }
+    }
+   }
+  },
+  {
+   "id": "painter_12",
+   "label": "person.mei__paint__neutral__y090",
+   "role": "scored",
+   "z": 704,
+   "bbox": [
+    1094.0,
+    454.0,
+    1218.0,
+    710.0
+   ],
+   "area_px": 12852,
+   "visible_px": 12852,
+   "occlusion": 0.0,
+   "asset": {
+    "variant": "person.mei__paint__neutral__y090",
+    "family": "person.mei",
+    "scale": 0.4098,
+    "mirrored": false,
+    "labels": {
+     "everyday_name": "woman",
+     "accepted_names": [
+      "woman",
+      "lady",
+      "mother",
+      "mom",
+      "person"
+     ],
+     "category": "adult_person",
+     "person": {
+      "age_group": "adult",
+      "skin_tone": "skin4",
+      "hair": "black_bob"
+     }
+    }
+   }
+  },
+  {
+   "id": "painttin_14",
+   "label": "Tin of paint",
+   "role": "prop",
+   "z": 716,
+   "bbox": [
+    1058.0,
+    668.0,
+    1096.0,
+    718.0
+   ],
+   "area_px": 1688,
+   "visible_px": 1688,
+   "occlusion": 0.0
+  },
+  {
+   "id": "raker_20",
+   "label": "person.ana__rake__neutral__y045",
+   "role": "scored",
+   "z": 763.89,
+   "bbox": [
+    1354.0,
+    508.0,
+    1446.0,
+    794.0
+   ],
+   "area_px": 15388,
+   "visible_px": 15116,
+   "occlusion": 0.018,
+   "asset": {
+    "variant": "person.ana__rake__neutral__y045",
+    "family": "person.ana",
+    "scale": 0.432,
+    "mirrored": true,
+    "labels": {
+     "everyday_name": "woman",
+     "accepted_names": [
+      "woman",
+      "lady",
+      "mother",
+      "mom",
+      "person"
+     ],
+     "category": "adult_person",
+     "person": {
+      "age_group": "adult",
+      "skin_tone": "skin2",
+      "hair": "long_dark"
+     }
+    }
+   }
+  },
+  {
+   "id": "house",
+   "label": "Back of the house",
+   "role": "setting",
+   "z": 781,
+   "bbox": [
+    0.0,
+    118.0,
+    342.0,
+    784.0
+   ],
+   "area_px": 204948,
+   "visible_px": 200024,
+   "occlusion": 0.024
+  },
+  {
+   "id": "tap_6",
+   "label": "Tap on the wall, its hose feeding the reel",
+   "role": "background",
+   "z": 781.5
+  },
+  {
+   "id": "leaves_21",
+   "label": "Pile of leaves",
+   "role": "scored",
+   "z": 783.89,
+   "bbox": [
+    1324.0,
+    764.0,
+    1414.0,
+    792.0
+   ],
+   "area_px": 1104,
+   "visible_px": 1104,
+   "occlusion": 0.0
+  },
+  {
+   "id": "airsitter_17",
+   "label": "person.leo__sit_drink__smile__y045",
+   "role": "scored",
+   "z": 804.94,
+   "bbox": [
+    972.0,
+    598.0,
+    1082.0,
+    816.0
+   ],
+   "area_px": 11724,
+   "visible_px": 11724,
+   "occlusion": 0.0,
+   "asset": {
+    "variant": "person.leo__sit_drink__smile__y045",
+    "family": "person.leo",
+    "scale": 0.4472,
+    "mirrored": false,
+    "labels": {
+     "everyday_name": "teenager",
+     "accepted_names": [
+      "teenager",
+      "teen",
+      "boy",
+      "girl",
+      "kid",
+      "young person"
+     ],
+     "category": "teen_person",
+     "person": {
+      "age_group": "teen",
+      "skin_tone": "skin1",
+      "hair": "brown_ponytail"
+     }
+    }
+   }
+  },
+  {
+   "id": "flowers",
+   "label": "Flower bed",
+   "role": "setting",
+   "z": 836,
+   "bbox": [
+    318.0,
+    694.0,
+    572.0,
+    838.0
+   ],
+   "area_px": 25880,
+   "visible_px": 25880,
+   "occlusion": 0.0
+  },
+  {
+   "id": "newspaper_16",
+   "label": "Newspaper held by the dog",
+   "role": "scored",
+   "z": 873.23,
+   "bbox": [
+    1176.0,
+    788.0,
+    1242.0,
+    840.0
+   ],
+   "area_px": 2204,
+   "visible_px": 2204,
+   "occlusion": 0.0
+  },
+  {
+   "id": "readingdog_15",
+   "label": "animal.dog_01__sit_read__read__y090",
+   "role": "scored",
+   "z": 874.23,
+   "bbox": [
+    1174.0,
+    738.0,
+    1290.0,
+    882.0
+   ],
+   "area_px": 9080,
+   "visible_px": 9080,
+   "occlusion": 0.0,
+   "asset": {
+    "variant": "animal.dog_01__sit_read__read__y090",
+    "family": "animal.dog_01",
+    "scale": 0.4729,
+    "mirrored": true,
+    "labels": {
+     "everyday_name": "dog",
+     "accepted_names": [
+      "dog",
+      "puppy",
+      "pup"
+     ],
+     "category": "medium_animal"
+    }
+   }
+  },
+  {
+   "id": "hose_reel",
+   "label": "Hose reel",
+   "role": "setting",
+   "z": 886,
+   "bbox": [
+    254.0,
+    804.0,
+    318.0,
+    888.0
+   ],
+   "area_px": 4264,
+   "visible_px": 3748,
+   "occlusion": 0.121
+  },
+  {
+   "id": "hoseman_1",
+   "label": "person.ben__hose_inspect__puzzled__y090",
+   "role": "scored",
+   "z": 917.66,
+   "bbox": [
+    724.0,
+    608.0,
+    858.0,
+    926.0
+   ],
+   "area_px": 18908,
+   "visible_px": 18564,
+   "occlusion": 0.018,
+   "asset": {
+    "variant": "person.ben__hose_inspect__puzzled__y090",
+    "family": "person.ben",
+    "scale": 0.489,
+    "mirrored": true,
+    "labels": {
+     "everyday_name": "man",
+     "accepted_names": [
+      "man",
+      "guy",
+      "father",
+      "dad",
+      "person"
+     ],
+     "category": "adult_person",
+     "person": {
+      "age_group": "adult",
+      "skin_tone": "skin1",
+      "hair": "short_brown"
+     }
+    }
+   }
+  },
+  {
+   "id": "nozzle_4",
+   "label": "Dry nozzle of the hose",
+   "role": "scored",
+   "z": 919.66,
+   "bbox": [
+    732.0,
+    652.0,
+    776.0,
+    690.0
+   ],
+   "area_px": 992,
+   "visible_px": 992,
+   "occlusion": 0.0
+  },
+  {
+   "id": "nozdrop_5",
+   "label": "Drop forming at the nozzle's mouth",
+   "role": "background",
+   "z": 919.76
+  },
+  {
+   "id": "bench",
+   "label": "Garden bench",
+   "role": "setting",
+   "z": 928,
+   "bbox": [
+    38.0,
+    804.0,
+    242.0,
+    930.0
+   ],
+   "area_px": 13200,
+   "visible_px": 8400,
+   "occlusion": 0.364
+  },
+  {
+   "id": "sitter_7",
+   "label": "person.dev__sit_read__neutral__y045",
+   "role": "scored",
+   "z": 931,
+   "bbox": [
+    68.0,
+    698.0,
+    210.0,
+    960.0
+   ],
+   "area_px": 18556,
+   "visible_px": 18556,
+   "occlusion": 0.0,
+   "asset": {
+    "variant": "person.dev__sit_read__neutral__y045",
+    "family": "person.dev",
+    "scale": 0.4939,
+    "mirrored": false,
+    "labels": {
+     "everyday_name": "man",
+     "accepted_names": [
+      "man",
+      "guy",
+      "father",
+      "dad",
+      "person"
+     ],
+     "category": "adult_person",
+     "person": {
+      "age_group": "adult",
+      "skin_tone": "skin3",
+      "hair": "buzz_beard"
+     }
+    }
+   }
+  },
+  {
+   "id": "hose_3",
+   "label": "Garden hose, pinched under the paw",
+   "role": "scored",
+   "z": 955.79,
+   "bbox": [
+    278.0,
+    756.0,
+    806.0,
+    986.0
+   ],
+   "area_px": 11396,
+   "visible_px": 11180,
+   "occlusion": 0.019
+  },
+  {
+   "id": "hoseanimal_2",
+   "label": "animal.dog_02__stand_hose__neutral__y090",
+   "role": "scored",
+   "z": 956.79,
+   "bbox": [
+    484.0,
+    844.0,
+    622.0,
+    962.0
+   ],
+   "area_px": 7096,
+   "visible_px": 7096,
+   "occlusion": 0.0,
+   "asset": {
+    "variant": "animal.dog_02__stand_hose__neutral__y090",
+    "family": "animal.dog_02",
+    "scale": 0.5035,
+    "mirrored": true,
+    "labels": {
+     "everyday_name": "dog",
+     "accepted_names": [
+      "dog",
+      "puppy",
+      "pup"
+     ],
+     "category": "small_animal"
+    }
+   }
+  },
+  {
+   "id": "filler_wheelbarrow",
+   "label": "Wheelbarrow",
+   "role": "filler",
+   "z": 975,
+   "bbox": [
+    896.0,
+    892.0,
+    1078.0,
+    980.0
+   ],
+   "area_px": 8772,
+   "visible_px": 8772,
+   "occlusion": 0.0
+  }
+ ],
+ "canvas": [
+  1600,
+  1000
+ ],
+ "attempts": [
+  [
+   612986,
+   "could not place dog_begs"
+  ],
+  [
+   613986,
+   "could not place hang_laundry"
+  ],
+  [
+   614986,
+   "could not place plant_flowers"
+  ],
+  [
+   615986,
+   "could not place dig; could not place walk_dog"
+  ],
+  [
+   616986,
+   "could not place about_to_trip"
+  ],
+  [
+   617986,
+   "could not place lost_balloon; could not place paint_tracks"
+  ],
+  [
+   618986,
+   "could not place plant_flowers"
+  ],
+  [
+   619986,
+   "could not place dog_begs"
+  ],
+  [
+   620986,
+   "could not place sprinkler_package"
+  ],
+  [
+   621986,
+   "could not place about_to_trip; could not place paint_tracks"
+  ],
+  [
+   622986,
+   "could not place cat_stalks_bird"
+  ],
+  [
+   623986,
+   "could not place dog_begs"
+  ],
+  [
+   624986,
+   "could not place plant_flowers"
+  ],
+  [
+   625986,
+   "could not place about_to_trip; could not place sprinkler_package"
+  ],
+  [
+   626986,
+   "could not place dog_begs"
+  ],
+  [
+   627986,
+   "could not place cat_stalks_bird"
+  ],
+  [
+   628986,
+   "could not place hang_laundry"
+  ],
+  [
+   629986,
+   "could not place sprinkler_package"
+  ],
+  [
+   630986,
+   "could not place hang_laundry"
+  ],
+  [
+   631986,
+   "could not place cat_stalks_bird; could not place kite_in_tree; could not place sweep_fork"
+  ],
+  [
+   632986,
+   "could not place about_to_trip; could not place sprinkler_package"
+  ],
+  [
+   633986,
+   "could not place kite_in_tree"
+  ],
+  [
+   634986,
+   "could not place dog_begs"
+  ],
+  [
+   635986,
+   "could not place water_flowers"
+  ],
+  [
+   636986,
+   "could not place hang_laundry"
+  ],
+  [
+   637986,
+   "could not place about_to_trip; could not place paint_tracks; could not place sweep_fork"
+  ],
+  [
+   638986,
+   "could not place plant_flowers"
+  ],
+  [
+   639986,
+   "could not place carry_box; could not place jump; could not place rain_coming; estimate out of band (knob 0) pc~None pi~0.279; estimate out of band (knob 0) pc~None pi~0.285; estimate out of band (knob 0) pc~None pi~0.286"
+  ],
+  [
+   640986,
+   "could not place plant_flowers"
+  ],
+  [
+   641986,
+   "could not place plant_flowers"
+  ],
+  [
+   642986,
+   "could not place dog_begs"
+  ],
+  [
+   643986,
+   "layout 9: accepted after 8 rejected layouts"
+  ]
+ ],
+ "layout": 8,
+ "knob": 0,
+ "regen": {
+  "base_seed": 612986,
+  "max_tries": 40,
+  "placements": 14,
+  "require_band": true,
+  "usage": {},
+  "forced": null,
+  "placement_rev": 55
+ }
+}

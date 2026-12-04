@@ -6,8 +6,8 @@
  "seed": 23068,
  "mirror": false,
  "versions": {
-  "generator": "0.60.0",
-  "cast_builder": "0.60.0",
+  "generator": "0.61.0",
+  "cast_builder": "0.61.0",
   "weights": "spec-starting-v1",
   "salience_ref": {
    "mu": -4.65,
@@ -56,12 +56,15 @@
   }
  },
  "features": [
+  "clothesline",
   "flowers",
+  "hose_reel",
+  "laundry",
   "swing"
  ],
  "templates": [
   {
-   "id": "sprinkler_package",
+   "id": "blocked_hose",
    "kind": "inference",
    "event": "e1",
    "units": 1
@@ -78,142 +81,7 @@
   {
    "id": "i01",
    "type": "action",
-   "text": "A sprinkler is spraying water",
-   "accepted": [
-    "sprinkler",
-    "water spraying",
-    "sprinkler is on"
-   ],
-   "key": "sprinkler",
-   "elements": [
-    "sprinkler_1"
-   ],
-   "cues": [],
-   "effect": [],
-   "chain": 0,
-   "animate": false,
-   "domain": null,
-   "template": "sprinkler_package",
-   "event": "e1",
-   "features": {
-    "type": "action",
-    "chain": 0,
-    "animate": false,
-    "s": 0.287,
-    "r": 0,
-    "d": 0.0,
-    "f": -0.95,
-    "a": 5.53,
-    "zipf_raw": 3.05,
-    "aoa_raw": 5.53,
-    "domain": null,
-    "area_px": 22944
-   },
-   "b": -0.319,
-   "p0": 0.579,
-   "pm1": 0.336,
-   "aoi_cells": [
-    "BL",
-    "BC",
-    "BR"
-   ]
-  },
-  {
-   "id": "i02",
-   "type": "entity",
-   "text": "A package has been left on the path",
-   "accepted": [
-    "package",
-    "box",
-    "parcel",
-    "delivery"
-   ],
-   "key": "package",
-   "elements": [
-    "package_2"
-   ],
-   "cues": [],
-   "effect": [],
-   "chain": 0,
-   "animate": false,
-   "domain": null,
-   "template": "sprinkler_package",
-   "event": "e1",
-   "features": {
-    "type": "entity",
-    "chain": 0,
-    "animate": false,
-    "s": -0.546,
-    "r": 0,
-    "d": 0.0,
-    "f": 0.46,
-    "a": 6.61,
-    "zipf_raw": 4.46,
-    "aoa_raw": 6.61,
-    "domain": null,
-    "area_px": 7080
-   },
-   "b": -0.625,
-   "p0": 0.651,
-   "pm1": 0.407,
-   "aoi_cells": [
-    "BR"
-   ]
-  },
-  {
-   "id": "i03",
-   "type": "inference",
-   "text": "The package is going to get soaked",
-   "accepted": [
-    "the package is getting wet",
-    "the box will get wet",
-    "the water will ruin the package",
-    "someone should move the package"
-   ],
-   "key": "wet",
-   "elements": [
-    "sprinkler_1",
-    "package_2"
-   ],
-   "cues": [
-    "sprinkler_1",
-    "package_2"
-   ],
-   "effect": [
-    "package_2"
-   ],
-   "chain": 1,
-   "animate": false,
-   "domain": null,
-   "template": "sprinkler_package",
-   "event": "e1",
-   "features": {
-    "type": "inference",
-    "chain": 1,
-    "animate": false,
-    "s": 0.287,
-    "r": 1,
-    "d": 0.329,
-    "f": 0.0,
-    "a": 4.47,
-    "zipf_raw": 4.54,
-    "aoa_raw": 2.47,
-    "domain": null,
-    "area_px": 22944
-   },
-   "b": 0.181,
-   "p0": 0.455,
-   "pm1": 0.235,
-   "aoi_cells": [
-    "BL",
-    "BC",
-    "BR"
-   ]
-  },
-  {
-   "id": "i04",
-   "type": "action",
-   "text": "A woman is sweeping",
+   "text": "A woman is holding a hose, looking into the nozzle",
    "accepted": {
     "who": [
      "woman",
@@ -221,6 +89,200 @@
      "mother",
      "mom",
      "person"
+    ],
+    "what": [
+     "holding a hose",
+     "looking at the hose",
+     "looking into the nozzle",
+     "puzzled",
+     "confused"
+    ]
+   },
+   "key": "hose",
+   "elements": [
+    "hoseman_1",
+    "hose_3"
+   ],
+   "cues": [],
+   "effect": [],
+   "chain": 0,
+   "animate": true,
+   "domain": null,
+   "template": "blocked_hose",
+   "event": "e1",
+   "features": {
+    "type": "action",
+    "chain": 0,
+    "animate": true,
+    "s": 0.45,
+    "r": 0,
+    "d": 0.0,
+    "f": -0.27,
+    "a": 5.33,
+    "zipf_raw": 3.73,
+    "aoa_raw": 5.33,
+    "domain": null,
+    "area_px": 28856
+   },
+   "b": -1.404,
+   "p0": 0.803,
+   "pm1": 0.6,
+   "aoi_cells": [
+    "MC",
+    "BL",
+    "BC"
+   ]
+  },
+  {
+   "id": "i02",
+   "type": "action",
+   "text": "The dog is standing on the hose",
+   "accepted": [
+    "dog standing on the hose",
+    "dog on the hose",
+    "stepping on the hose"
+   ],
+   "key": "dog",
+   "elements": [
+    "hoseanimal_2"
+   ],
+   "cues": [],
+   "effect": [],
+   "chain": 0,
+   "animate": true,
+   "domain": null,
+   "template": "blocked_hose",
+   "event": "e1",
+   "features": {
+    "type": "action",
+    "chain": 0,
+    "animate": true,
+    "s": -0.523,
+    "r": 0,
+    "d": 0.0,
+    "f": 1.1,
+    "a": 2.8,
+    "zipf_raw": 5.1,
+    "aoa_raw": 2.8,
+    "domain": null,
+    "area_px": 7320
+   },
+   "b": -1.329,
+   "p0": 0.791,
+   "pm1": 0.582,
+   "aoi_cells": [
+    "BC"
+   ]
+  },
+  {
+   "id": "i03",
+   "type": "action",
+   "text": "No water is coming out",
+   "accepted": [
+    "no water",
+    "water isn't coming out",
+    "hose isn't working",
+    "nothing coming out",
+    "hose is dry"
+   ],
+   "key": "hose",
+   "elements": [
+    "nozzle_4"
+   ],
+   "cues": [
+    "nozzle_4",
+    "hoseman_1"
+   ],
+   "effect": [],
+   "chain": 0,
+   "animate": false,
+   "domain": null,
+   "template": "blocked_hose",
+   "event": "e1",
+   "features": {
+    "type": "action",
+    "chain": 0,
+    "animate": false,
+    "s": -1.985,
+    "r": 1,
+    "d": 0.0,
+    "f": -0.27,
+    "a": 5.33,
+    "zipf_raw": 3.73,
+    "aoa_raw": 5.33,
+    "domain": null,
+    "area_px": 932
+   },
+   "b": 0.314,
+   "p0": 0.422,
+   "pm1": 0.212,
+   "aoi_cells": [
+    "BC"
+   ]
+  },
+  {
+   "id": "i04",
+   "type": "inference",
+   "text": "The dog is blocking the water by standing on the hose",
+   "accepted": [
+    "the dog is stepping on the hose so the water can't come out",
+    "the hose is pinched",
+    "blocking the water",
+    "that's why there's no water"
+   ],
+   "key": "water",
+   "elements": [
+    "hoseanimal_2",
+    "nozzle_4",
+    "hoseman_1"
+   ],
+   "cues": [
+    "hoseanimal_2",
+    "nozzle_4",
+    "hoseman_1"
+   ],
+   "effect": [
+    "nozzle_4"
+   ],
+   "chain": 2,
+   "animate": false,
+   "domain": null,
+   "template": "blocked_hose",
+   "event": "e1",
+   "features": {
+    "type": "inference",
+    "chain": 2,
+    "animate": false,
+    "s": -0.523,
+    "r": 2,
+    "d": 0.132,
+    "f": 0.0,
+    "a": 4.47,
+    "zipf_raw": 5.52,
+    "aoa_raw": 2.37,
+    "domain": null,
+    "area_px": 7320
+   },
+   "b": 0.65,
+   "p0": 0.343,
+   "pm1": 0.161,
+   "aoi_cells": [
+    "MC",
+    "BC"
+   ]
+  },
+  {
+   "id": "i05",
+   "type": "action",
+   "text": "A grandmother is sweeping",
+   "accepted": {
+    "who": [
+     "grandmother",
+     "grandma",
+     "old woman",
+     "older woman",
+     "lady",
+     "woman"
     ],
     "what": [
      "sweeping",
@@ -231,7 +293,7 @@
    },
    "key": "sweeping",
    "elements": [
-    "sweeper_3"
+    "sweeper_7"
    ],
    "cues": [],
    "effect": [],
@@ -244,7 +306,7 @@
     "type": "action",
     "chain": 0,
     "animate": true,
-    "s": -0.04,
+    "s": 0.084,
     "r": 0,
     "d": 0.0,
     "f": -0.21,
@@ -252,18 +314,18 @@
     "zipf_raw": 3.79,
     "aoa_raw": 4.2,
     "domain": null,
-    "area_px": 14460
+    "area_px": 17228
    },
-   "b": -1.177,
-   "p0": 0.764,
-   "pm1": 0.544,
+   "b": -1.239,
+   "p0": 0.775,
+   "pm1": 0.559,
    "aoi_cells": [
     "MR",
     "BR"
    ]
   },
   {
-   "id": "i05",
+   "id": "i06",
    "type": "entity",
    "text": "It is a sunny day",
    "accepted": [
@@ -306,7 +368,7 @@
    ]
   },
   {
-   "id": "i06",
+   "id": "i07",
    "type": "entity",
    "text": "There are a few white clouds",
    "accepted": [
@@ -348,7 +410,7 @@
    ]
   },
   {
-   "id": "i07",
+   "id": "i08",
    "type": "entity",
    "text": "There is a tree",
    "accepted": [
@@ -389,7 +451,7 @@
    ]
   },
   {
-   "id": "i08",
+   "id": "i09",
    "type": "entity",
    "text": "There is a fence",
    "accepted": [
@@ -412,7 +474,7 @@
     "type": "entity",
     "chain": 0,
     "animate": false,
-    "s": 1.868,
+    "s": 1.841,
     "r": 0,
     "d": 0.0,
     "f": 0.21,
@@ -420,11 +482,11 @@
     "zipf_raw": 4.21,
     "aoa_raw": 6.28,
     "domain": null,
-    "area_px": 213084
+    "area_px": 205208
    },
-   "b": -1.757,
-   "p0": 0.853,
-   "pm1": 0.681,
+   "b": -1.744,
+   "p0": 0.851,
+   "pm1": 0.678,
    "aoi_cells": [
     "ML",
     "MC",
@@ -432,7 +494,7 @@
    ]
   },
   {
-   "id": "i09",
+   "id": "i10",
    "type": "entity",
    "text": "It is the back yard of a house",
    "accepted": [
@@ -466,7 +528,7 @@
     "zipf_raw": 5.71,
     "aoa_raw": 3.16,
     "domain": null,
-    "area_px": 204952
+    "area_px": 204948
    },
    "b": -2.193,
    "p0": 0.9,
@@ -478,7 +540,52 @@
    ]
   },
   {
-   "id": "i10",
+   "id": "i11",
+   "type": "entity",
+   "text": "Clothes are hanging on the line",
+   "accepted": [
+    "clothes",
+    "laundry",
+    "washing",
+    "clothesline",
+    "clothes line",
+    "towel",
+    "pants"
+   ],
+   "key": "laundry",
+   "elements": [
+    "laundry"
+   ],
+   "cues": [],
+   "effect": [],
+   "chain": 0,
+   "animate": false,
+   "domain": null,
+   "template": "setting",
+   "event": null,
+   "features": {
+    "type": "entity",
+    "chain": 0,
+    "animate": false,
+    "s": -0.103,
+    "r": 0,
+    "d": 0.0,
+    "f": 0.06,
+    "a": 6.05,
+    "zipf_raw": 4.06,
+    "aoa_raw": 6.05,
+    "domain": null,
+    "area_px": 13236
+   },
+   "b": -0.727,
+   "p0": 0.674,
+   "pm1": 0.432,
+   "aoi_cells": [
+    "MC"
+   ]
+  },
+  {
+   "id": "i12",
    "type": "entity",
    "text": "There is a swing set",
    "accepted": [
@@ -501,7 +608,7 @@
     "type": "entity",
     "chain": 0,
     "animate": false,
-    "s": 0.596,
+    "s": 0.602,
     "r": 0,
     "d": 0.0,
     "f": 0.34,
@@ -509,11 +616,11 @@
     "zipf_raw": 4.34,
     "aoa_raw": 4.16,
     "domain": null,
-    "area_px": 35448
+    "area_px": 35772
    },
-   "b": -1.16,
-   "p0": 0.761,
-   "pm1": 0.54,
+   "b": -1.163,
+   "p0": 0.762,
+   "pm1": 0.541,
    "aoi_cells": [
     "MR",
     "BC",
@@ -521,7 +628,7 @@
    ]
   },
   {
-   "id": "i11",
+   "id": "i13",
    "type": "entity",
    "text": "There is a flower bed",
    "accepted": [
@@ -565,27 +672,27 @@
   }
  ],
  "counts": {
-  "content": 10,
+  "content": 12,
   "inference_units": 1,
   "contradictions": 0,
-  "items_total": 11
+  "items_total": 13
  },
  "predicted": {
   "theta_0": {
-   "content": 0.751,
-   "inference": 0.455
+   "content": 0.748,
+   "inference": 0.343
   },
   "theta_minus_1": {
-   "content": 0.538,
-   "inference": 0.235
+   "content": 0.539,
+   "inference": 0.161
   }
  },
  "bands": {
-  "content_count": false,
+  "content_count": true,
   "inference_units": false,
   "contradictions": true,
   "content_completeness": false,
-  "inference_completeness": false
+  "inference_completeness": true
  },
  "in_tier": false,
  "checks": {
@@ -598,8 +705,8 @@
    "detail": "no head covered or backed by another element; no string or pole crosses a person"
   },
   "clutter_band": {
-   "result": false,
-   "detail": "14 drawn objects (tier band 20-30)"
+   "result": true,
+   "detail": "20 drawn objects (tier band 20-30)"
   },
   "grey": {
    "result": true,
@@ -607,12 +714,20 @@
   }
  },
  "clutter": {
-  "objects": 14,
-  "edge_density": 0.0424,
-  "png_bytes": 175704,
-  "jpeg_bytes": 187895
+  "objects": 20,
+  "edge_density": 0.0464,
+  "png_bytes": 221994,
+  "jpeg_bytes": 206660
  },
  "signature": [
+  [
+   "action",
+   0
+  ],
+  [
+   "action",
+   0
+  ],
   [
    "action",
    0
@@ -655,7 +770,7 @@
   ],
   [
    "inference",
-   1
+   2
   ]
  ],
  "elements": [
@@ -719,8 +834,8 @@
     1000.0
    ],
    "area_px": 81244,
-   "visible_px": 73440,
-   "occlusion": 0.096
+   "visible_px": 63228,
+   "occlusion": 0.222
   },
   {
    "id": "tree",
@@ -749,8 +864,8 @@
     618.0
    ],
    "area_px": 240896,
-   "visible_px": 213084,
-   "occlusion": 0.115
+   "visible_px": 205208,
+   "occlusion": 0.148
   },
   {
    "id": "filler_bush_left",
@@ -768,55 +883,33 @@
    "occlusion": 0.096
   },
   {
-   "id": "sweeper_3",
-   "label": "person.mei__sweep__neutral__y045",
-   "role": "scored",
-   "z": 708.43,
+   "id": "clothesline",
+   "label": "Clothesline",
+   "role": "setting",
+   "z": 705,
    "bbox": [
-    1332.0,
-    464.0,
-    1418.0,
-    740.0
+    606.0,
+    382.0,
+    976.0,
+    708.0
    ],
-   "area_px": 15040,
-   "visible_px": 14460,
-   "occlusion": 0.039,
-   "asset": {
-    "variant": "person.mei__sweep__neutral__y045",
-    "family": "person.mei",
-    "scale": 0.4114,
-    "mirrored": true,
-    "labels": {
-     "everyday_name": "woman",
-     "accepted_names": [
-      "woman",
-      "lady",
-      "mother",
-      "mom",
-      "person"
-     ],
-     "category": "adult_person",
-     "person": {
-      "age_group": "adult",
-      "skin_tone": "skin4",
-      "hair": "black_bob"
-     }
-    }
-   }
+   "area_px": 13848,
+   "visible_px": 13368,
+   "occlusion": 0.035
   },
   {
-   "id": "sweepheap_4",
-   "label": "What has been swept",
-   "role": "scored",
-   "z": 710.43,
+   "id": "laundry",
+   "label": "Clothes hanging on the line",
+   "role": "setting",
+   "z": 706,
    "bbox": [
-    1314.0,
-    686.0,
-    1386.0,
-    720.0
+    648.0,
+    392.0,
+    778.0,
+    524.0
    ],
-   "area_px": 1296,
-   "visible_px": 1296,
+   "area_px": 13236,
+   "visible_px": 13236,
    "occlusion": 0.0
   },
   {
@@ -830,9 +923,15 @@
     342.0,
     784.0
    ],
-   "area_px": 204952,
-   "visible_px": 204952,
+   "area_px": 204948,
+   "visible_px": 204948,
    "occlusion": 0.0
+  },
+  {
+   "id": "tap_6",
+   "label": "Tap on the wall, its hose feeding the reel",
+   "role": "background",
+   "z": 781.5
   },
   {
    "id": "flowers",
@@ -876,37 +975,193 @@
     856.0
    ],
    "area_px": 35772,
-   "visible_px": 35448,
-   "occlusion": 0.009
+   "visible_px": 35772,
+   "occlusion": 0.0
   },
   {
-   "id": "sprinkler_1",
-   "label": "Sprinkler spraying",
-   "role": "scored",
-   "z": 950,
+   "id": "hose_reel",
+   "label": "Hose reel",
+   "role": "setting",
+   "z": 886,
    "bbox": [
-    0.0,
-    816.0,
-    1308.0,
+    254.0,
+    804.0,
+    318.0,
+    888.0
+   ],
+   "area_px": 4264,
+   "visible_px": 3744,
+   "occlusion": 0.122
+  },
+  {
+   "id": "sweeper_7",
+   "label": "person.rosa__sweep__neutral__y045",
+   "role": "scored",
+   "z": 886.77,
+   "bbox": [
+    1388.0,
+    610.0,
+    1486.0,
+    920.0
+   ],
+   "area_px": 17856,
+   "visible_px": 17228,
+   "occlusion": 0.035,
+   "asset": {
+    "variant": "person.rosa__sweep__neutral__y045",
+    "family": "person.rosa",
+    "scale": 0.4775,
+    "mirrored": true,
+    "labels": {
+     "everyday_name": "grandmother",
+     "accepted_names": [
+      "grandmother",
+      "grandma",
+      "old woman",
+      "older woman",
+      "lady",
+      "woman"
+     ],
+     "category": "adult_person",
+     "person": {
+      "age_group": "older_adult",
+      "skin_tone": "skin1",
+      "hair": "gray_bun"
+     }
+    }
+   }
+  },
+  {
+   "id": "sweepheap_8",
+   "label": "What has been swept",
+   "role": "scored",
+   "z": 888.77,
+   "bbox": [
+    1366.0,
+    860.0,
+    1450.0,
+    900.0
+   ],
+   "area_px": 1664,
+   "visible_px": 1664,
+   "occlusion": 0.0
+  },
+  {
+   "id": "hoseman_1",
+   "label": "person.mei__hose_inspect__puzzled__y090",
+   "role": "scored",
+   "z": 926.43,
+   "bbox": [
+    680.0,
+    628.0,
+    810.0,
+    934.0
+   ],
+   "area_px": 18848,
+   "visible_px": 18256,
+   "occlusion": 0.031,
+   "asset": {
+    "variant": "person.mei__hose_inspect__puzzled__y090",
+    "family": "person.mei",
+    "scale": 0.4922,
+    "mirrored": true,
+    "labels": {
+     "everyday_name": "woman",
+     "accepted_names": [
+      "woman",
+      "lady",
+      "mother",
+      "mom",
+      "person"
+     ],
+     "category": "adult_person",
+     "person": {
+      "age_group": "adult",
+      "skin_tone": "skin4",
+      "hair": "black_bob"
+     }
+    }
+   }
+  },
+  {
+   "id": "nozzle_4",
+   "label": "Dry nozzle of the hose",
+   "role": "scored",
+   "z": 928.43,
+   "bbox": [
+    686.0,
+    668.0,
+    730.0,
+    706.0
+   ],
+   "area_px": 932,
+   "visible_px": 932,
+   "occlusion": 0.0
+  },
+  {
+   "id": "nozdrop_5",
+   "label": "Drop forming at the nozzle's mouth",
+   "role": "background",
+   "z": 928.53
+  },
+  {
+   "id": "hose_3",
+   "label": "Garden hose, pinched under the paw",
+   "role": "scored",
+   "z": 958.03,
+   "bbox": [
+    278.0,
+    768.0,
+    760.0,
+    988.0
+   ],
+   "area_px": 10844,
+   "visible_px": 10600,
+   "occlusion": 0.023
+  },
+  {
+   "id": "hoseanimal_2",
+   "label": "animal.dog_02__stand_hose__happy__y090",
+   "role": "scored",
+   "z": 959.03,
+   "bbox": [
+    516.0,
+    848.0,
+    656.0,
+    966.0
+   ],
+   "area_px": 7320,
+   "visible_px": 7320,
+   "occlusion": 0.0,
+   "asset": {
+    "variant": "animal.dog_02__stand_hose__happy__y090",
+    "family": "animal.dog_02",
+    "scale": 0.5043,
+    "mirrored": true,
+    "labels": {
+     "everyday_name": "dog",
+     "accepted_names": [
+      "dog",
+      "puppy",
+      "pup"
+     ],
+     "category": "small_animal"
+    }
+   }
+  },
+  {
+   "id": "filler_wheelbarrow",
+   "label": "Wheelbarrow",
+   "role": "filler",
+   "z": 975,
+   "bbox": [
+    896.0,
+    892.0,
+    1078.0,
     980.0
    ],
-   "area_px": 23096,
-   "visible_px": 22944,
-   "occlusion": 0.007
-  },
-  {
-   "id": "package_2",
-   "label": "Parcel on the path",
-   "role": "scored",
-   "z": 960,
-   "bbox": [
-    1274.0,
-    884.0,
-    1386.0,
-    970.0
-   ],
-   "area_px": 7080,
-   "visible_px": 7080,
+   "area_px": 8772,
+   "visible_px": 8772,
    "occlusion": 0.0
   }
  ],
@@ -933,10 +1188,10 @@
     "sweep"
    ],
    "modules": [
-    "sprinkler_package"
+    "blocked_hose"
    ]
   },
-  "placement_rev": 54
+  "placement_rev": 55
  },
  "probe": true
 }

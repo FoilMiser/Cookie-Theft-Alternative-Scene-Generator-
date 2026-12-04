@@ -68,6 +68,7 @@ class SettingInstance:
 
 
 DARK_SCALE = {"value": 1.0}
+TIER61 = {"value": 0}      # v0.61: the tier of the picture being built, while planner.realize builds its setting (0 otherwise)
 
 
 def sky_layer(S, sky, horizon, sun_at=(1450, 120), clouds=((640, 120, 0.7), (900, 160, 0.55)), dark=((600, 115, 1.05), (850, 90, 1.0), (1035, 150, 0.75))):
@@ -211,6 +212,12 @@ def _sw60(name):
     return _SCN.sw60(name)
 
 
+def _sw61(name):
+    """v0.61's switch NAME for the record being built (scene.sw61)."""
+    from . import scene as _SCN
+    return _SCN.sw61(name)
+
+
 # v0.45 (revision 43; bench round 1): SLIDE45 "B": the slide's ladder is the frame's own end, in the frame's red, its near rail running on up into the
 # hand rail over the deck (draw.slide ladder3); "O" as revision 42, a slate ladder leaning across the red upright ("drawn in front of/beside the red
 # frame", "slightly separate from/behind the red frame", "slanted and separate from the frame": three of six readers)
@@ -224,11 +231,21 @@ FOOT45 = "B"  # v0.45 design tests (vision/design_tests_v045.md): B
 
 
 
-def swing_frame(dx, w_=0):
-    """The garden's swing frame, its box and the ground its feet keep clear. v0.35 (revision 33): w_ px wider on the side away from the
+def swing_frame(dx, w_=0, side=False):
+    """v0.61 (the scene's switch SWING "C"; vision/flaws_v060.md O2): side=True, the same frame seen from its end: a near A and a far A with
+    the beam running back between them, for a child who swings along the picture.
+    The garden's swing frame, its box and the ground its feet keep clear. v0.35 (revision 33): w_ px wider on the side away from the
     path, for a seat swung out that way; the Swing template redraws the frame so when it swings a child ("The swing ropes hang straight
     down (at rest) even though motion lines suggest movement"). Widened on both sides, a leg stood on the path again ("seems to stand on
     or right at the edge of the paved path"), which v0.15 had moved it off."""
+    if side:
+        # the beam's middle over the standing seat's place, (1234 + dx, 472)
+        c_ = 1234 + dx
+        # (the far A to the left, where the garden's lines recede to; with it to the right the near A's leg crossed the child)
+        far = [(c_ - 22 - 78, 826), (c_ - 22, 461), (c_ - 22 + 78, 826)]
+        near = [(c_ + 22 - 86, 866), (c_ + 22, 483), (c_ + 22 + 86, 866)]
+        sw = D.stroke(D.poly_d(far), C["slate"], 11) + D.stroke(D.poly_d([near[1], far[1]]), C["slate"], 12) + D.stroke(D.poly_d(near), C["slate"], 12)
+        return sw, (far[0][0] - 8, 452, near[2][0] + 8, 874), (far[0][0] - 30, 760, near[2][0] + 22, 930)
     sw = D.stroke(D.poly_d([(1098 + dx - w_, 845), (1140 + dx - w_, 468)]), C["slate"], 12) + D.stroke(D.poly_d([(1176 + dx - w_, 845), (1140 + dx - w_, 468)]), C["slate"], 12)
     sw += D.stroke(D.poly_d([(1292 + dx, 845), (1330 + dx, 468)]), C["slate"], 12) + D.stroke(D.poly_d([(1368 + dx, 845), (1330 + dx, 468)]), C["slate"], 12)
     sw += D.stroke(D.poly_d([(1130 + dx - w_, 470), (1340 + dx, 470)]), C["slate"], 13)
@@ -259,6 +276,10 @@ def on_path(anchor, x, y, margin=0.0):
     if abs(row[0] - y) > 15:
         return False
     return row[1] + margin <= x <= row[2] - margin
+
+
+DB61_Y = float(__import__("os").environ.get("TPDB_DB61_Y", "790"))      # v0.61 (DOORBENCH "B"): the depth of the bench on the lawn (928 by the house)
+DB61_X = float(__import__("os").environ.get("TPDB_DB61_X", "1010"))     # and its middle, across, where there is no clothesline and no swing
 
 
 def build_garden(features, sky):
@@ -324,8 +345,13 @@ def build_garden(features, sky):
     S.anchors["no_float"] = [(1442, 432, 1558, 615)]      # the gate: nothing hangs in the air in front of it
     S.anchors["gate_knob"] = (1540, 525)                  # revision 34: no head beside it (it read as "a hair bun", twice)
     house =D.rect(-10, 230, 320, 545, C["wall"], 0) + D.poly([(-20, 238), (340, 238), (250, 120), (-20, 120)], C["roof"])
-    house += D.rect(40, 320, 100, 110, C["sky"], 4) + D.line(90, 320, 90, 430) + D.line(40, 375, 140, 375)
-    house += D.rect(175, 560, 90, 215, C["blue"], 4) + D.circ(250, 670, 6, C["yellow"]) + D.rect(160, 765, 120, 16, C["gray"], 2)
+    # v0.61 (the scene's switch GLASS; vision/flaws_v060.md O6): "B", under the storm clouds the window is the grey of that sky. "O": always blue
+    pane_ = C["sky_dull"] if sky != "clear" and _sw61("GLASS") != "O" else C["sky"]
+    house += D.rect(40, 320, 100, 110, pane_, 4) + D.line(90, 320, 90, 430) + D.line(40, 375, 140, 375)
+    # v0.61 (the scene's switch TAP; vision/flaws_v060.md R3): in a garden with the hose reel the door stands 55 units further from the wall's
+    # corner, so that the tap above the reel has a plain stretch of wall to itself. "O": the door where it was
+    dd_ = -55 if "hose_reel" in features and _sw61("TAP") != "O" else 0
+    house += D.rect(175 + dd_, 560, 90, 215, C["blue"], 4) + D.circ(250 + dd_, 670, 6, C["yellow"]) + D.rect(160 + dd_, 765, 120, 16, C["gray"], 2)
     S.add("house", "Back of the house", house, 781, "setting", (-10, 120, 340, 781),
           entity=E("It is the back yard of a house", ["house", "home", "backyard", "back yard", "yard", "garden"], "house"),
           blocked=(-10, 600, 335, 800))
@@ -360,6 +386,10 @@ def build_garden(features, sky):
         short = _rev() >= 19 and "laundry_short" in features
         drip = short and _rev() >= 36
         laundry = laundry_svg(short=short, drip=drip)
+        if drip and _sw61("PEG") != "O":
+            # v0.61 (PEG; vision/flaws_v060.md O18): the jeans' first drop a plain one ("an odd shape, like a small spout or tag")
+            hem_ = line_y(652) + 120
+            laundry = laundry.replace(D.drop(663, hem_, forming=True), D.drop(663, hem_ + 10))
         S.add("laundry", "Clothes hanging on the line", laundry, 706, "setting", ((650, 396, 715, 548) if drip else (650, 396, 715, 520)) if short else (650, 396, 780, 560),
               entity=E("Clothes are hanging on the line", ["clothes", "laundry", "washing", "clothesline", "clothes line", "towel", "pants"], "laundry"))
     if "swing" in features:
@@ -400,9 +430,28 @@ def build_garden(features, sky):
         b += D.poly([(46, 852), (234, 852), (240, 860), (40, 860)], C["wood"], D.OW * 0.8)
         b += D.rect(40, 858, 200, 15, C["wood_light"], 3)
         b += D.rect(55, 873, 14, 55, C["wood"], 2) + D.rect(212, 873, 14, 55, C["wood"], 2)
-        S.add("bench", "Garden bench", b, 928, "setting", (40, 806, 240, 928), entity=E("There is a bench", ["bench", "seat"], "bench"),
-              blocked=(20, 820, 260, 992))
-        S.anchors["bench"] = {"seat_y": 861, "x0": 70, "x1": 210, "depth": 928, "front_y": 960}
+        # v0.61 (the scene's switch DOORBENCH; vision/flaws_v060.md O15): "O" the bench in front of the house, over the width of its door. "B" the
+        # bench on the lawn, off the house: in the middle of the lawn where there is no clothesline, on the swing's side where there is one and
+        # no swing, and where it was when both are there. DB61_Y is its depth and DB61_X its middle. (Nearer the flower bed, at 760, the thief's
+        # rule keeps people a step away from the bench, and the planter at the bed was placed on no seed of twelve for 5; at 1010 on 4)
+        # In a tier-4 garden the bench stays at the house: on the lawn it takes the room that the people need (v0.58's set, under which v0.60's
+        # tier-4 garden was built, placed on 6 seeds of 8 with the bench at the house and on none of 8 with it on the lawn)
+        db61 = _sw61("DOORBENCH") if TIER61["value"] < 4 else "O"
+        cx61 = None
+        if db61 == "B":
+            cx61 = (DB61_X if "swing" not in features else 900) if "clothesline" not in features else 1140 if "swing" not in features else None
+        if cx61 is not None:
+            k_ = sz(DB61_Y) / sz(928)
+            bx0_, by0_ = cx61 - 100 * k_, DB61_Y - 122 * k_
+            bb_ = (bx0_, by0_, cx61 + 100 * k_, DB61_Y)
+            svg_ = f'<g transform="translate({cx61:.1f} {DB61_Y:.1f}) scale({k_:.4f}) translate(-140 -928)">{b}</g>'
+            S.add("bench", "Garden bench", svg_, DB61_Y, "setting", bb_, entity=E("There is a bench", ["bench", "seat"], "bench"),
+                  blocked=(bb_[0] - 20, DB61_Y - 30, bb_[2] + 20, DB61_Y + 64))
+            S.anchors["bench"] = {"seat_y": DB61_Y - 67 * k_, "x0": cx61 - 70 * k_, "x1": cx61 + 70 * k_, "depth": DB61_Y, "front_y": DB61_Y + 40, "away61": True}
+        else:
+            S.add("bench", "Garden bench", b, 928, "setting", (40, 806, 240, 928), entity=E("There is a bench", ["bench", "seat"], "bench"),
+                  blocked=(20, 820, 260, 992))
+            S.anchors["bench"] = {"seat_y": 861, "x0": 70, "x1": 210, "depth": 928, "front_y": 960}
     # filler slots
     # v0.15: the bushes stand on the lawn in front of the fence (drawn just behind its foot, only their lower half showed
     # below the boards: "looks cut off ... its top half hidden by the fence though it is on the lawn side")
@@ -414,7 +463,9 @@ def build_garden(features, sky):
     # (revision 50, templates BARROWCOL: the plain barrow's tub in the square-wheeled barrow's colour, so that a garden's barrow is one barrow)
     S.filler("wheelbarrow", 920, 975, "Wheelbarrow", lambda x, y: D.wheelbarrow(x, y, 1.0, both=_rev() >= 7, bracket=_rev() >= 10, low=_rev() >= 15, stand=_rev() >= 18,
                                                                                 **({"tray": C["red"]} if _sw56("BARROWCOL") != "O" else {})), (890, 940, 1080, 990))
-    S.filler("watering_can", 1210, 960, "Watering can", lambda x, y: (D.poly([(x - 25, y - 55), (x + 25, y - 55), (x + 20, y), (x - 20, y)], C["teal"]) +
+    # (v0.61, the scene's switch SHADE of sw61; vision/flaws_v060.md O19: the can had no shadow beside a barrow that has one, pictures 72 and 78. "B": one under it)
+    S.filler("watering_can", 1210, 960, "Watering can", lambda x, y: ((D.shadow(x - 4, y, 66) if _sw61("SHADE") != "O" else "") +
+                                                                       D.poly([(x - 25, y - 55), (x + 25, y - 55), (x + 20, y), (x - 20, y)], C["teal"]) +
                                                                        D.stroke(D.poly_d([(x - 22, y - 35), (x - 60, y - 60)]), C["teal"], 8) +
                                                                        D.stroke(f"M {x - 15} {y - 55} Q {x} {y - 82} {x + 18} {y - 55}", C["teal"], 6), (x - 66, y - 84, x + 28, y)), (1150, 930, 1250, 975),
              # revision 6: not a second can beside someone watering with one (two cans read as odd)
@@ -506,6 +557,9 @@ def build_park(features, sky):
 
 
 # ======================================================================= street
+GLASS61 = "#c9d2d8"      # v0.61 (GLASS): the shops' panes under the storm clouds (the sky there is C["sky_dull"], #b9c4cc)
+
+
 def build_street(features, sky):
     S = SettingInstance("street", sky)
     S.horizon = 600
@@ -514,10 +568,13 @@ def build_street(features, sky):
     # (revision 50, SUN: the street's sun 32 units lower, whole inside the picture; its rays were cut by the top edge in all seven
     #  street pictures of v0.55 that have a sun)
     sky_layer(S, sky, 600, sun_at=(1470, 112) if _sw56("SUN") != "O" else (1470, 80), clouds=((620, 70, 0.55), (980, 50, 0.45)), dark=((520, 70, 0.95), (820, 50, 0.9), (1100, 80, 0.7)))
-    bld = D.facade(-10, 380, 170, 600, C["wall"], C["roof"], awning=C["red"], door_at=0.70)
-    bld += D.facade(380, 760, 240, 600, C["wall2"], C["teal"], awning=None, door_at=0.35, windows=2)
-    bld += D.facade(760, 1180, 130, 600, C["wall3"], C["slate"], awning=C["green"], door_at=0.62, windows=2)
-    bld += D.facade(1180, 1610, 205, 600, C["wall4"], C["purple"], awning=C["orange"], door_at=0.25, windows=2)
+    # v0.61 (the scene's switch GLASS; vision/flaws_v060.md O6): "B", under the storm clouds the shops' panes are grey, a little lighter than
+    # that sky, as they are a little lighter than the blue one. "O": always light blue
+    pane_ = GLASS61 if sky != "clear" and _sw61("GLASS") != "O" else None
+    bld = D.facade(-10, 380, 170, 600, C["wall"], C["roof"], awning=C["red"], door_at=0.70, glass=pane_)
+    bld += D.facade(380, 760, 240, 600, C["wall2"], C["teal"], awning=None, door_at=0.35, windows=2, glass=pane_)
+    bld += D.facade(760, 1180, 130, 600, C["wall3"], C["slate"], awning=C["green"], door_at=0.62, windows=2, glass=pane_)
+    bld += D.facade(1180, 1610, 205, 600, C["wall4"], C["purple"], awning=C["orange"], door_at=0.25, windows=2, glass=pane_)
     # v0.10: the shop awnings (revision 8 keeps an upward stream and flying birds clear of them)
     S.anchors["awnings"] = [(-18, 450, 394, 484), (752, 450, 1194, 484), (1172, 450, 1624, 484)]
     S.add("buildings", "Row of shops", bld, -95, "setting", (-10, 116, 1610, 600),
@@ -617,6 +674,12 @@ def build_playground(features, sky):
     if "swing" in features:
         s = sz(690)
         x0, x1, top = 640, 900, 690 - 300 * s
+        # v0.61 (SWINGFRAME; vision/flaws_v060.md O3): "B" the frame narrow enough for its one seat, with about the gap on each side of the
+        # seat that the garden's has ("The swing frame has only one swing in the middle of a wide frame", v060 pic_32). "C" the wide frame
+        # with two seats. "O": v0.60's
+        f61 = _sw61("SWINGFRAME")
+        if f61 == "B":
+            x0, x1 = 770 - 84, 770 + 84
         sw = D.stroke(D.poly_d([(x0 - 30 * s, 690), (x0, top)]), C["slate"], 11 * s) + D.stroke(D.poly_d([(x0 + 30 * s, 690), (x0, top)]), C["slate"], 11 * s)
         sw += D.stroke(D.poly_d([(x1 - 30 * s, 690), (x1, top)]), C["slate"], 11 * s) + D.stroke(D.poly_d([(x1 + 30 * s, 690), (x1, top)]), C["slate"], 11 * s)
         sw += D.stroke(D.poly_d([(x0 - 8, top + 2), (x1 + 8, top + 2)]), C["slate"], 12 * s)
@@ -626,7 +689,15 @@ def build_playground(features, sky):
         S.anchors["swing"] = {"seat": seat, "rope_top": ((seat[0] - 28 * s, top + 6), (seat[0] + 28 * s, top + 6)), "depth": 690, "seat_w": 76 * s}
         empty = D.line(seat[0] - 28 * s, top + 6, seat[0] - 28 * s, seat[1], D.OUT, 3.5) + D.line(seat[0] + 28 * s, top + 6, seat[0] + 28 * s, seat[1], D.OUT, 3.5)
         empty += D.rect(seat[0] - 38 * s, seat[1] - 4, 76 * s, 11, C["red"], 3)
-        S.add("swing_seat", "Empty swing seat", empty, 689, "setting", (seat[0] - 40 * s, top, seat[0] + 40 * s, seat[1] + 8))
+        if f61 == "C":
+            # two seats, each in the middle of its half of the room between the inner legs at the seat's height
+            seats61, empty = (seat[0] - 54, seat[0] + 54), ""
+            for cx_ in seats61:
+                empty += D.line(cx_ - 28 * s, top + 6, cx_ - 28 * s, seat[1], D.OUT, 3.5) + D.line(cx_ + 28 * s, top + 6, cx_ + 28 * s, seat[1], D.OUT, 3.5)
+                empty += D.rect(cx_ - 38 * s, seat[1] - 4, 76 * s, 11, C["red"], 3)
+            S.add("swing_seat", "Empty swing seats", empty, 689, "setting", (seats61[0] - 40 * s, top, seats61[1] + 40 * s, seat[1] + 8))
+        else:
+            S.add("swing_seat", "Empty swing seat", empty, 689, "setting", (seat[0] - 40 * s, top, seat[0] + 40 * s, seat[1] + 8))
     if "seesaw" in features:
         # revision 6: an empty seesaw rests with one end on the ground (level, it read as balanced on air)
         from . import scene as _SCN

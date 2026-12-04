@@ -1329,12 +1329,27 @@ PAN57_P.update(__import__("json").loads(_os44.environ.get("TPDB_PAN57_P", "{}"))
 _PAL44.setdefault("water_light", "#6cb8e6")       # the scene's own colour of poured water (scenegen/draw.py C["water_light"]), for the pool in the pan
 
 
+# v0.61 (TPDB_MARK61; vision/flaws_v060.md O13): in a side view the far arm of these poses hangs a little forward, and a knuckle of its hidden
+# hand shows past the front of the thigh ("A small light mark at the front of the boy's trousers", v060 pic_05; 02, 08 and 75). "B": that arm
+# hangs further back, the hand behind the hip. "O": v0.60's
+MARK61 = _os44.environ.get("TPDB_MARK61", "B")
+MARK61_FWD = {"water_pan": 0.10, "walk_ice_cream": 0.10}
+MARK61_FWD.update(__import__("json").loads(_os44.environ.get("TPDB_MARK61_FWD", "{}")))
+
+
+def _far_arm61(P):
+    """The far arm at rest, for the poses of MARK61_FWD."""
+    if MARK61 != "O" and P.cur in MARK61_FWD:
+        return P.rest_arm("L", fwd=MARK61_FWD[P.cur])
+    return P.rest_arm("L")
+
+
 def _water_pan_v57(P, style):
     """v0.57 (TPDB_PAN57): the hollow frying pan tipped to pour, see the switch."""
     u = P.u
     q = PAN57_P
     pel = P.lm("pelvis")
-    P.arms({"R": (pel + Vector(q["hand"]) * u, (-1, 0.5, -0.3)), "L": P.rest_arm("L")})
+    P.arms({"R": (pel + Vector(q["hand"]) * u, (-1, 0.5, -0.3)), "L": _far_arm61(P)})
     g = P.grip("R")
     R, D = q["R"] * u, q["depth"] * u
     Rb = R * q["flare"]
@@ -1887,7 +1902,7 @@ def up_ice_cream(P):
             # further off and lower, the scoop's top level with the mouth)
             gap = {"child": -0.002, "teen": 0.016}.get(P.c.spec.get("age"), 0.028)
             tgt = m + Vector((-0.012, -(gap + sr), -(rim + sr * 0.62 + sr * 0.62))) * u
-        P.arms({"R": (tgt, (-1, 0.4, -0.8)), "L": P.rest_arm("L")})
+        P.arms({"R": (tgt, (-1, 0.4, -0.8)), "L": _far_arm61(P)})
         g = P.grip("R")
         P.prop("cone", cyl("cone", g + Vector((0, 0, rim)) * u, g + Vector((0, 0, -0.085)) * u, 0.043 * k * u, "wood", seg=20, r1=0.004 * u))
         P.prop("rim", cyl("rim", g + Vector((0, 0, rim)) * u, g + Vector((0, 0, rim - 0.012 * k)) * u, 0.046 * k * u, "wood_light", seg=20))
@@ -2553,6 +2568,41 @@ def up_ask_down60(P):
         _face60(P, SCARED60_P)
 
 
+# v0.61 (TPDB_HOLD61; vision/flaws_v060.md R1): the child stuck up on the heavy seesaw (seesaw_stuck_call), while STUCK58 is "O", STUCK59 "B" and
+# SCARED60 "B". "O": v0.60's, both arms held out to the man and nothing held. "B": both fists on the handle on straight arms, the trunk leaning
+# back from the man, the head up and turned three quarters to the viewer, the frightened face. "C": the far fist on the handle, the near hand
+# holding the edge of the board beside her hip, the trunk a little back, the same head and face. No arm is held out in either.
+#   (v0.58's both fists, STUCK58 "B", leaned 25 degrees back with the head bowed toward the man: no reader had a word of her face, and it was
+#   a game to four readers of eight. Here the head is up and the face is v0.60's.)
+#   lean, pitch, turn: the trunk's lean and the head's pitch and turn (lo_sit_hang's); near, far: where each hand closes, from the chest of a
+#   rider who leans 6 degrees (up_grip_bar58's c0), or (board) from the pelvis
+#   (the bench, eight readers an arm and 13 of "O": that she does not hold on 13 of 13 with "O", 0 with "B" and "C"; an ordinary game 8 of 8 with
+#   "B", 1 of 8 with "C", 2 of 13 with "O"; a fear word in every reading; stuck in 8 of 8 with "C", 8 of 13 with "O". "C" is taken)
+HOLD61 = _os44.environ.get("TPDB_HOLD61", "C")
+# (B's first trial leaned 14 degrees back: in a picture she sat upright)
+HOLD61_P = {"B": dict(lean=-22.0, pitch=2.0, turn=-42.0, near=(-0.05, -0.235, -0.14), far=(0.05, -0.265, -0.14)),
+            "C": dict(lean=-6.0, pitch=2.0, turn=-42.0, far=(0.03, -0.235, -0.14), board=(-0.19, 0.10, -0.145))}.get(HOLD61, {})
+HOLD61_P.update(__import__("json").loads(_os44.environ.get("TPDB_HOLD61_P", "{}")))
+HOLD61_ON = HOLD61 != "O" and SCARED60 == "B" and STUCK59 == "B" and STUCK58 == "O"
+
+
+def up_hold61(P):
+    """v0.61 (TPDB_HOLD61 "B", "C"): both fists on the handle ("C": the far one, and the near hand on the board's edge), and the frightened face."""
+    upd()
+    u, q = P.u, HOLD61_P
+    pel = P.lm("pelvis")
+    r = (P.lm("chest") - pel).length
+    c0 = pel + Vector((0.0, -math.sin(math.radians(6.0)), math.cos(math.radians(6.0)))) * r
+    if HOLD61 == "C":
+        P.arms({"R": (pel + Vector(q["board"]) * u, (-0.6, 1, -0.2)), "L": (c0 + Vector(q["far"]) * u, (1, 0.3, -0.7))})
+        P.panchor("handle", P.grip("L"))
+    else:
+        P.arms({"R": (c0 + Vector(q["near"]) * u, (-1, 0.3, -0.7)), "L": (c0 + Vector(q["far"]) * u, (1, 0.3, -0.7))})
+        P.panchor("handle", (P.grip("L") + P.grip("R")) / 2)
+    if P.c.spec.get("age") == "child":
+        _face60(P, SCARED60_P)
+
+
 def up_grip_handle(P):
     """Both hands gripping a handle just in front of the chest, holding on tight."""
     u = P.u
@@ -2799,7 +2849,7 @@ UPPER = {
     "hold_ball": up_hold_ball, "kite": up_kite, "balloon": up_balloon, "paint": up_paint, "photo": up_photo,
     "flowers": up_flowers, "feed_birds": up_feed_birds, "walk_dog": up_walk_dog, "fish": up_fish,
     "bucket_hat": up_bucket_hat, "trowel": up_trowel, "empty_cone": up_empty_cone, "empty_cone_low": up_empty_cone_low,
-    "sweep_dinner_fork": up_sweep_dinner_fork, "sweep_giant_fork": up_sweep_giant_fork, "spade_pat": up_spade_pat, "feed_birds_low": up_feed_birds_low, "grip_handle": up_grip_handle, "grip_bar58": up_grip_bar58, "ask_down59": up_ask_down59, "ask_down60": up_ask_down60, "grip_call": up_grip_call, "grip_reach": up_grip_reach, "balloon_reach": up_balloon_reach, "read_open": up_read_open, "read_open_hi": lambda P: up_read_open(P, dz=SIT55_P["book"]),
+    "sweep_dinner_fork": up_sweep_dinner_fork, "sweep_giant_fork": up_sweep_giant_fork, "spade_pat": up_spade_pat, "feed_birds_low": up_feed_birds_low, "grip_handle": up_grip_handle, "grip_bar58": up_grip_bar58, "ask_down59": up_ask_down59, "ask_down60": up_ask_down60, "hold61": up_hold61, "grip_call": up_grip_call, "grip_reach": up_grip_reach, "balloon_reach": up_balloon_reach, "read_open": up_read_open, "read_open_hi": lambda P: up_read_open(P, dz=SIT55_P["book"]),
 }
 
 # v0.18: the reading walker's head bent 20 degrees, not 30 (bent further, the dark-haired woman's face was hidden: "no
@@ -2950,7 +3000,9 @@ ACTIONS = [
     # TPDB_RIDE58: seesaw_high, the raised child of a seesaw at play)
     # (v0.59, TPDB_STUCK59: both arms held out to the man, the trunk leaning to him over the handle; the entry after it is v0.58's, for "O")
     # (v0.60, TPDB_SCARED60: the same with a frightened face; "C": one hand on the handle)
-    *([("seesaw_stuck_call", "sit_hang", {"ask59": dict(STUCK59_P)}, "ask_down59" if SCARED60 == "O" else "ask_down60",
+    # (v0.61, TPDB_HOLD61: no arm held out, both hands holding on)
+    *([("seesaw_stuck_call", "sit_hang", {"ask59": dict(HOLD61_P if HOLD61_ON else STUCK59_P)}, "hold61" if HOLD61_ON else "ask_down59" if SCARED60 == "O" else "ask_down60",
+        "stuck up in the air, holding on tight, frightened" if HOLD61_ON else
         "stuck up in the air, both arms held out to be let down, calling out" if SCARED60 != "C" else
         "stuck up in the air, holding on with one hand, the other arm held out to be let down, calling out", ["sit", "seesaw"])] if STUCK59 != "O" and STUCK58 == "O" else [
     ("seesaw_stuck_call", "sit_hang", {"hang58": dict(STUCK58_P)} if STUCK58 != "O" else {},

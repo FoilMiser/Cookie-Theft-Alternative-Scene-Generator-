@@ -6,8 +6,8 @@
  "seed": 23043,
  "mirror": false,
  "versions": {
-  "generator": "0.60.0",
-  "cast_builder": "0.60.0",
+  "generator": "0.61.0",
+  "cast_builder": "0.61.0",
   "weights": "spec-starting-v1",
   "salience_ref": {
    "mu": -4.65,
@@ -56,13 +56,11 @@
   }
  },
  "features": [
-  "clothesline",
-  "flowers",
-  "laundry"
+  "hose_reel"
  ],
  "templates": [
   {
-   "id": "water_upward",
+   "id": "sweep_fork",
    "kind": "contradiction",
    "event": "e1",
    "units": 1
@@ -73,7 +71,7 @@
   {
    "id": "i01",
    "type": "action",
-   "text": "A woman is watering the flowers",
+   "text": "A woman is sweeping",
    "accepted": {
     "who": [
      "woman",
@@ -83,134 +81,138 @@
      "person"
     ],
     "what": [
-     "watering the flowers",
-     "watering the plants",
-     "watering can"
+     "sweeping",
+     "sweeping the path",
+     "sweeping the ground",
+     "cleaning"
     ]
    },
-   "key": "flowers",
+   "key": "sweeping",
    "elements": [
-    "waterer_1"
+    "sweeper_1"
    ],
    "cues": [],
    "effect": [],
    "chain": 0,
    "animate": true,
    "domain": null,
-   "template": "water_upward",
+   "template": "sweep_fork",
    "event": "e1",
    "features": {
     "type": "action",
     "chain": 0,
     "animate": true,
-    "s": 0.125,
+    "s": 0.31,
     "r": 0,
     "d": 0.0,
-    "f": 0.64,
-    "a": 3.11,
-    "zipf_raw": 4.64,
-    "aoa_raw": 3.11,
+    "f": -0.21,
+    "a": 4.2,
+    "zipf_raw": 3.79,
+    "aoa_raw": 4.2,
     "domain": null,
-    "area_px": 18244
+    "area_px": 23676
    },
-   "b": -1.635,
-   "p0": 0.837,
-   "pm1": 0.654,
+   "b": -1.472,
+   "p0": 0.813,
+   "pm1": 0.616,
    "aoi_cells": [
-    "MC",
-    "BL",
-    "BC"
+    "MR",
+    "BR"
    ]
   },
   {
    "id": "i02",
    "type": "contradiction_notice",
-   "text": "Something is wrong with the water from the watering can",
+   "text": "Something is wrong with what the person is sweeping with",
    "accepted": [
-    "the water is weird",
-    "something's wrong with the water",
-    "that's not right"
+    "the broom is strange",
+    "something's wrong with the broom",
+    "that's odd",
+    "a fork is not for sweeping"
    ],
-   "key": "water",
+   "key": "fork",
    "elements": [
-    "water_2"
+    "sweeper_1"
    ],
    "cues": [
-    "water_2"
+    "sweeper_1"
    ],
    "effect": [
-    "water_2"
+    "sweeper_1"
    ],
    "chain": 0,
    "animate": false,
-   "domain": "physical",
-   "template": "water_upward",
+   "domain": "functional",
+   "template": "sweep_fork",
    "event": "e1",
    "features": {
     "type": "contradiction_notice",
     "chain": 0,
     "animate": false,
-    "s": -1.388,
+    "s": 0.31,
     "r": 0,
     "d": 0.0,
     "f": 0.0,
     "a": 4.47,
-    "zipf_raw": 5.52,
-    "aoa_raw": 2.37,
-    "domain": "physical",
-    "area_px": 2160
+    "zipf_raw": 4.03,
+    "aoa_raw": 3.63,
+    "domain": "functional",
+    "area_px": 23676
    },
-   "b": 0.394,
-   "p0": 0.403,
-   "pm1": 0.199,
+   "b": -0.255,
+   "p0": 0.563,
+   "pm1": 0.322,
    "aoi_cells": [
-    "BL"
+    "MR",
+    "BR"
    ]
   },
   {
    "id": "i03",
    "type": "contradiction_explain",
-   "text": "The water is going up into the air instead of falling down onto the flowers",
+   "text": "The person is sweeping with a giant fork instead of a broom",
    "accepted": [
-    "water going up",
-    "water going the wrong way",
-    "water should fall down",
-    "water flowing upward"
+    "sweeping with a fork",
+    "a fork instead of a broom",
+    "you can't sweep with a fork",
+    "a giant fork",
+    "a huge dinner fork"
    ],
-   "key": "water",
+   "key": "fork",
    "elements": [
-    "water_2"
+    "sweeper_1"
    ],
    "cues": [
-    "water_2"
+    "sweeper_1"
    ],
    "effect": [
-    "water_2"
+    "sweeper_1"
    ],
    "chain": 1,
    "animate": false,
-   "domain": "physical",
-   "template": "water_upward",
+   "domain": "functional",
+   "template": "sweep_fork",
    "event": "e1",
    "features": {
     "type": "contradiction_explain",
     "chain": 1,
     "animate": false,
-    "s": -1.388,
+    "s": 0.31,
     "r": 0,
     "d": 0.0,
     "f": 0.0,
     "a": 4.47,
-    "zipf_raw": 5.52,
-    "aoa_raw": 2.37,
-    "domain": "physical",
-    "area_px": 2160
+    "zipf_raw": 4.03,
+    "aoa_raw": 3.63,
+    "domain": "functional",
+    "area_px": 23676
    },
-   "b": 1.594,
-   "p0": 0.169,
-   "pm1": 0.07,
+   "b": 0.945,
+   "p0": 0.28,
+   "pm1": 0.125,
    "aoi_cells": [
-    "BL"
+    "MR",
+    "BR"
    ]
   },
   {
@@ -363,7 +365,7 @@
     "type": "entity",
     "chain": 0,
     "animate": false,
-    "s": 1.897,
+    "s": 1.944,
     "r": 0,
     "d": 0.0,
     "f": 0.21,
@@ -371,11 +373,11 @@
     "zipf_raw": 4.21,
     "aoa_raw": 6.28,
     "domain": null,
-    "area_px": 222076
+    "area_px": 237184
    },
-   "b": -1.892,
-   "p0": 0.869,
-   "pm1": 0.709,
+   "b": -1.915,
+   "p0": 0.872,
+   "pm1": 0.714,
    "aoi_cells": [
     "ML",
     "MC",
@@ -417,7 +419,7 @@
     "zipf_raw": 5.71,
     "aoa_raw": 3.16,
     "domain": null,
-    "area_px": 204952
+    "area_px": 204948
    },
    "b": -2.313,
    "p0": 0.91,
@@ -431,19 +433,16 @@
   {
    "id": "i09",
    "type": "entity",
-   "text": "Clothes are hanging on the line",
+   "text": "There is a flower bed",
    "accepted": [
-    "clothes",
-    "laundry",
-    "washing",
-    "clothesline",
-    "clothes line",
-    "towel",
-    "pants"
+    "flowers",
+    "flower bed",
+    "flowerbed",
+    "garden"
    ],
-   "key": "laundry",
+   "key": "flowers",
    "elements": [
-    "laundry"
+    "flowers"
    ],
    "cues": [],
    "effect": [],
@@ -456,21 +455,22 @@
     "type": "entity",
     "chain": 0,
     "animate": false,
-    "s": -0.103,
+    "s": 0.373,
     "r": 0,
     "d": 0.0,
-    "f": 0.06,
-    "a": 6.05,
-    "zipf_raw": 4.06,
-    "aoa_raw": 6.05,
+    "f": 0.64,
+    "a": 3.11,
+    "zipf_raw": 4.64,
+    "aoa_raw": 3.11,
     "domain": null,
-    "area_px": 13236
+    "area_px": 25880
    },
-   "b": -0.847,
-   "p0": 0.7,
-   "pm1": 0.462,
+   "b": -1.259,
+   "p0": 0.779,
+   "pm1": 0.564,
    "aoi_cells": [
-    "MC"
+    "BL",
+    "BC"
    ]
   }
  ],
@@ -482,12 +482,12 @@
  },
  "predicted": {
   "theta_0": {
-   "content": 0.803,
-   "inference": 0.286
+   "content": 0.811,
+   "inference": 0.422
   },
   "theta_minus_1": {
-   "content": 0.61,
-   "inference": 0.134
+   "content": 0.62,
+   "inference": 0.224
   }
  },
  "bands": {
@@ -495,7 +495,7 @@
   "inference_units": false,
   "contradictions": true,
   "content_completeness": false,
-  "inference_completeness": true
+  "inference_completeness": false
  },
  "in_tier": false,
  "checks": {
@@ -509,7 +509,7 @@
   },
   "clutter_band": {
    "result": false,
-   "detail": "13 drawn objects (tier band 20-30)"
+   "detail": "16 drawn objects (tier band 20-30)"
   },
   "grey": {
    "result": true,
@@ -517,10 +517,10 @@
   }
  },
  "clutter": {
-  "objects": 13,
-  "edge_density": 0.0361,
-  "png_bytes": 134781,
-  "jpeg_bytes": 167923
+  "objects": 16,
+  "edge_density": 0.0381,
+  "png_bytes": 164969,
+  "jpeg_bytes": 175941
  },
  "signature": [
   [
@@ -621,8 +621,8 @@
     1000.0
    ],
    "area_px": 81244,
-   "visible_px": 80792,
-   "occlusion": 0.006
+   "visible_px": 56096,
+   "occlusion": 0.31
   },
   {
    "id": "tree",
@@ -651,8 +651,38 @@
     618.0
    ],
    "area_px": 240896,
-   "visible_px": 222076,
-   "occlusion": 0.078
+   "visible_px": 237184,
+   "occlusion": 0.015
+  },
+  {
+   "id": "filler_bush_left",
+   "label": "Bush",
+   "role": "filler",
+   "z": 648,
+   "bbox": [
+    292.0,
+    598.0,
+    428.0,
+    684.0
+   ],
+   "area_px": 8296,
+   "visible_px": 7496,
+   "occlusion": 0.096
+  },
+  {
+   "id": "filler_bush_mid",
+   "label": "Bush",
+   "role": "filler",
+   "z": 648,
+   "bbox": [
+    946.0,
+    602.0,
+    1074.0,
+    682.0
+   ],
+   "area_px": 7424,
+   "visible_px": 7424,
+   "occlusion": 0.0
   },
   {
    "id": "filler_pots",
@@ -670,36 +700,6 @@
    "occlusion": 0.0
   },
   {
-   "id": "clothesline",
-   "label": "Clothesline",
-   "role": "setting",
-   "z": 705,
-   "bbox": [
-    606.0,
-    382.0,
-    976.0,
-    708.0
-   ],
-   "area_px": 13848,
-   "visible_px": 13368,
-   "occlusion": 0.035
-  },
-  {
-   "id": "laundry",
-   "label": "Clothes hanging on the line",
-   "role": "setting",
-   "z": 706,
-   "bbox": [
-    648.0,
-    392.0,
-    778.0,
-    524.0
-   ],
-   "area_px": 13236,
-   "visible_px": 13236,
-   "occlusion": 0.0
-  },
-  {
    "id": "house",
    "label": "Back of the house",
    "role": "setting",
@@ -710,8 +710,8 @@
     342.0,
     784.0
    ],
-   "area_px": 204952,
-   "visible_px": 204952,
+   "area_px": 204948,
+   "visible_px": 204948,
    "occlusion": 0.0
   },
   {
@@ -726,27 +726,57 @@
     838.0
    ],
    "area_px": 25880,
-   "visible_px": 22044,
-   "occlusion": 0.148
+   "visible_px": 25880,
+   "occlusion": 0.0
   },
   {
-   "id": "waterer_1",
-   "label": "person.mei__water_plants__smile__y090",
-   "role": "scored",
-   "z": 931.0,
+   "id": "hose_reel",
+   "label": "Hose reel",
+   "role": "setting",
+   "z": 886,
    "bbox": [
-    482.0,
-    634.0,
-    618.0,
-    940.0
+    254.0,
+    804.0,
+    318.0,
+    888.0
    ],
-   "area_px": 18292,
-   "visible_px": 18244,
-   "occlusion": 0.003,
+   "area_px": 4264,
+   "visible_px": 4092,
+   "occlusion": 0.04
+  },
+  {
+   "id": "hose_tail",
+   "label": "End of the hose",
+   "role": "setting",
+   "z": 887,
+   "bbox": [
+    302.0,
+    842.0,
+    406.0,
+    924.0
+   ],
+   "area_px": 2004,
+   "visible_px": 2004,
+   "occlusion": 0.0
+  },
+  {
+   "id": "sweeper_1",
+   "label": "person.mei__sweep_giant_fork__neutral__y045",
+   "role": "scored",
+   "z": 924.14,
+   "bbox": [
+    1386.0,
+    634.0,
+    1582.0,
+    934.0
+   ],
+   "area_px": 24068,
+   "visible_px": 23676,
+   "occlusion": 0.016,
    "asset": {
-    "variant": "person.mei__water_plants__smile__y090",
+    "variant": "person.mei__sweep_giant_fork__neutral__y045",
     "family": "person.mei",
-    "scale": 0.4939,
+    "scale": 0.4914,
     "mirrored": true,
     "labels": {
      "everyday_name": "woman",
@@ -767,18 +797,33 @@
    }
   },
   {
-   "id": "water_2",
-   "label": "Water from the can",
-   "role": "scored",
-   "z": 932.0,
+   "id": "sweptpile_2",
+   "label": "Swept-up dust and grit by a dustpan",
+   "role": "setting",
+   "z": 925.14,
    "bbox": [
-    388.0,
-    658.0,
-    490.0,
-    816.0
+    1310.0,
+    868.0,
+    1476.0,
+    938.0
    ],
-   "area_px": 2160,
-   "visible_px": 2160,
+   "area_px": 4368,
+   "visible_px": 4368,
+   "occlusion": 0.0
+  },
+  {
+   "id": "filler_watering_can",
+   "label": "Watering can",
+   "role": "filler",
+   "z": 960,
+   "bbox": [
+    1142.0,
+    884.0,
+    1238.0,
+    962.0
+   ],
+   "area_px": 4400,
+   "visible_px": 4400,
    "occlusion": 0.0
   },
   {
@@ -792,8 +837,8 @@
     1078.0,
     980.0
    ],
-   "area_px": 8776,
-   "visible_px": 8776,
+   "area_px": 8772,
+   "visible_px": 8772,
    "occlusion": 0.0
   }
  ],
@@ -817,10 +862,10 @@
   "usage": {},
   "forced": {
    "contradictions": [
-    "water_upward"
+    "sweep_fork"
    ]
   },
-  "placement_rev": 54
+  "placement_rev": 55
  },
  "probe": true
 }

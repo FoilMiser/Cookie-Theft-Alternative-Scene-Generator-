@@ -6,8 +6,8 @@
  "seed": 23067,
  "mirror": false,
  "versions": {
-  "generator": "0.60.0",
-  "cast_builder": "0.60.0",
+  "generator": "0.61.0",
+  "cast_builder": "0.61.0",
   "weights": "spec-starting-v1",
   "salience_ref": {
    "mu": -4.65,
@@ -61,10 +61,10 @@
  ],
  "templates": [
   {
-   "id": "dog_sleeping",
-   "kind": "event",
+   "id": "sprinkler_package",
+   "kind": "inference",
    "event": "e1",
-   "units": 0
+   "units": 1
   },
   {
    "id": "sweep",
@@ -78,57 +78,150 @@
   {
    "id": "i01",
    "type": "action",
-   "text": "A dog is sleeping",
+   "text": "A sprinkler is spraying water",
    "accepted": [
-    "dog sleeping",
-    "dog lying down",
-    "sleeping dog",
-    "dog resting",
-    "dog"
+    "sprinkler",
+    "water spraying",
+    "sprinkler is on"
    ],
-   "key": "dog",
+   "key": "sprinkler",
    "elements": [
-    "dog_sleeping_1"
+    "sprinkler_1"
    ],
    "cues": [],
    "effect": [],
    "chain": 0,
-   "animate": true,
+   "animate": false,
    "domain": null,
-   "template": "dog_sleeping",
+   "template": "sprinkler_package",
    "event": "e1",
    "features": {
     "type": "action",
     "chain": 0,
-    "animate": true,
-    "s": -1.251,
+    "animate": false,
+    "s": 0.289,
     "r": 0,
     "d": 0.0,
-    "f": 1.1,
-    "a": 2.8,
-    "zipf_raw": 5.1,
-    "aoa_raw": 2.8,
+    "f": -0.95,
+    "a": 5.53,
+    "zipf_raw": 3.05,
+    "aoa_raw": 5.53,
     "domain": null,
-    "area_px": 2620
+    "area_px": 22980
    },
-   "b": -0.965,
-   "p0": 0.724,
-   "pm1": 0.491,
+   "b": -0.319,
+   "p0": 0.579,
+   "pm1": 0.336,
    "aoi_cells": [
-    "BC"
+    "BL",
+    "BC",
+    "BR"
    ]
   },
   {
    "id": "i02",
+   "type": "entity",
+   "text": "A package has been left on the path",
+   "accepted": [
+    "package",
+    "box",
+    "parcel",
+    "delivery"
+   ],
+   "key": "package",
+   "elements": [
+    "package_2"
+   ],
+   "cues": [],
+   "effect": [],
+   "chain": 0,
+   "animate": false,
+   "domain": null,
+   "template": "sprinkler_package",
+   "event": "e1",
+   "features": {
+    "type": "entity",
+    "chain": 0,
+    "animate": false,
+    "s": -0.546,
+    "r": 0,
+    "d": 0.0,
+    "f": 0.46,
+    "a": 6.61,
+    "zipf_raw": 4.46,
+    "aoa_raw": 6.61,
+    "domain": null,
+    "area_px": 7088
+   },
+   "b": -0.625,
+   "p0": 0.651,
+   "pm1": 0.407,
+   "aoi_cells": [
+    "BR"
+   ]
+  },
+  {
+   "id": "i03",
+   "type": "inference",
+   "text": "The package is going to get soaked",
+   "accepted": [
+    "the package is getting wet",
+    "the box will get wet",
+    "the water will ruin the package",
+    "someone should move the package"
+   ],
+   "key": "wet",
+   "elements": [
+    "sprinkler_1",
+    "package_2"
+   ],
+   "cues": [
+    "sprinkler_1",
+    "package_2"
+   ],
+   "effect": [
+    "package_2"
+   ],
+   "chain": 1,
+   "animate": false,
+   "domain": null,
+   "template": "sprinkler_package",
+   "event": "e1",
+   "features": {
+    "type": "inference",
+    "chain": 1,
+    "animate": false,
+    "s": 0.289,
+    "r": 1,
+    "d": 0.33,
+    "f": 0.0,
+    "a": 4.47,
+    "zipf_raw": 4.54,
+    "aoa_raw": 2.47,
+    "domain": null,
+    "area_px": 22980
+   },
+   "b": 0.181,
+   "p0": 0.455,
+   "pm1": 0.235,
+   "aoi_cells": [
+    "BL",
+    "BC",
+    "BR"
+   ]
+  },
+  {
+   "id": "i04",
    "type": "action",
-   "text": "A man is sweeping",
+   "text": "A teenager is sweeping",
    "accepted": {
     "who": [
-     "man",
-     "guy",
-     "father",
-     "dad",
-     "person"
+     "teenager",
+     "teen",
+     "boy",
+     "girl",
+     "kid",
+     "young person"
     ],
     "what": [
      "sweeping",
@@ -139,7 +232,7 @@
    },
    "key": "sweeping",
    "elements": [
-    "sweeper_2"
+    "sweeper_3"
    ],
    "cues": [],
    "effect": [],
@@ -152,7 +245,7 @@
     "type": "action",
     "chain": 0,
     "animate": true,
-    "s": 0.259,
+    "s": -0.014,
     "r": 0,
     "d": 0.0,
     "f": -0.21,
@@ -160,17 +253,18 @@
     "zipf_raw": 3.79,
     "aoa_raw": 4.2,
     "domain": null,
-    "area_px": 22052
+    "area_px": 14992
    },
-   "b": -1.327,
-   "p0": 0.79,
-   "pm1": 0.581,
+   "b": -1.19,
+   "p0": 0.767,
+   "pm1": 0.547,
    "aoi_cells": [
+    "MR",
     "BR"
    ]
   },
   {
-   "id": "i03",
+   "id": "i05",
    "type": "entity",
    "text": "It is a sunny day",
    "accepted": [
@@ -213,7 +307,7 @@
    ]
   },
   {
-   "id": "i04",
+   "id": "i06",
    "type": "entity",
    "text": "There are a few white clouds",
    "accepted": [
@@ -255,7 +349,7 @@
    ]
   },
   {
-   "id": "i05",
+   "id": "i07",
    "type": "entity",
    "text": "There is a tree",
    "accepted": [
@@ -296,7 +390,7 @@
    ]
   },
   {
-   "id": "i06",
+   "id": "i08",
    "type": "entity",
    "text": "There is a fence",
    "accepted": [
@@ -319,7 +413,7 @@
     "type": "entity",
     "chain": 0,
     "animate": false,
-    "s": 1.894,
+    "s": 1.893,
     "r": 0,
     "d": 0.0,
     "f": 0.21,
@@ -327,7 +421,7 @@
     "zipf_raw": 4.21,
     "aoa_raw": 6.28,
     "domain": null,
-    "area_px": 221172
+    "area_px": 220864
    },
    "b": -1.77,
    "p0": 0.854,
@@ -339,7 +433,7 @@
    ]
   },
   {
-   "id": "i07",
+   "id": "i09",
    "type": "entity",
    "text": "It is the back yard of a house",
    "accepted": [
@@ -385,7 +479,7 @@
    ]
   },
   {
-   "id": "i08",
+   "id": "i10",
    "type": "entity",
    "text": "Clothes are hanging on the line",
    "accepted": [
@@ -430,7 +524,7 @@
    ]
   },
   {
-   "id": "i09",
+   "id": "i11",
    "type": "entity",
    "text": "There is a flower bed",
    "accepted": [
@@ -474,19 +568,19 @@
   }
  ],
  "counts": {
-  "content": 9,
-  "inference_units": 0,
+  "content": 10,
+  "inference_units": 1,
   "contradictions": 0,
-  "items_total": 9
+  "items_total": 11
  },
  "predicted": {
   "theta_0": {
-   "content": 0.771,
-   "inference": null
+   "content": 0.742,
+   "inference": 0.455
   },
   "theta_minus_1": {
-   "content": 0.562,
-   "inference": null
+   "content": 0.528,
+   "inference": 0.235
   }
  },
  "bands": {
@@ -517,9 +611,9 @@
  },
  "clutter": {
   "objects": 15,
-  "edge_density": 0.0379,
-  "png_bytes": 153391,
-  "jpeg_bytes": 171331
+  "edge_density": 0.0423,
+  "png_bytes": 170680,
+  "jpeg_bytes": 183949
  },
  "signature": [
   [
@@ -557,6 +651,14 @@
   [
    "entity",
    0
+  ],
+  [
+   "entity",
+   0
+  ],
+  [
+   "inference",
+   1
   ]
  ],
  "elements": [
@@ -620,8 +722,8 @@
     1000.0
    ],
    "area_px": 81244,
-   "visible_px": 70372,
-   "occlusion": 0.134
+   "visible_px": 63128,
+   "occlusion": 0.223
   },
   {
    "id": "tree",
@@ -650,8 +752,8 @@
     618.0
    ],
    "area_px": 240896,
-   "visible_px": 221172,
-   "occlusion": 0.082
+   "visible_px": 220864,
+   "occlusion": 0.083
   },
   {
    "id": "filler_bush_left",
@@ -744,100 +846,86 @@
    "occlusion": 0.0
   },
   {
-   "id": "dog_sleeping_1",
-   "label": "animal.dog_02__sleep_paws_turn__sleepy__y045",
+   "id": "sweeper_3",
+   "label": "person.leo__sweep__smile__y045",
    "role": "scored",
-   "z": 858.59,
+   "z": 863.83,
    "bbox": [
-    788.0,
-    822.0,
-    870.0,
-    868.0
+    1362.0,
+    608.0,
+    1448.0,
+    894.0
    ],
-   "area_px": 2620,
-   "visible_px": 2620,
-   "occlusion": 0.0,
+   "area_px": 15588,
+   "visible_px": 14992,
+   "occlusion": 0.038,
    "asset": {
-    "variant": "animal.dog_02__sleep_paws_turn__sleepy__y045",
-    "family": "animal.dog_02",
-    "scale": 0.4671,
+    "variant": "person.leo__sweep__smile__y045",
+    "family": "person.leo",
+    "scale": 0.469,
     "mirrored": false,
     "labels": {
-     "everyday_name": "dog",
+     "everyday_name": "teenager",
      "accepted_names": [
-      "dog",
-      "puppy",
-      "pup"
+      "teenager",
+      "teen",
+      "boy",
+      "girl",
+      "kid",
+      "young person"
      ],
-     "category": "small_animal"
-    }
-   }
-  },
-  {
-   "id": "sweeper_2",
-   "label": "person.dev__sweep__neutral__y045",
-   "role": "scored",
-   "z": 954.34,
-   "bbox": [
-    1286.0,
-    650.0,
-    1394.0,
-    994.0
-   ],
-   "area_px": 22892,
-   "visible_px": 22052,
-   "occlusion": 0.037,
-   "asset": {
-    "variant": "person.dev__sweep__neutral__y045",
-    "family": "person.dev",
-    "scale": 0.5025,
-    "mirrored": false,
-    "labels": {
-     "everyday_name": "man",
-     "accepted_names": [
-      "man",
-      "guy",
-      "father",
-      "dad",
-      "person"
-     ],
-     "category": "adult_person",
+     "category": "teen_person",
      "person": {
-      "age_group": "adult",
-      "skin_tone": "skin3",
-      "hair": "buzz_beard"
+      "age_group": "teen",
+      "skin_tone": "skin1",
+      "hair": "brown_ponytail"
      }
     }
    }
   },
   {
-   "id": "sweepheap_3",
+   "id": "sweepheap_4",
    "label": "What has been swept",
    "role": "scored",
-   "z": 956.34,
+   "z": 865.83,
    "bbox": [
-    1326.0,
-    926.0,
-    1412.0,
-    968.0
+    1392.0,
+    838.0,
+    1472.0,
+    878.0
    ],
-   "area_px": 1820,
-   "visible_px": 1820,
+   "area_px": 1648,
+   "visible_px": 1648,
    "occlusion": 0.0
   },
   {
-   "id": "filler_watering_can",
-   "label": "Watering can",
-   "role": "filler",
+   "id": "sprinkler_1",
+   "label": "Sprinkler spraying",
+   "role": "scored",
+   "z": 950,
+   "bbox": [
+    0.0,
+    816.0,
+    1310.0,
+    980.0
+   ],
+   "area_px": 23136,
+   "visible_px": 22980,
+   "occlusion": 0.007
+  },
+  {
+   "id": "package_2",
+   "label": "Parcel on the path",
+   "role": "scored",
    "z": 960,
    "bbox": [
-    1142.0,
+    1276.0,
     884.0,
-    1238.0,
-    962.0
+    1388.0,
+    970.0
    ],
-   "area_px": 4400,
-   "visible_px": 4400,
+   "area_px": 7088,
+   "visible_px": 7088,
    "occlusion": 0.0
   }
  ],
@@ -861,11 +949,13 @@
   "usage": {},
   "forced": {
    "events": [
-    "dog_sleeping",
     "sweep"
+   ],
+   "modules": [
+    "sprinkler_package"
    ]
   },
-  "placement_rev": 54
+  "placement_rev": 55
  },
  "probe": true
 }

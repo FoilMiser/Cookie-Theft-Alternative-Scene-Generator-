@@ -6,8 +6,8 @@
  "seed": 23014,
  "mirror": false,
  "versions": {
-  "generator": "0.60.0",
-  "cast_builder": "0.60.0",
+  "generator": "0.61.0",
+  "cast_builder": "0.61.0",
   "weights": "spec-starting-v1",
   "salience_ref": {
    "mu": -4.65,
@@ -55,24 +55,22 @@
    }
   }
  },
- "features": [
-  "hose_reel"
- ],
+ "features": [],
  "templates": [
   {
-   "id": "blocked_hose",
+   "id": "paint_tracks",
    "kind": "inference",
    "event": "e1",
    "units": 1
   },
   {
-   "id": "cat_stalks_bird",
-   "kind": "inference",
+   "id": "sitting_on_air",
+   "kind": "contradiction",
    "event": "e2",
    "units": 1
   },
   {
-   "id": "rake",
+   "id": "fly_kite",
    "kind": "event",
    "event": "e3",
    "units": 0
@@ -83,7 +81,7 @@
   {
    "id": "i01",
    "type": "action",
-   "text": "A man is holding a hose, looking into the nozzle",
+   "text": "A man is painting the fence",
    "accepted": {
     "who": [
      "man",
@@ -93,73 +91,72 @@
      "person"
     ],
     "what": [
-     "holding a hose",
-     "looking at the hose",
-     "looking into the nozzle",
-     "puzzled",
-     "confused"
+     "painting the fence",
+     "painting",
+     "paint roller",
+     "painting the wall"
     ]
    },
-   "key": "hose",
+   "key": "paint",
    "elements": [
-    "hoseman_1",
-    "hose_3"
+    "painter_1",
+    "paintstripe_2"
    ],
    "cues": [],
    "effect": [],
    "chain": 0,
    "animate": true,
    "domain": null,
-   "template": "blocked_hose",
+   "template": "paint_fence",
    "event": "e1",
    "features": {
     "type": "action",
     "chain": 0,
     "animate": true,
-    "s": 0.53,
+    "s": 0.602,
     "r": 0,
     "d": 0.0,
-    "f": -0.27,
-    "a": 5.33,
-    "zipf_raw": 3.73,
-    "aoa_raw": 5.33,
+    "f": 0.52,
+    "a": 4.45,
+    "zipf_raw": 4.52,
+    "aoa_raw": 4.45,
     "domain": null,
-    "area_px": 32308
+    "area_px": 35760
    },
-   "b": -1.324,
-   "p0": 0.79,
-   "pm1": 0.58,
+   "b": -1.597,
+   "p0": 0.832,
+   "pm1": 0.645,
    "aoi_cells": [
     "MC",
-    "BL",
-    "BC"
+    "MR",
+    "BR"
    ]
   },
   {
    "id": "i02",
    "type": "action",
-   "text": "The dog is standing on the hose",
+   "text": "A dog is walking away from the paint",
    "accepted": [
-    "dog standing on the hose",
-    "dog on the hose",
-    "stepping on the hose"
+    "dog walking",
+    "dog",
+    "dog with paint on its feet"
    ],
    "key": "dog",
    "elements": [
-    "hoseanimal_2"
+    "paintdog_4"
    ],
    "cues": [],
    "effect": [],
    "chain": 0,
    "animate": true,
    "domain": null,
-   "template": "blocked_hose",
+   "template": "paint_tracks",
    "event": "e1",
    "features": {
     "type": "action",
     "chain": 0,
     "animate": true,
-    "s": -0.214,
+    "s": -0.72,
     "r": 0,
     "d": 0.0,
     "f": 1.1,
@@ -167,296 +164,303 @@
     "zipf_raw": 5.1,
     "aoa_raw": 2.8,
     "domain": null,
-    "area_px": 11316
+    "area_px": 5540
    },
-   "b": -1.363,
-   "p0": 0.796,
-   "pm1": 0.59,
+   "b": -1.11,
+   "p0": 0.752,
+   "pm1": 0.527,
    "aoi_cells": [
-    "BC"
+    "BR"
    ]
   },
   {
    "id": "i03",
-   "type": "action",
-   "text": "No water is coming out",
+   "type": "entity",
+   "text": "There are paw prints in paint on the grass",
    "accepted": [
-    "no water",
-    "water isn't coming out",
-    "hose isn't working",
-    "nothing coming out",
-    "hose is dry"
+    "paw prints",
+    "footprints",
+    "paint prints",
+    "pink prints",
+    "tracks"
    ],
-   "key": "hose",
+   "key": "footprints",
    "elements": [
-    "nozzle_4"
+    "prints_6",
+    "tray_5"
    ],
-   "cues": [
-    "nozzle_4",
-    "hoseman_1"
-   ],
+   "cues": [],
    "effect": [],
    "chain": 0,
    "animate": false,
    "domain": null,
-   "template": "blocked_hose",
+   "template": "paint_tracks",
    "event": "e1",
    "features": {
-    "type": "action",
+    "type": "entity",
     "chain": 0,
     "animate": false,
-    "s": -1.943,
-    "r": 1,
+    "s": -0.927,
+    "r": 0,
     "d": 0.0,
-    "f": -0.27,
-    "a": 5.33,
-    "zipf_raw": 3.73,
-    "aoa_raw": 5.33,
+    "f": -0.71,
+    "a": 5.78,
+    "zipf_raw": 3.29,
+    "aoa_raw": 5.78,
     "domain": null,
-    "area_px": 988
+    "area_px": 4140
    },
-   "b": 0.413,
-   "p0": 0.398,
-   "pm1": 0.196,
+   "b": 0.036,
+   "p0": 0.491,
+   "pm1": 0.262,
    "aoi_cells": [
-    "MC",
-    "BC"
+    "BR"
    ]
   },
   {
    "id": "i04",
    "type": "inference",
-   "text": "The dog is blocking the water by standing on the hose",
+   "text": "The dog stepped in the paint and left footprints",
    "accepted": [
-    "the dog is stepping on the hose so the water can't come out",
-    "the hose is pinched",
-    "blocking the water",
-    "that's why there's no water"
+    "the dog walked through the paint",
+    "the dog stepped in the tray",
+    "the dog made the footprints",
+    "paint on the dog's paws"
    ],
-   "key": "water",
+   "key": "paint",
    "elements": [
-    "hoseanimal_2",
-    "nozzle_4",
-    "hoseman_1"
+    "paintdog_4",
+    "prints_6",
+    "tray_5"
    ],
    "cues": [
-    "hoseanimal_2",
-    "nozzle_4",
-    "hoseman_1"
+    "paintdog_4",
+    "prints_6",
+    "tray_5"
    ],
    "effect": [
-    "nozzle_4"
+    "prints_6"
    ],
    "chain": 2,
    "animate": false,
    "domain": null,
-   "template": "blocked_hose",
+   "template": "paint_tracks",
    "event": "e1",
    "features": {
     "type": "inference",
     "chain": 2,
     "animate": false,
-    "s": -0.214,
+    "s": -0.72,
     "r": 2,
-    "d": 0.191,
+    "d": 0.132,
     "f": 0.0,
     "a": 4.47,
-    "zipf_raw": 5.52,
-    "aoa_raw": 2.37,
+    "zipf_raw": 4.52,
+    "aoa_raw": 4.45,
     "domain": null,
-    "area_px": 11316
+    "area_px": 5540
    },
-   "b": 0.686,
-   "p0": 0.335,
-   "pm1": 0.156,
+   "b": 0.868,
+   "p0": 0.296,
+   "pm1": 0.134,
    "aoi_cells": [
-    "MC",
-    "BC"
+    "BR"
    ]
   },
   {
    "id": "i05",
    "type": "action",
-   "text": "A cat is crouching low on the fence",
-   "accepted": [
-    "cat crouching",
-    "cat hiding",
-    "cat sneaking",
-    "cat ready to pounce",
-    "cat watching"
-   ],
-   "key": "cat",
+   "text": "A teenager is sitting and reading",
+   "accepted": {
+    "who": [
+     "teenager",
+     "teen",
+     "boy",
+     "girl",
+     "kid",
+     "young person"
+    ],
+    "what": [
+     "sitting and reading",
+     "sitting",
+     "reading",
+     "reading a book"
+    ]
+   },
+   "key": "sitting",
    "elements": [
-    "stalkcat_7"
+    "airsitter_8"
    ],
    "cues": [],
    "effect": [],
    "chain": 0,
    "animate": true,
    "domain": null,
-   "template": "cat_stalks_bird",
+   "template": "sitting_on_air",
    "event": "e2",
    "features": {
     "type": "action",
     "chain": 0,
     "animate": true,
-    "s": -0.975,
+    "s": 0.004,
     "r": 0,
     "d": 0.0,
-    "f": 0.78,
-    "a": 3.68,
-    "zipf_raw": 4.78,
-    "aoa_raw": 3.68,
+    "f": 0.86,
+    "a": 3.47,
+    "zipf_raw": 4.86,
+    "aoa_raw": 3.47,
     "domain": null,
-    "area_px": 3868
+    "area_px": 15388
    },
-   "b": -0.886,
-   "p0": 0.708,
-   "pm1": 0.472,
+   "b": -1.4,
+   "p0": 0.802,
+   "pm1": 0.599,
    "aoi_cells": [
-    "MR"
+    "BC"
    ]
   },
   {
    "id": "i06",
-   "type": "action",
-   "text": "A bird is sitting on the fence",
+   "type": "contradiction_notice",
+   "text": "Something is wrong with how the person is sitting",
    "accepted": [
-    "bird",
-    "bird eating",
-    "bird pecking",
-    "little bird"
+    "something odd about how they're sitting",
+    "that person looks strange",
+    "something's missing"
    ],
-   "key": "bird",
+   "key": "chair",
    "elements": [
-    "stalkbird_8"
+    "airsitter_8"
    ],
-   "cues": [],
-   "effect": [],
+   "cues": [
+    "airsitter_8"
+   ],
+   "effect": [
+    "airsitter_8"
+   ],
    "chain": 0,
-   "animate": true,
-   "domain": null,
-   "template": "cat_stalks_bird",
+   "animate": false,
+   "domain": "physical",
+   "template": "sitting_on_air",
    "event": "e2",
    "features": {
-    "type": "action",
+    "type": "contradiction_notice",
     "chain": 0,
-    "animate": true,
-    "s": -1.599,
+    "animate": false,
+    "s": 0.004,
     "r": 0,
     "d": 0.0,
-    "f": 0.63,
-    "a": 3.52,
-    "zipf_raw": 4.63,
-    "aoa_raw": 3.52,
-    "domain": null,
-    "area_px": 1604
+    "f": 0.0,
+    "a": 4.47,
+    "zipf_raw": 4.69,
+    "aoa_raw": 3.43,
+    "domain": "physical",
+    "area_px": 15388
    },
-   "b": -0.529,
-   "p0": 0.629,
-   "pm1": 0.384,
+   "b": -0.062,
+   "p0": 0.515,
+   "pm1": 0.281,
    "aoi_cells": [
-    "MR"
+    "BC"
    ]
   },
   {
    "id": "i07",
-   "type": "inference",
-   "text": "The cat is about to catch the bird",
+   "type": "contradiction_explain",
+   "text": "The person is sitting on nothing: there is no chair or bench under them",
    "accepted": [
-    "the cat wants to catch the bird",
-    "the cat is going to pounce",
-    "the cat is hunting the bird",
-    "the cat is stalking the bird"
+    "sitting on nothing",
+    "there's no chair",
+    "sitting in the air",
+    "invisible chair",
+    "nothing to sit on"
    ],
-   "key": "cat",
+   "key": "chair",
    "elements": [
-    "stalkcat_7",
-    "stalkbird_8"
+    "airsitter_8"
    ],
    "cues": [
-    "stalkcat_7",
-    "stalkbird_8"
+    "airsitter_8"
    ],
    "effect": [
-    "stalkbird_8"
+    "airsitter_8"
    ],
    "chain": 1,
    "animate": false,
-   "domain": null,
-   "template": "cat_stalks_bird",
+   "domain": "physical",
+   "template": "sitting_on_air",
    "event": "e2",
    "features": {
-    "type": "inference",
+    "type": "contradiction_explain",
     "chain": 1,
     "animate": false,
-    "s": -0.975,
-    "r": 1,
-    "d": 0.083,
+    "s": 0.004,
+    "r": 0,
+    "d": 0.0,
     "f": 0.0,
     "a": 4.47,
-    "zipf_raw": 4.78,
-    "aoa_raw": 3.68,
-    "domain": null,
-    "area_px": 3868
+    "zipf_raw": 4.69,
+    "aoa_raw": 3.43,
+    "domain": "physical",
+    "area_px": 15388
    },
-   "b": 0.637,
-   "p0": 0.346,
-   "pm1": 0.163,
+   "b": 1.138,
+   "p0": 0.243,
+   "pm1": 0.105,
    "aoi_cells": [
-    "MR"
+    "BC"
    ]
   },
   {
    "id": "i08",
    "type": "action",
-   "text": "A woman is raking leaves",
+   "text": "A child is flying a kite",
    "accepted": {
     "who": [
-     "woman",
-     "lady",
-     "mother",
-     "mom",
-     "person"
+     "child",
+     "kid",
+     "boy",
+     "girl",
+     "son",
+     "daughter"
     ],
     "what": [
-     "raking",
-     "raking leaves",
-     "rake",
-     "cleaning up leaves",
-     "raking grass"
+     "flying a kite",
+     "kite"
     ]
    },
-   "key": "raking",
+   "key": "kite",
    "elements": [
-    "raker_9",
-    "leaves_10"
+    "kiteflyer_9",
+    "kite_10"
    ],
    "cues": [],
    "effect": [],
    "chain": 0,
    "animate": true,
    "domain": null,
-   "template": "rake",
+   "template": "fly_kite",
    "event": "e3",
    "features": {
     "type": "action",
     "chain": 0,
     "animate": true,
-    "s": -0.023,
+    "s": -0.169,
     "r": 0,
     "d": 0.0,
-    "f": -1.05,
-    "a": 5.32,
-    "zipf_raw": 2.95,
-    "aoa_raw": 5.32,
+    "f": -0.45,
+    "a": 4.58,
+    "zipf_raw": 3.55,
+    "aoa_raw": 4.58,
     "domain": null,
-    "area_px": 14812
+    "area_px": 12056
    },
-   "b": -0.814,
-   "p0": 0.693,
-   "pm1": 0.454,
+   "b": -0.92,
+   "p0": 0.715,
+   "pm1": 0.48,
    "aoi_cells": [
+    "TC",
+    "TR",
     "MC",
     "BC"
    ]
@@ -611,7 +615,7 @@
     "type": "entity",
     "chain": 0,
     "animate": false,
-    "s": 1.918,
+    "s": 1.836,
     "r": 0,
     "d": 0.0,
     "f": 0.21,
@@ -619,11 +623,11 @@
     "zipf_raw": 4.21,
     "aoa_raw": 6.28,
     "domain": null,
-    "area_px": 228504
+    "area_px": 203732
    },
-   "b": -1.662,
-   "p0": 0.841,
-   "pm1": 0.66,
+   "b": -1.621,
+   "p0": 0.835,
+   "pm1": 0.65,
    "aoi_cells": [
     "ML",
     "MC",
@@ -721,23 +725,23 @@
   }
  ],
  "counts": {
-  "content": 12,
+  "content": 11,
   "inference_units": 2,
-  "contradictions": 0,
+  "contradictions": 1,
   "items_total": 14
  },
  "predicted": {
   "theta_0": {
-   "content": 0.721,
-   "inference": 0.34
+   "content": 0.747,
+   "inference": 0.351
   },
   "theta_minus_1": {
-   "content": 0.505,
-   "inference": 0.16
+   "content": 0.536,
+   "inference": 0.174
   }
  },
  "bands": {
-  "content_count": true,
+  "content_count": false,
   "inference_units": true,
   "contradictions": true,
   "content_completeness": false,
@@ -745,10 +749,6 @@
  },
  "in_tier": false,
  "checks": {
-  "stalkcat_7_looks_at_bird": {
-   "result": true,
-   "detail": ""
-  },
   "occlusion_and_size": {
    "result": true,
    "detail": "all scored elements visible >= 80% and >= 3% of width"
@@ -758,8 +758,8 @@
    "detail": "no head covered or backed by another element; no string or pole crosses a person"
   },
   "clutter_band": {
-   "result": false,
-   "detail": "18 drawn objects (tier band 20-30)"
+   "result": true,
+   "detail": "20 drawn objects (tier band 20-30)"
   },
   "grey": {
    "result": true,
@@ -767,10 +767,10 @@
   }
  },
  "clutter": {
-  "objects": 18,
+  "objects": 20,
   "edge_density": 0.0394,
-  "png_bytes": 203203,
-  "jpeg_bytes": 185971
+  "png_bytes": 195361,
+  "jpeg_bytes": 184167
  },
  "signature": [
   [
@@ -790,40 +790,40 @@
    0
   ],
   [
-   "action",
-   0
-  ],
-  [
-   "action",
-   0
-  ],
-  [
-   "entity",
-   0
-  ],
-  [
-   "entity",
-   0
-  ],
-  [
-   "entity",
-   0
-  ],
-  [
-   "entity",
-   0
-  ],
-  [
-   "entity",
-   0
-  ],
-  [
-   "entity",
-   0
-  ],
-  [
-   "inference",
+   "contradiction_explain",
    1
+  ],
+  [
+   "contradiction_notice",
+   0
+  ],
+  [
+   "entity",
+   0
+  ],
+  [
+   "entity",
+   0
+  ],
+  [
+   "entity",
+   0
+  ],
+  [
+   "entity",
+   0
+  ],
+  [
+   "entity",
+   0
+  ],
+  [
+   "entity",
+   0
+  ],
+  [
+   "entity",
+   0
   ],
   [
    "inference",
@@ -891,8 +891,8 @@
     1000.0
    ],
    "area_px": 81244,
-   "visible_px": 80792,
-   "occlusion": 0.006
+   "visible_px": 74132,
+   "occlusion": 0.088
   },
   {
    "id": "tree",
@@ -910,66 +910,6 @@
    "occlusion": 0.043
   },
   {
-   "id": "stalkcat_7",
-   "label": "animal.cat_01__stalk_paw__alert__y090",
-   "role": "scored",
-   "z": 612,
-   "bbox": [
-    1044.0,
-    386.0,
-    1190.0,
-    440.0
-   ],
-   "area_px": 4080,
-   "visible_px": 3868,
-   "occlusion": 0.052,
-   "asset": {
-    "variant": "animal.cat_01__stalk_paw__alert__y090",
-    "family": "animal.cat_01",
-    "scale": 0.3757,
-    "mirrored": false,
-    "labels": {
-     "everyday_name": "cat",
-     "accepted_names": [
-      "cat",
-      "kitten",
-      "kitty"
-     ],
-     "category": "small_animal"
-    }
-   }
-  },
-  {
-   "id": "stalkbird_8",
-   "label": "animal.bird_02__perch__neutral__y090",
-   "role": "scored",
-   "z": 612,
-   "bbox": [
-    1252.0,
-    386.0,
-    1320.0,
-    440.0
-   ],
-   "area_px": 1624,
-   "visible_px": 1604,
-   "occlusion": 0.012,
-   "asset": {
-    "variant": "animal.bird_02__perch__neutral__y090",
-    "family": "animal.bird_02",
-    "scale": 0.3757,
-    "mirrored": true,
-    "labels": {
-     "everyday_name": "bird",
-     "accepted_names": [
-      "bird",
-      "bluebird",
-      "little bird"
-     ],
-     "category": "bird"
-    }
-   }
-  },
-  {
    "id": "fence",
    "label": "Wooden fence with a gate",
    "role": "setting",
@@ -981,8 +921,23 @@
     618.0
    ],
    "area_px": 240896,
-   "visible_px": 228504,
-   "occlusion": 0.051
+   "visible_px": 203732,
+   "occlusion": 0.154
+  },
+  {
+   "id": "paintstripe_2",
+   "label": "Freshly painted boards",
+   "role": "scored",
+   "z": 616,
+   "bbox": [
+    950.0,
+    426.0,
+    1094.0,
+    618.0
+   ],
+   "area_px": 22968,
+   "visible_px": 22612,
+   "occlusion": 0.015
   },
   {
    "id": "filler_bush_left",
@@ -1000,141 +955,23 @@
    "occlusion": 0.096
   },
   {
-   "id": "filler_pots",
-   "label": "Flower pots",
-   "role": "filler",
-   "z": 700,
-   "bbox": [
-    1100.0,
-    596.0,
-    1220.0,
-    702.0
-   ],
-   "area_px": 8080,
-   "visible_px": 8080,
-   "occlusion": 0.0
-  },
-  {
-   "id": "raker_9",
-   "label": "person.ana__rake__smile__y045",
+   "id": "painter_1",
+   "label": "person.ben__paint__neutral__y090",
    "role": "scored",
-   "z": 704.86,
+   "z": 716,
    "bbox": [
-    778.0,
-    462.0,
-    866.0,
-    732.0
+    1058.0,
+    454.0,
+    1184.0,
+    722.0
    ],
-   "area_px": 14020,
-   "visible_px": 13796,
-   "occlusion": 0.016,
+   "area_px": 13148,
+   "visible_px": 13148,
+   "occlusion": 0.0,
    "asset": {
-    "variant": "person.ana__rake__smile__y045",
-    "family": "person.ana",
-    "scale": 0.4101,
-    "mirrored": false,
-    "labels": {
-     "everyday_name": "woman",
-     "accepted_names": [
-      "woman",
-      "lady",
-      "mother",
-      "mom",
-      "person"
-     ],
-     "category": "adult_person",
-     "person": {
-      "age_group": "adult",
-      "skin_tone": "skin2",
-      "hair": "long_dark"
-     }
-    }
-   }
-  },
-  {
-   "id": "leaves_10",
-   "label": "Pile of leaves",
-   "role": "scored",
-   "z": 723.86,
-   "bbox": [
-    820.0,
-    706.0,
-    908.0,
-    730.0
-   ],
-   "area_px": 1016,
-   "visible_px": 1016,
-   "occlusion": 0.0
-  },
-  {
-   "id": "house",
-   "label": "Back of the house",
-   "role": "setting",
-   "z": 781,
-   "bbox": [
-    0.0,
-    118.0,
-    342.0,
-    784.0
-   ],
-   "area_px": 204952,
-   "visible_px": 204952,
-   "occlusion": 0.0
-  },
-  {
-   "id": "tap_6",
-   "label": "Tap on the wall, its hose feeding the reel",
-   "role": "background",
-   "z": 781.5
-  },
-  {
-   "id": "flowers",
-   "label": "Flower bed",
-   "role": "setting",
-   "z": 836,
-   "bbox": [
-    318.0,
-    694.0,
-    572.0,
-    838.0
-   ],
-   "area_px": 25880,
-   "visible_px": 25880,
-   "occlusion": 0.0
-  },
-  {
-   "id": "hose_reel",
-   "label": "Hose reel",
-   "role": "setting",
-   "z": 886,
-   "bbox": [
-    254.0,
-    804.0,
-    318.0,
-    888.0
-   ],
-   "area_px": 4264,
-   "visible_px": 3724,
-   "occlusion": 0.127
-  },
-  {
-   "id": "hoseman_1",
-   "label": "person.ben__hose_inspect__puzzled__y090",
-   "role": "scored",
-   "z": 917.36,
-   "bbox": [
-    930.0,
-    608.0,
-    1064.0,
-    926.0
-   ],
-   "area_px": 18908,
-   "visible_px": 18572,
-   "occlusion": 0.018,
-   "asset": {
-    "variant": "person.ben__hose_inspect__puzzled__y090",
+    "variant": "person.ben__paint__neutral__y090",
     "family": "person.ben",
-    "scale": 0.4888,
+    "scale": 0.4142,
     "mirrored": true,
     "labels": {
      "everyday_name": "man",
@@ -1155,60 +992,122 @@
    }
   },
   {
-   "id": "nozzle_4",
-   "label": "Dry nozzle of the hose",
-   "role": "scored",
-   "z": 919.36,
+   "id": "painttin_3",
+   "label": "Tin of paint",
+   "role": "prop",
+   "z": 728,
    "bbox": [
-    938.0,
-    652.0,
-    982.0,
-    690.0
+    1180.0,
+    680.0,
+    1220.0,
+    730.0
    ],
-   "area_px": 988,
-   "visible_px": 988,
+   "area_px": 1764,
+   "visible_px": 1764,
    "occlusion": 0.0
   },
   {
-   "id": "nozdrop_5",
-   "label": "Drop forming at the nozzle's mouth",
-   "role": "background",
-   "z": 919.46
+   "id": "tray_5",
+   "label": "Paint tray",
+   "role": "scored",
+   "z": 742.16,
+   "bbox": [
+    1220.0,
+    710.0,
+    1306.0,
+    744.0
+   ],
+   "area_px": 2668,
+   "visible_px": 2652,
+   "occlusion": 0.006
   },
   {
-   "id": "hose_3",
-   "label": "Garden hose, pinched under the paw",
+   "id": "prints_6",
+   "label": "Paint paw prints",
    "role": "scored",
-   "z": 958.23,
+   "z": 743.16,
    "bbox": [
-    278.0,
-    754.0,
-    1012.0,
-    988.0
+    1272.0,
+    742.0,
+    1450.0,
+    798.0
    ],
-   "area_px": 14116,
-   "visible_px": 13736,
-   "occlusion": 0.027
+   "area_px": 1488,
+   "visible_px": 1488,
+   "occlusion": 0.0
   },
   {
-   "id": "hoseanimal_2",
-   "label": "animal.dog_01__stand_hose__happy__y090",
+   "id": "kiteflyer_9",
+   "label": "person.kai__fly_kite__smile__y090",
    "role": "scored",
-   "z": 959.23,
+   "z": 756.01,
    "bbox": [
-    598.0,
-    812.0,
-    774.0,
-    966.0
+    666.0,
+    568.0,
+    752.0,
+    762.0
    ],
-   "area_px": 11316,
-   "visible_px": 11316,
-   "occlusion": 0.0,
+   "area_px": 6624,
+   "visible_px": 6600,
+   "occlusion": 0.004,
    "asset": {
-    "variant": "animal.dog_01__stand_hose__happy__y090",
-    "family": "animal.dog_01",
-    "scale": 0.5044,
-    "mirrored": true,
+    "variant": "person.kai__fly_kite__smile__y090",
+    "family": "person.kai",
+    "scale": 0.4291,
+    "mirrored": false,
+    "labels": {
+     "everyday_name": "child",
+     "accepted_names": [
+      "child",
+      "kid",
+      "boy",
+      "girl",
+      "son",
+      "daughter"
+     ],
+     "category": "child_person",
+     "person": {
+      "age_group": "child",
+      "skin_tone": "skin3",
+      "hair": "curly_dark"
+     }
+    }
+   }
+  },
+  {
+   "id": "house",
+   "label": "Back of the house",
+   "role": "setting",
+   "z": 781,
+   "bbox": [
+    0.0,
+    118.0,
+    342.0,
+    784.0
+   ],
+   "area_px": 204952,
+   "visible_px": 204952,
+   "occlusion": 0.0
+  },
+  {
+   "id": "paintdog_4",
+   "label": "animal.dog_02__walk__happy__y090",
+   "role": "scored",
+   "z": 794.49,
+   "bbox": [
+    1452.0,
+    696.0,
+    1574.0,
+    798.0
+   ],
+   "area_px": 5952,
+   "visible_px": 5540,
+   "occlusion": 0.069,
+   "asset": {
+    "variant": "animal.dog_02__walk__happy__y090",
+    "family": "animal.dog_02",
+    "scale": 0.4433,
+    "mirrored": false,
     "labels": {
      "everyday_name": "dog",
      "accepted_names": [
@@ -1216,9 +1115,122 @@
       "puppy",
       "pup"
      ],
-     "category": "medium_animal"
+     "category": "small_animal"
     }
    }
+  },
+  {
+   "id": "paintpaws_7",
+   "label": "Paint on the dog's paws",
+   "role": "setting",
+   "z": 797.49,
+   "bbox": [
+    1458.0,
+    776.0,
+    1554.0,
+    800.0
+   ],
+   "area_px": 508,
+   "visible_px": 508,
+   "occlusion": 0.0
+  },
+  {
+   "id": "flowers",
+   "label": "Flower bed",
+   "role": "setting",
+   "z": 836,
+   "bbox": [
+    318.0,
+    694.0,
+    572.0,
+    838.0
+   ],
+   "area_px": 25880,
+   "visible_px": 25880,
+   "occlusion": 0.0
+  },
+  {
+   "id": "filler_watering_can",
+   "label": "Watering can",
+   "role": "filler",
+   "z": 960,
+   "bbox": [
+    1142.0,
+    884.0,
+    1238.0,
+    962.0
+   ],
+   "area_px": 4400,
+   "visible_px": 4400,
+   "occlusion": 0.0
+  },
+  {
+   "id": "airsitter_8",
+   "label": "person.leo__sit_read__neutral__y045",
+   "role": "scored",
+   "z": 963.25,
+   "bbox": [
+    746.0,
+    740.0,
+    868.0,
+    978.0
+   ],
+   "area_px": 15388,
+   "visible_px": 15388,
+   "occlusion": 0.0,
+   "asset": {
+    "variant": "person.leo__sit_read__neutral__y045",
+    "family": "person.leo",
+    "scale": 0.5058,
+    "mirrored": false,
+    "labels": {
+     "everyday_name": "teenager",
+     "accepted_names": [
+      "teenager",
+      "teen",
+      "boy",
+      "girl",
+      "kid",
+      "young person"
+     ],
+     "category": "teen_person",
+     "person": {
+      "age_group": "teen",
+      "skin_tone": "skin1",
+      "hair": "brown_ponytail"
+     }
+    }
+   }
+  },
+  {
+   "id": "filler_wheelbarrow",
+   "label": "Wheelbarrow",
+   "role": "filler",
+   "z": 975,
+   "bbox": [
+    896.0,
+    892.0,
+    1078.0,
+    980.0
+   ],
+   "area_px": 8772,
+   "visible_px": 8772,
+   "occlusion": 0.0
+  },
+  {
+   "id": "kite_10",
+   "label": "Kite",
+   "role": "scored",
+   "z": 1500,
+   "bbox": [
+    744.0,
+    142.0,
+    1130.0,
+    580.0
+   ],
+   "area_px": 5456,
+   "visible_px": 5456,
+   "occlusion": 0.0
   }
  ],
  "canvas": [
@@ -1228,10 +1240,10 @@
  "attempts": [
   [
    23014,
-   "layout 1: accepted after 0 rejected layouts"
+   "layout 3: accepted after 2 rejected layouts"
   ]
  ],
- "layout": 0,
+ "layout": 2,
  "knob": 0,
  "regen": {
   "base_seed": 23014,
@@ -1241,14 +1253,16 @@
   "usage": {},
   "forced": {
    "events": [
-    "rake"
+    "fly_kite"
    ],
    "modules": [
-    "blocked_hose",
-    "cat_stalks_bird"
+    "paint_tracks"
+   ],
+   "contradictions": [
+    "sitting_on_air"
    ]
   },
-  "placement_rev": 54
+  "placement_rev": 55
  },
  "probe": true
 }

@@ -43,8 +43,22 @@ for i, n in enumerate(names, 1):
         a = e.get("asset") or {}
         if a.get("family", "").startswith("animal.") and "__y" in a.get("variant", ""):
             x = {"animal": a.get("labels", {}).get("everyday_name", a["family"][7:]), "angle": ANGLE.get(int(a["variant"].rsplit("__y", 1)[1]), "?")}
-            if x not in an:
-                an.append(x)
+            if e.get("bbox"):
+                m = (e["bbox"][0] + e["bbox"][2]) / 2
+                x["_at"] = "left" if m < 533 else "right" if m > 1067 else "centre"
+            an.append(x)
+    # (v0.61, vision/flaws_v060.md K4: two animals of one kind are both listed, each with its place in the picture)
+    kinds = {}
+    for x in an:
+        kinds.setdefault(x["animal"], []).append(x["angle"])
+    out_an = []
+    for x in an:
+        at = x.pop("_at", None)
+        if len(kinds[x["animal"]]) > 1 and at:
+            x["where"] = at
+        if x not in out_an:
+            out_an.append(x)
+    an = out_an
     if an:
         keys[k]["animals"] = an
 json.dump(key_map, open(os.path.join(out, "key_map.json"), "w"), indent=1)

@@ -18,7 +18,7 @@ from . import scene as SCN
 from .scene import PlacementError, Scene
 from .settings import FEATURES, build as build_setting
 
-GENERATOR_VERSION = "0.60.0"
+GENERATOR_VERSION = "0.61.0"
 
 # how many template instances (scene load) and inference units each tier uses
 TIER_PLAN = {
@@ -52,29 +52,29 @@ def feasible(cls, setting, sky):
 PRIOR = {   # (type, chain, salience z, separation, cues - 1, key word); measured by calibrate (v0.22 calibration.json)
     "blocked_hose": [("inference", 2, -0.39, 0.165, 2, "water")],
     "rain_coming": [("inference", 1, 0.95, 0.408, 1, "rain")],
-    "cat_stalks_bird": [("inference", 1, -0.51, 0.100, 1, "cat")],
+    "cat_stalks_bird": [("inference", 1, -0.55, 0.101, 1, "cat")],
     "ball_in_tree": [("inference", 1, -0.69, 0.139, 1, "stuck")],
-    "kite_in_tree": [("inference", 1, -0.73, 0.238, 2, "stuck")],
+    "kite_in_tree": [("inference", 1, -0.74, 0.240, 2, "stuck")],
     "ice_cream_drop": [("inference", 1, -1.46, 0.077, 2, "dropped")],
-    "about_to_trip": [("inference", 1, 0.15, 0.092, 1, "trip")],
-    "dog_begs": [("inference", 1, -0.79, 0.079, 1, "begging")],
+    "about_to_trip": [("inference", 1, 0.14, 0.091, 1, "trip")],
+    "dog_begs": [("inference", 1, -0.75, 0.077, 1, "begging")],
     "sprinkler_package": [("inference", 1, -0.05, 0.241, 1, "wet")],
     "paint_tracks": [("inference", 2, -0.78, 0.145, 2, "paint")],
-    "windy_hat": [("inference", 2, -1.28, 0.139, 1, "wind")],
-    "bird_steals": [("inference", 2, -1.13, 0.095, 1, "stealing")],
-    "lost_balloon": [("inference", 1, -1.19, 0.176, 2, "lost")],
-    "ducks_bread": [("inference", 1, -1.34, 0.012, 1, "hungry")],
-    "seesaw_heavy": [("inference", 1, -0.64, 0.164, 1, "heavy")],
+    "windy_hat": [("inference", 2, -1.22, 0.135, 1, "wind")],
+    "bird_steals": [("inference", 2, -1.54, 0.091, 1, "stealing")],
+    "lost_balloon": [("inference", 1, -1.19, 0.177, 2, "lost")],
+    "ducks_bread": [("inference", 1, -1.36, 0.012, 1, "hungry")],
+    "seesaw_heavy": [("inference", 1, -0.65, 0.171, 1, "heavy")],
     "dog_wants_walk": [("inference", 1, -0.55, 0.166, 2, "walk")],
 }
 for _cid, _s, _k in [("water_upward", -1.44, "water"),
-                     ("floating_box", -0.38, "floating"),
-                     ("square_wheel", -0.03, "wheel"),
+                     ("floating_box", -0.31, "floating"),
+                     ("square_wheel", 0.03, "wheel"),
                      ("fish_in_tree", -1.31, "fish"),
                      ("pan_watering", 0.06, "pan"),
                      ("sweep_fork", 0.27, "fork"),
                      ("bucket_hat", 0.23, "bucket"),
-                     ("sitting_on_air", 0.11, "chair"),
+                     ("sitting_on_air", 0.10, "chair"),
                      ("ladder_nothing", -0.08, "ladder"),
                      ("dog_reading", -0.30, "newspaper")]:
     PRIOR[_cid] = [("contradiction_notice", 0, _s, 0.0, 0, _k), ("contradiction_explain", 1, _s, 0.0, 0, _k)]
@@ -401,7 +401,11 @@ def _plan(tier, setting, seed, lib, forced, bumped):
 def realize(sc):
     from . import settings as _ST
     _ST.DARK_SCALE["value"] = {-1: 1.2, 0: 1.0, 1: 0.68}[max(-1, min(1, sc.knob))] if sc.sky == "dark" else 1.0
-    sc.S = build_setting(sc.setting_id, sc.features, sc.sky)
+    _ST.TIER61["value"] = sc.tier
+    try:
+        sc.S = build_setting(sc.setting_id, sc.features, sc.sky)
+    finally:
+        _ST.TIER61["value"] = 0
     def rank(t):
         if t.id in ORDER_FIRST:
             return ORDER_FIRST.index(t.id)

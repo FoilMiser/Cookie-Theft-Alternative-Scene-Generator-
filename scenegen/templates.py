@@ -700,18 +700,25 @@ def _dig_place10(self, ep):
         s = sz(p.Y)
         bx = p.anchor("spade")[0] if p.has_anchor("spade") else p.X + f * 90 * s
         self.h = (bx + f * 6 * s, p.Y + 6 * s)
+        # v0.61 (HOLE; vision/flaws_v060.md O20): the blade hid most of the hole ("mostly hidden by the spade", pictures 23, 55, 134). "B": a hole half as
+        # wide again and half as deep again, whose near half lies in front of the blade. "O": v0.60's hole
+        big61 = SCN.sw61("HOLE") != "O"
+        hrx, hry = (54, 16) if big61 else (36, 10)
+        if big61:
+            self.h = (bx + f * 4 * s, p.Y + 12 * s)
+        self.hr61 = (hrx, hry)
         # (the pile overlaps the hole's far rim: set apart, it "looks a bit pasted on")
-        self.m = (bx + f * 72 * s, p.Y + 8 * s)
+        self.m = (bx + f * (84 if big61 else 72) * s, p.Y + 8 * s)
         hx, hy = self.h
         mx, my = self.m
         if any(sc.on_element("path", x, y) for x, y in ((hx, hy), (mx, my), (p.X, p.Y))):
             return None
-        box = (min(hx - 36 * s, mx - 46 * s), my - 40 * s, max(hx + 36 * s, mx + 46 * s), my + 10 * s)
+        box = (min(hx - hrx * s, mx - 46 * s), my - 40 * s, max(hx + hrx * s, mx + 46 * s), max(my + 10 * s, hy + hry * s) if big61 else my + 10 * s)
         # revision 18: the whole hole and pile off the path (one overlapped the path's edge)
         if SCN.PLACEMENT_REV >= 18 and not sc.setting_clear((box[0] - 10, hy - 14 * s, box[2] + 10, box[3] + 6), only=("path",)):
             return None
         # the whole hole inside the picture (at the bottom edge its near rim was cut off by the frame)
-        if hy + 12 * s > D.H - 6:
+        if hy + (hry + 2) * s > D.H - 6:
             return None
         # and clear of every standing structure (a hole dug at the foot of a clothesline post "suggests the
         # post is about to be undermined")
@@ -724,9 +731,10 @@ def _dig_place10(self, ep):
     s = sz(p.Y)
     hx, hy = self.h
     mx, my = self.m
-    svg = D.ell(hx, hy, 36 * s, 10 * s, C["hole"], D.OW * 0.8)
+    hrx, hry = self.hr61
+    svg = D.ell(hx, hy, hrx * s, hry * s, C["hole"], D.OW * 0.8)
     svg += D.dirt_heap(mx, my, s, 46, 40) if SCN.PLACEMENT_REV >= 25 else D.shape(f"M {D.P(mx - 46 * s, my)} Q {D.P(mx, my - 40 * s)} {D.P(mx + 46 * s, my)} Z", C["soil"])
-    bb = (min(hx - 36 * s, mx - 46 * s), my - 40 * s, max(hx + 36 * s, mx + 46 * s), my + 10 * s)
+    bb = (min(hx - hrx * s, mx - 46 * s), my - 40 * s, max(hx + hrx * s, mx + 46 * s), my + 10 * s if hrx == 36 else max(my + 10 * s, hy + hry * s))
     em = sc.svg(sc.eid("soil"), "Hole and pile of dirt", svg, p.Y - 1, bb, "scored")
     self.act(self.p, "digging", ["digging", "digging a hole", "shoveling", "using a shovel", "spade"], "digging", [ep, em])
     return True
@@ -1120,12 +1128,125 @@ class Swing(T):
         self.p = sc.person(KIDS)
         # revision 7: facing the viewer, between the two ropes (turned three-quarters, one rope ran
         # through the child's head and the feet stuck out past the seat)
-        self.vp = sc.need(self.p, "sit_swing", sc.rng.choice(["happy", "laughing", "smile"]), 0 if SCN.PLACEMENT_REV >= 7 else 45)
+        # (v0.61, SWING "C": side on, for a swing seen from its side)
+        self.vp = sc.need(self.p, "sit_swing", sc.rng.choice(["happy", "laughing", "smile"]),
+                          90 if SCN.sw61("SWING") == "C" else 0 if SCN.PLACEMENT_REV >= 7 else 45)
+
+    # v0.61 (vision/flaws_v060.md O2; the scene's switch SWING): the child faced us and swung along the beam (`swung`, below), which no swing
+    # does ("the child is swinging sideways across the picture although the child faces us", v060 pic_51; six pictures).
+    #   "B" the child still faces us and swings toward us, so ropes and seat are straight and even in the picture: the child and its seat are
+    #   drawn as FRONT61_K nearer and FRONT61_DY higher, the ropes spread as they come, the seat's underside shows, there is a shadow on the
+    #   grass in front of the frame, and short lines run down from the seat's ends. The garden's own frame, not widened.
+    #   "C" the frame, the child and the swing from the side: the frame is seen from its end (settings.swing_frame side), the child in profile
+    #   leans back with the ropes, SIDE61_TILT degrees out the way it faces, away from the path.
+    #   "O": v0.60's.
+    FRONT61_K = 150         # (B) how much nearer, in depth units
+    FRONT61_DY = -42        # (B) how far up the seat is: at the top of its swing toward us, the ropes foreshortened
+    SIDE61_TILT = 30        # (C) degrees
+    SIDE61_AHEAD = 60       # (C) how much room nobody else may stand in ahead of the child's feet
+
+    def forward61(self, ep, A):
+        sc = self.sc
+        (t1, t2) = A["rope_top"]
+        lt, rt = (t1, t2) if t1[0] < t2[0] else (t2, t1)
+        cx, sy = (lt[0] + rt[0]) / 2, A["seat"][1] + self.FRONT61_DY
+        s0, s1 = sz(A["depth"]), sz(A["depth"] + self.FRONT61_K)
+        k = s1 / s0
+        for mirror in (False, True):
+            p = sc.placed(self.vp, 0, 0, mirror, depth_y=A["depth"] + self.FRONT61_K, eid=ep)
+            p.move_anchor_to("seat", (cx, sy - 4 * k))
+            p.z = A["depth"] + 1
+            if sc.fits(p.bbox(), limit=0.15):
+                sc.assets[ep] = p
+                break
+        else:
+            return False
+        sc.S.elements = [e for e in sc.S.elements if e["id"] != "swing_seat"]
+        sc.legib_ok.add(("swing", ep))
+        left, right = sorted([p.anchor("rope_L"), p.anchor("rope_R")])
+        hw, se = 42 * k, 40 * k
+        ropes = D.line(lt[0], lt[1], left[0], left[1], D.OUT, 4) + D.line(left[0], left[1], cx - se, sy, D.OUT, 4.6)
+        ropes += D.line(rt[0], rt[1], right[0], right[1], D.OUT, 4) + D.line(right[0], right[1], cx + se, sy, D.OUT, 4.6)
+        # the seat's front edge is up: a strip of its underside shows under it
+        seat = D.poly([(cx - hw, sy + 4), (cx + hw, sy + 4), (cx + hw - 5, sy + 15), (cx - hw + 5, sy + 15)], C["brown"], D.OW * 0.7)
+        seat += D.rect(cx - hw, sy - 4, 2 * hw, 13, C["red"], 3)
+        # under the seat's ends, down toward where it hangs at rest, farther off and smaller
+        for sg in (-1, 1):
+            for x0, y0, x1, y1 in ((hw - 5, 27, hw - 10, 64), (hw - 19, 32, hw - 23, 58)):
+                seat += D.line(cx + sg * x0, sy + y0, cx + sg * x1, sy + y1, D.OUT, 2.6).replace("/>", ' stroke-opacity="0.7"/>')
+        gy = A["depth"] + 30
+        shade = f'<ellipse cx="{cx:.1f}" cy="{gy:.1f}" rx="{hw * 0.95:.1f}" ry="{hw * 0.2:.1f}" fill="{D.OUT}" fill-opacity="0.16"/>'
+        sc.svg(ep + "_shade", "Shadow under the swing", shade, A["depth"] - 3, (cx - hw, gy - hw * 0.2, cx + hw, gy + hw * 0.2), "background")
+        sc.svg(sc.eid("swingseat"), "Swing seat and ropes", ropes + seat, A["depth"] + 0.5, (cx - hw - 25, lt[1], cx + hw + 25, sy + 17), "setting")
+        self.act(self.p, "on the swing", ["on the swing", "swinging", "playing on the swing", "sitting on a swing"], "swing", [ep])
+        return True
+
+    def side61(self, ep, A):
+        sc = self.sc
+        from .settings import swing_frame
+        d_ = -1                                # away from the path
+        tilt = self.SIDE61_TILT
+        pivot = (A["seat"][0], 472)
+        R0 = A["seat"][1] - pivot[1]
+        a_ = math.radians(tilt * d_)
+        ux, uy = math.cos(a_), -math.sin(a_)   # along the seat, the way the child's thighs run (to the right in the picture)
+        nx, ny = math.sin(a_), math.cos(a_)    # down the ropes, from the beam
+        bx, by = pivot[0] + R0 * nx, pivot[1] + R0 * ny          # the middle of the seat's top
+        p = sc.placed(self.vp, 0, 0, sc.mirror_for(self.vp, d_), depth_y=A["depth"] - 1, eid=ep)
+        s = sz(A["depth"])
+        # the seat board lies under the thighs, its middle under the hands, which hold the ropes
+        ax, ay = p.anchor("seat")
+        hx = (p.anchor("rope_L")[0] + p.anchor("rope_R")[0]) / 2
+        under = _under50(sc.lib, p, p.v)
+        off = hx - ax                          # (before the figure is turned) how far ahead of its seat anchor the hands are
+        tx, ty = bx - off * ux - under * nx, by - off * uy - under * ny
+        p.move_anchor_to("seat", (tx, ty))
+        p.rot = (-tilt * d_, tx, ty)
+        if not sc.fits(p.bbox(), limit=0.15):
+            return False
+        sw, sbb, sbl = swing_frame(-55, side=True)
+        box = (min(sbb[0], p.bbox()[0] - self.SIDE61_AHEAD) - 4, sbb[1], sbb[2], sbb[3])
+        if not sc.fits(box, ignore=(ep,), limit=0.02):
+            return False
+        sc.assets[ep] = p
+        for e in sc.S.elements:
+            if e["id"] == "swing":
+                # (behind the child, who hides part of the far A; the near A stands clear of the child and of the ropes)
+                e["svg"], e["bbox"], e["z"] = sw, sbb, A["depth"] - 4
+        sc.S.blocked.append((min(sbl[0], p.bbox()[0] - self.SIDE61_AHEAD), sbl[1], sbl[2], sbl[3]))
+        sc.S.elements = [e for e in sc.S.elements if e["id"] != "swing_seat"]
+        sc.legib_ok.add(("swing", ep))
+        hl, hr = sorted([p.anchor("rope_L"), p.anchor("rope_R")])
+        near = p.anchor("rope_R") if not p.mirror else p.anchor("rope_L")
+        far = p.anchor("rope_L") if not p.mirror else p.anchor("rope_R")
+        hw = 20 * s
+        ex0, ex1 = (bx - hw * ux, by - hw * uy), (bx + hw * ux, by + hw * uy)
+        # the far rope, the near rope down to the near hand, and the board, all behind the child; the near rope from the hand on, in front
+        back = D.line(pivot[0] + 7, pivot[1] - 4, far[0], far[1], D.OUT, 4) + D.line(far[0], far[1], bx + 4, by, D.OUT, 4)
+        back += D.line(pivot[0] - 7, pivot[1] + 4, near[0], near[1], D.OUT, 4)
+        ang = math.degrees(math.atan2(uy, ux))
+        mx, my = bx + 5 * nx, by + 5 * ny
+        back += f'<g transform="rotate({ang:.2f} {mx:.2f} {my:.2f})">' + D.rect(mx - hw, my - 5.5, 2 * hw, 12, C["red"], 3) + '</g>'
+        front = D.line(near[0], near[1], bx - 2, by + 4, D.OUT, 4)
+        arcs = ""                              # (behind the frame: the seat came through it)
+        for dr, b0, b1 in ((2, tilt - 27, tilt - 10), (-18, tilt - 24, tilt - 11)):
+            R_ = R0 + dr
+            pts_ = [(pivot[0] + d_ * R_ * math.sin(math.radians(b)), pivot[1] + R_ * math.cos(math.radians(b))) for b in (b0, (b0 + b1) / 2, b1)]
+            arcs += f'<path d="M {D.P(*pts_[0])} Q {D.P(*pts_[1])} {D.P(*pts_[2])}" fill="none" stroke="{D.OUT}" stroke-width="2.6" stroke-linecap="round" stroke-opacity="0.7"/>'
+        xs = [pivot[0] - 9, pivot[0] + 9, ex0[0], ex1[0], hl[0], hr[0]]
+        bb = (min(xs) - 4, pivot[1] - 6, max(xs) + 4, max(ex0[1], ex1[1]) + 14)
+        sc.svg(sc.eid("swingseat"), "Swing seat and ropes", back, A["depth"] - 2, bb, "setting")
+        sc.svg(ep + "_rope", "The near rope, in front of the child", front, A["depth"] + 0.6, bb, "background")
+        sc.svg(ep + "_arcs", "Motion lines behind the swing", arcs, A["depth"] - 5, (pivot[0] - 0.5 * R0, pivot[1] + 0.7 * R0, pivot[0], pivot[1] + R0 + 4), "background")
+        self.act(self.p, "on the swing", ["on the swing", "swinging", "playing on the swing", "sitting on a swing"], "swing", [ep])
+        return True
 
     def place(self):
         sc = self.sc
         A = sc.S.anchors["swing"]
         ep = sc.eid("swinger")
+        if SCN.sw61("SWING") in ("B", "C"):
+            return (self.forward61 if SCN.sw61("SWING") == "B" else self.side61)(ep, A)
         sx, sy = A["seat"]
         tilt = {"S": 8, "T": 12}.get(D.SWING35, 0) if SCN.PLACEMENT_REV >= 33 else 0
         if tilt:
@@ -1268,6 +1389,11 @@ class HangLaundry(T):
                 return True
         return False
 
+    @staticmethod
+    def _peg61(x, y, s):
+        """v0.61 (the scene's switch PEG): a clothes peg as large as the jeans' pegs, its middle at (x, y)."""
+        return D.rect(x - 4 * s, y - 10 * s, 8 * s, 19 * s, C["wood_light"], 1, D.OW * 0.6)
+
     def basket_at(self, p, s):
         """Revision 36: the basket of washing beside the hanger's feet, measured from her drawing: on the side she faces (under the shirt) or
         else behind her heels, between the posts, on the lawn, clear of every scored thing and of others' feet. (Kept from under the dripping
@@ -1290,6 +1416,9 @@ class HangLaundry(T):
             bx = fx1 + 12 * s + 54 * sb if side > 0 else fx0 - 12 * s - 54 * sb
             by = p.Y + 6 * s
             svg, bb = D.laundry_basket(bx, by, sb, cloth=BASKET38 == "C")
+            if BASKET38 == "C" and SCN.sw61("PEG") != "O":
+                # v0.61 (PEG): a plain drop under the sleeve's cuff, in place of the one flared at its foot
+                svg = svg.replace(D.drop(bx - 19 * sb, by - 23.5 * sb, sb, forming=True), D.drop(bx - 19 * sb, by - 13 * sb, sb))
             if bb[0] < 646 or bb[2] > 936:
                 continue
             if not all(sc.S.walkable(x_, by) for x_ in (bb[0], bx, bb[2])):
@@ -1354,11 +1483,22 @@ class HangLaundry(T):
                 shirt = D.poly([(x0 - 4 * s, yt), (x1 + 4 * s, yt), (x1 + sl, yt + 24 * s), (x1 + 2 * s, yt + 32 * s), (x1 - 2 * s, yt + sh),
                                 (x0 + 2 * s, yt + sh), (x0 - 2 * s, yt + 32 * s), (x0 - sl, yt + 24 * s)], C["white"])
                 pegs = "".join(D.rect(x - 2 * s, yt - 4 * s, 4 * s, 9 * s, C["wood_light"], 1, D.OW * 0.6) for x in (x0 + 2 * s, x1 - 2 * s))
+                # v0.61 (the scene's switch PEG; vision/flaws_v060.md O18): "O" v0.60's two small pegs, both away from her hands, and the first drop
+                # flared at its foot. "B": the pegs as large as the jeans', the near one in the hand at the shirt's shoulder, a third in her raised
+                # hand, and the first drop a plain one. "C": as "B" with no peg at the near shoulder, where the hand holds the shirt itself
+                peg61 = SCN.sw61("PEG") if SCN.PLACEMENT_REV >= 36 and BASKET38 == "C" else "O"
+                if peg61 != "O":
+                    hands61 = sorted((p.anchor("hand_L_grip"), p.anchor("hand_R_grip")), key=lambda q: q[1])      # (the raised hand first)
+                    f61 = 1 if (x0 + x1) / 2 > p.anchor("mouth")[0] else -1
+                    pegs = self._peg61(x1 - 2 * s if f61 > 0 else x0 + 2 * s, yt + 3 * s, s)
                 sbb = (x0 - sl, yt - 4 * s, x1 + sl, yt + sh)
                 if SCN.PLACEMENT_REV >= 36 and BASKET38 in ("W", "C", "D"):
                     # the shirt dripping, three drops under its hem ("C": the first forming on the hem, the others falling)
                     for k_, t_ in enumerate((0.28, 0.55, 0.8)):
                         dx_, dy_ = x0 + (x1 - x0) * t_, yt + sh + (10, 22, 14)[k_] * s
+                        if peg61 != "O" and k_ == 0:
+                            pegs += D.drop(dx_, yt + sh + 9 * s, s)
+                            continue
                         if BASKET38 == "C" and k_ == 0:
                             hy_ = yt + sh
                             pegs += D.shape(f"M {D.P(dx_ - 3 * s, hy_ - 1 * s)} Q {D.P(dx_ - 1.5 * s, hy_ + 5 * s)} {D.P(dx_ - 4.2 * s, hy_ + 8 * s)} "
@@ -1372,6 +1512,16 @@ class HangLaundry(T):
                 sc.svg(es, "Shirt being pinned up", shirt + pegs, A["depth"] + 1.5, sbb, "scored")
                 sc.legib_ok |= {("clothesline", ep), ("laundry", ep), (es, ep)}
                 els = [ep, es]
+                if peg61 != "O":
+                    # the pegs in her hands, drawn in front of them: one on the line at the raised hand ("B" also one at the shirt's near shoulder)
+                    ux, uy = hands61[0]
+                    held = self._peg61(ux, A["fn"](ux) - 9 * s, s)
+                    pb_ = [ux]
+                    if peg61 != "C":
+                        nx_ = x0 if f61 > 0 else x1
+                        held += self._peg61(nx_, yt + 3 * s, s)
+                        pb_.append(nx_)
+                    sc.svg(sc.eid("pegs"), "Pegs in the hands", held, p.z + 0.1, (min(pb_) - 8 * s, yt - 24 * s, max(pb_) + 8 * s, yt + 18 * s), "background")
                 if bk is not None:
                     eb = sc.svg(sc.eid("washbasket"), "Basket of washing at her feet", bk[0], bk[1][3], bk[1], "scored")
                     sc.groundthings.append((bk[1], sc.placing))
@@ -1929,6 +2079,19 @@ class Jump(T):
         p = sc.try_put(ep, self.vp, spots, want_face=sc.rng.choice([1, -1]), accept=accept)
         if not p:
             return False
+        low61 = SCN.sw61("JUMPLOW")
+        if low61 != "O":
+            # v0.61 (scene switch JUMPLOW; vision/flaws_v060.md R2): the wide star (the cast's JUMP60 "C") hung 35 to 43 px over the middle of
+            # its shadow, where v0.59's jump hung 25 to 31 ("The girl is quite far above her shadow, so she looks as if she is floating a
+            # little", v060 pic_120). "B": the shadow comes up until the gap is 22 to 28 px, in step with the figure's size. The child stays
+            # where the rules above placed it, so nothing else in the picture moves. "C": that, and the shadow narrower, under the body and
+            # not out to both feet. "O": v0.60's
+            cx61, cy61, rx61, ry61 = p.own_shadow()
+            gap61 = cy61 - p.bbox()[3]
+            new61 = min(27.0, max(22.5, 0.63 * gap61))
+            if gap61 > new61:
+                w61 = 0.72 if low61 == "C" else 1.0
+                p.own_shadow = lambda: (cx61, cy61 - (gap61 - new61), rx61 * w61, ry61 * w61)
         if SCN.PLACEMENT_REV >= 18:
             sc.no_bird = list(getattr(sc, "no_bird", [])) + [self.bird_zone(p)]
         self.act(self.p, "jumping for joy", ["jumping", "jumping for joy", "excited", "happy", "cheering"], "jumping", [ep])
@@ -3779,6 +3942,9 @@ class SlidePlay(T):
                     under_ = _under50(sc.lib, p, p.v)
                     if under_ > 0:
                         drop = (SEAT50_SLIDE if SLIDE50 == "A" else -15.5) - under_ / sz(A["depth"])
+                if SCN.sw61("SLIDEFOOT") == "C":
+                    # v0.61 (draw.slide, SLIDEFOOT "C"): the slider's underside on the chute's floor, just above the near side's rim
+                    drop = 1.0 - _under50(sc.lib, p, p.v) / sz(A["depth"])
                 p.move_anchor_to("seat", (x0 + (x1 - x0) * t, y0 + (y1 - y0) * t + drop * sz(A["depth"])))
                 if sc.fits(p.bbox(), limit=0.2):
                     break
@@ -3878,9 +4044,16 @@ class BlockedHose(T):
     # v0.60 (SEEP "C"): the tap stands on the bare strip of the house wall between the door and the corner, right above the reel: how far the
     # middle of its plate lies from the reel's anchor
     TAP60 = (2.0, -152.0)
+    TAP61 = (250.0, 690.0)      # v0.61 (TAP): the middle of the plate, on the wall
 
     def _tap60(self, rx, ry):
         """The drawing, its depth (just in front of the house), its box and its role."""
+        tap61 = SCN.sw61("TAP")
+        if tap61 != "O":
+            # v0.61 (TAP): the tap on the plain wall between the door, which settings.build_garden moves, and the corner ("C": on a stand-pipe)
+            tap, tb = D.wall_tap61(*self.TAP61, rx, ry - 40, post=tap61 == "C")
+            zh = next((e_["z"] for e_ in self.sc.S.elements if e_["id"] == "house" and "z" in e_), 781)
+            return tap, zh + 0.5, tb, "background"
         tap, tb = D.wall_tap60(rx + self.TAP60[0], ry + self.TAP60[1], rx, ry - 40)
         zh = next((e_["z"] for e_ in self.sc.S.elements if e_["id"] == "house" and "z" in e_), 781)
         return tap, zh + 0.5, tb, "background"
@@ -4160,6 +4333,26 @@ def _pinched_hose47(sc, reel, pinch, rear_x, low, hand, Y, s, flat56=False):
         return "M " + " L ".join(D.P(*q) for q in tp + bt[::-1]) + " Z"
     bulge = f'<path d="{outline(ow)}" fill="{D.OUT}" stroke="{D.OUT}" stroke-width="1" stroke-linejoin="round"/>'
     bulge += f'<path d="{outline(0)}" fill="{C["hose"]}"/>'
+    if SCN.sw61("TAP") != "O":
+        # v0.61 (TAP; vision/flaws_v060.md R3): one smooth swelling. It rises slowly out of the hose, is thickest two thirds of the way along and
+        # narrows again to the paw. The hose is drawn between the swelling's dark outline and its fill, so no edge shows where they meet.
+        # "O": v0.60's egg with a blunt end, which readers take for a fitting
+        sw61 = 104.0 * s
+        x0 = end51 + f * sw61
+        up = D.hose_path([(rx, ry), (rx - f * 20, cy + 5 * s), (x0, cy)], 1.0)
+        prof = []
+        for i in range(61):
+            t = i / 60
+            if t <= 0.66:
+                g = 0.5 - 0.5 * math.cos(math.pi * t / 0.66)
+                hw = 4.5 + (hmax - 4.5) * g
+            else:
+                g = 0.5 + 0.5 * math.cos(math.pi * (t - 0.66) / 0.34)
+                hw = 3.0 * s + (hmax - 3.0 * s) * g
+            prof.append((x0 + (end51 - x0) * t, hw, g))
+        dark = f'<path d="{outline(ow)}" fill="{D.OUT}"/>'
+        fill =f'<path d="{outline(0)}" fill="{C["hose"]}"/>'
+        up, bulge = dark + up, fill
     if SCN.PLACEMENT_REV >= 47 and HOSE50 == "B":
         # revision 47 (templates.HOSE50): full and thick all the way from the reel, ending under the paw; no swelling
         up = D.hose_path([(rx, ry), (rx - f * 20, cy + 5 * s), (px + f * 9 * s, cy)], HOSE50_FULL)
@@ -4625,6 +4818,9 @@ class CatStalksBird(T):
         return True
 
 
+POINT61_DEG, POINT61_REACH = 12.0, 240.0      # v0.61 (POINTBALL): how far off the ball the arm's line may be, and how far to the side of it the child may stand
+
+
 class StuckInTree(T):
     id = "ball_in_tree"
     kind = "inference"
@@ -4713,8 +4909,22 @@ class StuckInTree(T):
         # revision 14: the raised hand and its line up to the ball clear of every person and animal (a teenager's
         # finger "right next to" a cat on the fence: "pointing at the black cat ... or at the blue ball")
         pc = (lambda p: self.point_clear(p, ctr)) if rev14 else (lambda p: True)
-        p = sc.try_put(ep, self.vp, cands, want_face=self.face_to(x), accept=lambda p: sc.gaze_ok(p, box) and pc(p))
-        if not p:
+        p = None
+        if under and self.vp[1] == "point_up" and SCN.sw61("POINTBALL") != "O":
+            # v0.61 (POINTBALL; vision/flaws_v060.md O20): the child stood right under the ball with the arm going up at a slant ("Her arm goes up and
+            # to the right, towards the trunk, while the ball is nearly straight above her head", pictures 25, 45, 128). "B": first a place from
+            # which the arm's own line meets the ball, within POINT61_DEG; where there is none, v0.60's places below. "O": v0.60's places only
+            near61 = [q for q in self.stand_spots(x_range=(x - 320, x + 320), y_range=(tree_base + 10, min(990, tree_base + 220)), n=120)
+                      if abs(q[0] - tx) > 95 * sz(q[1]) and (q[0] - tx) * (x - tx) > 0 and abs(q[0] - x) <= POINT61_REACH]
+            near61.sort(key=lambda q: abs(q[0] - x))
+            # (the look at the ball is not asked for here: a sad face looks nearly level, 10 degrees up, so no place passes it. The check below
+            #  records what the test says)
+            p = sc.try_put(ep, self.vp, near61, want_face=self.face_to(x), accept=lambda p: self.aim61(p, ctr) <= POINT61_DEG and pc(p))
+        aimed61 = bool(p)
+        p = p or sc.try_put(ep, self.vp, cands, want_face=self.face_to(x), accept=lambda p: sc.gaze_ok(p, box) and pc(p))
+        if aimed61:
+            sc.checks[f"{ep}_looks_at_{self.thing}"] = sc.gaze_ok(p, box)
+        elif not p:
             p = sc.try_put(ep, self.vp, cands, want_face=self.face_to(x), accept=pc)
             if not p:
                 sc.remove(eo)
@@ -4726,6 +4936,15 @@ class StuckInTree(T):
             sc.point_lines.append((self.tip(p), ctr, sc.placing))
         self.items(ep, eo, p)
         return True
+
+    def aim61(self, p, ctr):
+        """v0.61 (POINTBALL): by how many degrees the arm's line (chest to fingertip) misses the point ctr, seen from the fingertip."""
+        side = next((s_ for s_ in ("L", "R") if p.has_anchor(f"fingertip_{s_}")), None)
+        if not side or not p.has_anchor("chest"):
+            return 180.0
+        (tx, ty), (cx, cy) = p.anchor(f"fingertip_{side}"), p.anchor("chest")
+        d = math.degrees(math.atan2(ctr[1] - ty, ctr[0] - tx) - math.atan2(ty - cy, tx - cx))
+        return abs((d + 180.0) % 360.0 - 180.0)
 
     def tip(self, p):
         """The raised hand: the pointing fingertip, else the higher hand."""
@@ -5989,6 +6208,9 @@ HAT57_UNDER = float(__import__("os").environ.get("TPDB_HAT57_UNDER", "14"))     
 #  with a reader and a runner, and are left to a bench)
 
 
+HAT61_WOMEN = ("person.ana", "person.mei", "person.rosa")      # v0.61 (HATFIT): who loses a straw hat and not a cap
+
+
 class WindyHat(T):
     id = "windy_hat"
     kind = "inference"
@@ -6041,7 +6263,10 @@ class WindyHat(T):
                 # within twenty levels, and both of v0.56's orange caps were flagged by the grey check (pictures 66 and 126). Purple, grey
                 # 105, in its place: nobody of the cast wears a purple cap, and the draw is the same draw, so a layout does not move
                 hcol57 = HAT57
-            svg, bb = D.cap(cx, cy, ks57, hcol57, rot=want * 35)
+            # v0.61 (HATFIT; vision/flaws_v060.md O12): a woman loses a straw hat, where the baseball cap "looks like a child's" (pictures 11, 43,
+            # 46, 118). A man still loses the cap. "O": v0.60's cap for everyone. (HAT61_WOMEN: the three women of the cast)
+            straw61 = SCN.sw61("HATFIT") != "O" and self.p in HAT61_WOMEN
+            svg, bb = (D.straw_hat61 if straw61 else D.cap)(cx, cy, ks57, hcol57, rot=want * 35)
             if not sc.fits(bb, limit=0.05):
                 continue
             if SCN.sw57("WINDLINE") != "O" and "pond" in sc.S.anchors:
@@ -6122,7 +6347,8 @@ class WindyHat(T):
             sc.svg(sc.eid("gusts"), "Wind lines and blowing leaves", gusts, Y + 1, (gx0, cy - 10 * s, gx1, hy + 20 * s), "setting")
             n = sc.name(self.p)
             self.act(self.p, "reaching up for a hat", ["reaching for the hat", "trying to catch the hat", "surprised", "reaching up"], "hat", [ep])
-            self.ent("A hat is flying through the air", ["hat in the air", "hat flying", "flying hat", "cap", "hat"], "hat", [eh])
+            # (v0.61, HATFIT: the key's words follow the drawing; a straw hat is no cap)
+            self.ent("A hat is flying through the air", ["hat in the air", "hat flying", "flying hat"] + (["straw hat", "sun hat"] if straw61 else ["cap"]) + ["hat"], "hat", [eh])
             self.inf(f"The wind blew the {n}'s hat off", ["the wind blew the hat off", "it's windy", "the hat blew away", "the wind took the hat"],
                      "wind", 2, cues=[eh, ep], effect=[eh])
             return True
@@ -6261,6 +6487,12 @@ class WindyHat(T):
 #   STEAL56_P["shift"] units further in, the reader sits at its inner end and the bird at its outer end, against the house wall. "O": v0.55
 # (the garden's shift is small: the reader's box must end 18 units inside the house wall's side edge, at 335, scene.clear_of_house_edges)
 STEAL56_P = dict(bird=1.5, sand=1.3, sand_min=0.85, frac=0.06, feet=7.0, gap=3.0, shift=15.0, room=110.0, hold=(3.0, 1.0))
+# v0.61 (THIEF): what of STEAL56_P changes under each value ("B" the bird and the sandwich, "C" the sandwich alone)
+THIEF61 = {"B": dict(bird=float(__import__("os").environ.get("TPDB_THIEF61_BIRD", "0.9")), sand=float(__import__("os").environ.get("TPDB_THIEF61_SAND", "0.9")), sand_min=0.6,
+                 frac=float(__import__("os").environ.get("TPDB_THIEF61_FRAC", "0.06"))),      # (0.2, the reader nearer the sandwich: v0.60's picture 20 could not be placed)
+           "C": dict(sand=0.95, sand_min=0.6),
+           # (round 2: with "B" 5 of 12 readers thought the bird only about to take it, 3 of 12 saw the crumbs and none saw the bread lifted)
+           "D": dict(bird=float(__import__("os").environ.get("TPDB_THIEF61_BIRD", "1.15")), sand=float(__import__("os").environ.get("TPDB_THIEF61_SAND", "0.8")), sand_min=0.55, frac=0.06)}
 
 
 class BirdSteals(T):
@@ -6290,11 +6522,17 @@ class BirdSteals(T):
         """v0.56 (templates.STEAL56, STEALAT56): the placement under either switch. With STEAL at "O" the drawing is revision 44's."""
         sc = self.sc
         G = STEAL56_P
+        # v0.61 (the scene's switch THIEF; vision/flaws_v060.md O1): "B" the bird and the sandwich smaller, "C" only the sandwich, "O" v0.56's
+        # sizes. The crumbs and the feet's places shrink with the bird (fb)
+        th61 = SCN.sw61("THIEF") if st56 != "O" else "O"
+        if th61 != "O":
+            G = dict(G, **THIEF61[th61])
+        fb = G["bird"] / STEAL56_P["bird"]
         B = sc.S.anchors["bench"]
         ep, eb = sc.eid("benchreader"), sc.eid("thief")
         be = next((e for e in sc.S.elements if e["id"] == "bench" and e.get("bbox")), None)
         sides = ((0.3, 1), (0.7, -1))
-        if at56 != "O" and sc.setting_id == "garden" and be is not None:
+        if at56 != "O" and sc.setting_id == "garden" and be is not None and not B.get("away61"):      # (v0.61, DOORBENCH: the bench on the lawn needs no shift)
             if any(t is not self and "hose_reel" in (getattr(t, "exclusive", None) or ()) for t in sc.templates):
                 return False
             sc.S.elements = [e for e in sc.S.elements if e["id"] not in ("hose_reel", "hose_tail")]
@@ -6354,7 +6592,7 @@ class BirdSteals(T):
                 ss = s * 0.72 * G["sand"]
                 if self.tug56:
                     # the sandwich from the reader's back to under the beak, its top slice's end in the beak
-                    xe = mx + side * 8 * s
+                    xe = mx + side * (8 * s if th61 == "O" else 8 * s * fb)
                     ss = min(ss, side * (xe - xr) / 79.2)
                     fx = xe - side * 39.6 * ss
                 else:
@@ -6407,6 +6645,12 @@ class BirdSteals(T):
                 hx_, hy_ = G["hold"]
                 base, top, sbb = D.sandwich_pulled(fx, fy, ss, side, (mx + side * hx_ * s, my + hy_ * s))
                 cr = [(mx - side * (13 + 8 * i) * s, my + (21 + 5 * i) * s, (2.1, 1.7, 1.9)[i] * s) for i in range(3)]
+                if th61 == "D":
+                    # five crumbs, as large as with v0.56's bird, from the slice down to the seat
+                    cr = [(mx - side * (9 + 7 * i) * s, my + (13, 22, 31, 17, 27)[i] * s * 0.9, (2.6, 2.2, 2.4, 2.1, 2.3)[i] * s) for i in range(5)]
+                    cr = [(cx_, min(cy_, fy - 1.5 * s), r_) for cx_, cy_, r_ in cr]
+                elif th61 != "O":
+                    cr = [(mx - side * (13 + 8 * i) * s * fb, my + (21 + 5 * i) * s * fb, (2.1, 1.7, 1.9)[i] * s * max(fb, 0.75)) for i in range(3)]
                 sw = base + top + "".join(D.circ(cx_, cy_, r_, C["cream"], D.OW * 0.25) for cx_, cy_, r_ in cr)
             es = sc.svg(sc.eid("sandwich"), "Sandwich on the bench", sw, B["depth"] + 3.5, sbb, "scored")
             n, bn = sc.name(self.p), sc.name(self.b)
@@ -6822,6 +7066,16 @@ class DucksBread(T):
                     while wk > 0.4 and not (sc.on_element("pond", dx + want * (30 + 60 * wk), dy + 18 * wk) and sc.on_element("pond", dx + want * (30 + 50 * wk), dy + 8 + 26 * wk + 4)):
                         wk -= 0.15
                 wake = f'<path d="M {D.P(dx + want * 30, dy + 4)} q {want * 30 * wk:.1f} {6 * wk:.1f} {want * 60 * wk:.1f} {14 * wk:.1f} M {D.P(dx + want * 30, dy + 8)} q {want * 26 * wk:.1f} {14 * wk:.1f} {want * 50 * wk:.1f} {26 * wk:.1f}" fill="none" stroke="{C["white"]}" stroke-width="3"/>'
+                if SCN.sw61("WAKE") != "O":
+                    # v0.61 (WAKE; vision/flaws_v060.md O7): the lines ran off the water onto the sand (pictures 42, 56, 67, 92, 138), which the
+                    # test above takes for pond. "B": two flatter lines that lie behind the tail on the water, cut off at the water's edge. "C":
+                    # v0.60's two lines, only cut off there. "O": v0.60's, not cut
+                    if SCN.sw61("WAKE") != "C":
+                        wake = (f'<path d="M {D.P(dx + want * 42, dy - 7)} q {want * 24:.1f} -3.0 {want * 50:.1f} -11.0 M {D.P(dx + want * 42, dy)} q {want * 26:.1f} 1.0 {want * 54:.1f} -2.0" '
+                                f'fill="none" stroke="{C["white"]}" stroke-width="3"/>')
+                    (wx61, wy61), wd61, wm61, in61 = A["center"], 0.115 * A["ry"], 0.03 * A["rx"], D.OW * 0.35
+                    wake = (f'<defs><clipPath id="wake61"><ellipse cx="{wx61:.1f}" cy="{wy61 - wd61:.1f}" rx="{A["rx"] - wm61 - in61:.1f}" ry="{A["ry"] - wd61 - in61:.1f}"/></clipPath></defs>'
+                            f'<g clip-path="url(#wake61)">{wake}</g>')
                 if SCN.PLACEMENT_REV >= 8:
                     # revision 8: crumbs already floating on the water just ahead of the duck's bill (the duck
                     # "swimming toward the food" was not said to be coming to eat it)

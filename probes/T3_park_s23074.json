@@ -6,8 +6,8 @@
  "seed": 23074,
  "mirror": false,
  "versions": {
-  "generator": "0.60.0",
-  "cast_builder": "0.60.0",
+  "generator": "0.61.0",
+  "cast_builder": "0.61.0",
   "weights": "spec-starting-v1",
   "salience_ref": {
    "mu": -4.65,
@@ -55,160 +55,75 @@
    }
   }
  },
- "features": [
-  "no_lamp"
- ],
+ "features": [],
  "templates": [
   {
-   "id": "ladder_nothing",
-   "kind": "contradiction",
+   "id": "push_stroller",
+   "kind": "event",
    "event": "e1",
-   "units": 1
+   "units": 0
   }
  ],
  "scene_load": 1,
  "items": [
   {
    "id": "i01",
-   "type": "entity",
-   "text": "There is a ladder",
-   "accepted": [
-    "ladder",
-    "a ladder",
-    "step ladder"
-   ],
-   "key": "ladder",
+   "type": "action",
+   "text": "A man is pushing a baby in a stroller",
+   "accepted": {
+    "who": [
+     "man",
+     "guy",
+     "father",
+     "dad",
+     "person"
+    ],
+    "what": [
+     "pushing a stroller",
+     "pushing a pram",
+     "pushing a baby carriage",
+     "baby",
+     "walking with a baby",
+     "buggy"
+    ]
+   },
+   "key": "stroller",
    "elements": [
-    "ladder_1"
+    "pusher_1",
+    "stroller_2"
    ],
    "cues": [],
    "effect": [],
    "chain": 0,
-   "animate": false,
+   "animate": true,
    "domain": null,
-   "template": "ladder_nothing",
+   "template": "push_stroller",
    "event": "e1",
    "features": {
-    "type": "entity",
+    "type": "action",
     "chain": 0,
-    "animate": false,
-    "s": -0.08,
+    "animate": true,
+    "s": 0.505,
     "r": 0,
     "d": 0.0,
-    "f": 0.03,
-    "a": 4.4,
-    "zipf_raw": 4.03,
-    "aoa_raw": 4.4,
+    "f": -0.92,
+    "a": 7.84,
+    "zipf_raw": 3.08,
+    "aoa_raw": 7.84,
     "domain": null,
-    "area_px": 13660
+    "area_px": 31172
    },
-   "b": -0.849,
-   "p0": 0.7,
-   "pm1": 0.462,
+   "b": -1.357,
+   "p0": 0.795,
+   "pm1": 0.588,
    "aoi_cells": [
-    "TC",
     "MC",
-    "BC"
+    "BC",
+    "BR"
    ]
   },
   {
    "id": "i02",
-   "type": "contradiction_notice",
-   "text": "Something is wrong with the ladder",
-   "accepted": [
-    "the ladder is odd",
-    "something strange about the ladder",
-    "that ladder"
-   ],
-   "key": "ladder",
-   "elements": [
-    "ladder_1"
-   ],
-   "cues": [
-    "ladder_1"
-   ],
-   "effect": [
-    "ladder_1"
-   ],
-   "chain": 0,
-   "animate": false,
-   "domain": "physical",
-   "template": "ladder_nothing",
-   "event": "e1",
-   "features": {
-    "type": "contradiction_notice",
-    "chain": 0,
-    "animate": false,
-    "s": -0.08,
-    "r": 0,
-    "d": 0.0,
-    "f": 0.0,
-    "a": 4.47,
-    "zipf_raw": 4.03,
-    "aoa_raw": 4.4,
-    "domain": "physical",
-    "area_px": 13660
-   },
-   "b": -0.26,
-   "p0": 0.565,
-   "pm1": 0.323,
-   "aoi_cells": [
-    "TC",
-    "MC",
-    "BC"
-   ]
-  },
-  {
-   "id": "i03",
-   "type": "contradiction_explain",
-   "text": "The ladder is leaning on nothing, so it should fall over",
-   "accepted": [
-    "leaning on nothing",
-    "nothing holding it up",
-    "it should fall",
-    "not against anything",
-    "ladder standing by itself"
-   ],
-   "key": "ladder",
-   "elements": [
-    "ladder_1"
-   ],
-   "cues": [
-    "ladder_1"
-   ],
-   "effect": [
-    "ladder_1"
-   ],
-   "chain": 1,
-   "animate": false,
-   "domain": "physical",
-   "template": "ladder_nothing",
-   "event": "e1",
-   "features": {
-    "type": "contradiction_explain",
-    "chain": 1,
-    "animate": false,
-    "s": -0.08,
-    "r": 0,
-    "d": 0.0,
-    "f": 0.0,
-    "a": 4.47,
-    "zipf_raw": 4.03,
-    "aoa_raw": 4.4,
-    "domain": "physical",
-    "area_px": 13660
-   },
-   "b": 0.94,
-   "p0": 0.281,
-   "pm1": 0.126,
-   "aoi_cells": [
-    "TC",
-    "MC",
-    "BC"
-   ]
-  },
-  {
-   "id": "i04",
    "type": "entity",
    "text": "It is a sunny day",
    "accepted": [
@@ -251,7 +166,7 @@
    ]
   },
   {
-   "id": "i05",
+   "id": "i03",
    "type": "entity",
    "text": "There are a few white clouds",
    "accepted": [
@@ -294,7 +209,7 @@
    ]
   },
   {
-   "id": "i06",
+   "id": "i04",
    "type": "entity",
    "text": "There is a path",
    "accepted": [
@@ -319,7 +234,7 @@
     "type": "entity",
     "chain": 0,
     "animate": false,
-    "s": 0.863,
+    "s": 0.721,
     "r": 0,
     "d": 0.0,
     "f": 0.71,
@@ -327,18 +242,18 @@
     "zipf_raw": 4.71,
     "aoa_raw": 6.11,
     "domain": null,
-    "area_px": 51668
+    "area_px": 42256
    },
-   "b": -1.525,
-   "p0": 0.821,
-   "pm1": 0.628,
+   "b": -1.454,
+   "p0": 0.811,
+   "pm1": 0.612,
    "aoi_cells": [
     "MR",
     "BR"
    ]
   },
   {
-   "id": "i07",
+   "id": "i05",
    "type": "entity",
    "text": "There is a pond",
    "accepted": [
@@ -382,7 +297,7 @@
    ]
   },
   {
-   "id": "i08",
+   "id": "i06",
    "type": "entity",
    "text": "There is a big tree",
    "accepted": [
@@ -422,22 +337,66 @@
     "MR",
     "BR"
    ]
+  },
+  {
+   "id": "i07",
+   "type": "entity",
+   "text": "There is a lamp post",
+   "accepted": [
+    "lamp post",
+    "lamp",
+    "street light",
+    "light post",
+    "lamppost"
+   ],
+   "key": "lamp",
+   "elements": [
+    "lamp"
+   ],
+   "cues": [],
+   "effect": [],
+   "chain": 0,
+   "animate": false,
+   "domain": null,
+   "template": "setting",
+   "event": null,
+   "features": {
+    "type": "entity",
+    "chain": 0,
+    "animate": false,
+    "s": -0.444,
+    "r": 0,
+    "d": 0.0,
+    "f": 0.05,
+    "a": 4.0,
+    "zipf_raw": 4.05,
+    "aoa_raw": 4.0,
+    "domain": null,
+    "area_px": 8176
+   },
+   "b": -0.673,
+   "p0": 0.662,
+   "pm1": 0.419,
+   "aoi_cells": [
+    "TC",
+    "MC"
+   ]
   }
  ],
  "counts": {
-  "content": 6,
-  "inference_units": 1,
-  "contradictions": 1,
-  "items_total": 8
+  "content": 7,
+  "inference_units": 0,
+  "contradictions": 0,
+  "items_total": 7
  },
  "predicted": {
   "theta_0": {
-   "content": 0.775,
-   "inference": 0.423
+   "content": 0.771,
+   "inference": null
   },
   "theta_minus_1": {
-   "content": 0.564,
-   "inference": 0.224
+   "content": 0.559,
+   "inference": null
   }
  },
  "bands": {
@@ -459,7 +418,7 @@
   },
   "clutter_band": {
    "result": false,
-   "detail": "12 drawn objects (tier band 20-30)"
+   "detail": "15 drawn objects (tier band 20-30)"
   },
   "grey": {
    "result": true,
@@ -467,18 +426,14 @@
   }
  },
  "clutter": {
-  "objects": 12,
-  "edge_density": 0.0209,
-  "png_bytes": 133973,
-  "jpeg_bytes": 111302
+  "objects": 15,
+  "edge_density": 0.0216,
+  "png_bytes": 156738,
+  "jpeg_bytes": 119621
  },
  "signature": [
   [
-   "contradiction_explain",
-   1
-  ],
-  [
-   "contradiction_notice",
+   "action",
    0
   ],
   [
@@ -555,8 +510,8 @@
     522.0
    ],
    "area_px": 155664,
-   "visible_px": 114020,
-   "occlusion": 0.268
+   "visible_px": 115096,
+   "occlusion": 0.261
   },
   {
    "id": "tree_line",
@@ -582,8 +537,8 @@
     1000.0
    ],
    "area_px": 51696,
-   "visible_px": 51668,
-   "occlusion": 0.001
+   "visible_px": 42256,
+   "occlusion": 0.183
   },
   {
    "id": "pond",
@@ -601,6 +556,21 @@
    "occlusion": 0.004
   },
   {
+   "id": "filler_bush_b",
+   "label": "Bush",
+   "role": "filler",
+   "z": 560,
+   "bbox": [
+    814.0,
+    526.0,
+    906.0,
+    584.0
+   ],
+   "area_px": 3880,
+   "visible_px": 3880,
+   "occlusion": 0.0
+  },
+  {
    "id": "tree_small",
    "label": "Small tree",
    "role": "setting",
@@ -613,6 +583,21 @@
    ],
    "area_px": 22556,
    "visible_px": 22556,
+   "occlusion": 0.0
+  },
+  {
+   "id": "lamp",
+   "label": "Lamp post",
+   "role": "setting",
+   "z": 640,
+   "bbox": [
+    904.0,
+    202.0,
+    956.0,
+    642.0
+   ],
+   "area_px": 8176,
+   "visible_px": 8176,
    "occlusion": 0.0
   },
   {
@@ -646,21 +631,6 @@
    "occlusion": 0.0
   },
   {
-   "id": "ladder_1",
-   "label": "Ladder leaning on nothing",
-   "role": "scored",
-   "z": 684.3,
-   "bbox": [
-    846.0,
-    246.0,
-    984.0,
-    692.0
-   ],
-   "area_px": 13660,
-   "visible_px": 13660,
-   "occlusion": 0.0
-  },
-  {
    "id": "tree",
    "label": "Big tree",
    "role": "setting",
@@ -673,6 +643,58 @@
    ],
    "area_px": 63700,
    "visible_px": 63700,
+   "occlusion": 0.0
+  },
+  {
+   "id": "pusher_1",
+   "label": "person.ben__push__neutral__y090",
+   "role": "scored",
+   "z": 896.04,
+   "bbox": [
+    976.0,
+    600.0,
+    1138.0,
+    902.0
+   ],
+   "area_px": 17572,
+   "visible_px": 17136,
+   "occlusion": 0.025,
+   "asset": {
+    "variant": "person.ben__push__neutral__y090",
+    "family": "person.ben",
+    "scale": 0.4809,
+    "mirrored": false,
+    "labels": {
+     "everyday_name": "man",
+     "accepted_names": [
+      "man",
+      "guy",
+      "father",
+      "dad",
+      "person"
+     ],
+     "category": "adult_person",
+     "person": {
+      "age_group": "adult",
+      "skin_tone": "skin1",
+      "hair": "short_brown"
+     }
+    }
+   }
+  },
+  {
+   "id": "stroller_2",
+   "label": "Baby stroller",
+   "role": "scored",
+   "z": 900.04,
+   "bbox": [
+    1112.0,
+    724.0,
+    1272.0,
+    902.0
+   ],
+   "area_px": 14036,
+   "visible_px": 14036,
    "occlusion": 0.0
   },
   {
@@ -713,10 +735,10 @@
  "attempts": [
   [
    23074,
-   "layout 1: accepted after 0 rejected layouts"
+   "layout 3: accepted after 2 rejected layouts"
   ]
  ],
- "layout": 0,
+ "layout": 2,
  "knob": 0,
  "regen": {
   "base_seed": 23074,
@@ -725,11 +747,11 @@
   "require_band": false,
   "usage": {},
   "forced": {
-   "contradictions": [
-    "ladder_nothing"
+   "events": [
+    "push_stroller"
    ]
   },
-  "placement_rev": 54
+  "placement_rev": 55
  },
  "probe": true
 }

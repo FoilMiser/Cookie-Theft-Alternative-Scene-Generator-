@@ -6,8 +6,8 @@
  "seed": 23056,
  "mirror": true,
  "versions": {
-  "generator": "0.60.0",
-  "cast_builder": "0.60.0",
+  "generator": "0.61.0",
+  "cast_builder": "0.61.0",
   "weights": "spec-starting-v1",
   "salience_ref": {
    "mu": -4.65,
@@ -60,7 +60,7 @@
  ],
  "templates": [
   {
-   "id": "lost_balloon",
+   "id": "windy_hat",
    "kind": "inference",
    "event": "e1",
    "units": 1
@@ -71,52 +71,50 @@
   {
    "id": "i01",
    "type": "action",
-   "text": "A girl is holding balloons and reaching up for one, upset",
+   "text": "A man is reaching up for a hat",
    "accepted": {
     "who": [
-     "girl",
-     "little girl",
-     "child",
-     "kid",
-     "daughter"
+     "man",
+     "guy",
+     "father",
+     "dad",
+     "person"
     ],
     "what": [
-     "reaching up",
-     "holding balloons",
-     "upset",
-     "sad",
-     "trying to catch the balloon"
+     "reaching for the hat",
+     "trying to catch the hat",
+     "surprised",
+     "reaching up"
     ]
    },
-   "key": "reaching",
+   "key": "hat",
    "elements": [
-    "balloonlost_1",
-    "heldbal_2"
+    "hatperson_1"
    ],
    "cues": [],
    "effect": [],
    "chain": 0,
    "animate": true,
    "domain": null,
-   "template": "lost_balloon",
+   "template": "windy_hat",
    "event": "e1",
    "features": {
     "type": "action",
     "chain": 0,
     "animate": true,
-    "s": -0.189,
+    "s": 0.21,
     "r": 0,
     "d": 0.0,
-    "f": 0.46,
-    "a": 4.89,
-    "zipf_raw": 4.46,
-    "aoa_raw": 4.89,
+    "f": 0.53,
+    "a": 3.33,
+    "zipf_raw": 4.53,
+    "aoa_raw": 3.33,
     "domain": null,
-    "area_px": 11712
+    "area_px": 20560
    },
-   "b": -1.423,
-   "p0": 0.806,
-   "pm1": 0.604,
+   "b": -1.644,
+   "p0": 0.838,
+   "pm1": 0.656,
    "aoi_cells": [
     "MC",
     "BC"
@@ -125,95 +123,91 @@
   {
    "id": "i02",
    "type": "entity",
-   "text": "A balloon is floating up into the sky",
+   "text": "A hat is flying through the air",
    "accepted": [
-    "balloon flying away",
-    "balloon in the sky",
-    "balloon floating away",
-    "floating balloon"
+    "hat in the air",
+    "hat flying",
+    "flying hat",
+    "cap",
+    "hat"
    ],
-   "key": "balloon",
+   "key": "hat",
    "elements": [
-    "loosebal_3"
+    "flyinghat_4"
    ],
    "cues": [],
    "effect": [],
    "chain": 0,
    "animate": false,
    "domain": null,
-   "template": "lost_balloon",
+   "template": "windy_hat",
    "event": "e1",
    "features": {
     "type": "entity",
     "chain": 0,
     "animate": false,
-    "s": -1.178,
+    "s": -1.272,
     "r": 0,
     "d": 0.0,
-    "f": -0.1,
-    "a": 4.37,
-    "zipf_raw": 3.9,
-    "aoa_raw": 4.37,
+    "f": 0.53,
+    "a": 3.33,
+    "zipf_raw": 4.53,
+    "aoa_raw": 3.33,
     "domain": null,
-    "area_px": 2908
+    "area_px": 2544
    },
-   "b": -0.261,
-   "p0": 0.565,
-   "pm1": 0.323,
+   "b": -0.403,
+   "p0": 0.599,
+   "pm1": 0.355,
    "aoi_cells": [
-    "TC",
     "MC"
    ]
   },
   {
    "id": "i03",
    "type": "inference",
-   "text": "The girl let go of one of the balloons",
+   "text": "The wind blew the man's hat off",
    "accepted": [
-    "one balloon got away",
-    "lost one of the balloons",
-    "the balloon slipped away",
-    "let go of the string",
-    "one floated away from the bunch"
+    "the wind blew the hat off",
+    "it's windy",
+    "the hat blew away",
+    "the wind took the hat"
    ],
-   "key": "lost",
+   "key": "wind",
    "elements": [
-    "loosebal_3",
-    "balloonlost_1",
-    "heldbal_2"
+    "flyinghat_4",
+    "hatperson_1"
    ],
    "cues": [
-    "loosebal_3",
-    "balloonlost_1",
-    "heldbal_2"
+    "flyinghat_4",
+    "hatperson_1"
    ],
    "effect": [
-    "loosebal_3"
+    "flyinghat_4"
    ],
-   "chain": 1,
+   "chain": 2,
    "animate": false,
    "domain": null,
-   "template": "lost_balloon",
+   "template": "windy_hat",
    "event": "e1",
    "features": {
     "type": "inference",
-    "chain": 1,
+    "chain": 2,
     "animate": false,
-    "s": -1.178,
-    "r": 2,
-    "d": 0.167,
+    "s": -1.272,
+    "r": 1,
+    "d": 0.141,
     "f": 0.0,
     "a": 4.47,
-    "zipf_raw": 5.39,
-    "aoa_raw": 5.78,
+    "zipf_raw": 4.84,
+    "aoa_raw": 3.89,
     "domain": null,
-    "area_px": 2908
+    "area_px": 2544
    },
-   "b": 0.299,
-   "p0": 0.426,
-   "pm1": 0.214,
+   "b": 1.215,
+   "p0": 0.229,
+   "pm1": 0.098,
    "aoi_cells": [
-    "TC",
     "MC",
     "BC"
    ]
@@ -368,7 +362,7 @@
     "type": "entity",
     "chain": 0,
     "animate": false,
-    "s": 1.877,
+    "s": 1.874,
     "r": 0,
     "d": 0.0,
     "f": 0.21,
@@ -376,9 +370,9 @@
     "zipf_raw": 4.21,
     "aoa_raw": 6.28,
     "domain": null,
-    "area_px": 215764
+    "area_px": 214868
    },
-   "b": -1.881,
+   "b": -1.88,
    "p0": 0.868,
    "pm1": 0.707,
    "aoi_cells": [
@@ -528,12 +522,12 @@
  },
  "predicted": {
   "theta_0": {
-   "content": 0.78,
-   "inference": 0.426
+   "content": 0.787,
+   "inference": 0.229
   },
   "theta_minus_1": {
-   "content": 0.579,
-   "inference": 0.214
+   "content": 0.589,
+   "inference": 0.098
   }
  },
  "bands": {
@@ -545,7 +539,7 @@
  },
  "in_tier": false,
  "checks": {
-  "balloonlost_1_looks_at_balloon": {
+  "hatperson_1_looks_at_hat": {
    "result": false,
    "detail": ""
   },
@@ -568,9 +562,9 @@
  },
  "clutter": {
   "objects": 15,
-  "edge_density": 0.0375,
-  "png_bytes": 150672,
-  "jpeg_bytes": 178233
+  "edge_density": 0.0378,
+  "png_bytes": 162511,
+  "jpeg_bytes": 179149
  },
  "signature": [
   [
@@ -611,7 +605,7 @@
   ],
   [
    "inference",
-   1
+   2
   ]
  ],
  "elements": [
@@ -679,6 +673,36 @@
    "occlusion": 0.006
   },
   {
+   "id": "breeze_2",
+   "label": "Wind lines",
+   "role": "setting",
+   "z": 0,
+   "bbox": [
+    1104.0,
+    76.0,
+    1262.0,
+    116.0
+   ],
+   "area_px": 1368,
+   "visible_px": 1368,
+   "occlusion": 0.0
+  },
+  {
+   "id": "breeze_3",
+   "label": "Wind lines",
+   "role": "setting",
+   "z": 0,
+   "bbox": [
+    104.0,
+    280.0,
+    262.0,
+    320.0
+   ],
+   "area_px": 1320,
+   "visible_px": 1320,
+   "occlusion": 0.0
+  },
+  {
    "id": "tree",
    "label": "Tree behind the fence",
    "role": "setting",
@@ -705,60 +729,8 @@
     618.0
    ],
    "area_px": 240904,
-   "visible_px": 215764,
-   "occlusion": 0.104
-  },
-  {
-   "id": "filler_bush_left",
-   "label": "Bush",
-   "role": "filler",
-   "z": 648,
-   "bbox": [
-    1172.0,
-    598.0,
-    1308.0,
-    684.0
-   ],
-   "area_px": 8292,
-   "visible_px": 7492,
-   "occlusion": 0.096
-  },
-  {
-   "id": "balloonlost_1",
-   "label": "person.nia__balloon_reach__scared__y045",
-   "role": "scored",
-   "z": 758.68,
-   "bbox": [
-    846.0,
-    598.0,
-    938.0,
-    764.0
-   ],
-   "area_px": 6344,
-   "visible_px": 6336,
-   "occlusion": 0.001,
-   "asset": {
-    "variant": "person.nia__balloon_reach__scared__y045",
-    "family": "person.nia",
-    "scale": 0.43,
-    "mirrored": true,
-    "labels": {
-     "everyday_name": "girl",
-     "accepted_names": [
-      "girl",
-      "little girl",
-      "child",
-      "kid",
-      "daughter"
-     ],
-     "category": "child_person",
-     "person": {
-      "age_group": "child",
-      "skin_tone": "skin2",
-      "hair": "puffs"
-     }
-    }
-   }
+   "visible_px": 214868,
+   "occlusion": 0.108
   },
   {
    "id": "house",
@@ -796,14 +768,14 @@
    "role": "setting",
    "z": 845,
    "bbox": [
-    376.0,
+    382.0,
     474.0,
-    466.0,
-    784.0
+    472.0,
+    790.0
    ],
-   "area_px": 4492,
-   "visible_px": 4420,
-   "occlusion": 0.016
+   "area_px": 4204,
+   "visible_px": 4132,
+   "occlusion": 0.017
   },
   {
    "id": "swing",
@@ -821,6 +793,73 @@
    "occlusion": 0.0
   },
   {
+   "id": "hatperson_1",
+   "label": "person.dev__reach_up__surprised__y045",
+   "role": "scored",
+   "z": 902.27,
+   "bbox": [
+    736.0,
+    588.0,
+    872.0,
+    910.0
+   ],
+   "area_px": 20560,
+   "visible_px": 20560,
+   "occlusion": 0.0,
+   "asset": {
+    "variant": "person.dev__reach_up__surprised__y045",
+    "family": "person.dev",
+    "scale": 0.4833,
+    "mirrored": false,
+    "labels": {
+     "everyday_name": "man",
+     "accepted_names": [
+      "man",
+      "guy",
+      "father",
+      "dad",
+      "person"
+     ],
+     "category": "adult_person",
+     "person": {
+      "age_group": "adult",
+      "skin_tone": "skin3",
+      "hair": "buzz_beard"
+     }
+    }
+   }
+  },
+  {
+   "id": "flyinghat_4",
+   "label": "Hat blowing away",
+   "role": "scored",
+   "z": 903.27,
+   "bbox": [
+    826.0,
+    470.0,
+    914.0,
+    530.0
+   ],
+   "area_px": 2544,
+   "visible_px": 2544,
+   "occlusion": 0.0
+  },
+  {
+   "id": "gusts_5",
+   "label": "Wind lines and blowing leaves",
+   "role": "setting",
+   "z": 903.27,
+   "bbox": [
+    566.0,
+    506.0,
+    858.0,
+    580.0
+   ],
+   "area_px": 4728,
+   "visible_px": 4728,
+   "occlusion": 0.0
+  },
+  {
    "id": "filler_watering_can",
    "label": "Watering can",
    "role": "filler",
@@ -833,51 +872,6 @@
    ],
    "area_px": 4404,
    "visible_px": 4404,
-   "occlusion": 0.0
-  },
-  {
-   "id": "filler_wheelbarrow",
-   "label": "Wheelbarrow",
-   "role": "filler",
-   "z": 975,
-   "bbox": [
-    522.0,
-    892.0,
-    704.0,
-    980.0
-   ],
-   "area_px": 8772,
-   "visible_px": 8772,
-   "occlusion": 0.0
-  },
-  {
-   "id": "heldbal_2",
-   "label": "Balloons held by the child",
-   "role": "scored",
-   "z": 1499,
-   "bbox": [
-    914.0,
-    496.0,
-    1004.0,
-    668.0
-   ],
-   "area_px": 5376,
-   "visible_px": 5376,
-   "occlusion": 0.0
-  },
-  {
-   "id": "loosebal_3",
-   "label": "Balloon floating away",
-   "role": "scored",
-   "z": 1500,
-   "bbox": [
-    794.0,
-    312.0,
-    846.0,
-    534.0
-   ],
-   "area_px": 2908,
-   "visible_px": 2908,
    "occlusion": 0.0
   }
  ],
@@ -901,10 +895,10 @@
   "usage": {},
   "forced": {
    "modules": [
-    "lost_balloon"
+    "windy_hat"
    ]
   },
-  "placement_rev": 54
+  "placement_rev": 55
  },
  "probe": true
 }

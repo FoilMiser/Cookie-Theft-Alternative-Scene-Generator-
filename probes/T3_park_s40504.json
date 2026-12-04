@@ -6,8 +6,8 @@
  "seed": 40504,
  "mirror": false,
  "versions": {
-  "generator": "0.60.0",
-  "cast_builder": "0.60.0",
+  "generator": "0.61.0",
+  "cast_builder": "0.61.0",
   "weights": "spec-starting-v1",
   "salience_ref": {
    "mu": -4.65,
@@ -58,7 +58,7 @@
  "features": [],
  "templates": [
   {
-   "id": "goat_grazing",
+   "id": "dog_playing",
    "kind": "event",
    "event": "e1",
    "units": 0
@@ -75,41 +75,41 @@
   {
    "id": "i01",
    "type": "action",
-   "text": "A goat is eating grass",
+   "text": "A dog is playing",
    "accepted": [
-    "goat eating",
-    "goat eating grass",
-    "goat grazing",
-    "goat"
+    "dog playing",
+    "playful dog",
+    "dog wants to play",
+    "dog"
    ],
-   "key": "goat",
+   "key": "dog",
    "elements": [
-    "goat_grazing_1"
+    "dog_playing_1"
    ],
    "cues": [],
    "effect": [],
    "chain": 0,
    "animate": true,
    "domain": null,
-   "template": "goat_grazing",
+   "template": "dog_playing",
    "event": "e1",
    "features": {
     "type": "action",
     "chain": 0,
     "animate": true,
-    "s": -0.31,
+    "s": -0.419,
     "r": 0,
     "d": 0.0,
-    "f": 0.02,
-    "a": 5.21,
-    "zipf_raw": 4.02,
-    "aoa_raw": 5.21,
+    "f": 1.1,
+    "a": 2.8,
+    "zipf_raw": 5.1,
+    "aoa_raw": 2.8,
     "domain": null,
-    "area_px": 9884
+    "area_px": 8472
    },
-   "b": -1.111,
-   "p0": 0.752,
-   "pm1": 0.528,
+   "b": -1.381,
+   "p0": 0.799,
+   "pm1": 0.594,
    "aoi_cells": [
     "BC"
    ]
@@ -135,7 +135,7 @@
    },
    "key": "ice cream",
    "elements": [
-    "icecream_5"
+    "icecream_3"
    ],
    "cues": [],
    "effect": [],
@@ -148,7 +148,7 @@
     "type": "action",
     "chain": 0,
     "animate": true,
-    "s": -0.494,
+    "s": -0.568,
     "r": 0,
     "d": 0.0,
     "f": 0.47,
@@ -156,13 +156,13 @@
     "zipf_raw": 4.47,
     "aoa_raw": 3.33,
     "domain": null,
-    "area_px": 7628
+    "area_px": 6864
    },
-   "b": -1.154,
-   "p0": 0.76,
-   "pm1": 0.538,
+   "b": -1.117,
+   "p0": 0.753,
+   "pm1": 0.529,
    "aoi_cells": [
-    "BC"
+    "BL"
    ]
   },
   {
@@ -319,7 +319,7 @@
     "type": "entity",
     "chain": 0,
     "animate": false,
-    "s": 1.21,
+    "s": 1.209,
     "r": 0,
     "d": 0.0,
     "f": -0.02,
@@ -327,7 +327,7 @@
     "zipf_raw": 3.98,
     "aoa_raw": 5.16,
     "domain": null,
-    "area_px": 84244
+    "area_px": 84124
    },
    "b": -1.359,
    "p0": 0.796,
@@ -434,11 +434,11 @@
  },
  "predicted": {
   "theta_0": {
-   "content": 0.75,
+   "content": 0.755,
    "inference": null
   },
   "theta_minus_1": {
-   "content": 0.529,
+   "content": 0.536,
    "inference": null
   }
  },
@@ -461,7 +461,7 @@
   },
   "clutter_band": {
    "result": false,
-   "detail": "18 drawn objects (tier band 20-30)"
+   "detail": "16 drawn objects (tier band 20-30)"
   },
   "grey": {
    "result": true,
@@ -469,10 +469,10 @@
   }
  },
  "clutter": {
-  "objects": 18,
-  "edge_density": 0.0224,
-  "png_bytes": 156323,
-  "jpeg_bytes": 116625
+  "objects": 16,
+  "edge_density": 0.0213,
+  "png_bytes": 150840,
+  "jpeg_bytes": 114710
  },
  "signature": [
   [
@@ -599,8 +599,8 @@
     730.0
    ],
    "area_px": 84580,
-   "visible_px": 84244,
-   "occlusion": 0.004
+   "visible_px": 84124,
+   "occlusion": 0.005
   },
   {
    "id": "filler_bush_b",
@@ -708,112 +708,68 @@
    "occlusion": 0.0
   },
   {
-   "id": "grasstuft_3",
-   "label": "Grass at the goat's mouth",
-   "role": "setting",
-   "z": 808.7,
-   "bbox": [
-    706.0,
-    788.0,
-    740.0,
-    812.0
-   ],
-   "area_px": 428,
-   "visible_px": 380,
-   "occlusion": 0.112
-  },
-  {
-   "id": "goat_grazing_1",
-   "label": "animal.goat_01__graze__neutral__y090",
+   "id": "dog_playing_1",
+   "label": "animal.dog_01__play_bow__happy__y045",
    "role": "scored",
    "z": 809.2,
    "bbox": [
-    730.0,
-    700.0,
-    896.0,
-    814.0
+    754.0,
+    680.0,
+    878.0,
+    822.0
    ],
-   "area_px": 10036,
-   "visible_px": 9884,
-   "occlusion": 0.015,
+   "area_px": 8500,
+   "visible_px": 8472,
+   "occlusion": 0.003,
    "asset": {
-    "variant": "animal.goat_01__graze__neutral__y090",
-    "family": "animal.goat_01",
+    "variant": "animal.dog_01__play_bow__happy__y045",
+    "family": "animal.dog_01",
     "scale": 0.4488,
     "mirrored": true,
     "labels": {
-     "everyday_name": "goat",
+     "everyday_name": "dog",
      "accepted_names": [
-      "goat",
-      "kid"
+      "dog",
+      "puppy",
+      "pup"
      ],
      "category": "medium_animal"
     }
    }
   },
   {
-   "id": "grassbite_4",
-   "label": "Grass in the goat's mouth",
+   "id": "toyball_2",
+   "label": "Toy ball by the dog",
    "role": "setting",
-   "z": 811.2,
+   "z": 810.2,
    "bbox": [
-    722.0,
-    792.0,
-    742.0,
-    802.0
+    734.0,
+    690.0,
+    894.0,
+    814.0
    ],
-   "area_px": 96,
-   "visible_px": 96,
+   "area_px": 780,
+   "visible_px": 780,
    "occlusion": 0.0
   },
   {
-   "id": "tether_2",
-   "label": "The goat's tether, a rope from its collar to a peg in the ground",
-   "role": "setting",
-   "z": 846.99,
-   "bbox": [
-    764.0,
-    748.0,
-    830.0,
-    848.0
-   ],
-   "area_px": 1200,
-   "visible_px": 1200,
-   "occlusion": 0.0
-  },
-  {
-   "id": "filler_rock",
-   "label": "Rock",
-   "role": "filler",
-   "z": 960,
-   "bbox": [
-    792.0,
-    914.0,
-    888.0,
-    962.0
-   ],
-   "area_px": 3740,
-   "visible_px": 3740,
-   "occlusion": 0.0
-  },
-  {
-   "id": "icecream_5",
+   "id": "icecream_3",
    "label": "person.nia__walk_ice_cream__smile__y090",
    "role": "scored",
-   "z": 964.2,
+   "z": 896.05,
    "bbox": [
-    556.0,
-    786.0,
-    648.0,
-    968.0
+    394.0,
+    724.0,
+    484.0,
+    900.0
    ],
-   "area_px": 7628,
-   "visible_px": 7628,
+   "area_px": 6864,
+   "visible_px": 6864,
    "occlusion": 0.0,
    "asset": {
     "variant": "person.nia__walk_ice_cream__smile__y090",
     "family": "person.nia",
-    "scale": 0.5062,
+    "scale": 0.4809,
     "mirrored": true,
     "labels": {
      "everyday_name": "girl",
@@ -832,6 +788,21 @@
      }
     }
    }
+  },
+  {
+   "id": "filler_rock",
+   "label": "Rock",
+   "role": "filler",
+   "z": 960,
+   "bbox": [
+    792.0,
+    914.0,
+    888.0,
+    962.0
+   ],
+   "area_px": 3740,
+   "visible_px": 3740,
+   "occlusion": 0.0
   }
  ],
  "canvas": [
@@ -854,14 +825,14 @@
   "usage": {},
   "forced": {
    "events": [
-    "goat_grazing",
+    "dog_playing",
     "ice_cream"
    ],
    "yaws": {
-    "goat_grazing": 90
+    "dog_playing": 45
    }
   },
-  "placement_rev": 54
+  "placement_rev": 55
  },
  "probe": true
 }

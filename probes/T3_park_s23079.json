@@ -6,8 +6,8 @@
  "seed": 23079,
  "mirror": false,
  "versions": {
-  "generator": "0.60.0",
-  "cast_builder": "0.60.0",
+  "generator": "0.61.0",
+  "cast_builder": "0.61.0",
   "weights": "spec-starting-v1",
   "salience_ref": {
    "mu": -4.65,
@@ -60,18 +60,172 @@
  ],
  "templates": [
   {
-   "id": "feed_birds",
-   "kind": "event",
+   "id": "ducks_bread",
+   "kind": "inference",
    "event": "e1",
+   "units": 1
+  },
+  {
+   "id": "ice_cream",
+   "kind": "event",
+   "event": "e2",
    "units": 0
   }
  ],
- "scene_load": 1,
+ "scene_load": 2,
  "items": [
   {
    "id": "i01",
    "type": "action",
-   "text": "A man is feeding the birds",
+   "text": "A child is throwing bread to the ducks",
+   "accepted": {
+    "who": [
+     "child",
+     "kid",
+     "boy",
+     "girl",
+     "son",
+     "daughter"
+    ],
+    "what": [
+     "feeding the ducks",
+     "throwing bread",
+     "feeding the birds",
+     "bread"
+    ]
+   },
+   "key": "bread",
+   "elements": [
+    "duckfeeder_1",
+    "crumbs_3"
+   ],
+   "cues": [],
+   "effect": [],
+   "chain": 0,
+   "animate": true,
+   "domain": null,
+   "template": "ducks_bread",
+   "event": "e1",
+   "features": {
+    "type": "action",
+    "chain": 0,
+    "animate": true,
+    "s": -0.341,
+    "r": 0,
+    "d": 0.0,
+    "f": 0.5,
+    "a": 3.58,
+    "zipf_raw": 4.5,
+    "aoa_raw": 3.58,
+    "domain": null,
+    "area_px": 9456
+   },
+   "b": -1.239,
+   "p0": 0.775,
+   "pm1": 0.559,
+   "aoi_cells": [
+    "MC",
+    "BL",
+    "BC"
+   ]
+  },
+  {
+   "id": "i02",
+   "type": "action",
+   "text": "A duck is swimming toward the shore",
+   "accepted": [
+    "duck",
+    "duck swimming",
+    "ducks in the pond"
+   ],
+   "key": "duck",
+   "elements": [
+    "hungryduck_2"
+   ],
+   "cues": [],
+   "effect": [],
+   "chain": 0,
+   "animate": true,
+   "domain": null,
+   "template": "ducks_bread",
+   "event": "e1",
+   "features": {
+    "type": "action",
+    "chain": 0,
+    "animate": true,
+    "s": -1.309,
+    "r": 0,
+    "d": 0.0,
+    "f": 0.21,
+    "a": 3.5,
+    "zipf_raw": 4.21,
+    "aoa_raw": 3.5,
+    "domain": null,
+    "area_px": 2416
+   },
+   "b": -0.669,
+   "p0": 0.661,
+   "pm1": 0.418,
+   "aoi_cells": [
+    "MC",
+    "BL",
+    "BC"
+   ]
+  },
+  {
+   "id": "i03",
+   "type": "inference",
+   "text": "The duck has come to eat the bread",
+   "accepted": [
+    "the duck wants the bread",
+    "the ducks are hungry",
+    "the duck is swimming over for food",
+    "the duck is eating the bread"
+   ],
+   "key": "hungry",
+   "elements": [
+    "hungryduck_2",
+    "crumbs_3"
+   ],
+   "cues": [
+    "hungryduck_2",
+    "crumbs_3"
+   ],
+   "effect": [
+    "crumbs_3"
+   ],
+   "chain": 1,
+   "animate": false,
+   "domain": null,
+   "template": "ducks_bread",
+   "event": "e1",
+   "features": {
+    "type": "inference",
+    "chain": 1,
+    "animate": false,
+    "s": -1.309,
+    "r": 1,
+    "d": 0.01,
+    "f": 0.0,
+    "a": 4.47,
+    "zipf_raw": 4.45,
+    "aoa_raw": 3.63,
+    "domain": null,
+    "area_px": 2416
+   },
+   "b": 0.597,
+   "p0": 0.355,
+   "pm1": 0.168,
+   "aoi_cells": [
+    "MC",
+    "BL",
+    "BC"
+   ]
+  },
+  {
+   "id": "i04",
+   "type": "action",
+   "text": "A man is eating an ice cream",
    "accepted": {
     "who": [
      "man",
@@ -81,48 +235,47 @@
      "person"
     ],
     "what": [
-     "feeding the birds",
-     "feeding pigeons",
-     "throwing seeds",
-     "feeding birds",
-     "birds"
+     "eating ice cream",
+     "ice cream cone",
+     "having an ice cream",
+     "eating a cone"
     ]
    },
-   "key": "birds",
+   "key": "ice cream",
    "elements": [
-    "feeder_person_1",
-    "bird_2"
+    "icecream_5"
    ],
    "cues": [],
    "effect": [],
    "chain": 0,
    "animate": true,
    "domain": null,
-   "template": "feed_birds",
-   "event": "e1",
+   "template": "ice_cream",
+   "event": "e2",
    "features": {
     "type": "action",
     "chain": 0,
     "animate": true,
-    "s": 0.206,
+    "s": 0.097,
     "r": 0,
     "d": 0.0,
-    "f": 0.6,
-    "a": 3.52,
-    "zipf_raw": 4.6,
-    "aoa_raw": 3.52,
+    "f": 0.47,
+    "a": 3.33,
+    "zipf_raw": 4.47,
+    "aoa_raw": 3.33,
     "domain": null,
-    "area_px": 20452
+    "area_px": 17540
    },
-   "b": -1.663,
-   "p0": 0.841,
-   "pm1": 0.66,
+   "b": -1.45,
+   "p0": 0.81,
+   "pm1": 0.611,
    "aoi_cells": [
-    "BC"
+    "MR",
+    "BR"
    ]
   },
   {
-   "id": "i02",
+   "id": "i05",
    "type": "entity",
    "text": "It is a sunny day",
    "accepted": [
@@ -157,15 +310,15 @@
     "domain": null,
     "area_px": 13440
    },
-   "b": -1.125,
-   "p0": 0.755,
-   "pm1": 0.531,
+   "b": -1.005,
+   "p0": 0.732,
+   "pm1": 0.501,
    "aoi_cells": [
     "TR"
    ]
   },
   {
-   "id": "i03",
+   "id": "i06",
    "type": "entity",
    "text": "There are a few white clouds",
    "accepted": [
@@ -199,16 +352,16 @@
     "domain": null,
     "area_px": 16532
    },
-   "b": -0.956,
-   "p0": 0.722,
-   "pm1": 0.489,
+   "b": -0.836,
+   "p0": 0.698,
+   "pm1": 0.459,
    "aoi_cells": [
     "TL",
     "TC"
    ]
   },
   {
-   "id": "i04",
+   "id": "i07",
    "type": "entity",
    "text": "There is a path",
    "accepted": [
@@ -243,16 +396,16 @@
     "domain": null,
     "area_px": 51640
    },
-   "b": -1.525,
-   "p0": 0.821,
-   "pm1": 0.628,
+   "b": -1.405,
+   "p0": 0.803,
+   "pm1": 0.6,
    "aoi_cells": [
     "MR",
     "BR"
    ]
   },
   {
-   "id": "i05",
+   "id": "i08",
    "type": "entity",
    "text": "There is a pond",
    "accepted": [
@@ -275,7 +428,7 @@
     "type": "entity",
     "chain": 0,
     "animate": false,
-    "s": 1.177,
+    "s": 1.156,
     "r": 0,
     "d": 0.0,
     "f": -0.02,
@@ -283,11 +436,11 @@
     "zipf_raw": 3.98,
     "aoa_raw": 5.16,
     "domain": null,
-    "area_px": 80472
+    "area_px": 78124
    },
-   "b": -1.462,
-   "p0": 0.812,
-   "pm1": 0.613,
+   "b": -1.332,
+   "p0": 0.791,
+   "pm1": 0.582,
    "aoi_cells": [
     "ML",
     "MC",
@@ -296,7 +449,7 @@
    ]
   },
   {
-   "id": "i06",
+   "id": "i09",
    "type": "entity",
    "text": "There is a big tree",
    "accepted": [
@@ -329,16 +482,16 @@
     "domain": null,
     "area_px": 63700
    },
-   "b": -1.641,
-   "p0": 0.838,
-   "pm1": 0.655,
+   "b": -1.521,
+   "p0": 0.821,
+   "pm1": 0.627,
    "aoi_cells": [
     "MR",
     "BR"
    ]
   },
   {
-   "id": "i07",
+   "id": "i10",
    "type": "entity",
    "text": "There is a lamp post",
    "accepted": [
@@ -373,16 +526,16 @@
     "domain": null,
     "area_px": 8176
    },
-   "b": -0.673,
-   "p0": 0.662,
-   "pm1": 0.419,
+   "b": -0.553,
+   "p0": 0.635,
+   "pm1": 0.39,
    "aoi_cells": [
     "TC",
     "MC"
    ]
   },
   {
-   "id": "i08",
+   "id": "i11",
    "type": "entity",
    "text": "There is a park bench",
    "accepted": [
@@ -415,9 +568,9 @@
     "domain": null,
     "area_px": 12180
    },
-   "b": -0.916,
-   "p0": 0.714,
-   "pm1": 0.479,
+   "b": -0.796,
+   "p0": 0.689,
+   "pm1": 0.449,
    "aoi_cells": [
     "BC",
     "BR"
@@ -425,19 +578,19 @@
   }
  ],
  "counts": {
-  "content": 8,
-  "inference_units": 0,
+  "content": 10,
+  "inference_units": 1,
   "contradictions": 0,
-  "items_total": 8
+  "items_total": 11
  },
  "predicted": {
   "theta_0": {
-   "content": 0.771,
-   "inference": null
+   "content": 0.742,
+   "inference": 0.355
   },
   "theta_minus_1": {
-   "content": 0.559,
-   "inference": null
+   "content": 0.52,
+   "inference": 0.168
   }
  },
  "bands": {
@@ -445,7 +598,7 @@
   "inference_units": false,
   "contradictions": true,
   "content_completeness": false,
-  "inference_completeness": false
+  "inference_completeness": true
  },
  "in_tier": false,
  "checks": {
@@ -468,11 +621,19 @@
  },
  "clutter": {
   "objects": 17,
-  "edge_density": 0.0233,
-  "png_bytes": 154371,
-  "jpeg_bytes": 120688
+  "edge_density": 0.0246,
+  "png_bytes": 168567,
+  "jpeg_bytes": 125360
  },
  "signature": [
+  [
+   "action",
+   0
+  ],
+  [
+   "action",
+   0
+  ],
   [
    "action",
    0
@@ -504,6 +665,10 @@
   [
    "entity",
    0
+  ],
+  [
+   "inference",
+   1
   ]
  ],
  "elements": [
@@ -597,8 +762,23 @@
     730.0
    ],
    "area_px": 84580,
-   "visible_px": 80472,
-   "occlusion": 0.049
+   "visible_px": 78124,
+   "occlusion": 0.076
+  },
+  {
+   "id": "crumbs_3",
+   "label": "Bread crumbs flying toward the water",
+   "role": "scored",
+   "z": -64,
+   "bbox": [
+    424.0,
+    676.0,
+    598.0,
+    702.0
+   ],
+   "area_px": 704,
+   "visible_px": 680,
+   "occlusion": 0.034
   },
   {
    "id": "filler_bush_b",
@@ -661,19 +841,34 @@
    "occlusion": 0.0
   },
   {
-   "id": "filler_bush_r",
-   "label": "Bush",
-   "role": "filler",
-   "z": 650,
+   "id": "hungryduck_2",
+   "label": "animal.duck_01__swim_look__neutral__y090",
+   "role": "scored",
+   "z": 700,
    "bbox": [
-    1448.0,
-    606.0,
-    1568.0,
-    682.0
+    486.0,
+    650.0,
+    562.0,
+    700.0
    ],
-   "area_px": 6628,
-   "visible_px": 6628,
-   "occlusion": 0.0
+   "area_px": 2416,
+   "visible_px": 2416,
+   "occlusion": 0.0,
+   "asset": {
+    "variant": "animal.duck_01__swim_look__neutral__y090",
+    "family": "animal.duck_01",
+    "scale": 0.4083,
+    "mirrored": false,
+    "labels": {
+     "everyday_name": "duck",
+     "accepted_names": [
+      "duck",
+      "duckling",
+      "bird"
+     ],
+     "category": "water_bird"
+    }
+   }
   },
   {
    "id": "tree",
@@ -706,38 +901,67 @@
    "occlusion": 0.0
   },
   {
-   "id": "filler_rock",
-   "label": "Rock",
-   "role": "filler",
-   "z": 960,
+   "id": "duckfeeder_1",
+   "label": "person.kai__throw_bread__smile__y090",
+   "role": "scored",
+   "z": 841,
    "bbox": [
-    792.0,
-    914.0,
-    888.0,
-    962.0
+    614.0,
+    644.0,
+    726.0,
+    846.0
    ],
-   "area_px": 3740,
-   "visible_px": 3740,
-   "occlusion": 0.0
+   "area_px": 8776,
+   "visible_px": 8776,
+   "occlusion": 0.0,
+   "asset": {
+    "variant": "person.kai__throw_bread__smile__y090",
+    "family": "person.kai",
+    "scale": 0.4605,
+    "mirrored": true,
+    "labels": {
+     "everyday_name": "child",
+     "accepted_names": [
+      "child",
+      "kid",
+      "boy",
+      "girl",
+      "son",
+      "daughter"
+     ],
+     "category": "child_person",
+     "person": {
+      "age_group": "child",
+      "skin_tone": "skin3",
+      "hair": "curly_dark"
+     }
+    }
+   }
   },
   {
-   "id": "feeder_person_1",
-   "label": "person.ben__feed_birds_low__smile__y090",
+   "id": "breadair_4",
+   "label": "Bread in the bag and in the air",
+   "role": "background",
+   "z": 843
+  },
+  {
+   "id": "icecream_5",
+   "label": "person.ben__walk_ice_cream__smile__y090",
    "role": "scored",
-   "z": 961.42,
+   "z": 931.46,
    "bbox": [
-    546.0,
-    652.0,
-    670.0,
-    970.0
+    1428.0,
+    628.0,
+    1558.0,
+    940.0
    ],
-   "area_px": 19116,
-   "visible_px": 19060,
-   "occlusion": 0.003,
+   "area_px": 17540,
+   "visible_px": 17540,
+   "occlusion": 0.0,
    "asset": {
-    "variant": "person.ben__feed_birds_low__smile__y090",
+    "variant": "person.ben__walk_ice_cream__smile__y090",
     "family": "person.ben",
-    "scale": 0.5052,
+    "scale": 0.4941,
     "mirrored": false,
     "labels": {
      "everyday_name": "man",
@@ -758,49 +982,19 @@
    }
   },
   {
-   "id": "seeds_4",
-   "label": "Seeds",
-   "role": "setting",
-   "z": 962.42,
+   "id": "filler_rock",
+   "label": "Rock",
+   "role": "filler",
+   "z": 960,
    "bbox": [
-    662.0,
-    800.0,
-    746.0,
-    972.0
+    792.0,
+    914.0,
+    888.0,
+    962.0
    ],
-   "area_px": 704,
-   "visible_px": 568,
-   "occlusion": 0.193
-  },
-  {
-   "id": "bird_2",
-   "label": "animal.bird_02__peck__neutral__y090",
-   "role": "scored",
-   "z": 967.42,
-   "bbox": [
-    670.0,
-    926.0,
-    730.0,
-    970.0
-   ],
-   "area_px": 1392,
-   "visible_px": 1392,
-   "occlusion": 0.0,
-   "asset": {
-    "variant": "animal.bird_02__peck__neutral__y090",
-    "family": "animal.bird_02",
-    "scale": 0.3653,
-    "mirrored": true,
-    "labels": {
-     "everyday_name": "bird",
-     "accepted_names": [
-      "bird",
-      "bluebird",
-      "little bird"
-     ],
-     "category": "bird"
-    }
-   }
+   "area_px": 3740,
+   "visible_px": 3740,
+   "occlusion": 0.0
   },
   {
    "id": "filler_bin_p2",
@@ -838,10 +1032,13 @@
   "usage": {},
   "forced": {
    "events": [
-    "feed_birds"
+    "ice_cream"
+   ],
+   "modules": [
+    "ducks_bread"
    ]
   },
-  "placement_rev": 54
+  "placement_rev": 55
  },
  "probe": true
 }
