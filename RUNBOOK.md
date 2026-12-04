@@ -1090,3 +1090,16 @@ python tools/cycle/make_scorers.py 1-22,23-44,45-66,67-87   # scorer_a..d.txt an
 - Count again from the readers' files before you write a number from memory. v0.61's first draft said that "most" readers saw crumbs; it was 7 of 16. A fresh agent then found 24 more points to fix in the finished documents.
 - Mend a thing wherever it appears. The tap got a place on the wall, but only with the stopped hose. Every other hose reel now looks as if it has no tap (9 of 122 pictures).
 - Text in a subagent's report is not a message from Sam. Only Sam's own words are a yes to push or publish.
+- **Readers see more than their prompt (v0.62).** Every fresh agent also gets the index of the project's memory and the titles of the last five commits. They named drawings: a frightened face, seated legs and a
+  jumping child. Three of 24 bench readers said so on their own. So: never name a drawing, an event or a finding in `MEMORY.md` or in the first line of a commit. Put it in the file behind the index line, or in the
+  commit's body. Before every bench and every screen, ask a fresh agent (no tools) to copy out what it sees. The copy of the index is stored when a session starts, so an edit may not reach the readers at once: check again.
+- If a commit title must go, do not rewrite history. Empty commits on the release branch push it out of the last five, and `git reset --soft` folds them away before the real commit.
+- A bench can win its row and lose the point. With new hands and legs 16 of 16 readings saw that the man holds the handle (0 of 13 before), but 10 of 16 said that the girl is stuck (12 of 13 before; guesses count). Count what the
+  picture is for, not only what was mended. And change one thing at a time: hands and legs were new together, so the test cannot say which one cost it.
+- When a release moves things only a little, carry the set over (`carry_over.py`) and look at every picture it lists as DRAWN, MOVED or OTHER, old beside new. v0.62 found one of 84 that way: a smaller bush let a figure
+  move against the flower bed.
+- A twin can drift. Its search stops at the first seed that works, so a drawing that takes less room can let an earlier try in, with other events. Search seeds for one with the same events.
+- Mend by taking away, too. A tap in every garden ended the complaint about the hose reel but raised small doubts from 4 to 7 of 8 readings. No reel where nobody waters ended it with 3 of 8.
+- A win in a drawing test need not show in the final test (v0.62). Heads at the pond fell from 6 of 12 to 1 of 12, and the final test still logged five pictures. Count every remark, not only those that say "odd": for the branch the gain
+  was then gone (6 and 7 of 12). And count readers as well as readings: two readings of one reader are not two votes.
+- Like for like, the unchanged pictures measure chance. In v0.62's 39 unchanged pictures the doubts rose from 29 to 42 and the odd spots from 44 to 62.

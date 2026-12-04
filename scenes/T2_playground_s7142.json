@@ -6,8 +6,8 @@
  "seed": 7142,
  "mirror": true,
  "versions": {
-  "generator": "0.61.0",
-  "cast_builder": "0.61.0",
+  "generator": "0.62.0",
+  "cast_builder": "0.62.0",
   "weights": "spec-starting-v1",
   "salience_ref": {
    "mu": -4.65,
@@ -160,7 +160,7 @@
     "type": "entity",
     "chain": 0,
     "animate": false,
-    "s": -0.742,
+    "s": -0.629,
     "r": 0,
     "d": 0.0,
     "f": -0.45,
@@ -168,11 +168,11 @@
     "zipf_raw": 3.55,
     "aoa_raw": 4.58,
     "domain": null,
-    "area_px": 5372
+    "area_px": 6300
    },
-   "b": -0.134,
-   "p0": 0.533,
-   "pm1": 0.296,
+   "b": -0.191,
+   "p0": 0.548,
+   "pm1": 0.308,
    "aoi_cells": [
     "ML"
    ]
@@ -210,19 +210,19 @@
     "type": "inference",
     "chain": 1,
     "animate": false,
-    "s": -0.742,
+    "s": -0.629,
     "r": 2,
-    "d": 0.283,
+    "d": 0.278,
     "f": 0.0,
     "a": 4.47,
     "zipf_raw": 4.68,
     "aoa_raw": 3.89,
     "domain": null,
-    "area_px": 5372
+    "area_px": 6300
    },
-   "b": 0.461,
-   "p0": 0.387,
-   "pm1": 0.188,
+   "b": 0.398,
+   "p0": 0.402,
+   "pm1": 0.198,
    "aoi_cells": [
     "ML",
     "BL"
@@ -380,15 +380,16 @@
   {
    "id": "i07",
    "type": "entity",
-   "text": "There is a railing around the playground",
+   "text": "There are a few white clouds",
    "accepted": [
-    "fence",
-    "railing",
-    "playground fence"
+    "clouds",
+    "white clouds",
+    "a few clouds",
+    "fluffy clouds"
    ],
-   "key": "fence",
+   "key": "clouds",
    "elements": [
-    "fence"
+    "clouds_white"
    ],
    "cues": [],
    "effect": [],
@@ -401,37 +402,36 @@
     "type": "entity",
     "chain": 0,
     "animate": false,
-    "s": 1.111,
+    "s": -0.012,
     "r": 0,
     "d": 0.0,
-    "f": 0.21,
-    "a": 6.28,
-    "zipf_raw": 4.21,
-    "aoa_raw": 6.28,
+    "f": 0.16,
+    "a": 3.63,
+    "zipf_raw": 4.16,
+    "aoa_raw": 3.63,
     "domain": null,
-    "area_px": 73320
+    "area_px": 15048
    },
-   "b": -1.258,
-   "p0": 0.779,
-   "pm1": 0.564,
+   "b": -0.682,
+   "p0": 0.664,
+   "pm1": 0.421,
    "aoi_cells": [
-    "ML",
-    "MC",
-    "MR"
+    "TL",
+    "TC"
    ]
   },
   {
    "id": "i08",
    "type": "entity",
-   "text": "There is a swing set",
+   "text": "There is a big tree",
    "accepted": [
-    "swing",
-    "swings",
-    "swing set"
+    "tree",
+    "trees",
+    "big tree"
    ],
-   "key": "swing",
+   "key": "tree",
    "elements": [
-    "swing"
+    "tree"
    ],
    "cues": [],
    "effect": [],
@@ -444,22 +444,22 @@
     "type": "entity",
     "chain": 0,
     "animate": false,
-    "s": 0.246,
+    "s": 0.856,
     "r": 0,
     "d": 0.0,
-    "f": 0.34,
-    "a": 4.16,
-    "zipf_raw": 4.34,
-    "aoa_raw": 4.16,
+    "f": 0.85,
+    "a": 3.57,
+    "zipf_raw": 4.85,
+    "aoa_raw": 3.57,
     "domain": null,
-    "area_px": 21632
+    "area_px": 51148
    },
-   "b": -0.865,
-   "p0": 0.704,
-   "pm1": 0.466,
+   "b": -1.323,
+   "p0": 0.79,
+   "pm1": 0.58,
    "aoi_cells": [
-    "MC",
-    "BC"
+    "TL",
+    "ML"
    ]
   },
   {
@@ -512,12 +512,12 @@
  },
  "predicted": {
   "theta_0": {
-   "content": 0.71,
-   "inference": 0.387
+   "content": 0.709,
+   "inference": 0.402
   },
   "theta_minus_1": {
-   "content": 0.484,
-   "inference": 0.188
+   "content": 0.482,
+   "inference": 0.198
   }
  },
  "bands": {
@@ -548,9 +548,9 @@
  },
  "clutter": {
   "objects": 19,
-  "edge_density": 0.0369,
-  "png_bytes": 207102,
-  "jpeg_bytes": 169307
+  "edge_density": 0.0366,
+  "png_bytes": 200492,
+  "jpeg_bytes": 167045
  },
  "signature": [
   [
@@ -741,8 +741,8 @@
     702.0
    ],
    "area_px": 57704,
-   "visible_px": 52076,
-   "occlusion": 0.098
+   "visible_px": 51148,
+   "occlusion": 0.114
   },
   {
    "id": "limb_3",
@@ -751,25 +751,19 @@
    "z": 700.2
   },
   {
-   "id": "crownleaves_4",
-   "label": "Leaves on the tree",
-   "role": "background",
-   "z": 700.3
-  },
-  {
    "id": "kiteintree_2",
    "label": "Kite caught in the tree",
    "role": "scored",
    "z": 700.5,
    "bbox": [
     26.0,
-    370.0,
-    150.0,
+    376.0,
+    154.0,
     506.0
    ],
-   "area_px": 5428,
-   "visible_px": 5372,
-   "occlusion": 0.01
+   "area_px": 6356,
+   "visible_px": 6300,
+   "occlusion": 0.009
   },
   {
    "id": "slide",
@@ -1046,6 +1040,6 @@
    "carry_box": 1
   },
   "forced": null,
-  "placement_rev": 55
+  "placement_rev": 56
  }
 }

@@ -170,7 +170,24 @@ def flower(x, y, col, h=60, r=11):
     return s
 
 
-def flowerbed(cx, cy, s=1.0, n=8, rx=125):
+def _flower62(x, y, col, h=60, r=11, lean=1):
+    """v0.62 (WINDBEND): a flower bent over by the wind, its stem curving toward lean (1 right, -1 left); the same colours and sizes as flower()."""
+    dx, up = lean * h * 0.33, h * 0.92
+    s = stroke(f"M {P(x, y)} Q {P(x + dx * 0.1, y - up * 0.7)} {P(x + dx, y - up)}", "#3f8f3a", 5 * r / 11, OW * 0.6)
+    s += ell(x + lean * 12 * r / 11, y - h * 0.4, 9 * r / 11, 4.5 * r / 11, "#3f8f3a", OW * 0.6, rot=-lean * 15)
+    for i in range(5):
+        a = math.radians(72 * i - 90 + lean * 25)
+        s += circ(x + dx + math.cos(a) * r, y - up + math.sin(a) * r, r * 0.75, col, OW * 0.7)
+    s += circ(x + dx, y - up, r * 0.55, C["yellow"] if col != C["yellow"] else C["orange"], OW * 0.7)
+    return s
+
+
+def flowerbed(cx, cy, s=1.0, n=8, rx=125, lean=0):
+    """lean (v0.62, WINDBEND): 1 or -1, every flower bent to the right or left by the wind; 0: upright, as before."""
+    if lean:
+        flower = lambda *a: _flower62(*a, lean=lean)
+    else:
+        flower = globals()["flower"]
     svg = ell(cx, cy, rx * s, 36 * s, C["soil"])
     cols = [C["red"], C["yellow"], C["purple"], C["pink"], C["red"], C["orange"], C["purple"], C["yellow"]]
     for i in range(n):
@@ -189,9 +206,12 @@ def pot(x, y, plant_col, s=1.0):
     return svg
 
 
-def planter(x, y, s=1.0):
+def planter(x, y, s=1.0, lean=0):
     svg = rect(x - 60 * s, y - 46 * s, 120 * s, 46 * s, C["slate"], 4 * s)
     for i, col in enumerate((C["red"], C["yellow"], C["pink"], C["orange"])):
+        if lean:        # v0.62 (WINDBEND)
+            svg += _flower62(x - 42 * s + i * 28 * s, y - 40 * s, col, 34 * s, 8 * s, lean)
+            continue
         svg += flower(x - 42 * s + i * 28 * s, y - 40 * s, col, 34 * s, 8 * s)
     return svg
 
@@ -952,13 +972,16 @@ def ball(x, y, r, col=None):
     return svg
 
 
-def beach_ball(x, y, r, col=None):
-    """v0.28: a ball of coloured panels meeting at a cap (one white band round a blue ball: "a blue planet-like sphere"; two bands across it were a target)."""
+def beach_ball(x, y, r, col=None, wide=0):
+    """v0.28: a ball of coloured panels meeting at a cap (one white band round a blue ball: "a blue planet-like sphere"; two bands across it were a target).
+    wide (v0.62, templates BOUGH): degrees by which each white panel is wider on either side; alone on the leaves, with no lighter clumps at its rim,
+    the ball's blue is their grey and 30% of it stood off (compose.GREY56_SHARE asks for 35%)."""
     col = col or C["blue"]
     svg = circ(x, y, r, col)
     px_, py_ = x - 0.22 * r, y - 0.52 * r          # the cap, turned toward the viewer's upper left
     rr = max(0.5, r - OW * 0.5)
     for a0, a1 in ((-35, 15), (65, 115), (165, 215)):
+        a0, a1 = a0 - wide, a1 + wide
         ax, ay = x + rr * math.cos(math.radians(a0)), y + rr * math.sin(math.radians(a0))
         bx, by = x + rr * math.cos(math.radians(a1)), y + rr * math.sin(math.radians(a1))
         svg += (f'<path d="M {P(px_, py_)} Q {P((px_ + ax) / 2 + 0.10 * r, (py_ + ay) / 2 - 0.10 * r)} {P(ax, ay)} A {rr:.1f} {rr:.1f} 0 0 1 {P(bx, by)} '
@@ -1298,6 +1321,12 @@ def _sw61(name):
     """v0.61: the scene's switch NAME (scenegen.scene.sw61), as _sw60 is for v0.60's."""
     scn = sys.modules.get("scenegen.scene")
     return scn.sw61(name) if scn is not None and hasattr(scn, "sw61") else "O"
+
+
+def _sw62(name):
+    """v0.62: the scene's switch NAME (scenegen.scene.sw62), as _sw61 is for v0.61's."""
+    scn = sys.modules.get("scenegen.scene")
+    return scn.sw62(name) if scn is not None and hasattr(scn, "sw62") else "O"
 
 
 def _splat28(x, y, s, col, lump):
@@ -2226,7 +2255,7 @@ SEESAW_SEAT57 = dict(u0=10.0, u1=60.0, h=10.5, w=7.0, back_h=42.0, back_u=5.0, c
                      back_d=38.0)      # (back_d: how far above the axis the back of a seat drawn where its rider sits reaches, SEAT "D")
 
 
-def seesaw(cx, base_y, s=1.0, tilt=0.0, L=212, inset=0, ground=False, pad=False, up=(0, 0), arch=(False, False), bumper=0.0, backs=False, seat57=False, hide57=()):
+def seesaw(cx, base_y, s=1.0, tilt=0.0, L=212, inset=0, ground=False, pad=False, up=(0, 0), arch=(False, False), bumper=0.0, backs=False, seat57=False, hide57=(), grip62=None):
     """Seesaw on a pivot; tilt > 0 lifts the right end. Returns svg and the two seat points.
     inset (v0.28) moves the seats and handles in from the plank's ends; ground (v0.28) casts one shadow under the whole plank, for the riders too.
     up (v0.32): how much taller each end's handle stands, in units (left, right), for a rider raised onto the plank who grips it.
@@ -2300,7 +2329,17 @@ def seesaw(cx, base_y, s=1.0, tilt=0.0, L=212, inset=0, ground=False, pad=False,
         # pic_34). "C" that, and the handles of both ends in grey metal, against which a dark hand shows. "O": v0.60's
         h61 = _sw61("HANDLE2")
         col61 = C["gray"] if h61 == "C" else C["charcoal"]
-        if name in hide57 and h61 != "O":
+        # v0.62 (the scene's switch HANDLE, templates.SeesawPlay.ride; vision/flaws_v061.md R3): grip62 gives, for an end whose rider's fists close on his handle
+        # (the cast's GRIP62), the fists' middle: the handle's bar stands there, its post straight under it on the plank
+        fist62 = (grip62 or {}).get(name)
+        if fist62 and name in hide57 and h61 != "O":
+            e62 = left if name == "left" else right
+            px62, py62 = fist62[0], e62[1] - (fist62[0] - e62[0]) * math.tan(a)
+            qx62 = px62 + sg * 22 * s * math.cos(a)
+            qy62 = e62[1] - (qx62 - e62[0]) * math.tan(a) - 6 * s
+            svg += stroke(poly_d([(px62, py62 - 6 * s), (px62, fist62[1])]), col61, 6 * s, OW * 0.7)
+            svg += stroke(f"M {P(px62 - sg * 9 * s, fist62[1])} L {P(px62 + sg * 7 * s, fist62[1])} Q {P(qx62, fist62[1])} {P(qx62, qy62)}", col61, 6 * s, OW * 0.7)
+        elif name in hide57 and h61 != "O":
             g61 = seat57.get(name) if isinstance(seat57, dict) else None
             e61 = left if name == "left" else right
             u61 = (g61["u1"] if g61 else 92.0) + HANDLE61_AHEAD
@@ -2461,9 +2500,13 @@ def sand_pail(x, y, s=1.0, col=None):
     return svg, (x - 18 * s, y - 50 * s, x + 38 * s, y)
 
 
-def stroller(x, y, s=1.0, f=1, grip=None, short=False, face=False):
+# v0.62 (BABY): the cast's skin colours (assets/palette.json), by the label a cast member carries
+SKIN62 = {"skin1": "#f2cba8", "skin2": "#c98b5e", "skin3": "#8a5536", "skin4": "#e2a97f"}
+
+
+def stroller(x, y, s=1.0, f=1, grip=None, short=False, face=False, skin="skin1"):
     """Baby stroller seen from the side, handle toward -f (the pusher stands on that side).
-    grip: the pusher's hands; the handle bar is drawn up to them."""
+    grip: the pusher's hands; the handle bar is drawn up to them. skin (v0.62, BABY): the baby's skin colour, a key of SKIN62."""
     r = 20 * s
     svg = circ(x - f * 46 * s, y - r, r, C["charcoal"]) + circ(x + f * 40 * s, y - r, r, C["charcoal"])
     # v0.61 (two switches of sw61; vision/flaws_v060.md O5 and O19). PRAMAXLE: the wheels hung under the body with a gap and nothing between
@@ -2479,7 +2522,7 @@ def stroller(x, y, s=1.0, f=1, grip=None, short=False, face=False):
     svg += poly(body, C["teal"])
     hood = f"M {P(x - f * 56 * s, y - 92 * s)} Q {P(x - f * 58 * s, y - 150 * s)} {P(x + f * 10 * s, y - 146 * s)} L {P(x + f * 4 * s, y - 92 * s)} Z"
     svg += shape(hood, C["navy"])
-    svg += circ(x - f * 20 * s, y - 102 * s, 13 * s, C["skin1"], OW * 0.7)      # the baby, under the hood
+    svg += circ(x - f * 20 * s, y - 102 * s, 13 * s, SKIN62.get(skin, C["skin1"]), OW * 0.7)      # the baby, under the hood
     if face:
         # v0.16: a sleeping baby's face, closed eyes and a small mouth, and a curl of hair (a plain round head "has no face
         # drawn", "could be read as a pillow or ball")

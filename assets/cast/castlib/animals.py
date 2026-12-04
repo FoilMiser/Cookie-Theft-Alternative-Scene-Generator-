@@ -1864,6 +1864,12 @@ SLEEP56 = os.environ.get("TPDB_SLEEP56", "B")
 SLEEP56_P = dict(cx=-0.06, neck=(-0.35, -0.88, -0.17), pitch=-4.0, turn=-28.0, hip_back=0.08, chest_y=-0.08, sc=(1.12, 0.76, 1.0),
                  fdy=(0.10, 0.14), fx=(0.050, 0.050), tail=((-0.85, 0.40, -0.30), (-0.75, -0.65, -0.02), (-0.10, -1.0, 0.02)), sag=0.018)
 SLEEP56_P.update(json.loads(os.environ.get("TPDB_SLEEP56_P", "{}")))
+# v0.62 (TPDB_SLEEP62; O9): the sleeping dog's rump stood off the ground over a hind paw, its tail a stump run together with the haunch.
+# "B" (sleep_paws_turn, the dogs): the hips lower, the hind paws flat on the ground beside the body, the tail lying on the ground behind it
+# as a shape of its own. "O": v0.61's sleep_paws_turn
+SLEEP62 = os.environ.get("TPDB_SLEEP62", "B")
+SLEEP62_P = dict(hip_dz=-0.018, hip_back=0.08, out=0.020, up=0.15, tail=((-0.35, 0.80, -0.75), (-0.90, 0.35, -0.12), (-0.90, -0.30, 0.0)))
+SLEEP62_P.update(json.loads(os.environ.get("TPDB_SLEEP62_P", "{}")))
 # v0.56 (TPDB_DOOR56; I2): the dog at the door sat looking level past it, and was a dog carrying its lead beside a dog asking for its walk.
 # "B" (sit_wait): sitting as it did, the head tipped up toward the door's handle and the far forepaw raised toward the door, as a dog
 # paws at a door it wants opened. "O": v0.55's sit_wait
@@ -2222,6 +2228,16 @@ def make_quadruped_poses48(rig, S, kind, A):
         if SLEEP56 != "O" and dog:
             # v0.56 (TPDB_SLEEP56): curled, the chin laid level on the forepaws, the tail round to the front
             q = SLEEP56_P
+            if SLEEP62 != "O":
+                # v0.62 (TPDB_SLEEP62): the same front half, the hips lower, the hind paws flat, the tail behind on the ground
+                r = SLEEP62_P
+                torso(hip=(hip_y - r["hip_back"], LIE_Z[0] + r["hip_dz"]), chest=(q["chest_y"], LIE_Z[1] - 0.004), chest_x=q["cx"], spine_scale=tuple(q["sc"]))
+                look(neck=tuple(q["neck"]), pitch=q["pitch"], turn=q["turn"])
+                lie_fore("L", q["fdy"][0], x=q["fx"][0] + q["cx"] * 0.5)
+                lie_fore("R", q["fdy"][1], x=q["fx"][1] - q["cx"] * 0.5)
+                lie_hind(out=r["out"], up=r["up"])
+                tail(*[tuple(t) for t in r["tail"]])
+                return
             torso(hip=(hip_y - q["hip_back"], LIE_Z[0]), chest=(q["chest_y"], LIE_Z[1] - 0.004), chest_x=q["cx"], spine_scale=tuple(q["sc"]))
             look(neck=tuple(q["neck"]), pitch=q["pitch"], turn=q["turn"])
             lie_fore("L", q["fdy"][0], x=q["fx"][0] + q["cx"] * 0.5)

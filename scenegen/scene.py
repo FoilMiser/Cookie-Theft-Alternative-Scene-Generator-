@@ -587,7 +587,25 @@ class PlacementError(Exception):
 #   half as wide and deep again. WAKE "B": a duck's ripples stay on the water.
 #   Not taken: JUMPLOW (the shadow nearer the jumping child: "dancing" in 7 of 12 readings for 2 of 12) and POINTBALL (the arm in line with
 #   the stuck ball: the ball named first in 5 of 12 descriptions for 6 of 12, and it costs places).
-PLACEMENT_REV = 55
+# revision 56 (v0.62): the list of v0.61's screen (vision/flaws_v061.md), each drawing behind a switch of its own (sw62, below). Counts are of
+# readings in v0.62's blind tests (vision/isolation_v062.md), old drawing then new.
+#   TAPALL "C": no hose reel where nobody uses the hose; where somebody waters, a tap on the wall feeds the reel. "No tap": 5 of 8, then 0 of 8.
+#   "B" (a tap and a reel in every garden) had 0 of 8 too, but other small doubts in 7 of 8 readings for C's 3.
+#   JUMPLINE "C": three short lines under the jumping child's feet. Floating offered by 2 of 8, then 0 of 8; the lines read as motion 8 of 8.
+#   "B" (the child nearer the ground): floating 0 of 8, but another idea in 4 of 8 (2 of 8 before, 1 of 8 with the lines).
+#   HEADEDGE "B": a figure whose head lies over the front edge of the pond is moved, by 70 at most. Overlap named in 6 of 12, then 1 of 12.
+#   TWOBIRDS "B": two birds at one person's feet have one size (different in 4 of 4, then 0 of 4).
+#   BOUGH "B": a branch starts behind a clump of leaves; no pale clumps. Tree called odd in 5 of 12, then 2 of 12 (or remarked on: 6, then 7).
+#   GROUND "B": a sweeper stands on paving and a raker on grass, if there is room (ground odd in v0.61's screen 4 of 5; in the test 0 of 5 both ways).
+#   FENCETOP "B": the fence is level, with a rail, when an animal stands on it (odd in 2 of 4, then 0 of 4).
+#   ROLLER "B": the board is painted up to the middle of the roller's sleeve (order of the boards remarked on in 2 of 3, then 1 of 3).
+#   DOGSIZE "B": the sleeping dog a third larger, and drawn again (cast, SLEEP62). BABY "B": the baby has the skin colour of who pushes it.
+#   LEAN "B": the held balloons stand more upright. WINDBEND "B": the flowers bend with the wind that takes a hat. BUSHPOND "B": the left bush of
+#   the park is smaller and clear of the pond. With it, whoever sits on air keeps off the flower bed (one sitter had moved against it).
+#   Not taken: HANDLE with the cast's GRIP62 (the man's fists on his seesaw handle: the girl is said to be stuck in 5 of 8 readings for 7 of
+#   8, and ordinary play is offered in 4 and 5 of 8 for 2 of 8; ASTRIDE62 was on in both), ASTRIDE62 (her legs), SLIDEIN (the child deeper in the slide) and CANARM (the
+#   watering can over the arm): no gain.
+PLACEMENT_REV = 56
 # v0.56: the revision from which v0.56's drawings of the scene act, each behind a switch of its own (TPDB_<NAME>56: "B" the new drawing,
 # "O" the drawing as v0.55 had it). The whole-scene bench sets TPDB_REV56=49, to build v0.55's own records again with them.
 REV56 = int(__import__("os").environ.get("TPDB_REV56", "50"))
@@ -682,6 +700,22 @@ def sw61(name):
     return env.get("TPDB_" + name + "61", SW61_DEFAULT.get(name, "B"))
 
 
+# v0.62: the revision from which v0.62's drawings of the scene act, each behind a switch of its own (TPDB_<NAME>62: "B" the new drawing,
+# "O" the drawing as v0.61 had it). A whole-picture bench sets TPDB_REV62=55, to build v0.61's own records again with them.
+REV62 = int(__import__("os").environ.get("TPDB_REV62", "56"))
+SW62_DEFAULT = {"TAPALL": "C", "JUMPLINE": "C", "CANARM": "O", "SLIDEIN": "O", "HANDLE": "O"}      # a switch that is not named here is "B"; one that was not taken is named here with "O"
+
+
+def sw62(name):
+    """The value of v0.62's switch NAME for the record being built: "O" under revision REV62, else TPDB_<NAME>62 or its default."""
+    env = __import__("os").environ
+    if PLACEMENT_REV < REV62:
+        return "O"
+    if env.get("TPDB_ONLY62") is not None and name not in env["TPDB_ONLY62"].split(","):
+        return "O"         # (a bench arm: only the named switches act)
+    return env.get("TPDB_" + name + "62", SW62_DEFAULT.get(name, "B"))
+
+
 EDGE49 = __import__("os").environ.get("TPDB_EDGE49", "B")      # "O": revision 45's 4 px
 EDGE49_PX = int(__import__("os").environ.get("TPDB_EDGE49_PX", "8"))      # the margin; 14 was the first value
 POND48 = __import__("os").environ.get("TPDB_POND48", "B")      # "O": revision 44's pond
@@ -749,6 +783,12 @@ def backdrop_outlines(S):
         im = np.asarray(K.render_png(K.svg_doc(body), int(D.W * K.MASK_SCALE)).convert("RGB")).astype(int)
         _OUTLINES[key] = (im < 60).all(axis=2)
     return _OUTLINES[key]
+
+
+# v0.62 (HEADEDGE): POND50_SHARE for a figure moved by Scene.heads_off62, so that the whole head may lie over the water and the edge run under
+# the chin (at 0.30 an upright grown figure's chin is on the edge; those that are moved up need 0.31 to 0.36)
+POND62_SHARE = float(__import__("os").environ.get("TPDB_POND62_SHARE", "0.37"))
+MOVE62 = 70.0          # (HEADEDGE) how far a figure may be moved
 
 
 class Scene:
@@ -1012,7 +1052,7 @@ class Scene:
             # units below the feet with the broom, and by the box the rule took the front of the ground from every such pose
             return False
         if p is not None and p.family.startswith("person.") and "pond" not in getattr(self, "exempt", ()) and not p.m["variant"].get("airborne") \
-                and sw56("PONDFIG") != "O" and not self.clear_of_pond_v50(bbox):
+                and sw56("PONDFIG") != "O" and not self.clear_of_pond_v50(bbox, POND62_SHARE if getattr(self, "nudge62", None) == (p.X, p.Y) else None):
             return False
         if p is not None and p.family.startswith("person.") and sw56("BOXHAND") != "O"                 and not sys.modules["scenegen.templates"].hand_clear56(self, p):
             # revision 50 (templates BOXHAND): nobody placed after the floating box raises a hand within reach of it (a waver's hand
@@ -1734,6 +1774,136 @@ class Scene:
             self.add_lanes(p)
             return p
         return None
+
+    # ------------------------------------------------------------ v0.62: heads off the pond's front edge (the switch HEADEDGE)
+    HEAD62_GAP = 6.0       # the open ground between a head and the edge
+    HEAD62_WATER = 2.0     # and the open water (head_box reaches a little under the chin; at 6 no place in front of the water passes PONDFIG's share)
+
+    HEAD62_EVENTS = ("ice_cream", "run", "feed_birds", "walk_dog", "carry_box", "carry_bag", "photo", "rain_coming", "picnic", "wave", "sitting_on_air")
+
+    def heads_off62(self):
+        """v0.62 (the switch HEADEDGE; vision/flaws_v061.md R2: a head across the front edge of the pond or of the fruit stall, pictures 60, 106,
+        111, 117, 120, 122). "B": when the whole picture stands (compose.elements_of), a figure of HEAD62_EVENTS whose head lies across the edge is
+        moved, with all that its event drew, by the shortest way (at most MOVE62 units) that brings the head clearly onto the grass or
+        clearly onto the water and passes the tests of a place. Where no move passes, it stays. No number is drawn and nothing else of
+        the picture moves. (Moved while the figures are placed, it sent those placed later to other places.) "O": no move."""
+        if sw62("HEADEDGE") == "O" or self.setting_id not in ("park", "street") or getattr(self, "heads62", None) is self.ev_of:
+            return
+        import copy
+        self.heads62 = self.ev_of           # (once a layout)
+        moves = sorted(((dx, dy) for dx in range(-72, 73, 6) for dy in range(-68, 69, 2) if 0 < math.hypot(dx, dy) <= MOVE62), key=lambda q: math.hypot(*q))
+        for eid in list(self.assets):
+            p = self.assets[eid]
+            t = next((t for t in self.templates if t.ev == self.ev_of.get(eid)), None)
+            if t is None or t.id not in self.HEAD62_EVENTS or not self.head_edge62(p):
+                continue
+            own_a = {k: a for k, a in self.assets.items() if self.ev_of.get(k) == t.ev}
+            own_s = {k: e for k, e in self.svgs.items() if self.ev_of.get(k) == t.ev}
+            all_a, air, lanes = self.assets, self.airzones, self.lanes
+            self.assets = {k: a for k, a in all_a.items() if k not in own_a}
+            self.airzones = [z for z in air if not any(z == e.get("bbox") for e in own_s.values())]
+            self.lanes = [z for z in lanes if z[1] is not t]
+            self.exempt, self.placing = t.features(self.setting_id) | set(t.uses) | set(t.exclusive), t
+            ign = tuple(own_s)
+            fill = [e["bbox"] for e in self.svgs.values() if e["role"] == "filler" and e.get("bbox")]
+
+            def moved(a, dx, dy):
+                q = copy.copy(a)
+                q.X, q.Y, q.depth_y, q.z = a.X + dx, a.Y + dy, a.depth_y + dy, a.z + dy
+                return q
+
+            def ok(dx, dy, low):
+                q = moved(p, dx, dy)
+                if self.head_edge62(q) or not (t.id == "picnic" or (self.S.walkable(q.X, q.Y) and not self.S.in_soft(q.X, q.Y) and self.feet_free(q.X, q.Y))):
+                    return False
+                if t.id == "picnic" and abs(dx) + abs(dy) > 16:
+                    return False            # (on the blanket, which stays)
+                for a in own_a.values():
+                    c = moved(a, dx, dy)
+                    self.nudge62 = (c.X, c.Y)
+                    if not self.fits(c.bbox(), ign, 0.15 if t.id == "picnic" else 0.12) or not self.lanes_ok(c):
+                        return False
+                    if a is not p and not self.S.walkable(c.X, c.Y):
+                        return False
+                    b = c.bbox()
+                    if any(self.overlap((b[0], b[3] - 0.3 * (b[3] - b[1]), b[2], b[3]), z) > 0.02 for z in fill):
+                        return False
+                for k, e in own_s.items():
+                    b = e.get("bbox")
+                    if not b or not b[2] > b[0]:
+                        continue
+                    z = (b[0] + dx, b[1] + dy + (low if k.startswith("speedlines") else 0), b[2] + dx, b[3] + dy + (low if k.startswith("speedlines") else 0))
+                    if not self.fits(z, ign, 0.06) and self.fits(b, ign, 0.06):
+                        return False
+                    if k.startswith("speedlines") and not self.setting_clear(z, only=("pond", "stall")):
+                        return False
+                return True
+            got = next(((dx, dy, low) for dx, dy in moves for low in ((0, 10, 20) if any(k.startswith("speedlines") for k in own_s) else (0,)) if ok(dx, dy, low)), None)
+            self.assets, self.airzones, self.lanes, self.exempt, self.placing, self.nudge62 = all_a, air, lanes, (), None, None
+            if got is None or not self.stands62():
+                continue
+            back = (dict(self.assets), {k: dict(e) for k, e in own_s.items()})
+            dx, dy, low = got
+            for k, a in own_a.items():
+                self.assets[k] = moved(a, dx, dy)
+            for k, e in own_s.items():
+                l_ = dy + (low if k.startswith("speedlines") else 0)
+                b = e.get("bbox")
+                e["svg"] = f'<g transform="translate({dx} {l_})">{e["svg"]}</g>'
+                e["z"] += dy
+                if b:
+                    e["bbox"] = (b[0] + dx, b[1] + l_, b[2] + dx, b[3] + l_)
+            if not self.stands62():
+                self.assets = back[0]
+                self.svgs.update(back[1])
+
+    def stands62(self):
+        """(HEADEDGE) Does the layout pass the last tests (planner.finalize: what is covered, legibility, grey)? A figure is moved only in a
+        layout that passes them without the move, so that a layout that was refused is not taken now, and goes back where the moved layout
+        would be refused."""
+        from . import compose as K
+        els = K.elements_of(self)
+        stats = K.measure(self, els, self.mirror_scene)
+        if any(e not in stats or stats[e]["occlusion"] > 0.20 for it in self.items for e in it["elements"]):
+            return False
+        return K.legibility(self, els, stats)[0] and (sw56("GREY") == "O" or K.grey_check(self, els, stats, self.mirror_scene)[0])
+
+    def head_edge62(self, p):
+        """(HEADEDGE) True where the head of a person on the ground lies across the pond's front edge (its sandy shore and the two lines of
+        it), or across the front edge of the fruit stall's table. False for an event that has its place at the pond or the stall."""
+        if not p.family.startswith("person.") or abs(p.Y - p.depth_y) > 30:
+            return False        # (a runner is drawn off the ground, "airborne", and has a head like any other)
+        ex, h, g = getattr(self, "exempt", ()), head_box(p), self.HEAD62_GAP
+        A = self.S.anchors.get("pond")
+        if A and "center" in A and "pond" not in ex and p.Y > A["center"][1]:
+            (cx, cy), rx, ry = A["center"], A["rx"], A["ry"]
+            d, m = 0.115 * ry, 0.03 * rx                # (draw.pond's shore: the water's own oval inside the pond's)
+            sides = set()
+            for i in range(7):
+                x = h[0] + (h[2] - h[0]) * i / 6
+                t = abs(x - cx) / rx
+                if t >= 1.0:
+                    continue
+                arc = ry * (1 - t * t) ** 0.5
+                u = abs(x - cx) / (rx - m)
+                water = cy - d + (ry - d) * (1 - u * u) ** 0.5 if u < 1.0 else cy - 1e3
+                if h[1] >= cy + arc + g:
+                    sides.add("grass")
+                elif h[3] <= water - self.HEAD62_WATER and h[1] >= cy - arc + g:
+                    sides.add("water")
+                elif h[3] <= cy - arc - g:
+                    sides.add("behind")
+                else:
+                    return True
+            if len(sides) > 1:
+                return True
+        st = next((e["bbox"] for e in self.S.elements if e["id"] == "stall" and e.get("bbox")), None) if "stall" not in ex else None
+        if st is not None and p.Y > st[3]:
+            s_ = (st[3] - st[1]) / 248.0                # (draw.fruit_stall: 152 units over a table top 96 above the ground)
+            edge = st[3] - 66 * s_                      # the table's front edge
+            if min(h[2], st[2] - 16 * s_) > max(h[0], st[0] + 16 * s_) and h[1] < edge + g and h[3] > edge - g:
+                return True
+        return False
 
     def svg(self, eid, label, svg, z, bbox, role="scored"):
         self.svgs[eid] = {"id": eid, "label": label, "svg": svg, "z": z, "bbox": bbox, "role": role, "kind": "svg"}

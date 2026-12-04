@@ -763,6 +763,35 @@ def _sit_hang58(P, q):
         P.rig.aim_dir(f"foot_{sd}", (0, -0.45, -1))
 
 
+# v0.62 (TPDB_ASTRIDE62; vision/flaws_v061.md O6): the far leg of the child stuck up on the heavy seesaw (seesaw_stuck_call, STUCK59's posture).
+# "O": v0.61's: the far thigh 28 degrees under level, so that its knee stands up between the handle's two bars, and the far shin behind the
+# near one, so that only the far shoe shows under the plank, beside the near shin. "B": the far thigh lies behind the near one, and the far
+# shin hangs ahead of it: its skin and its shoe come out from under the plank with grass between the two legs. "C": the far thigh level,
+# the knee and half the shin seen over the plank, the rest under it. The near leg is the same in every value.
+# Not taken (v0.62's bench, B in both new arms): her legs or seat were remarked on in 3 of 8 readings, then in 3 and 5 of 8.
+#   thigh: how many degrees higher than the near thigh the far one lies; shin: how far ahead of plumb the far shin hangs, in degrees;
+#   toe: the far toes' direction (ahead, down)
+ASTRIDE62 = _os44.environ.get("TPDB_ASTRIDE62", "O")
+# (B's first trial, the shin 24 degrees ahead: the foot stood out past the fist, which widened the girl's image and moved the whole girl, her
+# face too, by a quarter of a pixel. At 8 degrees the image keeps its size and the rest of her is v0.61's to the pixel)
+ASTRIDE62_P = {"B": dict(thigh=0.0, shin=8.0, toe=(0.2, 1.0)), "C": dict(thigh=34.0, shin=0.0, toe=(0.75, 1.0))}.get(ASTRIDE62, {})
+ASTRIDE62_P.update(__import__("json").loads(_os44.environ.get("TPDB_ASTRIDE62_P", "{}")))
+
+
+def _far_leg62(P):
+    """v0.62 (TPDB_ASTRIDE62): the far leg set from the near leg, as it is now posed, by the angles of ASTRIDE62_P."""
+    upd()
+    q = ASTRIDE62_P
+    hip, knee, ank = P.rig.head("thigh_R"), P.rig.head("shin_R"), P.rig.tail("shin_R")
+    t, sh = (knee - hip).length, (ank - knee).length
+    a = math.atan2(hip.z - knee.z, hip.y - knee.y) - math.radians(q["thigh"])       # (how far under level; ahead is -y)
+    b = math.radians(q["shin"])
+    h = P.rig.head("thigh_L")
+    tgt = Vector((h.x + (hip.x - ank.x), h.y - t * math.cos(a) - sh * math.sin(b), h.z - t * math.sin(a) - sh * math.cos(b)))
+    P.rig.ik2("thigh_L", "shin_L", tgt, (0, -1, 0.6))
+    P.rig.aim_dir("foot_L", (0, -q["toe"][0], -q["toe"][1]))
+
+
 def _sit_ask59(P, q):
     """v0.59 (TPDB_STUCK59): lo_sit_hang's own seat and hanging legs (the hips, the feet and the toes where v0.14 set them, so that the scene
     seats her as it did), under a trunk that leans q["lean"] degrees toward the other end and a head at q["pitch"] and q["turn"]."""
@@ -772,6 +801,8 @@ def _sit_ask59(P, q):
     P.place_legs({"L": (0.03, -0.16 * s, -0.14 * s), "R": (-0.03, -0.04 * s, -0.20 * s)}, hint=(0, -1, 0.6))
     for sd in ("L", "R"):
         P.rig.aim_dir(f"foot_{sd}", (0, -0.45, -1))
+    if ASTRIDE62 != "O":
+        _far_leg62(P)
 
 
 def lo_sit_hang(P, head_pitch=-10.0, head_turn=-40.0, hang58=None, ask59=None):
@@ -1020,10 +1051,39 @@ HEAVY57_P = dict(pitch=18.0, lean=2.0, back=0.05, up=0.075, out=0.0)
 HEAVY57_P.update(__import__("json").loads(_os44.environ.get("TPDB_HEAVY57_P", "{}")))
 
 
+# v0.62 (TPDB_GRIP62; vision/flaws_v061.md R3): the hands of the grown rider on the seesaw's low end (seesaw_low_look). "O": v0.61's, a hand on
+# each knee, which stop a hand's breadth short of his handle. "B": both fists on the handle. "C": the near fist on the handle and the far
+# hand on the far knee. The pose holds a prop anchor `handle` (the fists' middle, or the near fist), where the scene draws his handle
+# (templates.SeesawPlay.ride, the scene's switch HANDLE); "O" has no such anchor, and the handle stands where v0.61 had it.
+# Not taken (v0.62's bench): he holds his handle in 8 of 8 readings of B and C (0 of 8 before), but the girl is said to be stuck in 5 of 8 for 7 of 8.
+#   near, far: where a fist closes, from the knee: (toward the figure's left, ahead, up), in metres of a grown figure
+GRIP62 = _os44.environ.get("TPDB_GRIP62", "O")
+GRIP62_P = dict(near=(0.02, -0.13, 0.10), far=(-0.02, -0.18, 0.10))
+GRIP62_P.update(__import__("json").loads(_os44.environ.get("TPDB_GRIP62_P", "{}")))
+
+
+def _grip62(P):
+    """v0.62 (TPDB_GRIP62 "B", "C"): see the switch."""
+    upd()
+    u, q = P.u, GRIP62_P
+    kn, kf = P.rig.head("shin_R"), P.rig.head("shin_L")
+    if GRIP62 == "C":
+        h = HEAVY57_P
+        tg = {"R": (kn + Vector(q["near"]) * u, (-0.8, 0.5, -0.4)), "L": (Vector((kf.x + h["out"] * u, kf.y + h["back"] * u, kf.z + h["up"] * u)), (0.8, 0.5, -0.4))}
+        P.arms(tg)
+        P.hand("L", "open", palm=(0, 0, -1))
+        P.panchor("handle", P.grip("R"))
+    else:
+        P.arms({"R": (kn + Vector(q["near"]) * u, (-0.8, 0.5, -0.4)), "L": (kf + Vector(q["far"]) * u, (0.8, 0.5, -0.4))})
+        P.panchor("handle", (P.grip("L") + P.grip("R")) / 2)
+
+
 def up_knees_low(P):
     """v0.57 (TPDB_HEAVY57): seated on the seesaw's low end with nothing in the hands: a hand on each knee, the head up toward the child at
     the other end. (A first trial with both forearms out and the palms up, a shrug, was two flat hands held out over the knees in a side
     view, where a palm turned up cannot be told from one turned down.)"""
+    if GRIP62 != "O":
+        return _grip62(P)
     upd()
     u = P.u
     q = HEAVY57_P

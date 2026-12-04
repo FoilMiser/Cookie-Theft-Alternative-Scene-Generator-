@@ -49,45 +49,46 @@ DESCR = {
 }
 
 # the screens the page compares: the current one and the one before it
-PREV, CUR = "v060", "v061"
+PREV, CUR = "v061", "v062"
 
-# v0.61: a new set, new probes and new planner numbers, and the mends of vision/flaws_v060.md. The drawings of the scene are behind scene.sw61
-# (placement revision 55), those of the cast behind TPDB_HOLD61, TPDB_DUCK61, TPDB_DOGEYE61 and TPDB_MARK61 (builder 0.61.0). The blind tests of
-# single drawings are vision/isolation_v061.md, the final test is vision/flaws_v061.md
+# v0.62: v0.61's set and probes with the mends of vision/flaws_v061.md. The drawings of the scene are behind scene.sw62 (placement revision 56),
+# those of the cast behind TPDB_SLEEP62 (builder 0.62.0). The blind tests of single drawings are vision/isolation_v062.md, the final test is
+# vision/flaws_v062.md
 REDRAWN_NOTES = {
-    "seesaw_heavy": "The child stuck on the seesaw now holds the handle with one hand, and the man has a handle too. In the blind test of this drawing, 8 of 8 descriptions said that she holds it; with the old drawing, none of 13 did. One of 8 thought of an ordinary game. In the final test all five readers wrote that she is stuck, two plainly and three with a word of doubt. The cost: four of the five found that the man does not clearly hold his own handle.",
-    "bird_steals": "The bird and the sandwich were too big, so both are smaller now. In the blind test of this drawing, 1 of 16 descriptions called the bird too big, down from 11 of 16. None called the sandwich too big, down from 15 of 16. In the final test all six readers saw the bird at the sandwich.",
-    "swing": "The old swing moved sideways while the child faced us. Now it comes toward us. In the blind test of this drawing, 1 of 8 descriptions found the direction odd, down from 9 of 12. In the final test all six readers saw a child on a swing. Three could not tell which way it moves.",
-    "blocked_hose": "The tap was at the corner of the house. Now it is on the wall. In the blind test of this drawing, 1 of 12 descriptions found its place odd, down from 8 of 16. In the final test nobody did, in five pictures.",
-    "ducks_swimming": "The white duck could be a goose. Now it has a green head. In the blind test of this drawing, 8 of 8 descriptions saw a duck and no other bird, up from 1 of 16. In the final test all five readers of these pictures did too.",
-    "ducks_bread": "The same new duck. Its ripples now stay on the water; before, 8 of 16 descriptions found lines on the sand. In the final test nobody did.",
-    "lost_balloon": "Not changed. Nothing in one of five descriptions says that the balloon got away from the child, which took half a mark.",
-    "floating_box": "Not changed. One of five readers called the box a block, which took half a mark.",
+    "jump": "Three short lines now show that the child is in the air. In the blind test of this drawing, 0 of 8 descriptions offered floating, down from 2 of 8 (both by one reader), and all 8 read the lines as motion. In the final test all five descriptions name a jump and the lines, and nobody wrote floating.",
+    "hose_water": "The hose reel was joined to no tap. Now a tap on the wall feeds it. In the blind test of this drawing nobody missed a tap; with the old drawing 5 of 8 did. In the final test nobody did.",
+    "dog_sleeping": "The sleeping dog is a third larger and drawn again. In the blind test of this drawing nobody remarked on a small size (1 of 4 before). In the final test the dog was seen asleep in all seven pictures. Nobody called it small; one called it a puppy.",
+    "kite_in_tree": "The branch now starts behind a clump of leaves. In the blind test of this drawing 2 of 12 descriptions called it odd, down from 5 of 12, but 7 remarked on it (6 before). In the final test a branch still looked odd in five pictures (six before).",
+    "ball_in_tree": "The same new branch.",
+    "fish_in_tree": "The same new branch.",
+    "floating_box": "Not changed. One of five readers called the box a block, which took half a mark. The same picture lost it in v0.61.",
 }
 
-# the next list: every template under 0.9, and every one that fails the gate. v0.61 has none of either; the list for v0.62 is vision/flaws_v061.md
+# the next list: every template under 0.9, and every one that fails the gate. v0.62 has none of either; the list for v0.63 is vision/flaws_v062.md
 WEAK_NOTES = {}
 SCREEN_NOTE = ("In the final test, 16 AI readers described 122 pictures: the 21 of the set and 101 test pictures. "
                "Each event was read in at least three pictures, and each angle of an animal in at least two. "
-               "Of 1,271 things to find, 1,269 had full marks, two had half, and none was missed or misread. "
-               "All 64 events pass, and 62 of them have full marks everywhere. Nothing was changed after the test. "
-               "The set is new, and so are 94 of the 101 test pictures. So compare the averages: 0.998 for both sets. "
-               "To see how much chance does, v0.60 was read a second time by new readers of the same kind: 275 of its 277 items kept their score, "
-               "and the number of doubts rose from 24 to 40 with nothing changed. "
-               "The scorers also mark a full score when the reader offered something else in the main text. That happened 3 times, compared with 16 in v0.60. "
+               "Of 1,270 things to find, 1,269 had full marks, one had half, and none was missed or misread. "
+               "All 64 events pass, and 63 of them have full marks everywhere. Nothing was changed after the test. "
+               "The pictures are those of v0.61 with the repairs. 39 of them are the same to the pixel, and they show how much chance does: "
+               "361 of their 362 items have full marks in both tests, but the number of doubts rose from 29 to 42 with nothing changed. "
+               "The scorers also mark a full score when the reader offered something else in the main text. That happened 8 times, compared with 3 in v0.61. "
+               "Before the test a fresh agent copied out all that a reader can see. Nothing in it named a drawing. The readers of v0.60 and v0.61 probably saw one line that did. "
                "AI readers describe everything they see, so this test finds drawings that cannot be read. It cannot say how hard each event is for people. That is the job of the pilot study.")
 
 
-FIXES = [("crop:probes_v060/T3_playground_s23742.png@930,540,1500,900>probes/T3_playground_s23717.png@160,560,730,920", "The child stuck on the seesaw",
-          "Before: she held nothing, and only her end had a handle. Now: she holds the handle, and the man has one too. In the blind test 8 of 8 descriptions said that she holds it."),
-         ("crop:probes_v060/T3_park_s40508.png@430,640,700,820>probes/T3_park_s40508.png@430,640,700,820", "The bird that steals a sandwich",
-          "Before: bird and sandwich too big. Now: both smaller. In the blind test 1 of 16 descriptions called the bird too big, down from 11."),
-         ("crop:probes_v060/T3_garden_s23003.png@950,440,1350,900>probes/T3_garden_s24705.png@990,440,1390,900", "The swing",
-          "Before: the child faced us and the swing moved sideways. Now: the swing comes toward us. In the blind test 1 of 8 descriptions found the direction odd, down from 9 of 12."),
-         ("crop:probes_v060/T3_garden_s23060.png@120,580,560,960>probes/T3_garden_s23061.png@200,620,640,1000", "The tap",
-          "Before: at the corner of the house. Now: on the wall. In the blind test 1 of 12 descriptions found its place odd, down from 8 of 16."),
-         ("crop:probes_v060/T3_park_s40509.png@300,590,660,750>probes/T3_park_s40509.png@300,590,660,750", "The duck",
-          "Before: white, and maybe a goose. Now: a green head. In the blind test 8 of 8 descriptions saw a duck and no other bird, up from 1 of 16.")]
+FIXES = [("crop:probes_v061/T3_garden_s23001.png@870,540,1570,930>probes/T3_garden_s23001.png@870,540,1570,930", "The hose and its tap",
+          "Before: a reel joined to nothing. Now: a tap on the wall. In the blind test nobody missed a tap; with the old drawing 5 of 8 descriptions did."),
+         ("crop:probes_v061/T3_garden_s24018.png@300,540,600,880>probes/T3_garden_s24018.png@300,540,600,880", "The jump",
+          "Before: 2 of 8 descriptions offered floating (both by one reader). Now: three short lines under the feet, and none of 8 does."),
+         ("crop:probes_v061/T3_park_s24080.png@770,530,1070,965>probes/T3_park_s24080.png@770,530,1070,965", "A head at the pond",
+          "Before: the head lies over the pond's edge. Now: the figure stands a little higher. In the blind test 1 of 12 descriptions named an overlap, down from 6. In the final test the scorers still logged it in five pictures."),
+         ("crop:probes_v061/T3_garden_s23005.png@1040,160,1300,440>probes/T3_garden_s23005.png@1040,160,1300,440", "The branch in the tree",
+          "Before: the branch lay over the leaves. Now: it starts behind a clump of leaves. In the blind test 2 of 12 descriptions called it odd, down from 5. In the final test it still looked odd in five pictures."),
+         ("crop:scenes_v061/T1_park_s6121.png@1120,800,1360,950>scenes/T1_park_s6121.png@1120,800,1360,950", "The sleeping dog",
+          "Before: small. Now: a third larger. In the final test nobody called it small."),
+         ("crop:probes_v061/T3_garden_s23066.png@1200,450,1480,800>probes/T3_garden_s23066.png@1300,630,1580,980", "The sweeper",
+          "Before: a broom on the grass. Now: a broom on the path. In the final test nobody found the ground odd; in v0.61 a broom on grass was odd in four pictures.")]
 
 
 

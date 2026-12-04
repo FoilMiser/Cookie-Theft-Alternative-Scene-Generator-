@@ -46,16 +46,19 @@ for i, n in enumerate(names, 1):
             if e.get("bbox"):
                 m = (e["bbox"][0] + e["bbox"][2]) / 2
                 x["_at"] = "left" if m < 533 else "right" if m > 1067 else "centre"
+                x["_x"] = m
             an.append(x)
-    # (v0.61, vision/flaws_v060.md K4: two animals of one kind are both listed, each with its place in the picture)
+    # (v0.61, vision/flaws_v060.md K4: two animals of one kind are both listed, each with its place in the picture. v0.62, K4 of flaws_v061.md: and with
+    # its turn from the left, as two birds at one person's feet have the same place and their scorers could not tell which is which)
     kinds = {}
     for x in an:
-        kinds.setdefault(x["animal"], []).append(x["angle"])
+        kinds.setdefault(x["animal"], []).append(x.get("_x", 0))
     out_an = []
     for x in an:
-        at = x.pop("_at", None)
+        at, mx = x.pop("_at", None), x.pop("_x", 0)
         if len(kinds[x["animal"]]) > 1 and at:
-            x["where"] = at
+            n_ = sorted(kinds[x["animal"]]).index(mx) + 1
+            x["where"] = "%s (number %d of %d from the left)" % (at, n_, len(kinds[x["animal"]]))
         if x not in out_an:
             out_an.append(x)
     an = out_an

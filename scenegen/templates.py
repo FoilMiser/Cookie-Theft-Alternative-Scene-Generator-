@@ -283,6 +283,47 @@ def in_bed(sc, pt, deep=False):
     return ((pt[0] - cx) / rx) ** 2 + ((pt[1] - cy) / ry) ** 2 <= 1.0
 
 
+def _can62(sc, p, F):
+    """v0.62 (the scene's switch CANARM; vision/flaws_v061.md O8): "B" the can's body and spout drawn once more, over the forearm that hides the
+    can's top and over the flowers that hide its spout. The shape is the cast's own can (castlib.actions.up_water_can), laid out from two of the
+    figure's points, the fist and the spout's mouth. The fist and the handle stay the figure's. "O": the figure alone."""
+    if SCN.sw62("CANARM") == "O" or "__water_plants__" not in p.v:
+        return
+    sp = p.anchor("spout")
+    g = min((p.anchor(k) for k in ("hand_R_grip", "hand_L_grip") if p.has_anchor(k)), key=lambda q: math.hypot(q[0] - sp[0], q[1] - sp[1]))
+    f = p.facing() or 1
+    n_ = math.hypot(0.20, 0.13)
+    c_ = complex(0.27 + 0.03 * 0.20 / n_, 0.06 - 0.03 * 0.13 / n_)       # (from the fist to the spout's mouth, in the can's own axes)
+    m = complex(f * (sp[0] - g[0]), sp[1] - g[1]) / c_
+
+    def at(y, z):
+        w = m * complex(-y, -z)
+        return (g[0] + f * w.real, g[1] + w.imag)
+    px, py = at(0.01, -0.13)
+    # (its colour: the figure's own drawing at the middle of the can)
+    ix = (px - p.X) / (p.s * p.k) + p.gx
+    iy = (py - p.Y) / p.k + p.gy
+    im = p.lib.image(p.v)
+    col = im.getpixel((int(min(max(ix, 0), im.width - 1)), int(min(max(iy, 0), im.height - 1))))
+    if col[3] < 200:
+        return
+    col = "#%02x%02x%02x" % tuple(col[:3])
+    ow = D.OW * 0.55
+    d_ = 0.018
+    nx, nz = 0.13 / n_, 0.20 / n_                                       # (across the spout)
+    s0, s1 = (-0.07, -0.19), (-0.27, -0.06)
+    svg = D.poly([at(s0[0] + nx * d_, s0[1] + nz * d_), at(s1[0] + nx * 0.012, s1[1] + nz * 0.012),
+                  at(s1[0] - nx * 0.012, s1[1] - nz * 0.012), at(s0[0] - nx * d_, s0[1] - nz * d_)], col, ow)
+    dy_, dz_ = -0.20 / n_, 0.13 / n_                                     # (along the spout: its rose, a short cone that widens to the mouth)
+    r0, r1 = (s1[0] - dy_ * 0.005, s1[1] - dz_ * 0.005), (s1[0] + dy_ * 0.03, s1[1] + dz_ * 0.03)
+    svg += D.poly([at(r0[0] + nx * 0.014, r0[1] + nz * 0.014), at(r1[0] + nx * 0.032, r1[1] + nz * 0.032),
+                   at(r1[0] - nx * 0.032, r1[1] - nz * 0.032), at(r0[0] - nx * 0.014, r0[1] - nz * 0.014)], C["gray"], ow)
+    svg += D.poly([at(-0.079, -0.222), at(0.101, -0.222), at(0.101, -0.043), at(-0.079, -0.043)], col, ow)
+    xs = [at(y, z) for y, z in ((-0.079, -0.222), (0.101, -0.222), (0.101, -0.043), (-0.079, -0.043), r1)]
+    b = (min(q[0] for q in xs) - 4, min(q[1] for q in xs) - 4, max(q[0] for q in xs) + 4, max(q[1] for q in xs) + 4)
+    sc.svg(sc.eid("canfront"), "Watering can over the arm", svg, max(p.Y, F["depth"]) + 0.9, b, "background")
+
+
 class WaterFlowers(T):
     id = "water_flowers"
     needs = {"*": {"flowers"}}
@@ -398,6 +439,7 @@ class WaterFlowers(T):
                 sc.assets[ep] = p
                 sc.legib_ok.add(("flowers", ep))
                 # the water lands on the flowers, so it is drawn in front of them
+                _can62(sc, p, F)
                 ew = sc.svg(sc.eid("water"), "Water from the can", stream, max(Y, F["depth"]) + 1, sbb, "scored")
                 self.items(ep, ew)
                 return True
@@ -405,6 +447,13 @@ class WaterFlowers(T):
 
     def items(self, ep, ew):
         self.act(self.p, "watering the flowers", ["watering the flowers", "watering the plants", "watering the garden", "watering can"], "flowers", [ep, ew])
+
+
+def _reel62(sc):
+    """v0.62 (the scene's switch TAPALL "C"): the reel and its tap, which settings.build_garden kept back, drawn by the template that uses the hose."""
+    kept = getattr(sc.S, "reel62", None)
+    if kept and not any(e_["id"] == "hose_reel" for e_ in sc.S.elements):
+        sc.S.elements += kept
 
 
 class HoseWater(T):
@@ -426,6 +475,7 @@ class HoseWater(T):
             # revision 31: no hose spraying in the wind, whose arc of water does not bend ("the wind is strong enough to blow a cap off,
             # but the hose water is not bent by it"); a rule in place(), so records of earlier revisions rebuild as they were
             return False
+        _reel62(sc)
         if "hose_reel" not in sc.S.anchors:
             # v0.59: as BlockedHose.place: in a forced set beside the frying pan, the can, the upward water or the sprinkler the garden
             # has no reel (planner._plan), and the first spot that fitted stopped the build with KeyError: 'hose_reel'. Refused. (No
@@ -574,7 +624,39 @@ class Sweep(T):
         if rev24 and SCN.PLACEMENT_REV >= 35:
             # revision 35: and nobody's feet on the heap (the storm pointer stood on the fork sweeper's dustpan, placed after him)
             accept = (lambda q: sc.fits(heap(q)[1], limit=0.05, ignore=(ep,)) and sc.feet_clear_of(heap(q)[1], ignore=(ep,)))
-        p = sc.try_put(ep, self.vp, cands, want_face=sc.rng.choice([1, -1]), accept=accept)
+        # v0.62 (the scene's switch GROUND; vision/flaws_v061.md O1: "a broom on grass"): the path's box holds grass too. "B" a wish: first a place
+        # where both feet, the broom's head and the middle of the heap are on the paving (facing either way; then at points of a grid on the path,
+        # which take no random draw), and only then the old places. "R" a rule: without such a place, no sweeper. "O": v0.61's
+        gr62 = SCN.sw62("GROUND") if (type(self) is Sweep and A and A.get("edges")) else "O"
+        face62 = sc.rng.choice([1, -1])
+        p = None
+        if gr62 != "O":
+            from .settings import on_path
+
+            def paved62(q):
+                tx, _ = q.anchor("broom_tip")
+                f_, s_ = (1 if tx > q.X else -1), sz(q.Y)
+                xs = [q.anchor(k)[0] for k in ("foot_L", "foot_R") if q.has_anchor(k)] + [tx, tx + f_ * 34 * s_]
+                return all(on_path(A, x, q.Y, 2) for x in xs) and (accept is None or accept(q))
+            grid = [(x, y) for y in range(A["y0"] + 20, A["y1"] - 40, 30) for x in range(A["x0"], A["x1"] + 1, 20)
+                    if on_path(A, x, y, 8) and sc.S.walkable(x, y) and sc.feet_free(x, y)]
+            seen62 = []
+
+            def kept62(q):
+                # (v0.61's own place, the first of all, stays when the feet's middle and the broom's head are on the paving or at its very edge)
+                if seen62 or not (accept is None or accept(q)) or (SCN.PLACEMENT_REV >= 14 and not sc.lanes_ok(q)):
+                    return False
+                seen62.append(q)
+                return on_path(A, q.X, q.Y, -14) and on_path(A, q.anchor("broom_tip")[0], q.Y, -14)
+            p = sc.try_put(ep, self.vp, cands, want_face=face62, accept=kept62) or \
+                sc.try_put(ep, self.vp, cands, want_face=face62, accept=paved62) or \
+                sc.try_put(ep, self.vp, cands, want_face=-face62, accept=paved62) or \
+                sc.try_put(ep, self.vp, grid, want_face=face62, accept=paved62) or \
+                sc.try_put(ep, self.vp, grid, want_face=-face62, accept=paved62)
+            if not p and gr62 == "R":
+                return False
+        if not p:
+            p = sc.try_put(ep, self.vp, cands, want_face=face62, accept=accept)
         if not p:
             return False
         self.items(ep)
@@ -619,7 +701,29 @@ class Rake(T):
                 self.pile = (p.X + f * 90 * s, p.Y + 22 * s)
             lx, ly = self.pile
             return [(lx - 60 * s, ly - 20 * s, lx + 60 * s, ly + 20 * s)]
-        p = self.place_with(ep, self.vp, self.stand_spots(), want_face=sc.rng.choice([1, -1]), extras=pile)
+        # v0.62 (the scene's switch GROUND; vision/flaws_v061.md O1: "a rake on a path"): "B" a wish: first a place where the feet and the pile are
+        # off the path, then the old places. "R" a rule: without such a place, no raker. "O": v0.61's
+        A62 = sc.S.anchors.get("path")
+        gr62 = SCN.sw62("GROUND") if (A62 and A62.get("edges")) else "O"
+        spots62 = self.stand_spots()
+        face62 = sc.rng.choice([1, -1])
+        p = None
+        if gr62 != "O":
+            from .settings import on_path
+
+            def lawn62(q):
+                boxes = pile(q)
+                xs = [q.anchor(k)[0] for k in ("foot_L", "foot_R") if q.has_anchor(k)] + [q.X]
+                bx = boxes[0]
+                if any(on_path(A62, x, q.Y, -8) for x in xs) or any(on_path(A62, x, (bx[1] + bx[3]) / 2, -8) for x in (bx[0], (bx[0] + bx[2]) / 2, bx[2])):
+                    return None
+                return boxes
+            p = self.place_with(ep, self.vp, spots62, want_face=face62, extras=lawn62) or \
+                self.place_with(ep, self.vp, spots62, want_face=-face62, extras=lawn62)
+            if not p and gr62 == "R":
+                return False
+        if not p:
+            p = self.place_with(ep, self.vp, spots62, want_face=face62, extras=pile)
         if not p:
             return False
         s = sz(p.Y)
@@ -1997,6 +2101,11 @@ def _windy(sc, me):
     return any("wind" in t.exclusive for t in sc.templates if t is not me)
 
 
+# v0.62 (JUMPLINE): down: how much of the gap under the feet the child comes down ("B"); gap: how far under a foot its line starts, len: its
+# length, mid_up and mid_len: where the middle line starts above the lowest foot, and its length, in units ("C")
+JUMP62 = dict(down=0.25, gap=7.0, len=12.0, mid_up=18.0, mid_len=18.0)
+
+
 class Jump(T):
     id = "jump"
     exclusive = _Ex56(_Ex53(()), ("jump_balloon", "jump_lost_balloon", "jump_hat", "jump_box"), "REACH")
@@ -2094,6 +2203,36 @@ class Jump(T):
                 p.own_shadow = lambda: (cx61, cy61 - (gap61 - new61), rx61 * w61, ry61 * w61)
         if SCN.PLACEMENT_REV >= 18:
             sc.no_bird = list(getattr(sc, "no_bird", [])) + [self.bird_zone(p)]
+        line62 = SCN.sw62("JUMPLINE")
+        if line62 != "O":
+            # v0.62 (the scene's switch JUMPLINE; vision/flaws_v061.md R4): "B" the child JUMP62["down"] of the gap between its feet and the
+            # middle of its shadow nearer to the ground. The pose, and the shadow's size and place, stay as they were, so nothing else in the
+            # picture moves. "C" the child where v0.61 had it, with three short upright lines under its feet: it has just gone up.
+            # "O": v0.61's. (v0.61's JUMPLOW moved the shadow up instead, and lost: 7 of 12 readings said "dancing".)
+            cx62, cy62, rx62, ry62 = p.own_shadow()
+            gap62 = cy62 - p.bbox()[3]
+            if line62 == "B" and gap62 > 0:
+                p.own_shadow = lambda: (cx62, cy62, rx62, ry62)
+                p.Y += JUMP62["down"] * gap62
+            elif line62 == "C" and gap62 > 0:
+                s62, svg62, xs62, ys62 = sz(p.Y), "", [], []
+                import numpy as np
+                al62 = np.asarray(sc.lib.image(p.v))[:, :, 3] > 127
+                feet62 = []
+                for f_ in ("foot_L", "foot_R"):
+                    # (the sole under the foot's anchor: the lowest pixel of the drawing in the 13 columns round it)
+                    px_, py_ = p.m["anchors"][f_]["px"]
+                    rows_ = [np.nonzero(al62[int(py_):, c_])[0].max() for c_ in range(max(0, int(px_) - 6), min(al62.shape[1], int(px_) + 7))
+                             if al62[int(py_):, c_].any()]
+                    feet62.append(p.pt((px_, py_ + max(rows_ or [0]))))
+                feet62.sort()
+                mid62 = ((feet62[0][0] + feet62[1][0]) / 2, p.bbox()[3] - JUMP62["mid_up"] * s62)
+                for (x_, y_), len_ in ((feet62[0], JUMP62["len"]), (mid62, JUMP62["mid_len"]), (feet62[1], JUMP62["len"])):
+                    y0_ = y_ + JUMP62["gap"] * s62
+                    svg62 += D.line(x_, y0_, x_, y0_ + len_ * s62, D.OUT, 3.0 * s62)
+                    xs62.append(x_)
+                    ys62 += [y0_, y0_ + len_ * s62]
+                sc.svg(ep + "_uplines", "Motion lines under the jumper", svg62, p.Y + 1, (min(xs62) - 4, min(ys62) - 4, max(xs62) + 4, max(ys62) + 4), "setting")
         self.act(self.p, "jumping for joy", ["jumping", "jumping for joy", "excited", "happy", "cheering"], "jumping", [ep])
         return True
 
@@ -2322,6 +2461,7 @@ class FeedBirds(T):
             fy_ = sy + (p.Y - sy) * (t ** 1.6) + (3 if i % 2 else -3) * s
             seeds += D.circ(fx_, fy_, 3 * s, C["khaki"], D.OW * 0.35)
         eids = [ep]
+        w62 = []
         for k, (vb, dx) in enumerate([(self.vb1, 70), (self.vb2, 125)]):
             if vb is None:
                 continue
@@ -2331,6 +2471,7 @@ class FeedBirds(T):
                 # revision 10: smaller, as flying birds became in v0.10 (pecking birds read as "about
                 # knee height ... could be chickens"), keeping the size rule's 3% of the width
                 bb_ = b.bbox()
+                w62.append((b, b.k, bb_[2] - bb_[0]))
                 if (bb_[2] - bb_[0]) * 0.72 >= 0.031 * D.W:
                     b.k *= 0.72
             if b:
@@ -2338,6 +2479,13 @@ class FeedBirds(T):
             elif k == 0 and SCN.PLACEMENT_REV >= 4:
                 sc.remove(ep)
                 return False
+        if SCN.sw62("TWOBIRDS") != "O":
+            # v0.62 (TWOBIRDS; vision/flaws_v061.md O4: two birds of different size, pictures 38, 48, 122, and one large red one, 87). "B": both made
+            # smaller by one and the same share, as far as 0.72 and as far as the narrower stays 3.1% of the picture wide (set once both
+            # stand, so that the second bird still finds its room beside the first). "O": each by 0.72 or not at all, as its own width allowed
+            k62 = w62[0][1] * min(1.0, max(0.72, 0.031 * D.W / min(w_ for _, _, w_ in w62)))
+            for q, _, _ in w62:
+                q.k = k62
         sc.svg(sc.eid("seeds"), "Seeds", seeds, p.Y + 1, (min(sx, sx + f * 100 * s), sy - 6, max(sx, sx + f * 100 * s), p.Y + 10), "setting")
         self.act(self.p, "feeding the birds", ["feeding the birds", "feeding pigeons", "throwing seeds", "feeding birds", "birds"], "birds", eids)
         return True
@@ -2415,6 +2563,23 @@ def _paint56():
 PAINT57 = tuple(__import__("os").environ.get("TPDB_PAINT57", "#d9488a,#b9366f").split(","))
 
 
+def _flat_fence62(sc):
+    """v0.62 (the scene's switch FENCETOP; vision/flaws_v061.md O3): an animal has been placed on the garden's fence. "B": the fence gets level
+    boards and a flat rail (settings.fence_flat62), and so do boards already painted; a fence painted later is drawn level by PaintFence. "O": the
+    pointed boards. The places of the animals are the same in both."""
+    if SCN.sw62("FENCETOP") == "O" or sc.S.id != "garden":
+        return
+    from . import settings as _ST
+    fe = next((e for e in sc.S.elements if e["id"] == "fence"), None)
+    if fe is None:
+        return
+    fe["svg"] = _ST.fence_flat62()
+    sc.S.anchors["fence_flat62"] = True
+    es, a_, k_ = getattr(sc, "paint62", (None, (), {}))
+    if es in sc.svgs:
+        sc.svgs[es]["svg"] = PaintFence.painted_boards(*a_, flat62=True, **k_)
+
+
 class PaintFence(T):
     id = "paint_fence"
     settings = ("garden",)
@@ -2460,6 +2625,13 @@ class PaintFence(T):
                 if p.facing() < 0:
                     stripe = f'<rect x="{rx:.1f}" y="{ry - 40:.1f}" width="60" height="{600 - ry + 40:.1f}" fill="{C["paint"]}" fill-opacity="0.85"/>'
             es = sc.svg(sc.eid("paintstripe"), "Freshly painted boards", stripe, 616, (rx - 60, ry - 40, rx + 60, 600), "scored")
+            if SCN.sw62("FENCETOP") != "O" or SCN.sw62("ROLLER") != "O":
+                # v0.62 (FENCETOP): kept for an animal placed on the fence after the painter, and level at once when one is there already
+                # (ROLLER: the roller's own board)
+                sc.paint62 = (es, (rx, ry, p.facing() or 1),
+                              {"col": _paint56()[:2], "top56": (p.anchor("roller_low")[1] - 1.5) if (SCN.sw56("ROLLER") != "O" and p.has_anchor("roller_low")) else None,
+                               "own62": SCN.sw62("ROLLER") if SCN.sw62("ROLLER") != "O" else None})
+                sc.svgs[es]["svg"] = self.painted_boards(*sc.paint62[1], flat62=bool(sc.S.anchors.get("fence_flat62")), **sc.paint62[2])
             if SCN.PLACEMENT_REV >= 7:
                 # revision 7: a tin of paint at the painter's feet, behind him, or ahead if a post is in the way
                 # (p.Y is 668 before revision 43)
@@ -2475,10 +2647,11 @@ class PaintFence(T):
         return False
 
     @staticmethod
-    def painted_boards(rx, ry, f, col=None, top56=None):
+    def painted_boards(rx, ry, f, col=None, top56=None, flat62=False, own62=None):
         """Two boards just ahead of the roller in solid paint, and the board under the roller painted from
         the roller down: paint on the fence boards themselves, not a panel over the fence, and on the side
         away from the painter's body so it stays in view."""
+        # (flat62, v0.62, the switch FENCETOP: the same boards, level, under the fence's flat rail, settings.fence_flat62)
         if col is not None and (col[0] != C["paint"] or top56 is not None):
             # v0.56 (switches PAINT and ROLLER): the same boards in the given colour, the roller's own board from top56 down
             x0, step, w = 310, 46, 44
@@ -2488,9 +2661,29 @@ class PaintFence(T):
                 bx = x0 + k * step
                 if 310 <= bx <= 1394:
                     full.append(bx)
+                    if flat62:
+                        out += D.rect(bx, 451, 44, 164, col[0], 0, D.OW * 0.8)
+                        continue
                     out += D.poly([(bx, 440), (bx + 22, 428), (bx + 44, 440), (bx + 44, 615), (bx, 615)], col[0], D.OW * 0.8)
             cx = x0 + k0 * step
             top = max(ry + 14, 444) if top56 is None else max(top56, 444)
+            if own62 == "C":
+                # v0.62 (the scene's switch ROLLER; vision/flaws_v061.md O10) "C": the roller's own board painted from its top down to the middle of
+                # the sleeve, which lies on the wet paint's lower edge (v0.61's picture 04 is then refused: a post hides 21% of the paint)
+                end_ = max(ry, 470)
+                if flat62:
+                    out += D.rect(cx, 451, w, end_ - 451, col[0], 0, D.OW * 0.8)
+                else:
+                    out += D.poly([(cx, 440), (cx + 22, 428), (cx + w, 440), (cx + w, end_), (cx, end_)], col[0], D.OW * 0.8)
+                for y in (480, 565):
+                    xs = full + ([cx] if y + 16 <= end_ else [])
+                    if xs:
+                        lo, hi = min(xs) - 1, max(xs) + w + 1
+                        out += D.rect(lo, y, hi - lo, 16, col[1], 2, D.OW * 0.8)
+                return out
+            if own62 == "B":
+                # (ROLLER "B": painted from the middle of the sleeve down, as v0.61's but with half of the sleeve on the paint. "O": from under it)
+                top = max(ry, 444)
             out += D.rect(cx, top, w, 615 - top, col[0], 0, D.OW * 0.8)
             for y in (480, 565):
                 xs = full + ([cx] if top <= y else [])
@@ -2505,6 +2698,9 @@ class PaintFence(T):
             bx = x0 + k * step
             if 310 <= bx <= 1394:
                 full.append(bx)
+                if flat62:
+                    out += D.rect(bx, 451, 44, 164, C["paint"], 0, D.OW * 0.8)
+                    continue
                 out += D.poly([(bx, 440), (bx + 22, 428), (bx + 44, 440), (bx + 44, 615), (bx, 615)], C["paint"], D.OW * 0.8)
         cx = x0 + k0 * step
         top = max(ry - 30, 444)
@@ -3010,6 +3206,16 @@ class AnimalEvent(T):
         p = sc.try_put(ea, self.va, self.spot(), want_face=sc.rng.choice([1, -1]), limit=0.15, accept=room if sleeper else None)
         if not p:
             return False
+        if self.id == "dog_sleeping" and SCN.sw62("DOGSIZE") != "O":
+            # v0.62 (DOGSIZE; vision/flaws_v061.md O9: the sleeping dog too small beside a man, pictures 64, 73, 92). "B": a third larger where it
+            # lies, or as much of that as leaves the open ground around it free. "O": v0.61's size
+            k62 = p.k
+            del sc.assets[ea]
+            for m62 in (1.33, 1.25, 1.17, 1.09, 1.0):
+                p.k = k62 * m62
+                if m62 == 1.0 or (sc.fits(p.bbox(), limit=0.15) and room(p)):
+                    break
+            sc.assets[ea] = p
         if sleeper:
             m = 45 * sz(p.Y)
             b = p.bbox()
@@ -3306,6 +3512,8 @@ class BirdPerched(T):
             if sc.fits(p.bbox(), limit=0.05):
                 sc.assets[eb] = p
                 self.where = where
+                if key == "fence":
+                    _flat_fence62(sc)
                 if SCN.PLACEMENT_REV >= 13 and key == "branch":
                     # revision 13: the end of the branch shows under the bird's feet, out from the crown (the limb runs up
                     # behind the leaves, and the bird seemed to sit on them: "in the leafy canopy with no visible branch")
@@ -3330,9 +3538,15 @@ class BirdPerched(T):
                         tx_, ty_ = x1 + side * 1 * ws, fy - 3 * ws
                         over = [[(tx_, ty_, 0.8 * r_), (tx_ + side * 0.7 * r_, ty_ + 0.3 * r_, 0.6 * r_), (tx_ - side * 0.1 * r_, ty_ - 0.7 * r_, 0.55 * r_)]]
                         lsvg, lbb = _limb_to(T_, x0, fy + 8 * ws, 8 * ws)
+                        if SCN.sw62("BOUGH") != "O":
+                            # v0.62 (BOUGH; _bough62): the branch under the bird from behind the leaves
+                            br62, fr62, lbb = _bough62(T_, (x - side * 44 * ws, fy + 5 * ws), (x + side * 46 * ws, fy + 4 * ws), 12 * ws)
+                            sc.svgs["perch_%d" % sc.n_eid]["svg"] = br62          # (the perch just drawn)
+                            lsvg = ""
                         sc.svg(sc.eid("limb"), "Limb of the tree", lsvg, d - 0.25, lbb, "background")
                     tex = _crown_texture(T_, (min(x0, x1) - 20, fy - 40 * ws, max(x0, x1) + 20, fy + 20 * ws), 1.0)
-                    sc.svg(sc.eid("crownleaves"), "Leaves on the tree", _leaf_clusters(T_, (tex or [])[:3] + over, "pb%d" % abs(int(x))),
+                    sc.svg(sc.eid("crownleaves"), "Leaves on the tree",
+                           fr62 if SCN.sw62("BOUGH") != "O" and SCN.PLACEMENT_REV >= 26 else _leaf_clusters(T_, (tex or [])[:3] + over, "pb%d" % abs(int(x))),
                            d - 0.1, T_["bbox"], "background")
                 it = self.ent(f"A bird is sitting on {where}", ["bird", "bird on the " + key, "little bird", "bird sitting", "bird singing"], "bird", [eb], animate=True)
                 it["type"] = "action"
@@ -3436,6 +3650,7 @@ class CatOnFence(T):
                 continue
             if sc.fits(p.bbox(), limit=0.05):
                 sc.assets[ec] = p
+                _flat_fence62(sc)
                 it = self.ent("A cat is walking along the fence", ["cat on the fence", "cat walking", "cat", "cat on top of the fence"], "cat", [ec], animate=True)
                 it["type"] = "action"
                 return True
@@ -3738,6 +3953,15 @@ class SeesawPlay(T):
                 uri_, x0_, y0_, w_, h_ = q_.image_data()
                 sc.svg(eid + "_farleg", "The rider's far leg, behind the plank", f'<image x="{x0_:.2f}" y="{y0_:.2f}" width="{w_}" height="{h_}" href="{uri_}"/>', A["depth"] - 0.5, q_.bbox(), "background")
             placed.append(p)
+        if SCN.sw62("HANDLE") != "O" and seat57:
+            # v0.62 (the scene's switch HANDLE, TPDB_HANDLE62; vision/flaws_v061.md R3): the low rider's handle is drawn where his fists are (the cast's GRIP62,
+            # whose pose holds the anchor `handle`), so that he holds it. A pose without the anchor keeps v0.61's handle. "O": v0.61's
+            grip62 = {e_: p_.anchor("handle") for e_, v_, p_ in (("left", va, placed[0]), ("right", vb, placed[1]))
+                      if v_[1] in SEAT57_LOW and p_.has_anchor("handle")}
+            if grip62:
+                svg, info = D.seesaw(A["cx"], A["base_y"], s, tilt=tilt, inset=D.SEESAW_IN28 if rev26 else 0, ground=rev26, pad=rev29_ and SEESAW31 == "P",
+                                     **({"up": ups} if any(ups) else {}), **({"arch": ("left" in rise50, "right" in rise50)} if rise50 else {}),
+                                     grip62=grip62, **x56)
         if SCN.PLACEMENT_REV >= 11:
             # revision 11: nobody else stands at the seesaw, now or later (a girl beside the raised end "could
             # look as if standing on the plank")
@@ -3879,6 +4103,11 @@ def _sandbox_place_building(self, A, ep, inner):
 SandboxPlay.place_building = _sandbox_place_building
 
 
+# v0.62 (SLIDEIN): deep: how far under the near rim the slider's underside lies, in units (v0.61: 1 above); post: how far from the chute's top
+# the near side drawn over the slider starts, in units
+SLIDE62 = dict(deep=9.0, post=14.0)
+
+
 class SlidePlay(T):
     id = "slide"
     settings = PG
@@ -3945,6 +4174,10 @@ class SlidePlay(T):
                 if SCN.sw61("SLIDEFOOT") == "C":
                     # v0.61 (draw.slide, SLIDEFOOT "C"): the slider's underside on the chute's floor, just above the near side's rim
                     drop = 1.0 - _under50(sc.lib, p, p.v) / sz(A["depth"])
+                if SCN.sw62("SLIDEIN") != "O" and SCN.sw61("SLIDEFOOT") == "C":
+                    # v0.62 (the scene's switch SLIDEIN; vision/flaws_v061.md R6): the slider's underside SLIDE62["deep"] units under the near
+                    # side's rim, down inside the chute; the near side is drawn again over it, below
+                    drop = SLIDE62["deep"] - _under50(sc.lib, p, p.v) / sz(A["depth"])
                 p.move_anchor_to("seat", (x0 + (x1 - x0) * t, y0 + (y1 - y0) * t + drop * sz(A["depth"])))
                 if sc.fits(p.bbox(), limit=0.2):
                     break
@@ -3958,6 +4191,22 @@ class SlidePlay(T):
                 cp_ = A["chute_poly"]
                 sc.svg(ep + "_wall", "The slide's near wall, in front of the slider", D.poly(cp_, D.C["yellow"]), p.z + 0.5,
                        (min(c[0] for c in cp_), min(c[1] for c in cp_), max(c[0] for c in cp_), max(c[1] for c in cp_)), "background")
+            if SCN.sw62("SLIDEIN") != "O" and SCN.sw61("SLIDEFOOT") == "C" and "chute_poly" in A:
+                # (v0.62, SLIDEIN) the near side again, in front of the slider: the stretch of it beside the child only, its upper and lower
+                # edges drawn and its two ends not, so that it runs on into the chute's own near side (the whole side again would cover the
+                # red post at its top)
+                c_ = A["chute_poly"]
+                b_ = p.bbox()
+                xs_ = sorted((c_[0][0], c_[1][0]))
+                xa_, xb_ = max(xs_[0] + SLIDE62["post"] * sz(A["depth"]), b_[0] - 12), min(xs_[1], b_[2] + 12)
+                if xb_ > xa_:
+                    def on_(p0_, p1_, x_):
+                        return (x_, p0_[1] + (p1_[1] - p0_[1]) * (x_ - p0_[0]) / (p1_[0] - p0_[0]))
+                    ua_, ub_, la_, lb_ = on_(c_[0], c_[1], xa_), on_(c_[0], c_[1], xb_), on_(c_[5], c_[4], xa_), on_(c_[5], c_[4], xb_)
+                    wall_ = (D.flat(D.poly_d([ua_, ub_, lb_, la_], True), D.C["yellow"])
+                             + D.line(*ua_, *ub_, D.OUT, D.OW) + D.line(*la_, *lb_, D.OUT, D.OW))
+                    sc.svg(ep + "_side", "The slide's near side, in front of the slider", wall_, p.z + 0.5,
+                           (xa_, min(ua_[1], ub_[1]), xb_, max(la_[1], lb_[1])), "background")
             self.act(self.p, "sliding down the slide", ["going down the slide", "sliding down", "sliding", "on the slide", "playing on the slide"], "slide", [ep])
             return True
         x, y = A["bottom"]
@@ -3989,7 +4238,12 @@ class PushStroller(T):
             s = sz(p.Y)
             g = ((p.anchor("push_L")[0] + p.anchor("push_R")[0]) / 2, (p.anchor("push_L")[1] + p.anchor("push_R")[1]) / 2)
             x = g[0] + f * (84 if SCN.PLACEMENT_REV >= 11 else 104) * s
-            self.pr = D.stroller(x, p.Y + 4, s, f, grip=g, short=SCN.PLACEMENT_REV >= 11, face=SCN.PLACEMENT_REV >= 14)
+            # v0.62 (BABY; vision/flaws_v061.md O10: a baby much lighter than the man who pushes it, pictures 107, 112). "B": the baby has the
+            # pusher's skin colour. "O": v0.61's, the lightest for every baby
+            skin62 = "skin1"
+            if SCN.sw62("BABY") != "O":
+                skin62 = (sc.lib.label(p.family).get("person") or {}).get("skin_tone", "skin1")
+            self.pr = D.stroller(x, p.Y + 4, s, f, grip=g, short=SCN.PLACEMENT_REV >= 11, face=SCN.PLACEMENT_REV >= 14, skin=skin62)
             b = self.pr[1]["bbox"]
             if SCN.PLACEMENT_REV >= 11 and not sc.setting_clear((b[0] - 12, b[1] - 12, b[2] + 12, b[3] + 6), only=("stall",)):
                 return None     # revision 11: clear of the market stall (a pram "partly inside or under the stall")
@@ -4060,6 +4314,7 @@ class BlockedHose(T):
 
     def place(self):
         sc = self.sc
+        _reel62(sc)
         if "hose_reel" not in sc.S.anchors:
             # v0.59 (vision/flaws_v058.md, "Not done"): a forced set that holds this beside the frying pan, the can, the upward water or
             # the sprinkler. The planner takes the reel out of a garden that holds one of those (planner._plan, revisions 17 and 19: no
@@ -4126,7 +4381,9 @@ class BlockedHose(T):
                     # feeding the reel, and no water but the drop at the nozzle. (Not drawn again: the hose run full and thick and no water
                     # at the reel. v0.56's bench had the full run, HOSE56 "B", at 1 reading of 8, and no seep at 3 of 8 for 6 of 8 with it.)
                     seep60 = SCN.sw60("SEEP")
-                    if SCN.sw56("SEEP") != "O" and seep60 == "C":
+                    if SCN.sw56("SEEP") != "O" and seep60 == "C" and any(e_["id"] == "tap" for e_ in sc.S.elements):
+                        sc.eid("tap")   # v0.62 (TAPALL): the garden has drawn this tap already (settings.build_garden); the number is used up as before
+                    elif SCN.sw56("SEEP") != "O" and seep60 == "C":
                         sc.svg(sc.eid("tap"), "Tap on the wall, its hose feeding the reel", *self._tap60(rx, ry))
                     elif SCN.sw56("SEEP") != "O" and seep60 != "O":
                         wf = 1 if rx > pinch[0] else -1            # (toward the dog and the reel, the way the nozzle points in use)
@@ -4695,6 +4952,7 @@ class CatStalksBird(T):
                         continue
                 if sc.fits(c.bbox(), limit=0.05) and sc.fits(b.bbox(), limit=0.05) and sc.gaze_ok(c, b.bbox()):
                     sc.assets[ec], sc.assets[eb] = c, b
+                    _flat_fence62(sc)
                     if SCN.PLACEMENT_REV >= 12:
                         sc.stalk_spans = getattr(sc, "stalk_spans", []) + [span]
                     return self.items(ec, eb, "on the fence")
@@ -4818,7 +5076,8 @@ class CatStalksBird(T):
         return True
 
 
-POINT61_DEG, POINT61_REACH = 12.0, 240.0      # v0.61 (POINTBALL): how far off the ball the arm's line may be, and how far to the side of it the child may stand
+BALL62_WIDE = float(__import__("os").environ.get("TPDB_BALL62_WIDE", "10"))      # v0.62 (BOUGH): draw.beach_ball's `wide` for the ball in the tree
+POINT61_DEG, POINT61_REACH =12.0, 240.0      # v0.61 (POINTBALL): how far off the ball the arm's line may be, and how far to the side of it the child may stand
 
 
 class StuckInTree(T):
@@ -4860,6 +5119,12 @@ class StuckInTree(T):
                 ox_, oy_ = ends[-side]
                 lobes.append([(ox_, oy_, 0.46 * r), (ox_ - side * 0.36 * r, oy_ - 0.18 * r, 0.36 * r), (ox_ + side * 0.2 * r, oy_ + 0.32 * r, 0.30 * r)])
                 self.limb_end = ends[side] + (0.24 * r,)
+                if SCN.sw62("BOUGH") != "O":
+                    # v0.62 (BOUGH; _bough62): the ball on a branch that comes out from behind the leaves, its inner rim behind them
+                    # (all in one drawing, as the ball, its twig and its leaves were: the area it covers sets how hard the item is. `wide` keeps the
+                    #  share of it that stands off in grey)
+                    br62, fr62, _ = _bough62(T_, (x + side * 0.9 * r, y + 1.14 * r), (x - side * 1.75 * r, y + 1.12 * r), 0.44 * r, rr=0.74 * r)
+                    return br62 + D.beach_ball(x, y, r, C["blue"], wide=BALL62_WIDE) + fr62, (x - r, y - r, x + r, y + r)
             svg += _leaf_clusters(T_, lobes, "bc%d%d" % (abs(int(x)), abs(int(y))))
             return svg, (x - r, y - r, x + r, y + r)
         return D.ball(x, y, r, C["blue"]), (x - r, y - r, x + r, y + r)
@@ -4887,11 +5152,15 @@ class StuckInTree(T):
         eo = sc.svg(sc.eid(self.thing + "intree"), f"{self.thing.capitalize()} stuck in the tree", svg, tree_base + 0.5, bb, "scored")
         if SCN.PLACEMENT_REV >= 26 and self.thing == "ball":
             lsvg, lbb = _limb_to(T_, *self.limb_end)
+            if SCN.sw62("BOUGH") != "O":
+                lsvg = ""           # v0.62 (BOUGH): the branch is drawn with the ball (draw_thing)
             sc.svg(sc.eid("limb"), "Limb of the tree", lsvg, tree_base + 0.2, lbb, "background")
         if SCN.PLACEMENT_REV >= 12 and self.thing == "ball":
             # revision 12: and leaf clusters of the same kind spread over the crown, as with the kite
             tex = _crown_texture(T_, bb, 1.0)
-            if tex:
+            if tex and SCN.sw62("BOUGH") != "O":
+                sc.eid("crownleaves")       # v0.62 (BOUGH): no lighter clumps (the ids that follow stay as they were)
+            elif tex:
                 sc.svg(sc.eid("crownleaves"), "Leaves on the tree", _leaf_clusters(T_, tex, "ct%d" % abs(int(x))), tree_base + 0.3, T_["bbox"], "background")
         ep = sc.eid("treekid")
         cands = self.stand_spots(x_range=(x - 320, x + 320), y_range=(tree_base + 10, min(990, tree_base + 220)), n=120)
@@ -5036,6 +5305,37 @@ def _limb_to(tree, x, y, w, fork=True, tip=False, gentle=False):
     return svg, (min(tx, x, tx - g * 0.6 * R) - w0, min(y0, y, cy) - w, max(tx, x, tx - g * 0.6 * R) + w0, max(y0, y) + w)
 
 
+def _bough62(tree, at, tip, w, cover=(), rr=None):
+    """v0.62 (the scene's switch BOUGH; vision/flaws_v061.md O2: "The tree's branches are drawn in front of its leaves, with lighter leaf clumps on
+    top, which looks a little odd", pictures 08, 27, 53, 63, 67, 115). "B": the trunk goes straight up into the crown, and a plain branch comes
+    out at `at` from behind rounds of the crown's own green and ends at `tip`, as wide as `w` at its root; no limb over the leaves and
+    no lighter clumps. cover: other rounds in their place (x, y, r, the angle of the middle of the drawn edge, half its span).
+    "O": the limb (_limb_to), the leaf clumps and the crown's texture. Returns the branch's svg, the svg of the leaves in front, and the box."""
+    tx, cy, R = tree["canopy"]
+    g = 1 if tip[0] >= tx else -1
+    root = (at[0] - g * 0.14 * R, at[1] + (at[1] - tip[1]) * 0.14 * R / max(1.0, abs(tip[0] - at[0])))
+    dx, dy = tip[0] - root[0], tip[1] - root[1]
+    n = math.hypot(dx, dy) or 1.0
+    nx, ny = -dy / n, dx / n
+    h0, h1 = 0.5 * w, 0.32 * w
+    a0, a1 = (root[0] + nx * h0, root[1] + ny * h0), (tip[0] + nx * h1, tip[1] + ny * h1)
+    b0, b1 = (root[0] - nx * h0, root[1] - ny * h0), (tip[0] - nx * h1, tip[1] - ny * h1)
+    br = D.shape(f"M {D.P(*a0)} L {D.P(*a1)} Q {D.P(tip[0] + dx / n * 1.3 * h1, tip[1] + dy / n * 1.3 * h1)} {D.P(*b1)} L {D.P(*b0)} Z", C["wood"], D.OW * 0.8)
+    r = 0.2 * R
+    mid = 0 if g > 0 else 180
+    # (a round over the branch's root and one above it, their drawn edges from the point where they meet)
+    q = rr or r
+    rounds = list(cover) or [(at[0] - g * q, at[1], q, mid + g * 5.5, 69.5), (at[0] - g * 1.25 * q, at[1] - 1.4 * q, 0.85 * q, mid - g * 32, 68)]
+    fr ="".join(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{q:.1f}" fill="{tree["col"]}"/>' for x, y, q, _, _ in rounds)
+    for x, y, q, m, half in rounds:
+        t0, t1 = math.radians(m - half), math.radians(m + half)
+        fr += (f'<path d="M {D.P(x + q * math.cos(t0), y + q * math.sin(t0))} A {q:.1f} {q:.1f} 0 {1 if half > 90 else 0} 1 {D.P(x + q * math.cos(t1), y + q * math.sin(t1))}" '
+               f'fill="none" stroke="{D.OUT}" stroke-width="{D.OW * 0.7:.1f}" stroke-linecap="round"/>')
+    cid = "bo%d%d" % (abs(int(at[0])), abs(int(at[1])))
+    xs, ys = (root[0], tip[0]), (root[1], tip[1])
+    return br, _crown_clip(tree, cid) + f'<g clip-path="url(#{cid})">{fr}</g>', (min(xs) - 2 * r, min(ys) - 2 * r, max(xs) + 2 * r, max(ys) + 2 * r)
+
+
 def _leaf_clusters(tree, clusters, cid):
     """Revision 11: clusters of leaves on a crown, a lighter green with a thin darker-green edge, clipped to the
     crown (a few on the crown, and the ones over a thing caught in it)."""
@@ -5162,6 +5462,15 @@ class KiteInTree(StuckInTree):
         t_ = 0.93
         wx = (1 - t_) ** 2 * inn[0] + 2 * (1 - t_) * t_ * bend[0] + t_ * t_ * tip[0]
         wy = (1 - t_) ** 2 * inn[1] + 2 * (1 - t_) * t_ * bend[1] + t_ * t_ * tip[1]
+        bough62 = SCN.sw62("BOUGH") != "O"
+        if bough62:
+            # v0.62 (BOUGH; _bough62): the kite lies on a branch that comes out from behind the leaves and ends where the limb ended; the string is
+            # wound near its tip, and the leaves in front cover the kite's top corner alone
+            at62 = (x - g * 26 * k, y + 22 * k)         # (the branch passes where the limb's end did, so the string and the child stay where they were)
+            m62 = 0 if g > 0 else 180
+            br62, fr62, box62 = _bough62(T_, at62, tip, 13 * k, cover=((x - g * 57 * k, y - 22 * k, 18 * k, m62 - g * 22.7, 69.3), (x - g * 47 * k, y + 11 * k, 20 * k, m62 - g * 9.2, 73.8),
+                                                                       (x - g * 50 * k, y + 43 * k, 18 * k, m62 + g * 19, 69)))
+            self.bough62 = (br62, box62)
         hw = bw / 2 + D.OW + 2.5
         c0 = kp(0, 3)
         svg += (f'<path d="M {D.P(*c0)} Q {D.P((c0[0] + wx) / 2, (c0[1] + wy) / 2 + 12 * k)} {D.P(wx - g * 3 * k, wy - hw)}" fill="none" '
@@ -5174,7 +5483,7 @@ class KiteInTree(StuckInTree):
         # one clump of leaves, over the kite's top corner alone
         ux, uy = math.sin(a), -math.cos(a)
         lobes = [[(top[0] + ux * 5 * k, top[1] + uy * 5 * k, 19 * k), (top[0] - g * 10 * k, top[1] + 18 * k, 14 * k), (top[0] + g * 12 * k, top[1] - 15 * k, 13 * k)]]
-        svg += _leaf_clusters(T_, lobes, "kc%d%d" % (abs(int(x)), abs(int(y))))
+        svg += fr62 if bough62 else _leaf_clusters(T_, lobes, "kc%d%d" % (abs(int(x)), abs(int(y))))
         pts = [top, low, kp(34, 0), kp(-34, 0), tip]
         return svg, (min(q[0] for q in pts) - 14 * k, min(q[1] for q in pts) - 8 * k, max(q[0] for q in pts) + 14 * k, low[1] + 92 * k)
 
@@ -5376,11 +5685,15 @@ class KiteInTree(StuckInTree):
         if kite56:
             # v0.56 (KITE): the limb the kite lies on, from the trunk to its tip beyond the kite's tail end (as the fish's, revision 28)
             lsvg, lbb = _limb_to(T_, *self.limb_end, tip=True)
+            if SCN.sw62("BOUGH") != "O":
+                lsvg, lbb = self.bough62          # v0.62 (BOUGH; _draw56): the branch, and no lighter clumps (the ids that follow stay as they were)
             sc.svg(sc.eid("limb"), "Limb of the tree", lsvg, tree_base + 0.2, lbb, "background")
         if SCN.PLACEMENT_REV >= 11:
             # revision 11: leaf clusters of the same kind spread over the crown
             tex = _crown_texture(T_, bb, self.k3(1.1, 0.85, 0.68))
-            if tex:
+            if tex and SCN.sw62("BOUGH") != "O":
+                sc.eid("crownleaves")
+            elif tex:
                 sc.svg(sc.eid("crownleaves"), "Leaves on the tree", _leaf_clusters(T_, tex, "ct%d" % abs(int(x))), tree_base + 0.3, T_["bbox"], "background")
         sx, sy = p.anchor("string_end")
         if slack57:
@@ -6341,6 +6654,8 @@ class WindyHat(T):
                 # elsewhere in the picture ("the washing on the line is not moving at all"; "nobody else's hair or
                 # clothes is blowing")
                 self.blow_laundry(want)
+                if SCN.sw62("WINDBEND") != "O":
+                    self.bend_flowers62(want)
                 self.sky_breeze(want, (min(hx - want * 235 * s, cx) - 60, max(hx - want * 235 * s, cx) + 60))
             eh = sc.svg(sc.eid("flyinghat"), "Hat blowing away", svg, Y + 1, bb, "scored")
             gx0, gx1 = sorted([hx - want * 235 * s, cx])
@@ -6408,6 +6723,22 @@ class WindyHat(T):
                     b = e["bbox"]
                     L = b[3] - py
                     e["bbox"] = (b[0] - 0.3 * L, b[1], b[2] + 0.3 * L, b[3])
+
+    def bend_flowers62(self, want):
+        """v0.62 (WINDBEND; vision/flaws_v061.md O5): the flowers of the bed (garden, park) and of the planters (street) bent over the way the hat
+        flies. Only their svg changes: the box stays, so nothing else in the picture moves. "O": upright, as in v0.61."""
+        sc = self.sc
+        for e in sc.S.elements:
+            if e["id"] == "flowers" and e.get("svg"):
+                if sc.S.id == "garden":
+                    e["svg"] = D.flowerbed(445, 800, 1.0, lean=want)[0]
+                elif sc.S.id == "park":
+                    e["svg"] = D.flowerbed(300, 900, sz(900), n=7, rx=115, lean=want)[0]
+                elif sc.S.id == "street":
+                    e["svg"] = D.planter(1000, 660, sz(660), lean=want)
+        for sl in sc.S.filler_slots:
+            if sl["id"].startswith("planter_"):
+                sl["fn"] = lambda x, y, fn=sl["fn"]: (D.planter(x, y, sz(y), lean=want), fn(x, y)[1])
 
     def sky_breeze(self, want, avoid_x):
         """Revision 12: up to two wind lines in open sky away from the hat, clear of clouds, the sun, buildings, trees and
@@ -6535,7 +6866,7 @@ class BirdSteals(T):
         if at56 != "O" and sc.setting_id == "garden" and be is not None and not B.get("away61"):      # (v0.61, DOORBENCH: the bench on the lawn needs no shift)
             if any(t is not self and "hose_reel" in (getattr(t, "exclusive", None) or ()) for t in sc.templates):
                 return False
-            sc.S.elements = [e for e in sc.S.elements if e["id"] not in ("hose_reel", "hose_tail")]
+            sc.S.elements = [e for e in sc.S.elements if e["id"] not in ("hose_reel", "hose_tail", "tap")]
             dx = G["shift"]
             be["svg"] = f'<g transform="translate({dx:.1f} 0)">{be["svg"]}</g>'
             be["bbox"] = (be["bbox"][0] + dx, be["bbox"][1], be["bbox"][2] + dx, be["bbox"][3])
@@ -6970,6 +7301,23 @@ def _lost_balloon_place7(self):
         stall = sc.S.anchors.get("stall")
         if stall and any(sc.overlap(b, stall["bbox"]) > 0 for b in (zone, res, bbb)):
             continue
+        if SCN.sw62("LEAN") != "O":
+            # v0.62 (the scene's switch LEAN; vision/flaws_v061.md O10): "B" the two balloons still held stand upright over the hand, one to each
+            # side of it, so that they do not lean away from the balloon that has gone ("The held balloons tilt to the left while the red one
+            # floats straight up", v061 pic_99). The spot is chosen with the old balloons, above, and the picture's plan stays; where an upright
+            # string would cross the head, or a balloon touch something, they stand as before. "O": v0.61's
+            # (a child whose hand is near its head takes the largest of four shifts that keeps the strings off the head)
+            for t_ in (25, 17, 9, 2):
+                up1_, up2_ = (hold[0] + f * t_ * bs * s, b1[1]), (hold[0] + f * (t_ - 52) * bs * s, b2[1])
+                new_, nb_ = "", None
+                for q_, col_ in ((up2_, cols[1]), (up1_, cols[0])):
+                    g_, gb_ = D.balloon(*q_, bs * s, col_, string_to=hold)
+                    new_ += g_
+                    nb_ = gb_ if nb_ is None else (min(nb_[0], gb_[0]), min(nb_[1], gb_[1]), max(nb_[2], gb_[2]), max(nb_[3], gb_[3]))
+                if (not any(_seg_near((bx_, by_ + 38 * bs * s), hold, hc, 34 * s) for bx_, by_ in (up1_, up2_)) and sc.overlap(lbb, nb_) <= 0
+                        and sc.fits(nb_, limit=0.03, ignore=(ep,)) and sc.air_clear(nb_) and not (stall and sc.overlap(nb_, stall["bbox"]) > 0)):
+                    bunch, bbb = new_, nb_
+                    break
         sc.airzones.append(zone)
         sc.assets[ep] = p
         sc.airzones += [res, bbb]
@@ -8359,6 +8707,11 @@ class FishInTree(T):
                 lsvg, lbb = _limb_to(T_, x, ly_, 8)
                 if SCN.PLACEMENT_REV >= 28 and FISH30 == "E":
                     lsvg, lbb = _limb_to(T_, x, ly_, 8, fork=False, gentle=SCN.PLACEMENT_REV >= 29 and LIMB31 == "L")
+                if SCN.sw62("BOUGH") != "O":
+                    # v0.62 (BOUGH; _bough62): the branch under the fish from behind the leaves, its end just past the fish
+                    k62, g62 = self.k3(1.25, 0.9, 0.7), 1 if x >= T_["canopy"][0] else -1
+                    br62, fr62, lbb = _bough62(T_, (x - g62 * 58 * k62, y + 21 * k62), (x + g62 * 47 * k62, y + 20 * k62), 12 * k62)
+                    lsvg = br62 + fr62
                 if SCN.PLACEMENT_REV >= 28 and FISH30 == "F":
                     # revision 28: the limb runs on past the fish, so the fish lies on it (ending under the fish: "almost looks like it is growing out of the end of the branch")
                     lsvg, lbb = _limb_to(T_, (bb[2] + 16) if x >= T_["canopy"][0] else (bb[0] - 16), ly_ + 3, 9, fork=False, tip=True)
@@ -8410,6 +8763,11 @@ class SittingOnAir(T):
                 # revision 25: and off the path, whose edge passed for a kerb ("sitting in mid-air or on the edge of the path")
                 b = p.bbox()
                 if not sc.setting_clear((b[0] - 40, (b[1] + b[3]) / 2, b[2] + 40, b[3] + 16), only=("path",)):
+                    return False
+            if SCN.PLACEMENT_REV >= 56:
+                # revision 56: and off the flower bed, which could pass for a seat (the new place of the pond's bush moved one sitter against it)
+                b = p.bbox()
+                if not sc.setting_clear((b[0] - 24, b[1], b[2] + 24, b[3] + 16), only=("flowers",)):
                     return False
             return True
         cands = [c for c in self.stand_spots(y_range=(sc.S.horizon + 180, 975), n=120)]

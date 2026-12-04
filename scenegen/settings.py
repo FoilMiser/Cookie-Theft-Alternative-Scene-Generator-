@@ -27,6 +27,7 @@ def E(text, accepted, key, kind="entity"):
 # v0.31 bench (isolation_v031.md): how far left and down the reel stands (where it was, "partly overlapping the edge of the flower bed"; 24 left and none down, "the reel overlaps the step slightly")
 REEL31 = (16, 16)
 REEL30 = "B"   # the reel when nobody has the hose: O a stub, B the end hanging with its nozzle on (and none when somebody has it)
+TAP62 = (250.0, 690.0)   # v0.62 (TAPALL): the middle of the tap's plate, as templates.BlockedHose.TAP61
 
 
 class SettingInstance:
@@ -218,6 +219,12 @@ def _sw61(name):
     return _SCN.sw61(name)
 
 
+def _sw62(name):
+    """v0.62's switch NAME for the record being built (scene.sw62)."""
+    from . import scene as _SCN
+    return _SCN.sw62(name)
+
+
 # v0.45 (revision 43; bench round 1): SLIDE45 "B": the slide's ladder is the frame's own end, in the frame's red, its near rail running on up into the
 # hand rail over the deck (draw.slide ladder3); "O" as revision 42, a slate ladder leaning across the red upright ("drawn in front of/beside the red
 # frame", "slightly separate from/behind the red frame", "slanted and separate from the frame": three of six readers)
@@ -280,6 +287,24 @@ def on_path(anchor, x, y, margin=0.0):
 
 DB61_Y = float(__import__("os").environ.get("TPDB_DB61_Y", "790"))      # v0.61 (DOORBENCH "B"): the depth of the bench on the lawn (928 by the house)
 DB61_X = float(__import__("os").environ.get("TPDB_DB61_X", "1010"))     # and its middle, across, where there is no clothesline and no swing
+
+
+def fence_flat62():
+    """v0.62 (the scene's switch FENCETOP; vision/flaws_v061.md O3): the garden's fence with level boards and a flat rail along their tops, for a
+    picture in which an animal stands on it. Everything else is the fence of build_garden, board for board."""
+    fence = ""
+    for x in list(range(310, D.W + 10, 46)):
+        if not (1440 <= x < 1560):
+            fence += D.rect(x, 444, 44, 171, C["wood_light"], 0, D.OW * 0.8)
+    fence += D.rect(300, 480, 1140, 16, C["wood"], 2, D.OW * 0.8) + D.rect(300, 565, 1140, 16, C["wood"], 2, D.OW * 0.8)
+    fence += D.rect(1560, 480, 60, 16, C["wood"], 2, D.OW * 0.8) + D.rect(1560, 565, 60, 16, C["wood"], 2, D.OW * 0.8)
+    for bx in (1560, 1600):
+        fence += D.rect(bx, 444, 44, 171, C["wood_light"], 0, D.OW * 0.8)
+    # (the rail in the boards' own colour: in the darker brown of the lower rails the painted boards under it no longer stood off in grey,
+    # compose.grey_check, and v0.61's picture 04 was refused)
+    fence += D.rect(300, 438, 1140, 13, C["wood_light"], 2, D.OW * 0.8) + D.rect(1560, 438, 60, 13, C["wood_light"], 2, D.OW * 0.8)
+    fence += D.rect(1442, 432, 116, 183, C["wood"], 4) + D.line(1442, 432, 1558, 615, D.OUT, 4) + D.circ(1540, 525, 7, C["charcoal"])
+    return fence
 
 
 def build_garden(features, sky):
@@ -415,13 +440,26 @@ def build_garden(features, sky):
         reel += D.circ(302 + rd_, 820 + ry_, 9, C["gray"])
         if _rev() < 28 or REEL30 == "O":
             reel += D.hose_path([(326, 834), (350, 866), (330, 868)], 0.9)
+        # v0.62 (the scene's switch TAPALL; vision/flaws_v061.md R1): "B" the wall tap of v0.61's stopped hose (draw.wall_tap61) beside every reel,
+        # its hose hanging to the reel; the reel stays where it is. "C" that, and no reel and no tap in a garden where nobody uses the hose: the
+        # two hose templates draw them (templates._reel62). "O": the tap only where BlockedHose draws it
+        tap62 = _sw62("TAPALL") if _sw61("TAP") != "O" else "O"
+        n62_ = len(S.elements)
+        if tap62 != "O":
+            tsvg_, tbb_ = D.wall_tap61(*TAP62, 302 + rd_, 848 + ry_ - 40)
+            S.add("tap", "Tap on the wall, its hose feeding the reel", tsvg_, 781.5, "background", tbb_)
         S.add("hose_reel", "Hose reel", reel, 870 + ry_, "setting", (274 + rd_, 792 + ry_, 330 + rd_, 870 + ry_), blocked=(260 + rd_, 790 + ry_, 340 + rd_, 890 + ry_))
+        if tap62 == "C":
+            S.reel62 = S.elements[n62_:]
+            del S.elements[n62_:]
         if _rev() >= 28 and REEL30 != "O":
             # revision 28: the end of the hose hangs off the reel with its nozzle on, and goes when someone has the hose ("only a short stub of hose joined to nothing"; "a short second stub of hose curls by the reel")
             # (as short as the old stub, "more like a stub or a hook than a usable length of hose": so a loose coil of it on the grass)
             tail = D.hose_path([(326 + rd_, 834 + ry_), (352 + rd_, 858 + ry_), (360 + rd_, 882 + ry_), (366 + rd_, 904 + ry_), (392 + rd_, 900 + ry_)], 0.9)
             tail += D.poly([(391 + rd_, 894 + ry_), (392 + rd_, 906 + ry_), (420 + rd_, 903 + ry_), (420 + rd_, 899 + ry_)], C["yellow"], D.OW * 0.6)
             S.add("hose_tail", "End of the hose", tail, 871 + ry_, "setting", (326 + rd_, 830 + ry_, 422 + rd_, 912 + ry_), blocked=(340 + rd_, 860 + ry_, 424 + rd_, 914 + ry_))
+            if tap62 == "C":
+                S.elements.pop()            # (no reel, no loose end; the ground stays kept clear, so that nobody moves)
         S.anchors["hose_reel"] = (302 + rd_, 848 + ry_)
     if "bench" in features:
         # slim back slats on posts above a deeper seat (seat and back drawn alike read as a picnic table)
@@ -546,7 +584,12 @@ def build_park(features, sky):
             S.anchors["pond"]["shore"] = [q for q in S.anchors["pond"]["shore"]
                                           if not (bb[0] - 40 <= q[0] <= bb[2] + 40 and bb[1] - 20 <= q[1] <= bb[3] + 40)]
         S.soft.append((bb[0] - 10, bb[1] - 10, bb[2] + 10, bb[3] + 40))
-    S.filler("bush_l", 60, 640, "Bush", lambda x, y: (D.bush(x, y, 0.8), (x - 62, y - 52, x + 62, y + 26)))
+    if _sw62("BUSHPOND") != "O":
+        # v0.62 (BUSHPOND; vision/flaws_v061.md O7: the left bush overlaps the pond, pictures 69 to 71). "B": smaller and to the left, on the same
+        # ground, its right end 17 short of the pond's bank; the box stays v0.61's, so every filler is tested as before. "O": v0.61's
+        S.filler("bush_l", 60, 640, "Bush", lambda x, y: (D.bush(x - 17, y + 6, 0.62), (x - 62, y - 52, x + 62, y + 26)))
+    else:
+        S.filler("bush_l", 60, 640, "Bush", lambda x, y: (D.bush(x, y, 0.8), (x - 62, y - 52, x + 62, y + 26)))
     S.filler("bush_r", 1540, 650, "Bush", lambda x, y: (D.bush(x, y, 0.8), (x - 62, y - 52, x + 62, y + 26)))
     S.filler("bush_b", 860, 560, "Bush", lambda x, y: (D.bush(x, y, 0.6), (x - 46, y - 40, x + 46, y + 20)))
     S.filler("bin", 978, 652, "Bin", lambda x, y: (D.bin_(x, y, sz(y)), (x - 32 * sz(y), y - 82 * sz(y), x + 32 * sz(y), y)), (950, 630, 1010, 670))
