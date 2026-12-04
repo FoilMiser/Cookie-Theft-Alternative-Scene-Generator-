@@ -165,6 +165,8 @@ python tools/cycle/carry_over.py scenes scenes$TAG; python tools/cycle/carry_ove
                                       # regeneration data (SAME, DRAWN, MOVED, OTHER or FAILED in <OUT>/carry_over.json). The priors are left (run set_prior.py
                                       # on a copy of planner.py to say which would move); only the FAILED cells are searched for, and probes are added by
                                       # extra_probes.py for the templates that changed. An isomorph is built again from its source's new record
+                                      # After it, still run probe_angle.py 2 and probes.py 3 (step 6) on the carried set: a cell that comes back OTHER, on a
+                                      # new seed, can turn an animal to another angle (v0.63's tier-4 playground took one of the two side-on bird thieves)
 bash tools/cycle/t4_search.sh street <previous street base seed> 400000   # one per tier-4 cell still missing
 python tools/cycle/yield_set.py 6 playground 6043 3 '<forced set as JSON>'   # does a forced set place and land in the band? (seconds)
 python tools/cycle/forced_cell.py street 4 v047street 430752,447752        # a cell from a forced set, when the free search has failed
@@ -1103,3 +1105,15 @@ python tools/cycle/make_scorers.py 1-22,23-44,45-66,67-87   # scorer_a..d.txt an
 - A win in a drawing test need not show in the final test (v0.62). Heads at the pond fell from 6 of 12 to 1 of 12, and the final test still logged five pictures. Count every remark, not only those that say "odd": for the branch the gain
   was then gone (6 and 7 of 12). And count readers as well as readings: two readings of one reader are not two votes.
 - Like for like, the unchanged pictures measure chance. In v0.62's 39 unchanged pictures the doubts rose from 29 to 42 and the odd spots from 44 to 62.
+- **A reader can write one picture under another's number (v0.63).** One reader opened its eight pictures, opened one again, and wrote that picture's park under the
+  number of a garden. Its scorer found it: six items of the garden all missed. Before the scores are used, check that each description names its own key's setting.
+  Mend it by keeping the slip as a file of its own, giving the picture alone to a fresh reader with the same prompt cut to that picture, and to a fresh scorer.
+  Take out of the other picture's scores any remark the slip caused ("looks identical to").
+- Run the angle probe after a carry-over too (v0.63). It was left out, and `gate_yaw.py` found after the screen that one angle was read in one picture only. A probe
+  built for it (`$TPDB_WORK/v063/angle_fix.py`) was read and scored alone and added to the screen. Doing it before the screen is cheaper.
+- A delete pattern for library files must also take the rider pieces (`~near`, `~far`). v0.63's first pass left the old pieces of a redrawn figure, and five probes
+  were built with the old drawing. Comparing them with the bench's own pictures found it; they were rebuilt before the screen.
+- A picture read alone is described at greater length (about 800 words, against about 485 in a group of eight). Leave such pictures out when words are compared.
+- **The day can matter more than the repair (v0.63).** In the final test the odd spots fell by 91% in the 24 unchanged pictures and by 86% in the changed ones.
+  A fall that the unchanged pictures share cannot be credited to a repair. A rise against the day can be (the seesaw man's hands on his handle: 0 of 5
+  pictures, then 4 of 5).

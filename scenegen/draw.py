@@ -257,6 +257,14 @@ def bin_(x, y, s=1.0, col=None):
 def blanket(cx, cy, s=1.0):
     w, h = 230 * s, 70 * s
     pts = [(cx - w / 2, cy), (cx + w / 2 - 30 * s, cy - h), (cx + w / 2 + 40 * s, cy - h * 0.4), (cx - w / 2 + 70 * s, cy + h * 0.6)]
+    box63 = (min(p[0] for p in pts), min(p[1] for p in pts), max(p[0] for p in pts), max(p[1] for p in pts))
+    flat63 = _sw63("BLANKET") != "O"
+    if flat63:
+        # v0.63 (the scene's switch BLANKET; vision/flaws_v062.md O10: "The blanket is drawn at a steep slant and looks a little like a ramp or a
+        # board", "a sloping board rather than a flat cloth", v0.62's pictures 60, 95). "B": flat on the grass, its front and back edges level,
+        # inside the box the slanted one had (which the setting keeps, so that nothing else moves); it still holds the sitter, the basket and
+        # every place Picnic tries for the plate, and its front corner keeps off the park's rock. "O": v0.62's slanted blanket
+        pts = [(cx - w / 2, cy + h * 0.35), (cx + 95 * s, cy + h * 0.35), (cx + 150 * s, cy - h * 0.75), (cx - 80 * s, cy - h * 0.75)]
     svg = poly(pts, C["red"])
     # v0.61 (the scene's switch BLANKET of sw61; vision/flaws_v060.md O17): the stripes' round ends stuck out past the black edge ("small white
     # bits", pictures 29, 70, 77). "B": the stripes are cut off at the blanket's edge. "O": v0.60's stripes, not cut
@@ -274,6 +282,8 @@ def blanket(cx, cy, s=1.0):
     if cut61:
         svg += "</g>"
     svg += shape(poly_d(pts, True), "none")
+    if flat63:
+        return svg, box63
     return svg, (min(p[0] for p in pts), min(p[1] for p in pts), max(p[0] for p in pts), max(p[1] for p in pts))
 
 
@@ -808,10 +818,16 @@ def bicycle_grip(x, y, s=1.0, f=1):
     return x + f * BIKE_GRIP56[0] * s, y - BIKE_GRIP56[1] * s
 
 
-def floating_crate(x, y, s=1.0, lift=0.0, col=None, tilt=12.0, ground_shadow=True):
+# v0.63 (the scene's switch BOXLID, templates.FloatingBox; vision/flaws_v062.md R6: "the floating block", v062 pic_54, twice in a row): a lid on
+# the floating box, so that it is a box and not a block: a band along the top of the front, `h` units deep, standing `out` units past the
+# box's sides, and its line on along the side face.
+BOXLID63 = dict(h=13.0, out=3.0)
+
+
+def floating_crate(x, y, s=1.0, lift=0.0, col=None, tilt=12.0, ground_shadow=True, lid63=False):
     """A wooden box hanging in the air `lift` px above its own shadow at (x, y). Seen from below (its
     underside shows, which a box standing on the ground never does) and tilted, so it cannot be read
-    as a box standing further back on the ground; the shadow sits straight under it."""
+    as a box standing further back on the ground; the shadow sits straight under it. lid63 (v0.63): a lid (BOXLID63)."""
     col = col or C["wood_light"]
     w, h = 90 * s, 70 * s
     yb = y - lift
@@ -823,6 +839,10 @@ def floating_crate(x, y, s=1.0, lift=0.0, col=None, tilt=12.0, ground_shadow=Tru
     g += poly([(x + w / 2, yb - h), (x + w / 2 + 16 * s, yb - h + 14 * s), (x + w / 2 + 16 * s, yb + 14 * s), (x + w / 2, yb)], C["tan"])
     g += rect(x - w / 2, yb - h, w, h, col, 2 * s)
     g += line(x - w / 2 + 6 * s, yb - h / 2, x + w / 2 - 6 * s, yb - h / 2, C["wood"], 4 * s)
+    if lid63:
+        lh_, lo_ = BOXLID63["h"] * s, BOXLID63["out"] * s
+        g += poly([(x + w / 2, yb - h), (x + w / 2 + 16 * s, yb - h + 14 * s), (x + w / 2 + 16 * s, yb - h + 14 * s + lh_), (x + w / 2, yb - h + lh_)], C["tan"])
+        g += rect(x - w / 2 - lo_, yb - h - 1 * s, w + 2 * lo_, lh_ + 1 * s, col, 1 * s)
     g += "</g>"
     pad = 14 * s
     return svg + g, (x - w / 2 - pad, yb - h - pad, x + w / 2 + 16 * s + pad, yb + 14 * s + pad)
@@ -1327,6 +1347,12 @@ def _sw62(name):
     """v0.62: the scene's switch NAME (scenegen.scene.sw62), as _sw61 is for v0.61's."""
     scn = sys.modules.get("scenegen.scene")
     return scn.sw62(name) if scn is not None and hasattr(scn, "sw62") else "O"
+
+
+def _sw63(name):
+    """v0.63: the scene's switch NAME (scenegen.scene.sw63), as _sw62 is for v0.62's."""
+    scn = sys.modules.get("scenegen.scene")
+    return scn.sw63(name) if scn is not None and hasattr(scn, "sw63") else "O"
 
 
 def _splat28(x, y, s, col, lump):
@@ -2255,7 +2281,8 @@ SEESAW_SEAT57 = dict(u0=10.0, u1=60.0, h=10.5, w=7.0, back_h=42.0, back_u=5.0, c
                      back_d=38.0)      # (back_d: how far above the axis the back of a seat drawn where its rider sits reaches, SEAT "D")
 
 
-def seesaw(cx, base_y, s=1.0, tilt=0.0, L=212, inset=0, ground=False, pad=False, up=(0, 0), arch=(False, False), bumper=0.0, backs=False, seat57=False, hide57=(), grip62=None):
+def seesaw(cx, base_y, s=1.0, tilt=0.0, L=212, inset=0, ground=False, pad=False, up=(0, 0), arch=(False, False), bumper=0.0, backs=False, seat57=False, hide57=(), grip62=None,
+           bare63=()):
     """Seesaw on a pivot; tilt > 0 lifts the right end. Returns svg and the two seat points.
     inset (v0.28) moves the seats and handles in from the plank's ends; ground (v0.28) casts one shadow under the whole plank, for the riders too.
     up (v0.32): how much taller each end's handle stands, in units (left, right), for a rider raised onto the plank who grips it.
@@ -2264,7 +2291,8 @@ def seesaw(cx, base_y, s=1.0, tilt=0.0, L=212, inset=0, ground=False, pad=False,
     seat57 (v0.57, with bumper): a seat with a back on each end of the plank (SEESAW_SEAT57), and the stops no longer blocks on the ground: a
     rubber buffer hangs under each end and goes up with it, and the one that the low end rests on is pressed flat and wide.
     hide57 (v0.57): the ends ("left", "right") whose handle is not drawn: it stands between the thighs of a grown rider who sits on the low
-    end and is hidden by him but for its foot, which showed as two dark pegs under his thigh."""
+    end and is hidden by him but for its foot, which showed as two dark pegs under his thigh.
+    bare63 (v0.63): the ends of hide57 that have no handle at all (v0.61's HANDLE2 drew one ahead of the rider's knees)."""
     ph = 82 * s
     a = math.radians(tilt)
     dx, dy = math.cos(a) * L * s, -math.sin(a) * L * s
@@ -2332,7 +2360,9 @@ def seesaw(cx, base_y, s=1.0, tilt=0.0, L=212, inset=0, ground=False, pad=False,
         # v0.62 (the scene's switch HANDLE, templates.SeesawPlay.ride; vision/flaws_v061.md R3): grip62 gives, for an end whose rider's fists close on his handle
         # (the cast's GRIP62), the fists' middle: the handle's bar stands there, its post straight under it on the plank
         fist62 = (grip62 or {}).get(name)
-        if fist62 and name in hide57 and h61 != "O":
+        if name in bare63 and name in hide57:
+            pass       # (v0.63, the scene's switch HANDLE "C", templates.SeesawPlay.ride) no handle at all at this end: its rider's hands stay on his knees
+        elif fist62 and name in hide57 and h61 != "O":
             e62 = left if name == "left" else right
             px62, py62 = fist62[0], e62[1] - (fist62[0] - e62[0]) * math.tan(a)
             qx62 = px62 + sg * 22 * s * math.cos(a)
@@ -2555,13 +2585,26 @@ def stroller(x, y, s=1.0, f=1, grip=None, short=False, face=False, skin="skin1")
     return svg, {"handle": handle, "bbox": (min(xs), min(y - 152 * s, handle[1] - 6), max(xs), y)}
 
 
-def ladder(x, y, s=1.0, lean=14, h=300):
-    """A step ladder leaning on nothing (the contradiction): feet at (x, y), top leaning toward +x."""
+def ladder(x, y, s=1.0, lean=14, h=300, rungs63=False):
+    """A step ladder leaning on nothing (the contradiction): feet at (x, y), top leaning toward +x.
+    rungs63 (v0.63, the scene's switch RUNGS, templates.LadderNothing; vision/flaws_v062.md O10: "the ladder's rungs stick out a little past
+    its sides", v062 pic_13 and 70): the rungs in wood behind the rails, their ends hidden by them (they were dark lines drawn over the rails
+    from middle to middle, whose round ends showed on the rails' outer edges)."""
     a = math.radians(lean)
     H = h * s
     tx = x + math.sin(a) * H
     ty = y - math.cos(a) * H
     w = 46 * s
+    if rungs63:
+        svg = ""
+        for k in range(1, 7):
+            t = k / 7
+            ax, ay = x + (tx - x) * t, y + (ty - y) * t
+            bx = x + w + (tx + w * 0.8 - x - w) * t
+            svg += stroke(poly_d([(ax, ay), (bx, ay)]), C["wood_light"], 5 * s, OW * 0.8)
+        svg += stroke(poly_d([(x, y), (tx, ty)]), C["wood_light"], 8 * s, OW * 0.8)
+        svg += stroke(poly_d([(x + w, y), (tx + w * 0.8, ty)]), C["wood_light"], 8 * s, OW * 0.8)
+        return svg, (min(x, tx) - 8 * s, ty - 8 * s, max(x + w, tx + w) + 8 * s, y + 2)
     svg = stroke(poly_d([(x, y), (tx, ty)]), C["wood_light"], 8 * s, OW * 0.8)
     svg += stroke(poly_d([(x + w, y), (tx + w * 0.8, ty)]), C["wood_light"], 8 * s, OW * 0.8)
     for k in range(1, 7):

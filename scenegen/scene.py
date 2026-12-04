@@ -605,7 +605,24 @@ class PlacementError(Exception):
 #   Not taken: HANDLE with the cast's GRIP62 (the man's fists on his seesaw handle: the girl is said to be stuck in 5 of 8 readings for 7 of
 #   8, and ordinary play is offered in 4 and 5 of 8 for 2 of 8; ASTRIDE62 was on in both), ASTRIDE62 (her legs), SLIDEIN (the child deeper in the slide) and CANARM (the
 #   watering can over the arm): no gain.
-PLACEMENT_REV = 56
+# revision 57 (v0.63): the list of v0.62's screen (vision/flaws_v062.md), each drawing behind a switch of its own (sw63, below). Counts are of
+# readings in v0.63's blind test (vision/isolation_v063.md): fresh readers of the old drawing, then of the new (and v0.62's screen, S, where said).
+#   HANDLE "B" with the cast's GRIP63 "B": the man's fists on his seesaw handle, the girl as v0.62 drew her. His hands on the handle 1 of 8,
+#   then 6 of 8; the girl said to be stuck without a hedge 1 of 8, then 5 of 8; another idea 5 of 8 in both. "C" (no handle at his end, his
+#   hands as before): hands on his knees 3 of 8, stuck without a hedge 4 of 8.
+#   POND "B": a figure whose body touches the pond's front edge is moved (body_edge63, moves63). Five of v0.62's pictures change; eight cannot,
+#   where a grown figure is taller than the ground in front of the pond. Overlap S 1 of 4; 0 of 12 both ways.
+#   PILE63 "B": the swept heap further ahead of the broom, clear of the sweeper's feet. A foot hidden S 6 of 8; 0 of 12 both ways; the
+#   sweeping plain 12 of 12, then 11 of 12.
+#   PEG63 (no peg where nothing hangs), TROUSERS63 (trousers hang level), CANROSE (a rose on the idle can), BEGNOSE (the begging dog clear of
+#   the bench), DOOR63 (a larger door), BUSHWALL (the left bush clear of the house; a bush with no room is left out), FENCECAT (the cat on the
+#   fence walks away from the tree), TRUNK (a trunk's foot flares into the grass), RUNGS (rungs behind the ladder's rails), BLANKET (the
+#   blanket less slanted), all "B": each was named in v0.62's screen and by no fresh reader of either drawing; none adds a doubt.
+#   Not taken: BOUGH (dark leaf edges only over the branch: a flat stick, shelf or pasted-on branch 0 of 12, then 4 of 12), WINDTREE (the trees
+#   lean with the wind: seen by no reader; nothing else moves 1 of 6, then 4 of 6), SEEDS (seeds fall straight down: a stylised straight
+#   line 0 of 7, then 3 of 7), BOXLID (a lid band on the floating box: named by no reader; birdhouse ideas 4, then 7 of 12) and ROLLER63
+#   (the painter nearer the fence: it gains 10 to 25 px only; not tested).
+PLACEMENT_REV = 57
 # v0.56: the revision from which v0.56's drawings of the scene act, each behind a switch of its own (TPDB_<NAME>56: "B" the new drawing,
 # "O" the drawing as v0.55 had it). The whole-scene bench sets TPDB_REV56=49, to build v0.55's own records again with them.
 REV56 = int(__import__("os").environ.get("TPDB_REV56", "50"))
@@ -714,6 +731,22 @@ def sw62(name):
     if env.get("TPDB_ONLY62") is not None and name not in env["TPDB_ONLY62"].split(","):
         return "O"         # (a bench arm: only the named switches act)
     return env.get("TPDB_" + name + "62", SW62_DEFAULT.get(name, "B"))
+
+
+# v0.63: the revision from which v0.63's drawings of the scene act, each behind a switch of its own (TPDB_<NAME>63: "B" the new drawing,
+# "O" the drawing as v0.62 had it). A whole-picture bench sets TPDB_REV63=56, to build v0.62's own records again with them.
+REV63 = int(__import__("os").environ.get("TPDB_REV63", "57"))
+SW63_DEFAULT = {"BOUGH": "O", "WINDTREE": "O", "SEEDS": "O", "BOXLID": "O", "ROLLER63": "O"}      # a switch that is not named here is "B"; one that was not taken is named here with "O"
+
+
+def sw63(name):
+    """The value of v0.63's switch NAME for the record being built: "O" under revision REV63, else TPDB_<NAME>63 or its default."""
+    env = __import__("os").environ
+    if PLACEMENT_REV < REV63:
+        return "O"
+    if env.get("TPDB_ONLY63") is not None and name not in env["TPDB_ONLY63"].split(","):
+        return "O"         # (a bench arm: only the named switches act)
+    return env.get("TPDB_" + name + "63", SW63_DEFAULT.get(name, "B"))
 
 
 EDGE49 = __import__("os").environ.get("TPDB_EDGE49", "B")      # "O": revision 45's 4 px
@@ -1792,10 +1825,13 @@ class Scene:
         import copy
         self.heads62 = self.ev_of           # (once a layout)
         moves = sorted(((dx, dy) for dx in range(-72, 73, 6) for dy in range(-68, 69, 2) if 0 < math.hypot(dx, dy) <= MOVE62), key=lambda q: math.hypot(*q))
+        tries = [(self.head_edge62, moves)]
+        if sw63("POND") != "O":
+            tries = [(self.body_edge63, self.moves63())] + tries        # v0.63 (POND, below): the whole figure first, by a longer way
         for eid in list(self.assets):
             p = self.assets[eid]
             t = next((t for t in self.templates if t.ev == self.ev_of.get(eid)), None)
-            if t is None or t.id not in self.HEAD62_EVENTS or not self.head_edge62(p):
+            if t is None or t.id not in self.HEAD62_EVENTS or not any(e_(p) for e_, _ in tries):
                 continue
             own_a = {k: a for k, a in self.assets.items() if self.ev_of.get(k) == t.ev}
             own_s = {k: e for k, e in self.svgs.items() if self.ev_of.get(k) == t.ev}
@@ -1814,7 +1850,7 @@ class Scene:
 
             def ok(dx, dy, low):
                 q = moved(p, dx, dy)
-                if self.head_edge62(q) or not (t.id == "picnic" or (self.S.walkable(q.X, q.Y) and not self.S.in_soft(q.X, q.Y) and self.feet_free(q.X, q.Y))):
+                if edge(q) or not (t.id == "picnic" or (self.S.walkable(q.X, q.Y) and not self.S.in_soft(q.X, q.Y) and self.feet_free(q.X, q.Y))):
                     return False
                 if t.id == "picnic" and abs(dx) + abs(dy) > 16:
                     return False            # (on the blanket, which stays)
@@ -1838,24 +1874,31 @@ class Scene:
                     if k.startswith("speedlines") and not self.setting_clear(z, only=("pond", "stall")):
                         return False
                 return True
-            got = next(((dx, dy, low) for dx, dy in moves for low in ((0, 10, 20) if any(k.startswith("speedlines") for k in own_s) else (0,)) if ok(dx, dy, low)), None)
+            gots = []
+            for edge, moves in tries:
+                if edge(p):
+                    got = next(((dx, dy, low) for dx, dy in moves for low in ((0, 10, 20) if any(k.startswith("speedlines") for k in own_s) else (0,)) if ok(dx, dy, low)), None)
+                    gots += [got] if got is not None else []
             self.assets, self.airzones, self.lanes, self.exempt, self.placing, self.nudge62 = all_a, air, lanes, (), None, None
-            if got is None or not self.stands62():
+            if not gots or not self.stands62():
                 continue
-            back = (dict(self.assets), {k: dict(e) for k, e in own_s.items()})
-            dx, dy, low = got
-            for k, a in own_a.items():
-                self.assets[k] = moved(a, dx, dy)
-            for k, e in own_s.items():
-                l_ = dy + (low if k.startswith("speedlines") else 0)
-                b = e.get("bbox")
-                e["svg"] = f'<g transform="translate({dx} {l_})">{e["svg"]}</g>'
-                e["z"] += dy
-                if b:
-                    e["bbox"] = (b[0] + dx, b[1] + l_, b[2] + dx, b[3] + l_)
-            if not self.stands62():
+            for got in gots:        # (v0.63, POND: where the whole figure's move is refused at the last tests, the head's)
+                back = (dict(self.assets), {k: dict(e) for k, e in own_s.items()})
+                dx, dy, low = got
+                for k, a in own_a.items():
+                    self.assets[k] = moved(a, dx, dy)
+                for k, e in own_s.items():
+                    l_ = dy + (low if k.startswith("speedlines") else 0)
+                    b = e.get("bbox")
+                    e["svg"] = f'<g transform="translate({dx} {l_})">{e["svg"]}</g>'
+                    e["z"] += dy
+                    if b:
+                        e["bbox"] = (b[0] + dx, b[1] + l_, b[2] + dx, b[3] + l_)
+                if self.stands62():
+                    break
                 self.assets = back[0]
                 self.svgs.update(back[1])
+                own_s = {k: self.svgs[k] for k in own_s}
 
     def stands62(self):
         """(HEADEDGE) Does the layout pass the last tests (planner.finalize: what is covered, legibility, grey)? A figure is moved only in a
@@ -1904,6 +1947,78 @@ class Scene:
             if min(h[2], st[2] - 16 * s_) > max(h[0], st[0] + 16 * s_) and h[1] < edge + g and h[3] > edge - g:
                 return True
         return False
+
+    # ------------------------------------------------------------ v0.63: whole figures off the pond's front edge (the switch POND)
+    # (vision/flaws_v062.md R1: a figure overlaps the pond's front edge, v0.62's pictures 48, 59, 68, 69, 71, 84, 97, 120, and the stall in 111.
+    #  HEADEDGE moved heads off the edge and left the body across it: "The old woman overlaps the edge of the pond. She is in front of it,
+    #  not in it.", "The man with the bag overlaps the pond's front edge with his head and shoulders.", 69 and 97.) "B": heads_off62 moves a
+    #  figure whose box lies across the edge, by the shortest way (at most MOVE63 side to side and in depth) that sets the whole box clearly
+    #  in front of the edge or clearly away from the pond. A grown figure is taller than the ground in front of the pond is deep, so it goes
+    #  to the side. "O": heads_off62's test of the head and its way.
+    POND63_GAP = 8.0       # the open ground between a figure's box and the pond's outline, or the stall table's front edge
+    MOVE63 = (420, 70)     # how far a figure may be moved, side to side and in depth (from the middle of the pond to past its end)
+
+    def moves63(self):
+        """(POND) The moves heads_off62 tries, the shortest first."""
+        mx, my = self.MOVE63
+        return sorted(((dx, dy) for dx in range(-mx, mx + 1, 6) for dy in range(-my, my + 1, 2) if (dx, dy) != (0, 0)), key=lambda q: math.hypot(*q))
+
+    def body_edge63(self, p):
+        """(POND) True where the box of a person on the ground meets the pond's outline (with its sandy shore) widened by POND63_GAP, or
+        lies across the front edge of the fruit stall's table. False for an event that has its place at the pond or the stall."""
+        if not p.family.startswith("person.") or abs(p.Y - p.depth_y) > 30:
+            return False        # (as head_edge62)
+        ex, b, g = getattr(self, "exempt", ()), p.bbox(), self.POND63_GAP
+        A = self.S.anchors.get("pond")
+        if A and "center" in A and "pond" not in ex:
+            (cx, cy), rx, ry = A["center"], A["rx"] + g, A["ry"] + g
+            for x in [b[0] + (b[2] - b[0]) * i / 12 for i in range(13)] + [min(max(cx, b[0]), b[2])]:
+                t = abs(x - cx) / rx
+                if t < 1.0 and b[1] < cy + ry * (1 - t * t) ** 0.5 and b[3] > cy - ry * (1 - t * t) ** 0.5:
+                    return True
+        st = next((e["bbox"] for e in self.S.elements if e["id"] == "stall" and e.get("bbox")), None) if "stall" not in ex else None
+        if st is not None and p.Y > st[3]:
+            s_ = (st[3] - st[1]) / 248.0                # (as head_edge62)
+            edge = st[3] - 66 * s_
+            if min(b[2], st[2] - 16 * s_) > max(b[0], st[0] + 16 * s_) and b[1] < edge + g:
+                return True
+        return False
+
+    # ------------------------------------------------------------ v0.63: the trees lean with the wind that takes the hat (the switch WINDTREE)
+    # (vision/flaws_v062.md R4: wind that moves the hat but not the trees or the clothes, v0.62's pictures 32, 41, 69, 97.) "B": when the whole
+    # picture stands, the setting's trees ("tree", "tree_small") lean a little the way the hat flies (templates.WindyHat sets wind63): each is
+    # sheared about the foot of its trunk, its top WINDTREE63_TAN of its height downwind, with the leaves the gust strips off it. A tree that
+    # something is drawn on (a bird on its branch, a thing caught in it, autumn leaves) stays upright, and so does a tree whose lean the
+    # picture's last tests refuse. No line is added. "O": upright.
+    WINDTREE63_TAN = float(__import__("os").environ.get("TPDB_WINDTREE63_TAN", "0.06"))
+
+    def lean63(self):
+        want = getattr(self, "wind63", None)
+        if not want or sw63("WINDTREE") == "O" or getattr(self, "lean63_of", None) is self.ev_of:
+            return
+        self.lean63_of = self.ev_of         # (once a layout)
+        if not any(t.id == "windy_hat" for t in self.templates) or not any(k.startswith("flyinghat") for k in self.svgs):
+            return
+        k_ = self.WINDTREE63_TAN
+        for e in self.S.elements:
+            if e["id"] not in ("tree", "tree_small") or not e.get("svg") or not e.get("bbox"):
+                continue
+            tb, z = e["bbox"], e["z"]
+            on = [k for k, q in list(self.svgs.items()) + [(k, {"z": a.z, "bbox": a.bbox()}) for k, a in self.assets.items()]
+                  if z < q["z"] <= z + 1.0 and q.get("bbox") and not k.startswith("treegust")
+                  and min(tb[2], q["bbox"][2]) > max(tb[0], q["bbox"][0]) and min(tb[3], q["bbox"][3]) > max(tb[1], q["bbox"][1])]
+            if on or getattr(self, "autumn41", False):
+                continue
+            m = f'matrix(1 0 {-want * k_:.4f} 1 {want * k_ * tb[3]:.2f} 0)'
+            gust = [q for k, q in self.svgs.items() if k.startswith("treegust") and e["id"] == "tree"]
+            back = (e["svg"], [q["svg"] for q in gust])
+            e["svg"] = f'<g transform="{m}">{e["svg"]}</g>'
+            for q in gust:
+                q["svg"] = f'<g transform="{m}">{q["svg"]}</g>'
+            if not self.stands62():
+                e["svg"] = back[0]
+                for q, s_ in zip(gust, back[1]):
+                    q["svg"] = s_
 
     def svg(self, eid, label, svg, z, bbox, role="scored"):
         self.svgs[eid] = {"id": eid, "label": label, "svg": svg, "z": z, "bbox": bbox, "role": role, "kind": "svg"}

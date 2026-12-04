@@ -580,6 +580,9 @@ class HoseWater(T):
         return False
 
 
+PILE63_AT = (56.0, 8.0)      # v0.63 (PILE63): the swept heap's middle from the broom's tip, ahead and down, in units at scale 1 (v0.62: 34 ahead, at the feet)
+
+
 class Sweep(T):
     id = "sweep"
     pose = "sweep"
@@ -609,10 +612,24 @@ class Sweep(T):
             cands += self.stand_spots()
         ep = sc.eid("sweeper")
         rev24 = SCN.PLACEMENT_REV >= 24 and D.SWEEP26 != "O" and type(self) is Sweep
+        # v0.63 (the scene's switch PILE63; vision/flaws_v062.md R5: a broom or the leaves cover a foot, 7 pictures): "B" the heap further ahead
+        # of the broom's head and down at the bristles' ends (PILE63_AT), its near end on the bristles' outer edge, so that it lies over no foot.
+        # "O": v0.62's heap, 34 units ahead of the broom's tip and 6 in front of the feet, over the far foot. (The broom's head is the cast's,
+        # castlib.actions.up_broom: in the sprite itself it hides most of the far shoe.)
+        pile63 = SCN.sw63("PILE63") if type(self) is Sweep else "O"
+
+        def heap_at63(q):
+            tx, ty = q.anchor("broom_tip")
+            s_ = sz(q.Y)
+            f_ = 1 if tx > q.X else -1
+            return tx + f_ * PILE63_AT[0] * s_, ty + PILE63_AT[1] * s_, s_, f_
 
         def heap(q):
             # revision 24: something swept, at the broom's head, on the ground (all four v0.25 pictures: "no visible rubbish or leaf
             # pile for the old man to sweep"; one reader "could be sweeping, or pausing to watch")
+            if pile63 != "O":
+                hx, hy, s_, f_ = heap_at63(q)
+                return D.sweep_heap(hx, hy, s_, f_, D.HEAP40)
             tx, _ = q.anchor("broom_tip")
             s_ = sz(q.Y)
             f_ = 1 if tx > q.X else -1
@@ -636,6 +653,11 @@ class Sweep(T):
             def paved62(q):
                 tx, _ = q.anchor("broom_tip")
                 f_, s_ = (1 if tx > q.X else -1), sz(q.Y)
+                if pile63 != "O":
+                    # (v0.63, PILE63: the heap's middle where it now lies, at its own depth)
+                    hx, hy = heap_at63(q)[:2]
+                    xs = [q.anchor(k)[0] for k in ("foot_L", "foot_R") if q.has_anchor(k)] + [tx]
+                    return all(on_path(A, x, q.Y, 2) for x in xs) and on_path(A, hx, hy, 2) and (accept is None or accept(q))
                 xs = [q.anchor(k)[0] for k in ("foot_L", "foot_R") if q.has_anchor(k)] + [tx, tx + f_ * 34 * s_]
                 return all(on_path(A, x, q.Y, 2) for x in xs) and (accept is None or accept(q))
             grid = [(x, y) for y in range(A["y0"] + 20, A["y1"] - 40, 30) for x in range(A["x0"], A["x1"] + 1, 20)
@@ -647,6 +669,8 @@ class Sweep(T):
                 if seen62 or not (accept is None or accept(q)) or (SCN.PLACEMENT_REV >= 14 and not sc.lanes_ok(q)):
                     return False
                 seen62.append(q)
+                if pile63 != "O" and not on_path(A, *heap_at63(q)[:2], -14):
+                    return False        # (v0.63, PILE63: and the heap's middle, where it now lies)
                 return on_path(A, q.X, q.Y, -14) and on_path(A, q.anchor("broom_tip")[0], q.Y, -14)
             p = sc.try_put(ep, self.vp, cands, want_face=face62, accept=kept62) or \
                 sc.try_put(ep, self.vp, cands, want_face=face62, accept=paved62) or \
@@ -1619,13 +1643,20 @@ class HangLaundry(T):
                 if peg61 != "O":
                     # the pegs in her hands, drawn in front of them: one on the line at the raised hand ("B" also one at the shirt's near shoulder)
                     ux, uy = hands61[0]
-                    held = self._peg61(ux, A["fn"](ux) - 9 * s, s)
-                    pb_ = [ux]
+                    # v0.63 (the scene's switch PEG63; vision/flaws_v062.md O2: "the peg by her raised hand holds no clothing", 4 pictures): "B" no
+                    # peg at the raised hand, where nothing hangs; the peg at the shirt's near shoulder stays. "O": v0.62's
+                    peg63 = SCN.sw63("PEG63")
+                    held, pb_ = "", []
+                    if peg63 == "O":
+                        held = self._peg61(ux, A["fn"](ux) - 9 * s, s)
+                        pb_ = [ux]
                     if peg61 != "C":
                         nx_ = x0 if f61 > 0 else x1
                         held += self._peg61(nx_, yt + 3 * s, s)
                         pb_.append(nx_)
-                    sc.svg(sc.eid("pegs"), "Pegs in the hands", held, p.z + 0.1, (min(pb_) - 8 * s, yt - 24 * s, max(pb_) + 8 * s, yt + 18 * s), "background")
+                    if pb_:
+                        sc.svg(sc.eid("pegs"), "Peg in the hand" if peg63 != "O" else "Pegs in the hands", held, p.z + 0.1,
+                               (min(pb_) - 8 * s, yt - 24 * s, max(pb_) + 8 * s, yt + 18 * s), "background")
                 if bk is not None:
                     eb = sc.svg(sc.eid("washbasket"), "Basket of washing at her feet", bk[0], bk[1][3], bk[1], "scored")
                     sc.groundthings.append((bk[1], sc.placing))
@@ -2408,6 +2439,7 @@ class FeedBirds(T):
     id = "feed_birds"
     settings = ("park", "street")
     content = 1
+    SEEDS63_GAP = 8.0       # v0.63 (SEEDS, in place): the open ground between where the falling seeds land and the first bird
 
     def bind(self):
         sc = self.sc
@@ -2455,9 +2487,12 @@ class FeedBirds(T):
         seeds = "".join(D.circ(sx + f * (20 + i * 9) * s, p.Y + (i % 3) * 4 * s - 2, 2.5 * s, C["khaki"], D.OW * 0.3) for i in range(8))
         # a trail of seeds falling from the open hand: what the hand is doing (an empty hand read as
         # holding a brush or a sanding block)
+        seeds63 = SCN.sw63("SEEDS") != "O"
         for i in range(7):
             t = (i + 0.5) / 7
             fx_ = sx + f * (8 + 46 * t) * s
+            if seeds63:
+                fx_ = sx + f * (4 + 10 * t) * s         # v0.63 (SEEDS, below): nearly straight down from the hand
             fy_ = sy + (p.Y - sy) * (t ** 1.6) + (3 if i % 2 else -3) * s
             seeds += D.circ(fx_, fy_, 3 * s, C["khaki"], D.OW * 0.35)
         eids = [ep]
@@ -2466,7 +2501,21 @@ class FeedBirds(T):
             if vb is None:
                 continue
             bx = self._bird_x(p, vb, k) if SCN.PLACEMENT_REV >= 4 else p.X + f * dx * s
-            b = sc.put(sc.eid("bird"), vb, bx, p.Y + 6 + k * 6, sc.mirror_for(vb, -f), limit=0.3)
+            if seeds63:
+                # v0.63 (SEEDS; vision/flaws_v062.md O1: seeds that fall on a bird, v0.62's pictures 38, 48, 87, 122, and the pictures before). "B": the
+                # seeds fall nearly straight down from the hand (above), and both birds stand a step further out, so that the first one's near
+                # edge is SEEDS63_GAP past where the seeds land: beside them, not under them. Where the birds do not fit there, they stand where
+                # they stood. "O": the trail arcs out 54 units onto the first bird
+                eb63 = sc.eid("bird")
+                if k == 0:
+                    q63 = sc.placed(vb, bx, p.Y + 6, sc.mirror_for(vb, -f)).bbox()
+                    sh63 = max(0.0, self.SEEDS63_GAP * s - f * ((q63[0] if f > 0 else q63[2]) - (sx + f * 14 * s)))
+                b = sc.put(eb63, vb, bx + f * sh63, p.Y + 6 + k * 6, sc.mirror_for(vb, -f), limit=0.3)
+                if b is None:
+                    sh63 = 0.0
+                    b = sc.put(eb63, vb, bx, p.Y + 6 + k * 6, sc.mirror_for(vb, -f), limit=0.3)
+            else:
+                b = sc.put(sc.eid("bird"), vb, bx, p.Y + 6 + k * 6, sc.mirror_for(vb, -f), limit=0.3)
             if b and SCN.PLACEMENT_REV >= 10:
                 # revision 10: smaller, as flying birds became in v0.10 (pecking birds read as "about
                 # knee height ... could be chickens"), keeping the size rule's 3% of the width
@@ -2580,6 +2629,11 @@ def _flat_fence62(sc):
         sc.svgs[es]["svg"] = PaintFence.painted_boards(*a_, flat62=True, **k_)
 
 
+ROLLER63_Y0 = 652.0        # v0.63 (ROLLER63): the nearest depth to the fence a painter is tried at (the garden's lawn begins at 650)
+ROLLER63_TOP = float(__import__("os").environ.get("TPDB_ROLLER63_TOP", "448"))      # the highest the sleeve's top may be (the boards' shoulders are at 440, the level rail's foot at 451)
+ROLLER63_SLEEVE = 50.0     # source pixels from the "roller" anchor up to the sleeve's top (measured on the library's `paint` renders at yaw 90: 41 to 51)
+
+
 class PaintFence(T):
     id = "paint_fence"
     settings = ("garden",)
@@ -2596,7 +2650,27 @@ class PaintFence(T):
         ep = sc.eid("painter")
         for x in sc.rng.sample(range(420, 1300, 40), 18):
             p = sc.placed(self.vp, x, 668, sc.mirror_for(self.vp, sc.rng.choice([1, -1])), eid=ep)
-            if SCN.PLACEMENT_REV >= 43 and PAINT45 == "B":
+            # v0.63 (the scene's switch ROLLER63; vision/flaws_v062.md O8: "the roller seems to touch the fence from too far away", 3 pictures): "B" the
+            # painter as near the fence as the cast's pose allows: from the lawn's back edge (ROLLER63_Y0) forward in small steps, the first depth at
+            # which the whole sleeve lies on the boards, its top (ROLLER63_SLEEVE source pixels above the cast's "roller" anchor) at ROLLER63_TOP or
+            # lower. "O": v0.62's, from 668 forward in steps of 12 until the anchor is at 480 or lower. (The pose holds the roller above the head, so
+            # the painter cannot come nearer without a lower roller in the cast)
+            # (a wish: the near place only when it passes the checks below, else v0.62's depth for the same x)
+            roller63 = SCN.sw63("ROLLER63") if (SCN.PLACEMENT_REV >= 43 and PAINT45 == "B") else "O"
+            if roller63 != "O":
+                q63 = sc.placed(self.vp, x, ROLLER63_Y0, p.mirror, eid=ep)
+                while q63.anchor("roller")[1] - ROLLER63_SLEEVE * q63.k < ROLLER63_TOP and q63.Y < 716:
+                    q63 = sc.placed(self.vp, x, q63.Y + 4, q63.mirror, eid=ep)
+                t63 = q63
+                if SCN.PLACEMENT_REV >= 44 and PAINT47 == "B":
+                    sx63 = q63.anchor("roller")[0] - (q63.facing() or 1) * PAINT47_SLEEVE * q63.k
+                    t63 = sc.placed(self.vp, x + (332 + 46 * int((sx63 - 310) // 46) - sx63), q63.Y, q63.mirror, eid=ep)
+                if 440 < t63.anchor("roller")[1] < 600 and sc.fits(t63.bbox(), limit=0.15):
+                    p = q63
+                else:
+                    while p.anchor("roller")[1] < 480 and p.Y < 716:
+                        p = sc.placed(self.vp, x, p.Y + 12, p.mirror, eid=ep)
+            elif SCN.PLACEMENT_REV >= 43 and PAINT45 == "B":
                 # revision 43 (templates.PAINT45): a step further forward until the roller lies well below the boards' tops (a tall painter's lay at
                 # the top line: "hovers slightly above the fence top line", "held up against the fence top rather than on the part she is painting")
                 while p.anchor("roller")[1] < 480 and p.Y < 716:
@@ -3623,6 +3697,9 @@ class BirdsFlying(T):
         return False
 
 
+FENCECAT63_GAP = 10.0      # v0.63 (FENCECAT): how far the cat on the fence keeps from the tree's box, in px
+
+
 class CatOnFence(T):
     id = "cat_on_fence"
     settings = ("garden",)
@@ -3639,21 +3716,36 @@ class CatOnFence(T):
         sc = self.sc
         A = sc.S.anchors["fence_top"]
         ec = sc.eid("fencecat")
-        for x in sc.rng.sample(range(A["x0"] + 40, A["x1"] - 40, 30), 20):
-            p = sc.placed(self.vc, x, A["y"], sc.rng.random() < 0.5, depth_y=A["depth"], eid=ec)
-            # revision 8: clear of the clothesline (a cat on the fence behind it read as walking the line),
-            # the bird table's post and the swing frame
-            if SCN.PLACEMENT_REV >= 8 and not sc.clear_of_setting(p.bbox(), ("clothesline", "laundry", "feeder", "swing"), 30):
-                continue
-            # revision 9: no bird near it (a cat walking the fence toward a bird perched on it read as stalking it)
-            if SCN.PLACEMENT_REV >= 9 and any("bird" in q.family and abs(q.X - x) < 380 for q in sc.assets.values()):
-                continue
-            if sc.fits(p.bbox(), limit=0.05):
-                sc.assets[ec] = p
-                _flat_fence62(sc)
-                it = self.ent("A cat is walking along the fence", ["cat on the fence", "cat walking", "cat", "cat on top of the fence"], "cat", [ec], animate=True)
-                it["type"] = "action"
-                return True
+        # v0.63 (the scene's switch FENCECAT; vision/flaws_v062.md O9: "the cat is in front of the tree trunk and could be on the fence top, or
+        # just standing in front of the tree", picture 83): "B" a wish: first a place along the fence clear of the tree behind it, its trunk and its
+        # crown (the tree's box and FENCECAT63_GAP px); without one, v0.62's places, drawn as v0.62 drew them (the random state put back). "R" a
+        # rule: without such a place, no cat. "O": anywhere along the fence
+        fc63 = SCN.sw63("FENCECAT")
+        xs63 = sc.rng.sample(range(A["x0"] + 40, A["x1"] - 40, 30), 20)
+        st63 = sc.rng.getstate()
+        tb63 = next((e["bbox"] for e in sc.S.elements if e["id"] == "tree" and e.get("bbox")), None)
+        for tree63 in ((True, False) if fc63 == "B" else (True,) if fc63 == "R" else (False,)):
+            if not tree63:
+                sc.rng.setstate(st63)
+            for x in xs63:
+                p = sc.placed(self.vc, x, A["y"], sc.rng.random() < 0.5, depth_y=A["depth"], eid=ec)
+                # revision 8: clear of the clothesline (a cat on the fence behind it read as walking the line),
+                # the bird table's post and the swing frame
+                if SCN.PLACEMENT_REV >= 8 and not sc.clear_of_setting(p.bbox(), ("clothesline", "laundry", "feeder", "swing"), 30):
+                    continue
+                # revision 9: no bird near it (a cat walking the fence toward a bird perched on it read as stalking it)
+                if SCN.PLACEMENT_REV >= 9 and any("bird" in q.family and abs(q.X - x) < 380 for q in sc.assets.values()):
+                    continue
+                if tree63 and tb63 is not None:
+                    cb63 = p.bbox()
+                    if cb63[0] < tb63[2] + FENCECAT63_GAP and cb63[2] > tb63[0] - FENCECAT63_GAP:
+                        continue
+                if sc.fits(p.bbox(), limit=0.05):
+                    sc.assets[ec] = p
+                    _flat_fence62(sc)
+                    it = self.ent("A cat is walking along the fence", ["cat on the fence", "cat walking", "cat", "cat on top of the fence"], "cat", [ec], animate=True)
+                    it["type"] = "action"
+                    return True
         return False
 
 
@@ -3962,6 +4054,19 @@ class SeesawPlay(T):
                 svg, info = D.seesaw(A["cx"], A["base_y"], s, tilt=tilt, inset=D.SEESAW_IN28 if rev26 else 0, ground=rev26, pad=rev29_ and SEESAW31 == "P",
                                      **({"up": ups} if any(ups) else {}), **({"arch": ("left" in rise50, "right" in rise50)} if rise50 else {}),
                                      grip62=grip62, **x56)
+        h63 = SCN.sw63("HANDLE") if seat57 else "O"
+        if h63 != "O":
+            # v0.63 (the scene's switch HANDLE, TPDB_HANDLE63; vision/flaws_v062.md R3: "the man's hands are not on his handle"). "B": v0.62's HANDLE at
+            # this revision: the handle of the man who sits low (seesaw_low_look) is drawn where his fists close (the cast's GRIP63 "B", whose pose
+            # holds the anchor `handle`); a pose without the anchor keeps v0.62's handle. "C": no handle at his end; his hands stay on his knees (with
+            # the cast's GRIP63 "O"). "O": v0.62's (a handle a hand's breadth ahead of his hands)
+            grip63 = {e_: p_.anchor("handle") for e_, v_, p_ in (("left", va, placed[0]), ("right", vb, placed[1]))
+                      if v_[1] == "seesaw_low_look" and p_.has_anchor("handle")} if h63 == "B" else {}
+            bare63 = tuple(e_ for e_, v_ in (("left", va), ("right", vb)) if v_[1] == "seesaw_low_look") if h63 == "C" else ()
+            if grip63 or bare63:
+                svg, info = D.seesaw(A["cx"], A["base_y"], s, tilt=tilt, inset=D.SEESAW_IN28 if rev26 else 0, ground=rev26, pad=rev29_ and SEESAW31 == "P",
+                                     **({"up": ups} if any(ups) else {}), **({"arch": ("left" in rise50, "right" in rise50)} if rise50 else {}),
+                                     **({"grip62": grip63} if grip63 else {}), **({"bare63": bare63} if bare63 else {}), **x56)
         if SCN.PLACEMENT_REV >= 11:
             # revision 11: nobody else stands at the seesaw, now or later (a girl beside the raised end "could
             # look as if standing on the plank")
@@ -5123,7 +5228,8 @@ class StuckInTree(T):
                     # v0.62 (BOUGH; _bough62): the ball on a branch that comes out from behind the leaves, its inner rim behind them
                     # (all in one drawing, as the ball, its twig and its leaves were: the area it covers sets how hard the item is. `wide` keeps the
                     #  share of it that stands off in grey)
-                    br62, fr62, _ = _bough62(T_, (x + side * 0.9 * r, y + 1.14 * r), (x - side * 1.75 * r, y + 1.12 * r), 0.44 * r, rr=0.74 * r)
+                    br62, fr62, _ = _bough62(T_, (x + side * 0.9 * r, y + 1.14 * r), (x - side * 1.75 * r, y + 1.12 * r), 0.44 * r, rr=0.74 * r,
+                                             under=(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r:.1f}"/>',))      # (v0.63, BOUGH: and over the ball's rim)
                     return br62 + D.beach_ball(x, y, r, C["blue"], wide=BALL62_WIDE) + fr62, (x - r, y - r, x + r, y + r)
             svg += _leaf_clusters(T_, lobes, "bc%d%d" % (abs(int(x)), abs(int(y))))
             return svg, (x - r, y - r, x + r, y + r)
@@ -5305,7 +5411,7 @@ def _limb_to(tree, x, y, w, fork=True, tip=False, gentle=False):
     return svg, (min(tx, x, tx - g * 0.6 * R) - w0, min(y0, y, cy) - w, max(tx, x, tx - g * 0.6 * R) + w0, max(y0, y) + w)
 
 
-def _bough62(tree, at, tip, w, cover=(), rr=None):
+def _bough62(tree, at, tip, w, cover=(), rr=None, under=()):
     """v0.62 (the scene's switch BOUGH; vision/flaws_v061.md O2: "The tree's branches are drawn in front of its leaves, with lighter leaf clumps on
     top, which looks a little odd", pictures 08, 27, 53, 63, 67, 115). "B": the trunk goes straight up into the crown, and a plain branch comes
     out at `at` from behind rounds of the crown's own green and ends at `tip`, as wide as `w` at its root; no limb over the leaves and
@@ -5327,11 +5433,26 @@ def _bough62(tree, at, tip, w, cover=(), rr=None):
     q = rr or r
     rounds = list(cover) or [(at[0] - g * q, at[1], q, mid + g * 5.5, 69.5), (at[0] - g * 1.25 * q, at[1] - 1.4 * q, 0.85 * q, mid - g * 32, 68)]
     fr ="".join(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{q:.1f}" fill="{tree["col"]}"/>' for x, y, q, _, _ in rounds)
+    arcs = ""
     for x, y, q, m, half in rounds:
         t0, t1 = math.radians(m - half), math.radians(m + half)
-        fr += (f'<path d="M {D.P(x + q * math.cos(t0), y + q * math.sin(t0))} A {q:.1f} {q:.1f} 0 {1 if half > 90 else 0} 1 {D.P(x + q * math.cos(t1), y + q * math.sin(t1))}" '
-               f'fill="none" stroke="{D.OUT}" stroke-width="{D.OW * 0.7:.1f}" stroke-linecap="round"/>')
+        arcs += (f'<path d="M {D.P(x + q * math.cos(t0), y + q * math.sin(t0))} A {q:.1f} {q:.1f} 0 {1 if half > 90 else 0} 1 {D.P(x + q * math.cos(t1), y + q * math.sin(t1))}" '
+                 f'fill="none" stroke="{D.OUT}" stroke-width="{D.OW * 0.7:.1f}" stroke-linecap="round"/>')
     cid = "bo%d%d" % (abs(int(at[0])), abs(int(at[1])))
+    b63 = SCN.sw63("BOUGH")
+    if b63 == "B":
+        # v0.63 (BOUGH63; vision/flaws_v062.md R2: "The branch sits on the front of the leaves and is joined to a curved outline in them, which
+        # looks a bit odd", v0.62's picture 53; the branch or its line odd in 18, 53, 63, 67, 109). "B": the rounds' edges are drawn only where
+        # they lie over the branch (or over `under`, the shapes of the thing the rounds cover), so no line runs across the leaves. "C": no
+        # edges at all. "O": v0.62's, the edges drawn whole on the crown
+        # (under them the whole edges in the crown's own green, which no one sees, so that the drawing covers what it covered: an isomorph's
+        #  pair is matched by the area its things cover, and v0.62's picture 87 lost its pair without them)
+        arcs = (arcs.replace(f'stroke="{D.OUT}"', f'stroke="{tree["col"]}"') +
+                f'<defs><clipPath id="{cid}u"><path d="M {D.P(*a0)} L {D.P(*a1)} Q {D.P(tip[0] + dx / n * 1.3 * h1, tip[1] + dy / n * 1.3 * h1)} {D.P(*b1)} '
+                f'L {D.P(*b0)} Z"/>{"".join(under)}</clipPath></defs><g clip-path="url(#{cid}u)">{arcs}</g>')
+    elif b63 == "C":
+        arcs = arcs.replace(f'stroke="{D.OUT}"', f'stroke="{tree["col"]}"')    # (the edges in the crown's own green only, as under "B")
+    fr += arcs
     xs, ys = (root[0], tip[0]), (root[1], tip[1])
     return br, _crown_clip(tree, cid) + f'<g clip-path="url(#{cid})">{fr}</g>', (min(xs) - 2 * r, min(ys) - 2 * r, max(xs) + 2 * r, max(ys) + 2 * r)
 
@@ -5469,7 +5590,8 @@ class KiteInTree(StuckInTree):
             at62 = (x - g * 26 * k, y + 22 * k)         # (the branch passes where the limb's end did, so the string and the child stay where they were)
             m62 = 0 if g > 0 else 180
             br62, fr62, box62 = _bough62(T_, at62, tip, 13 * k, cover=((x - g * 57 * k, y - 22 * k, 18 * k, m62 - g * 22.7, 69.3), (x - g * 47 * k, y + 11 * k, 20 * k, m62 - g * 9.2, 73.8),
-                                                                       (x - g * 50 * k, y + 43 * k, 18 * k, m62 + g * 19, 69)))
+                                                                       (x - g * 50 * k, y + 43 * k, 18 * k, m62 + g * 19, 69)),
+                                          under=(f'<path d="M {D.P(*top)} L {D.P(*kp(34, 0))} L {D.P(*low)} L {D.P(*kp(-34, 0))} Z"/>',))      # (v0.63, BOUGH: and over the kite)
             self.bough62 = (br62, box62)
         hw = bw / 2 + D.OW + 2.5
         c0 = kp(0, 3)
@@ -6046,6 +6168,10 @@ class AboutToTrip(T):
         return False
 
 
+BEGNOSE63_GAP = float(__import__("os").environ.get("TPDB_BEGNOSE63_GAP", "14"))      # v0.63 (BEGNOSE): the begging dog's clearance from the bench's end, at scale 1
+BEGNOSE63_INTO = 3.0       # (and only a dog whose box reaches more than this many px into the bench's box is moved: v0.62's dogs at 2 px had the nose clear)
+
+
 class DogBegs(T):
     id = "dog_begs"
     kind = "inference"
@@ -6085,10 +6211,22 @@ class DogBegs(T):
                 # revision 26: only at the end of the bench the eater sits nearest (read in full where the dog is "right beside" the eater: "looking up at the ice cream")
                 near = 1 if frac > 0.5 else -1
                 spots = [q for q in spots if q[0] == near]
+            # v0.63 (the scene's switch BEGNOSE; vision/flaws_v062.md O6: "the dog's nose touches or overlaps the left end of the bench back, so it
+            # could look as if it is sniffing the bench", 3 pictures): "B" a dog whose drawing reaches into the bench's box (BEGNOSE63_INTO) is moved
+            # out from the bench, along the same line, until that side is BEGNOSE63_GAP units at scale 1 clear of the bench's end. "O": v0.62's places
+            nose63 = SCN.sw63("BEGNOSE")
+            bb63 = next((e["bbox"] for e in sc.S.elements if e["id"] == "bench" and e.get("bbox")), None)
             for side, dx, dy in spots:
                 x = (B["x1"] + dx) if side > 0 else (B["x0"] - dx)
                 y = B["front_y"] + dy
                 d = sc.placed(self.vd, x, y, sc.mirror_for(self.vd, -side), eid=ed)
+                if nose63 != "O" and bb63 is not None:
+                    db_, g_ = d.bbox(), BEGNOSE63_GAP * sz(y)
+                    into_ = (bb63[2] - db_[0]) if side > 0 else (db_[2] - bb63[0])
+                    need_ = (into_ + g_) if into_ > BEGNOSE63_INTO else 0
+                    if need_ > 0:
+                        x += side * need_
+                        d = sc.placed(self.vd, x, y, d.mirror, eid=ed)
                 if not sc.fits(d.bbox(), limit=0.12, ignore=(ep,)):
                     continue
                 if SCN.PLACEMENT_REV >= 17:
@@ -6657,6 +6795,8 @@ class WindyHat(T):
                 if SCN.sw62("WINDBEND") != "O":
                     self.bend_flowers62(want)
                 self.sky_breeze(want, (min(hx - want * 235 * s, cx) - 60, max(hx - want * 235 * s, cx) + 60))
+            if SCN.sw63("WINDTREE") != "O":
+                sc.wind63 = want        # v0.63 (WINDTREE): the setting's trees lean the way the hat flies, when the picture stands (scene.Scene.lean63)
             eh = sc.svg(sc.eid("flyinghat"), "Hat blowing away", svg, Y + 1, bb, "scored")
             gx0, gx1 = sorted([hx - want * 235 * s, cx])
             sc.svg(sc.eid("gusts"), "Wind lines and blowing leaves", gusts, Y + 1, (gx0, cy - 10 * s, gx1, hy + 20 * s), "setting")
@@ -8221,7 +8361,9 @@ class FloatingBox(T):
                 box59 = "O"
             if box59 in ("B", "D") and sky59:
                 tilt_ = 0.0
-            svg, bb = D.floating_crate(X, Y, k, lift=lift, col=col_, tilt=tilt_, ground_shadow=SCN.PLACEMENT_REV < 11 or lift < 160 * s)
+            # v0.63 (the scene's switch BOXLID; vision/flaws_v062.md R6): "B" a lid on the box (draw.BOXLID63); its own box is the same. "O": v0.62's
+            svg, bb = D.floating_crate(X, Y, k, lift=lift, col=col_, tilt=tilt_, ground_shadow=SCN.PLACEMENT_REV < 11 or lift < 160 * s,
+                                       **({"lid63": True} if SCN.sw63("BOXLID") != "O" else {}))
             if box59 in ("B", "C"):
                 # the bird looks away from the box's side face, or the other way where the sun or a cloud would touch it (neither is
                 # in a rule of the box: the sun's ray ended at the beak in v0.58's picture 65 built again). With both ways taken
@@ -8826,6 +8968,9 @@ class LadderNothing(T):
             if ladder50:
                 lean = LADDER50_LEAN if lean > 0 else -LADDER50_LEAN
             svg, bb = D.ladder(X, Y, s, lean=lean, h=LADDER50_H) if ladder50 else D.ladder(X, Y, s, lean=lean)
+            if SCN.sw63("RUNGS") != "O":
+                # v0.63 (the scene's switch RUNGS; vision/flaws_v062.md O10): the rungs in wood behind the rails (draw.ladder rungs63); the same box
+                svg, bb = D.ladder(X, Y, s, lean=lean, h=LADDER50_H, rungs63=True) if ladder50 else D.ladder(X, Y, s, lean=lean, rungs63=True)
             if any(sc.overlap(bb, b) > 0 for b in solid):
                 continue
             if ladder50 and not sc.setting_clear((min(X, bb[0] + 8 * s) if lean < 0 else bb[2] - 8 * s - 60 * s, bb[1] - 12, (bb[0] + 8 * s + 60 * s) if lean < 0 else bb[2], bb[1] + (bb[3] - bb[1]) * LADDER50_SKY),

@@ -105,13 +105,25 @@ def laundry_svg(blow=0, lines=True, short=False, drip=False):
     if not blow:
         laundry = ""
         x0 = 652
-        laundry += D.poly([(x0, line_y(x0)), (x0 + 58, line_y(x0 + 58)), (x0 + 60, line_y(x0) + 120), (x0 + 36, line_y(x0) + 120),
-                           (x0 + 29, line_y(x0) + 40), (x0 + 22, line_y(x0) + 120), (x0 - 2, line_y(x0) + 120)], C["blue"])
+        # v0.63 (the scene's switch TROUSERS63; vision/flaws_v062.md O5: "the trousers hang at a slant ... because the line rises towards the post",
+        # 4 pictures): "B" the waistband level, at the line's height under the trousers' middle, and their two pegs on it, each still over the
+        # line; the legs and the hems as they were. "O": v0.62's, the waistband along the sloping line. (In a gust, below, they blow as before.)
+        trousers63 = _sw63("TROUSERS63") != "O"
+        if trousers63:
+            wy63 = line_y(x0 + 29)
+            laundry += D.poly([(x0, wy63), (x0 + 58, wy63), (x0 + 60, line_y(x0) + 120), (x0 + 36, line_y(x0) + 120),
+                               (x0 + 29, line_y(x0) + 40), (x0 + 22, line_y(x0) + 120), (x0 - 2, line_y(x0) + 120)], C["blue"])
+        else:
+            laundry += D.poly([(x0, line_y(x0)), (x0 + 58, line_y(x0 + 58)), (x0 + 60, line_y(x0) + 120), (x0 + 36, line_y(x0) + 120),
+                               (x0 + 29, line_y(x0) + 40), (x0 + 22, line_y(x0) + 120), (x0 - 2, line_y(x0) + 120)], C["blue"])
+
+        def peg_y63(px):
+            return (line_y(x0 + 29) if trousers63 and px in (656, 704) else line_y(px)) - 9
         if short:
             # v0.21: the jeans alone, so the person pinning up a shirt has no towel behind her head ("a yellow shirt on the
             # line behind the woman's head can read as part of her clothing")
             for px in (656, 704):
-                laundry += D.rect(px - 3, line_y(px) - 9, 7, 16, C["wood_light"], 1, D.OW * 0.6)
+                laundry += D.rect(px - 3, peg_y63(px), 7, 16, C["wood_light"], 1, D.OW * 0.6)
             if drip:
                 # v0.38 (revision 36): wet like the shirt being pinned up beside them ("Only the white T-shirt drips. The jeans are dry, which is a
                 # little odd", two design tests of four)
@@ -123,7 +135,7 @@ def laundry_svg(blow=0, lines=True, short=False, drip=False):
         for k_ in range(3):
             laundry += D.line(x0 + 4, line_y(x0 + 25) + 20 + k_ * 24, x0 + 48, line_y(x0 + 25) + 20 + k_ * 24, C["red"], 6)
         for px in (656, 704, 728, 772):
-            laundry += D.rect(px - 3, line_y(px) - 9, 7, 16, C["wood_light"], 1, D.OW * 0.6)
+            laundry += D.rect(px - 3, peg_y63(px), 7, 16, C["wood_light"], 1, D.OW * 0.6)
         return laundry
     tan = math.tan(math.radians(28))
     # v0.57 (the scene's switch WINDLINE; vision/flaws_v056.md O5): the washing in a hat's gust hangs straight from its pegs and sweeps out
@@ -225,6 +237,12 @@ def _sw62(name):
     return _SCN.sw62(name)
 
 
+def _sw63(name):
+    """v0.63's switch NAME for the record being built (scene.sw63)."""
+    from . import scene as _SCN
+    return _SCN.sw63(name)
+
+
 # v0.45 (revision 43; bench round 1): SLIDE45 "B": the slide's ladder is the frame's own end, in the frame's red, its near rail running on up into the
 # hand rail over the deck (draw.slide ladder3); "O" as revision 42, a slate ladder leaning across the red upright ("drawn in front of/beside the red
 # frame", "slightly separate from/behind the red frame", "slanted and separate from the frame": three of six readers)
@@ -307,6 +325,22 @@ def fence_flat62():
     return fence
 
 
+BUSHWALL63_DX = float(__import__("os").environ.get("TPDB_BUSHWALL63_DX", "32"))      # v0.63 (BUSHWALL): how much further right the garden's left bush stands
+DOOR63 = (112, 300)        # v0.63 (DOOR63): the house door's width and height (v0.62: 90 by 215, shorter than the people)
+
+
+def can_rose63(ax, ay, bx, by):
+    """v0.63 (the scene's switch CANROSE): the rose on the idle watering can's spout, which runs from (ax, ay) to its end (bx, by): a short cone
+    that widens from the spout to a flat round face across it."""
+    L = math.hypot(bx - ax, by - ay)
+    ux, uy = (bx - ax) / L, (by - ay) / L
+    nx, ny = -uy, ux
+    c0x, c0y = bx - ux * 2, by - uy * 2
+    c1x, c1y = bx + ux * 5, by + uy * 5
+    cone = [(c0x + nx * 5, c0y + ny * 5), (c1x + nx * 9, c1y + ny * 9), (c1x - nx * 9, c1y - ny * 9), (c0x - nx * 5, c0y - ny * 5)]
+    return D.poly(cone, C["gray"], D.OW * 0.8) + D.ell(c1x, c1y, 2.6, 9, C["gray"], D.OW * 0.8, rot=math.degrees(math.atan2(uy, ux)))
+
+
 def build_garden(features, sky):
     S = SettingInstance("garden", sky)
     S.horizon = 600
@@ -376,7 +410,15 @@ def build_garden(features, sky):
     # v0.61 (the scene's switch TAP; vision/flaws_v060.md R3): in a garden with the hose reel the door stands 55 units further from the wall's
     # corner, so that the tap above the reel has a plain stretch of wall to itself. "O": the door where it was
     dd_ = -55 if "hose_reel" in features and _sw61("TAP") != "O" else 0
-    house += D.rect(175 + dd_, 560, 90, 215, C["blue"], 4) + D.circ(250 + dd_, 670, 6, C["yellow"]) + D.rect(160 + dd_, 765, 120, 16, C["gray"], 2)
+    # v0.63 (the scene's switch DOOR63; vision/flaws_v062.md O10: "the house door is very small and low compared with the size of the house wall",
+    # 2 pictures): "B" the door DOOR63 wide and tall, its handle's side and its foot where they were, the handle at half its height and the step as
+    # much wider than the door as before. "O": v0.62's 90 by 215
+    if _sw63("DOOR63") != "O":
+        w63_, h63_ = DOOR63
+        house += (D.rect(265 + dd_ - w63_, 775 - h63_, w63_, h63_, C["blue"], 4) + D.circ(250 + dd_, 775 - h63_ / 2, 6, C["yellow"]) +
+                  D.rect(250 + dd_ - w63_, 765, w63_ + 30, 16, C["gray"], 2))
+    else:
+        house += D.rect(175 + dd_, 560, 90, 215, C["blue"], 4) + D.circ(250 + dd_, 670, 6, C["yellow"]) + D.rect(160 + dd_, 765, 120, 16, C["gray"], 2)
     S.add("house", "Back of the house", house, 781, "setting", (-10, 120, 340, 781),
           entity=E("It is the back yard of a house", ["house", "home", "backyard", "back yard", "yard", "garden"], "house"),
           blocked=(-10, 600, 335, 800))
@@ -494,7 +536,10 @@ def build_garden(features, sky):
     # v0.15: the bushes stand on the lawn in front of the fence (drawn just behind its foot, only their lower half showed
     # below the boards: "looks cut off ... its top half hidden by the fence though it is on the lawn side")
     by_ = 648 if _rev() >= 13 else None
-    S.filler("bush_left", 360, by_ or 615, "Bush", lambda x, y: (D.bush(x, y, 0.9), (x - 70, y - 60, x + 70, y + 30)))
+    # (v0.63, the scene's switch BUSHWALL; vision/flaws_v062.md O10: "the bush ... looks cut off by the house wall", 2 pictures. "B": the left bush
+    # BUSHWALL63_DX units further from the house, clear of its wall. "O": where it was, its end behind the wall)
+    bx63_ = 360 + (BUSHWALL63_DX if _sw63("BUSHWALL") != "O" else 0)
+    S.filler("bush_left", bx63_, by_ or 615, "Bush", lambda x, y: (D.bush(x, y, 0.9), (x - 70, y - 60, x + 70, y + 30)))
     S.filler("bush_mid", 1010, by_ or 612, "Bush", lambda x, y: (D.bush(x, y, 0.85), (x - 66, y - 56, x + 66, y + 28)))
     # by the fence, off the path (pots standing on the stepping stones read as odd)
     S.filler("pots", 1130, 700, "Flower pots", lambda x, y: (D.pot(x, y, C["grass_dark"]) + D.pot(x + 60, y - 20, "#4fae4a"), (x - 30, y - 90, x + 90, y)), (1090, 650, 1230, 720))
@@ -502,10 +547,14 @@ def build_garden(features, sky):
     S.filler("wheelbarrow", 920, 975, "Wheelbarrow", lambda x, y: D.wheelbarrow(x, y, 1.0, both=_rev() >= 7, bracket=_rev() >= 10, low=_rev() >= 15, stand=_rev() >= 18,
                                                                                 **({"tray": C["red"]} if _sw56("BARROWCOL") != "O" else {})), (890, 940, 1080, 990))
     # (v0.61, the scene's switch SHADE of sw61; vision/flaws_v060.md O19: the can had no shadow beside a barrow that has one, pictures 72 and 78. "B": one under it)
+    # (v0.63, the scene's switch CANROSE; vision/flaws_v062.md O4: "the spout is a plain thick tube with no sprinkler head", 3 pictures. "B": a rose
+    # at the spout's end, in the grey of the rose on the cans that people hold, castlib.actions.up_water_can, can_rose63. "O": the plain tube)
     S.filler("watering_can", 1210, 960, "Watering can", lambda x, y: ((D.shadow(x - 4, y, 66) if _sw61("SHADE") != "O" else "") +
                                                                        D.poly([(x - 25, y - 55), (x + 25, y - 55), (x + 20, y), (x - 20, y)], C["teal"]) +
                                                                        D.stroke(D.poly_d([(x - 22, y - 35), (x - 60, y - 60)]), C["teal"], 8) +
-                                                                       D.stroke(f"M {x - 15} {y - 55} Q {x} {y - 82} {x + 18} {y - 55}", C["teal"], 6), (x - 66, y - 84, x + 28, y)), (1150, 930, 1250, 975),
+                                                                       (can_rose63(x - 22, y - 35, x - 60, y - 60) if _sw63("CANROSE") != "O" else "") +
+                                                                       D.stroke(f"M {x - 15} {y - 55} Q {x} {y - 82} {x + 18} {y - 55}", C["teal"], 6),
+                                                                       (x - 73, y - 84, x + 28, y) if _sw63("CANROSE") != "O" else (x - 66, y - 84, x + 28, y)), (1150, 930, 1250, 975),
              # revision 6: not a second can beside someone watering with one (two cans read as odd)
              # (revision 18: nor beside the frying pan; revision 19: nor beside a hose, "both a hose and an unused watering can")
              needs=lambda sc: _rev() < 6 or not any(t.id in (("water_flowers", "water_upward", "pan_watering", "hose_water", "blocked_hose", "sprinkler_package") if _rev() >= 19
@@ -682,6 +731,24 @@ def build_street(features, sky):
 
 
 # ======================================================================= playground
+# v0.63 (the scene's switch TRUNK; vision/flaws_v062.md O10: "the tree trunk ends in a flat edge on the grass, so it looks placed on top of the
+# ground", v062 pic_88; also 65): the big tree's trunk, a rectangle with rounded corners, stood on the grass on a flat foot. "B": the foot flares
+# out a little into the ground (`flare` units each side, from `up` units above the foot) over a soft shadow. "O": v0.62's.
+TRUNK63 = dict(flare=9.0, up=22.0)
+
+
+def _trunk_foot63(x, base_y, s, tw):
+    """v0.63 (TRUNK): the flared foot of a trunk tw wide standing at (x, base_y), drawn over the trunk's bottom, and a shadow under it."""
+    f_, u_ = TRUNK63["flare"] * s, TRUNK63["up"] * s
+    svg = f'<ellipse cx="{x:.1f}" cy="{base_y + 1:.1f}" rx="{tw / 2 + f_ + 10 * s:.1f}" ry="{6 * s:.1f}" fill="{D.OUT}" fill-opacity="0.18"/>'
+    l0, r0 = (x - tw / 2, base_y - u_), (x + tw / 2, base_y - u_)
+    l1, r1 = (x - tw / 2 - f_, base_y), (x + tw / 2 + f_, base_y)
+    d_ = (f"M {D.P(*l0)} Q {D.P(l0[0], base_y - 3 * s)} {D.P(*l1)} L {D.P(*r1)} Q {D.P(r0[0], base_y - 3 * s)} {D.P(*r0)}")
+    svg += f'<path d="{d_} Z" fill="{C["wood"]}" stroke="none"/>'
+    svg += f'<path d="{d_}" fill="none" stroke="{D.OUT}" stroke-width="{D.OW:.1f}" stroke-linejoin="round" stroke-linecap="round"/>'
+    return svg
+
+
 def build_playground(features, sky):
     S = SettingInstance("playground", sky)
     S.horizon = 560
@@ -704,6 +771,8 @@ def build_playground(features, sky):
     # that rule only; it draws nothing
     S.anchors["fence_foot"] = {"y": 618, "spans": ((-10, 1610),)}
     tsvg, tinfo = D.tree_with_branch(1460, 700, sz(700), side=-1, smooth=_rev() >= 6)
+    if _sw63("TRUNK") != "O":
+        tsvg += _trunk_foot63(1460, 700, sz(700), tinfo["trunk_w"])      # (v0.63, TRUNK) the box is the same
     S.add("tree", "Big tree", tsvg, 700, "setting", tinfo["bbox"], entity=E("There is a big tree", ["tree", "trees", "big tree"], "tree"),
           blocked=(1410, 670, 1510, 730))
     S.blocked.append((1300, 620, 1610, 700))      # behind the big tree

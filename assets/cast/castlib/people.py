@@ -237,6 +237,17 @@ def front_y(pts, z, x=0.0, tol=0.02):
 TORSO = {"hips", "spine", "chest", "neck"}
 
 
+# v0.63 (TPDB_HOOD63; vision/flaws_v062.md O7: "a blue lump behind the boy's neck is probably his hood. It could be taken for a small bag", v062
+# pic_20; also 111, 114): the hoodie's hood (person.leo) was one ellipsoid of the top's colour. "B": its inside, a darker ellipsoid set into the
+# hood's top next to the neck, so that the hood shows its opening; (y, z) from the neck's foot, in metres of the figure, radii of the hood's
+# scale. "O": v0.62's.
+# Not taken (v0.63, before any bench): at picture size the inside is a thin dark band that a reader can hardly see, and it would draw every
+# pose of person.leo again; the default is "O".
+HOOD63 = __import__("os").environ.get("TPDB_HOOD63", "O")
+HOOD63_P = dict(y=0.080, z=0.050, rx=0.100, ry=0.050, rz=0.040, col="navy")      # (y 0.05, z 0.035: hidden under the head but for a sliver)
+HOOD63_P.update(__import__("json").loads(__import__("os").environ.get("TPDB_HOOD63_P", "{}")))
+
+
 def build_person(spec):
     kind = "child" if spec["age"] in ("child",) else "adult"
     J = person_skeleton(kind)
@@ -556,6 +567,10 @@ def build_person(spec):
             skin_like(ellipsoid(f"Button{i}", (0.026 * k, front_y(torso_pts, z, 0.026 * k, 0.03 * k) - 0.004 * k, z), (0.008 * k, 0.004 * k, 0.008 * k), "outline", rig, "spine"), shirt, rig, TORSO)
     if top == "hoodie":
         skin_like(ellipsoid("Hood", P(0, 0.075 * s, nk - 0.005 * s), (0.125 * k, 0.065 * k, 0.075 * k), top_col, rig, "chest"), shirt, rig, TORSO)
+        if HOOD63 != "O":
+            q63 = HOOD63_P       # (v0.63, HOOD63) the hood's darker inside
+            skin_like(ellipsoid("HoodIn", P(0, q63["y"] * s, nk + q63["z"] * s), (q63["rx"] * k, q63["ry"] * k, q63["rz"] * k), q63["col"], rig, "chest"),
+                      shirt, rig, TORSO)
         for sg in (1, -1):
             zt = (nk - 0.03 * s) * S
             x = sg * 0.030 * k

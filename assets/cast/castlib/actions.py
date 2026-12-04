@@ -1078,12 +1078,21 @@ def _grip62(P):
         P.panchor("handle", (P.grip("L") + P.grip("R")) / 2)
 
 
+# v0.63 (TPDB_GRIP63; vision/flaws_v062.md R3): "B": both fists on his handle (GRIP62's "B", with the anchor `handle`, for the scene's switch
+# HANDLE63 "B"), the child's legs left as v0.62 has them (TPDB_ASTRIDE62 "O"). "O": v0.62's (whatever TPDB_GRIP62 gives: by default a hand on
+# each knee). The scene's HANDLE63 "C" (no handle at his end) goes with "O". Taken (v0.63's test, vision/isolation_v063.md): his hands on the
+# handle 1 of 8 readings, then 6 of 8; the girl stuck without a hedge 1 of 8, then 5 of 8; another idea 5 of 8 in both.
+GRIP63 = _os44.environ.get("TPDB_GRIP63", "B")
+
+
 def up_knees_low(P):
     """v0.57 (TPDB_HEAVY57): seated on the seesaw's low end with nothing in the hands: a hand on each knee, the head up toward the child at
     the other end. (A first trial with both forearms out and the palms up, a shrug, was two flat hands held out over the knees in a side
     view, where a palm turned up cannot be told from one turned down.)"""
     if GRIP62 != "O":
         return _grip62(P)
+    if GRIP63 != "O":
+        return _grip62(P)          # (v0.63, GRIP63 "B") GRIP62's "B": both fists on the handle
     upd()
     u = P.u
     q = HEAVY57_P
@@ -1143,11 +1152,25 @@ def up_cross_arms(P):
     P.arms({"R": (c + Vector((0.12, -0.15, -0.07)) * u, (-1, 0.2, -0.5)), "L": (c + Vector((-0.12, -0.17, -0.05)) * u, (1, 0.2, -0.5))})
 
 
+# v0.63 (TPDB_HANDS63; vision/flaws_v062.md O10: "the girl's small open hands look dark, which makes the fingers hard to see", v062 pic_86; also
+# 91): the catcher's open hands (CATCH51 "B") were seen edge on in the side view, their outlines run together. "B": both palms turned partly
+# toward the viewer (the figure's right, -X) and forward, the arms as they were (HANDS63_P: each hand's palm). "O": v0.62's.
+# Not taken (v0.63, before any bench): the first try stood the hands up like a "stop" sign and the second bunched the fingers; neither was
+# clearer than v0.62's, so the default is "O".
+HANDS63 = _os44.environ.get("TPDB_HANDS63", "O")
+HANDS63_P = dict(R=(-0.7, -0.6, 0.3), L=(-0.7, -0.6, 0.3))
+HANDS63_P.update(__import__("json").loads(_os44.environ.get("TPDB_HANDS63_P", "{}")))
+
+
 def up_catch(P):
     u = P.u
     sz = P.lm("sh_R").z
     if CATCH51 == "B":
         P.arms({"R": (Vector((-0.10 * u, -0.35 * u, sz + 0.13 * u)), (-1, 0.5, -0.7)), "L": (Vector((0.10 * u, -0.36 * u, sz - 0.04 * u)), (1, 0.5, -0.7))})
+        if HANDS63 != "O":
+            for sd in ("R", "L"):
+                P.hand(sd, "open", palm=HANDS63_P[sd])        # (v0.63, HANDS63)
+            return
         P.hand("R", "open", palm=(0.6, -0.2, -0.75))
         P.hand("L", "open", palm=(0.6, -0.2, 0.75))
         return
@@ -1263,7 +1286,40 @@ def _hang_from(P, sd, drop_extra=0.0):
     return tgt, (sg * 0.2, 0.6, 0)
 
 
+# v0.63 (TPDB_CANSIDE63; vision/flaws_v062.md O3: "the watering can is partly hidden by the man's arm and body", v062 pic_110; also 98, 121). The
+# can, tipped to pour, has its body behind and below the fist and its back end rising into the forearm. "B": the arm held further out and higher
+# (`hand`, from the pelvis, as v0.62's (-0.20, -0.30, 0.10)), and the fist on the back of the handle's arch (`at`: where along the arch, 0 its
+# top and 0.075 its back end; `zat` that point's height), so that the can's body hangs ahead of the forearm, its spout and rose showing. The
+# same can, spout and anchors `spout` and `spout_aim`. "O": v0.62's. Taken (v0.63's test): the can hidden by the arm in v0.62's screen 3 of 3,
+# 0 of 6 for fresh readers of either drawing; the water read as going up 4 of 4 in both.
+CANSIDE63 = _os44.environ.get("TPDB_CANSIDE63", "B")
+CANSIDE63_P = dict(hand=(-0.22, -0.40, 0.18), at=0.06, zat=-0.02)
+CANSIDE63_P.update(__import__("json").loads(_os44.environ.get("TPDB_CANSIDE63_P", "{}")))
+
+
+def _water_can63(P):
+    """v0.63 (TPDB_CANSIDE63 "B"): see the switch."""
+    u, q = P.u, CANSIDE63_P
+    pel = P.lm("pelvis")
+    P.arms({"R": (pel + Vector(q["hand"]) * u, (-1, 0.5, -0.3)), "L": P.rest_arm("L")})
+    g = P.grip("R")
+    F0 = Frame.euler(g, rx=48)
+    F = Frame.euler(g - F0.d(0, q["at"] * u, q["zat"] * u), rx=48)
+    cc = _pcol(P, "teal", ("gray", "red", "blue"))
+    P.prop("can", cyl("can", F.p(0, 0.01 * u, -0.215 * u), F.p(0, 0.01 * u, -0.045 * u), 0.085 * u, cc, seg=24))
+    P.prop("handle", tube_mesh("handle", [F.p(0, 0.075 * u, -0.05 * u), F.p(0, 0.05 * u, 0.0), F.p(0, 0.0, 0.016 * u),
+                                          F.p(0, -0.05 * u, 0.0), F.p(0, -0.075 * u, -0.05 * u)], 0.012 * u, cc))
+    s0, s1 = F.p(0, -0.07 * u, -0.19 * u), F.p(0, -0.27 * u, -0.06 * u)
+    P.prop("spout", cyl("spout", s0, s1, 0.018 * u, cc, r1=0.012 * u))
+    d = (s1 - s0).normalized()
+    P.prop("rose", cyl("rose", s1 - d * 0.005 * u, s1 + d * 0.03 * u, 0.014 * u, "gray", r1=0.032 * u))
+    P.panchor("spout", s1 + d * 0.03 * u)
+    P.panchor("spout_aim", s1 + d * 0.33 * u)
+
+
 def up_water_can(P):
+    if CANSIDE63 != "O":
+        return _water_can63(P)
     u = P.u
     pel = P.lm("pelvis")
     P.arms({"R": (pel + Vector((-0.20, -0.30, 0.10)) * u, (-1, 0.5, -0.3)), "L": P.rest_arm("L")})

@@ -1,15 +1,15 @@
-"""Fill tools/cycle/README.template.md with the generated set, counts, the fifty-nine screens and the gate.
+"""Fill tools/cycle/README.template.md with the generated set, counts, the sixty screens and the gate.
 
     python vision/fill_readme.py
 Text that depends on reading the screen (the introduction's result and the screen narrative) lives in
-vision/readme_v062_text.json, written after the screen.
+vision/readme_v063_text.json, written after the screen.
 """
 import glob
 import json
 import os
 
 T = open("tools/cycle/README.template.md", encoding="utf-8").read()
-TXT = json.load(open("vision/readme_v062_text.json", encoding="utf-8")) if os.path.exists("vision/readme_v062_text.json") else {}
+TXT = json.load(open("vision/readme_v063_text.json", encoding="utf-8")) if os.path.exists("vision/readme_v063_text.json") else {}
 order = {"garden": 0, "park": 1, "street": 2, "playground": 3}
 
 
@@ -50,11 +50,11 @@ for c in sorted(C, key=lambda c: (order[c["setting"]], c["tier"])):
     crow.append(f"| {c['setting']} | {c['tier']} | {c['structures']:,} | {c['signatures']} | {c['largest_isomorph_pool']:,} | 10^{c['log10_scenes']} |")
 tot = sum(c["structures"] for c in C)
 T = T.replace("__COMBOS_TABLE__", "\n".join(crow) + f"\n\nIn all {tot:,} structures over four settings. Structures are template sets that fit a tier's plan and can reach its content band, counted before placement.")
-T = T.replace("__GALLERY_N__", str(len(glob.glob("assets/cast/gallery062/*.json"))))
+T = T.replace("__GALLERY_N__", str(len(glob.glob("assets/cast/gallery063/*.json"))))
 
-# ------------------------------------------------------------------ the fifty-nine screens and the gate
+# ------------------------------------------------------------------ the sixty screens and the gate
 S = json.load(open("vision/screen_summary.json"))
-vs = [("v04", "v0.4"), ("v05", "v0.5"), ("v06", "v0.6"), ("v07", "v0.7"), ("v08", "v0.8"), ("v09", "v0.9"), ("v010", "v0.10"), ("v011", "v0.11"), ("v012", "v0.12"), ("v013", "v0.13"), ("v014", "v0.14"), ("v015", "v0.15"), ("v016", "v0.16"), ("v017", "v0.17"), ("v018", "v0.18"), ("v019", "v0.19"), ("v020", "v0.20"), ("v021", "v0.21"), ("v022", "v0.22"), ("v023", "v0.23"), ("v024", "v0.24"), ("v025", "v0.25"), ("v026", "v0.26"), ("v027", "v0.27"), ("v028", "v0.28"), ("v029", "v0.29"), ("v030", "v0.30"), ("v031", "v0.31"), ("v032", "v0.32"), ("v033", "v0.33"), ("v034", "v0.34"), ("v035", "v0.35"), ("v036", "v0.36"), ("v037", "v0.37"), ("v038", "v0.38"), ("v039", "v0.39"), ("v040", "v0.40"), ("v041", "v0.41"), ("v042", "v0.42"), ("v043", "v0.43"), ("v044", "v0.44"), ("v045", "v0.45"), ("v046", "v0.46"), ("v047", "v0.47"), ("v048", "v0.48"), ("v049", "v0.49"), ("v050", "v0.50"), ("v051", "v0.51"), ("v052", "v0.52"), ("v053", "v0.53"), ("v054", "v0.54"), ("v055", "v0.55"), ("v056", "v0.56"), ("v057", "v0.57"), ("v058", "v0.58"), ("v059", "v0.59"), ("v060", "v0.60"), ("v061", "v0.61"), ("v062", "v0.62")]
+vs = [("v04", "v0.4"), ("v05", "v0.5"), ("v06", "v0.6"), ("v07", "v0.7"), ("v08", "v0.8"), ("v09", "v0.9"), ("v010", "v0.10"), ("v011", "v0.11"), ("v012", "v0.12"), ("v013", "v0.13"), ("v014", "v0.14"), ("v015", "v0.15"), ("v016", "v0.16"), ("v017", "v0.17"), ("v018", "v0.18"), ("v019", "v0.19"), ("v020", "v0.20"), ("v021", "v0.21"), ("v022", "v0.22"), ("v023", "v0.23"), ("v024", "v0.24"), ("v025", "v0.25"), ("v026", "v0.26"), ("v027", "v0.27"), ("v028", "v0.28"), ("v029", "v0.29"), ("v030", "v0.30"), ("v031", "v0.31"), ("v032", "v0.32"), ("v033", "v0.33"), ("v034", "v0.34"), ("v035", "v0.35"), ("v036", "v0.36"), ("v037", "v0.37"), ("v038", "v0.38"), ("v039", "v0.39"), ("v040", "v0.40"), ("v041", "v0.41"), ("v042", "v0.42"), ("v043", "v0.43"), ("v044", "v0.44"), ("v045", "v0.45"), ("v046", "v0.46"), ("v047", "v0.47"), ("v048", "v0.48"), ("v049", "v0.49"), ("v050", "v0.50"), ("v051", "v0.51"), ("v052", "v0.52"), ("v053", "v0.53"), ("v054", "v0.54"), ("v055", "v0.55"), ("v056", "v0.56"), ("v057", "v0.57"), ("v058", "v0.58"), ("v059", "v0.59"), ("v060", "v0.60"), ("v061", "v0.61"), ("v062", "v0.62"), ("v063", "v0.63")]
 lab = [("entity", "Things"), ("action", "Actions"), ("inference", "Inferences"), ("contradiction", "Contradictions"), ("overall", "All items")]
 tr = ["| | " + " | ".join(f"{n} ({S[k]['pictures']} pictures)" for k, n in vs) + " |", "|---" * (len(vs) + 1) + "|"]
 for k, l in lab:
@@ -62,16 +62,16 @@ for k, l in lab:
 tr.append("| Items misread | " + " | ".join(f"{S[v]['misreads']} of {S[v]['items']}" for v, _ in vs) + " |")
 tr.append("| Oddities per picture, as logged by the scorers | " + " | ".join(f"{S[v]['oddities'] / S[v]['pictures']:.1f}" for v, _ in vs) + " |")
 tr.append("| Readers' remarks per picture (recounted in v0.26) | " + " | ".join(f"{S[v]['remarks']:.1f}" if S[v].get("remarks") else "—" for v, _ in vs) + " |")
-pr = S["v062"].get("probes", {})
-b6, b7 = S["v061"]["by_template"], S["v062"]["by_template"]
-REDRAWN = ["jump", "hose_water", "dog_sleeping", "kite_in_tree", "ball_in_tree", "fish_in_tree"]
-red = ["| Template | v0.61 | v0.62 | v0.62 meaning items |", "|---|---|---|---|"]
+pr = S["v063"].get("probes", {})
+b6, b7 = S["v062"]["by_template"], S["v063"]["by_template"]
+REDRAWN = ["seesaw_heavy", "water_flowers", "water_upward", "sweep", "hang_laundry", "dog_begs"]
+red = ["| Template | v0.62 | v0.63 | v0.63 meaning items |", "|---|---|---|---|"]
 for t in REDRAWN:
     a, b = b6.get(t), b7.get(t)
     red.append(f"| `{t}` | " + (f"{a['mean']:.2f} ({n_items(a['items'])})" if a else "—") + " | "
                + (f"{b['mean']:.2f} ({n_items(b['items'])})" if b else "not drawn") + " | "
                + ("—" if not b or b["meaning_mean"] is None else f"{b['meaning_mean']:.2f} ({b['meaning_items']})") + " |")
-G = json.load(open("vision/v062/gate.json"))
+G = json.load(open("vision/v063/gate.json"))
 by = {st: sorted(t for t, v in G.items() if v["status"] == st) for st in ("pass", "too_few", "fail")}
 g6 = json.load(open("vision/v010/gate.json")) if os.path.exists("vision/v010/gate.json") else {}
 g7 = json.load(open("vision/v011/gate.json")) if os.path.exists("vision/v011/gate.json") else {}
@@ -127,24 +127,25 @@ g54 = json.load(open("vision/v058/gate.json")) if os.path.exists("vision/v058/ga
 g55 = json.load(open("vision/v059/gate.json")) if os.path.exists("vision/v059/gate.json") else {}
 g56 = json.load(open("vision/v060/gate.json")) if os.path.exists("vision/v060/gate.json") else {}
 g57 = json.load(open("vision/v061/gate.json")) if os.path.exists("vision/v061/gate.json") else {}
-gl = [f"| Gate outcome | v0.9 | v0.9 retest | v0.10 | v0.11 | v0.12 | v0.13 | v0.14 | v0.15 | v0.16 | v0.17 | v0.18 | v0.19 | v0.20 | v0.21 | v0.22 | v0.23 | v0.24 | v0.25 | v0.26 | v0.27 | v0.28 | v0.29 | v0.30 | v0.31 | v0.32 | v0.33 | v0.34 | v0.35 | v0.36 | v0.37 | v0.38 | v0.39 | v0.40 | v0.41 | v0.42 | v0.43 | v0.44 | v0.45 | v0.46 | v0.47 | v0.48 | v0.49 | v0.50 | v0.51 | v0.52 | v0.53 | v0.54 | v0.55 | v0.56 | v0.57 | v0.58 | v0.59 | v0.60 | v0.61 | v0.62 |", "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
+g58 = json.load(open("vision/v062/gate.json")) if os.path.exists("vision/v062/gate.json") else {}
+gl = [f"| Gate outcome | v0.9 | v0.9 retest | v0.10 | v0.11 | v0.12 | v0.13 | v0.14 | v0.15 | v0.16 | v0.17 | v0.18 | v0.19 | v0.20 | v0.21 | v0.22 | v0.23 | v0.24 | v0.25 | v0.26 | v0.27 | v0.28 | v0.29 | v0.30 | v0.31 | v0.32 | v0.33 | v0.34 | v0.35 | v0.36 | v0.37 | v0.38 | v0.39 | v0.40 | v0.41 | v0.42 | v0.43 | v0.44 | v0.45 | v0.46 | v0.47 | v0.48 | v0.49 | v0.50 | v0.51 | v0.52 | v0.53 | v0.54 | v0.55 | v0.56 | v0.57 | v0.58 | v0.59 | v0.60 | v0.61 | v0.62 | v0.63 |", "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
 for st, l in (("pass", "Pass (mean at least 0.9, at least two pictures, no misread)"), ("too_few", "Read well, but in fewer than two pictures"), ("fail", "Fail")):
     cnt = lambda g: sum(1 for v in g.values() if v['status'] == st) if g else '—'
-    gl.append(f"| {l} | {cnt(g5)} | {cnt(gr)} | {cnt(g6)} | {cnt(g7)} | {cnt(g8)} | {cnt(g9)} | {cnt(g10)} | {cnt(g11)} | {cnt(g12)} | {cnt(g13)} | {cnt(g14)} | {cnt(g15)} | {cnt(g16)} | {cnt(g17)} | {cnt(g18)} | {cnt(g19)} | {cnt(g20)} | {cnt(g21)} | {cnt(g22)} | {cnt(g23)} | {cnt(g24)} | {cnt(g25)} | {cnt(g26)} | {cnt(g27)} | {cnt(g28)} | {cnt(g29)} | {cnt(g30)} | {cnt(g31)} | {cnt(g32)} | {cnt(g33)} | {cnt(g34)} | {cnt(g35)} | {cnt(g36)} | {cnt(g37)} | {cnt(g38)} | {cnt(g39)} | {cnt(g40)} | {cnt(g41)} | {cnt(g42)} | {cnt(g43)} | {cnt(g44)} | {cnt(g45)} | {cnt(g46)} | {cnt(g47)} | {cnt(g48)} | {cnt(g49)} | {cnt(g50)} | {cnt(g51)} | {cnt(g52)} | {cnt(g53)} | {cnt(g54)} | {cnt(g55)} | {cnt(g56)} | {cnt(g57)} | {len(by[st])} |")
-fails = ["| Template | v0.62 mean | Pictures | Misreads |", "|---|---|---|---|"] + [
+    gl.append(f"| {l} | {cnt(g5)} | {cnt(gr)} | {cnt(g6)} | {cnt(g7)} | {cnt(g8)} | {cnt(g9)} | {cnt(g10)} | {cnt(g11)} | {cnt(g12)} | {cnt(g13)} | {cnt(g14)} | {cnt(g15)} | {cnt(g16)} | {cnt(g17)} | {cnt(g18)} | {cnt(g19)} | {cnt(g20)} | {cnt(g21)} | {cnt(g22)} | {cnt(g23)} | {cnt(g24)} | {cnt(g25)} | {cnt(g26)} | {cnt(g27)} | {cnt(g28)} | {cnt(g29)} | {cnt(g30)} | {cnt(g31)} | {cnt(g32)} | {cnt(g33)} | {cnt(g34)} | {cnt(g35)} | {cnt(g36)} | {cnt(g37)} | {cnt(g38)} | {cnt(g39)} | {cnt(g40)} | {cnt(g41)} | {cnt(g42)} | {cnt(g43)} | {cnt(g44)} | {cnt(g45)} | {cnt(g46)} | {cnt(g47)} | {cnt(g48)} | {cnt(g49)} | {cnt(g50)} | {cnt(g51)} | {cnt(g52)} | {cnt(g53)} | {cnt(g54)} | {cnt(g55)} | {cnt(g56)} | {cnt(g57)} | {cnt(g58)} | {len(by[st])} |")
+fails = ["| Template | v0.63 mean | Pictures | Misreads |", "|---|---|---|---|"] + [
     f"| `{t}` | {G[t]['mean']:.2f} ({n_items(G[t]['items'])}) | {G[t]['pictures']} | {G[t]['misreads']} |" for t in sorted(by["fail"] + by["too_few"], key=lambda t: G[t]["mean"])]
 probes = load("probes")
-sec = ["## The fifty-ninth blind screen", "",
+sec = ["## The sixtieth blind screen", "",
        f"{TXT.get('readers', 'Fresh')} readers, who had never seen the key, described every picture of the set and "
        f"{len(probes)} probe pictures; {TXT.get('scorers', 'two')} separate scorers, each given part of the pictures and the same prompt, marked each "
-       "scored item against the key, exactly as in the earlier screens. "
+       "scored item against the key, as in the earlier screens but for one sentence added to the scorers' prompt (`vision/screen_prompts.md`). "
        f"The headline figures cover the set; the probe pictures count only toward the templates they carry. Every template "
-       "appeared in at least three screened pictures, as in v0.10 to v0.61.", "",
+       "appeared in at least three screened pictures, as in v0.10 to v0.62.", "",
        "\n".join(tr), "", TXT.get("screen", ""), "", "The events whose drawing this release changed the most (mean of each template's scored items; "
        "inference and contradiction items alone in the last column):", "", "\n".join(red), "", TXT.get("redrawn", ""), "",
        "### The legibility gate", "", "\n".join(gl), "", TXT.get("gate", ""), ""]
 if len(fails) > 2:
-    sec += ["Templates that did not pass (`vision/flaws_v062.md` gives what the readers saw and the next fix):", "", "\n".join(fails), ""]
+    sec += ["Templates that did not pass (`vision/flaws_v063.md` gives what the readers saw and the next fix):", "", "\n".join(fails), ""]
 T = T.replace("__SCREEN_SECTION__", "\n".join(s for s in sec).rstrip())
 DESIGN = TXT.get("design", "")
 REBUILD = "scenes/" + sorted(r["name"] for r in recs if r["tier"] == 3 and r["setting"] == "park" and not r.get("isomorph_of"))[0] + ".json"
@@ -155,5 +156,5 @@ T = T.replace("__REBUILD_EXAMPLE__", REBUILD)
 T = T.replace("__INSPECTION__", TXT.get("inspection", ""))
 T = T.replace("__ZIP_MB__", TXT.get("zip_mb", "150"))
 T = T.replace("__CALIB_NOTE__", TXT.get("calib", ""))
-open("README_v0.62.md", "w", encoding="utf-8", newline="\n").write(T)
-print("README_v0.62.md written")
+open("README_v0.63.md", "w", encoding="utf-8", newline="\n").write(T)
+print("README_v0.63.md written")

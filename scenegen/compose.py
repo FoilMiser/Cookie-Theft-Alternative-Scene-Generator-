@@ -22,6 +22,7 @@ def svg_doc(body, title="", w=D.W, h=D.H, mirror=False):
 def elements_of(sc):
     """Every drawn element with its z, role and svg markup, in drawing order."""
     sc.heads_off62()        # v0.62 (the scene's switch HEADEDGE): nothing under revision 56
+    sc.lean63()             # v0.63 (the scene's switch WINDTREE): nothing under revision 57
     els = []
     for e in sc.S.elements:
         els.append(dict(e))
