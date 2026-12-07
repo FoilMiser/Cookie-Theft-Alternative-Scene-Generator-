@@ -375,7 +375,7 @@ class Poser:
         return name
 
 
-PROFILE_SKIP = ("photo", "drink", "sit_drink", "hose_inspect", "bucket_hat", "eat_ice_cream", "walk_ice_cream", "sit_ice_cream")
+PROFILE_SKIP = ("photo", "drink", "sit_drink", "hose_inspect", "bucket_hat", "eat_ice_cream", "walk_ice_cream", "sit_ice_cream", "sit_air_drink")     # (v0.64, SITAIR64: the last)
 
 
 # ================================================================== lower bodies
@@ -417,6 +417,37 @@ def lo_wide(P, lean=0.0, head_pitch=0.0):
 # leading foot on its heel as before. (v0.48's bench, WALK48: the long stride with both feet down is what says walking; a walker drawn at
 # the instant of a step, "C", was standing to five readers of six. So "B" shortens the stride and changes nothing else.)
 STRIDE56 = _os44.environ.get("TPDB_STRIDE56", "O")
+# v0.64 (TPDB_WALK64; vision/flaws_v063.md R1): the walker's rear shoe. "O": v0.63's: the rear shin ends at the shoe's ankle, and the shoe,
+# tipped 25 degrees onto its toe about that ankle, shows its heel behind the leg while the leading shoe, tipped 32 degrees onto its heel,
+# shows its toe ahead of its leg: two shoes much like mirror images, each pointing away from the body ("his face and torso point right, but
+# his leading foot points left", v063 pic_117). "B": the rear shoe stays where it was and as it was tipped, and the rear shin ends
+# WALK64_P["back"] behind and WALK64_P["up"] above the shoe's ankle (metres of the shoe's scale, along the tipped sole), over the shoe's
+# heel end: the leg comes down into the back of the shoe and the whole shoe lies ahead of it, as the leading shoe lies ahead of its leg.
+# A bare leg, which is thinner than a cuff and ends in a round cap, goes WALK64_P["bare_back"] back and no way up (as far as a trouser
+# leg, or 0.6 of that way, its round end stood out above the shoe's heel like a stump). The trunk, the leading leg, both shoes and the
+# feet's anchors are v0.63's.
+# "C": "B", and the leading shoe's sole WALK64_P["lead"] degrees up from the ground, toe up, for its 32 (the leading foot's anchor moves
+# with it, about 1 cm back and 2 cm down on a grown figure).
+# NOT TAKEN (v0.64's test, vision/isolation_v064.md; 16 readings each of v0.63's walk, "B" and "C" by fresh readers): the direction called
+# unclear or a second direction offered 0, 2 and 1; face or body said to point against the feet 2, 0 and 1; a foot named as odd 1, 0 and
+# 0; two readers of one picture giving opposite directions in "B" and in "C", none in v0.63's. In v0.63's own screen it was 4, 3 and 2 of
+# 12: most of the doubt was that day's readers, and neither drawing shows a gain. The default is "O".
+WALK64 = _os44.environ.get("TPDB_WALK64", "O")
+WALK64_P = dict(back=0.045, up=0.021, bare_back=0.018, bare_up=0.0, lead=15.0)
+WALK64_P.update(__import__("json").loads(_os44.environ.get("TPDB_WALK64_P", "{}")))
+
+
+def _walk_heel64(P, sd="L"):
+    """v0.64 (TPDB_WALK64 "B"): the rear leg's end goes over the heel of its shoe; the shoe, and the foot's anchor with it, stay as posed."""
+    upd()
+    pb = P.rig.arm.pose.bones[f"foot_{sd}"]
+    M0 = pb.matrix.copy()
+    kk = P.c.k
+    bare = "bare_" if P.c.spec.get("bottom") in ("shorts", "skirt", "dress") else ""
+    P.rig.ik2(f"thigh_{sd}", f"shin_{sd}", M0.translation + Vector((0.0, WALK64_P[bare + "back"] * kk, WALK64_P[bare + "up"] * kk)), (0, -1, -0.1))
+    upd()
+    pb.matrix = M0
+    upd()
 
 
 def lo_walk(P, lean=4.0, head_pitch=0.0, head_turn=0.0):
@@ -460,6 +491,11 @@ def lo_walk(P, lean=4.0, head_pitch=0.0, head_turn=0.0):
             P.rig.aim_dir("foot_R", (0, -1, 0.02))
     if w47 and WALK48 == "B":
         P.rig.aim_dir("foot_R", (0, -1, 0.02 + math.tan(math.radians(10))))
+    if WALK64 != "O" and w47 and WALK48 == "B":
+        _walk_heel64(P)                                                 # v0.64 (TPDB_WALK64): see the switch
+        if WALK64 == "C":
+            r64 = math.atan2(P.J["ankle"] - 0.02 * P.J["s"], P.J["toe"]) - math.radians(WALK64_P["lead"])
+            P.rig.aim_dir("foot_R", (0, -math.cos(r64), -math.sin(r64)))
     if SOLE45 == "H":
         P.hides.setdefault(P.cur, []).extend(["Sole_L", "Sole_R"])      # v0.45 (TPDB_SOLE45)
 
@@ -527,7 +563,21 @@ def lo_dig_lunge(P, lean=30.0, head_pitch=-12.0):
     P.place_legs(feet, hint={"L": (0, -1, 0.6), "R": (0, -1, 0.6)})
 
 
-def lo_sit(P, lean=-2.0, head_pitch=0.0):
+# v0.64 (TPDB_SITAIR64; vision/flaws_v063.md R3; scenegen templates.SittingOnAir, scene switch SITAIR): the figure who sits on nothing sat as
+# on a bench, the trunk upright and each foot under its knee, and a squat or a wall sit looks like that too: "he could also be read as
+# squatting, but his posture looks seated" (9 items of 9 in v0.63's three pictures had such a line in the unsure section). "B": two poses of
+# their own for that template, `sit_air_read` and `sit_air_drink` (lo_sit with air64): the trunk leans back SITAIR64_P["lean"] degrees as
+# against a backrest, and the legs are stretched out in front: the thighs level as on a seat, each shin sloping SITAIR64_P["shin"] degrees
+# forward of plumb (the hips that much lower, so the heels stand on the ground), the toes turned up (SITAIR64_P["toe"]). The bench sitters'
+# poses are not touched. "O": no such poses, v0.63's cast
+# NOT TAKEN (v0.64's test; 12 readings each by fresh readers): a squat or crouch offered 5, then 0; but sitting on the ground 1, then 8,
+# twice as what he does, and one reader of the new pose found no missing seat (12 of 12 readers of v0.63's found it). The default is "O".
+SITAIR64 = _os44.environ.get("TPDB_SITAIR64", "O")
+SITAIR64_P = dict(lean=-16.0, shin=32.0, toe=0.35)
+SITAIR64_P.update(__import__("json").loads(_os44.environ.get("TPDB_SITAIR64_P", "{}")))
+
+
+def lo_sit(P, lean=-2.0, head_pitch=0.0, air64=False):
     J, S, s = P.J, P.S, P.s
     drop = J["hip"] * S - J["knee"] * S
     # (v0.27: an adult's feet closer in, as the thigh is shorter: at 0.40 "he looks as if he is sliding")
@@ -536,6 +586,15 @@ def lo_sit(P, lean=-2.0, head_pitch=0.0):
     if SIT55 == "B":
         y0 = 0.04 * s - (J["hip"] - J["knee"])          # a foot here is straight under its knee
         feet = {"L": (SIT55_P["dx"], y0 - SIT55_P["far"] * s, 0.0), "R": (-SIT55_P["dx"], y0 + SIT55_P["near"] * s, 0.0)}
+    if air64:
+        # v0.64 (SITAIR64): leaning back, the legs stretched out in front, heels down and toes up
+        a, shin = math.radians(SITAIR64_P["shin"]), J["knee"] - J["ankle"]
+        feet = {sd: (f[0], f[1] - math.sin(a) * shin, 0.0) for sd, f in feet.items()}
+        P.torso(drop=drop + (1.0 - math.cos(a)) * shin * S, back=0.04 * S * s, lean=SITAIR64_P["lean"], head_pitch=head_pitch)
+        P.place_legs(feet, hint=(0, -1, 1))
+        for sd in ("L", "R"):
+            P.rig.aim_dir("foot_" + sd, (0, -1.0, SITAIR64_P["toe"]))
+        return
     P.torso(drop=drop, back=0.04 * S * s, lean=lean, head_pitch=head_pitch)
     P.place_legs(feet, hint=(0, -1, 1))
 
@@ -2985,7 +3044,7 @@ WALK_READ_PITCH_OTHERS = -30
 READ54 = _os44.environ.get("TPDB_READ54", "B")
 READ54_P = dict(sit=-10.0, walk=-10.0)
 READ54_P.update(__import__("json").loads(_os44.environ.get("TPDB_READ54_P", "{}")))
-READ54_POSES = ("sit_read", "seesaw_low_read", "walk_read_open", "read")
+READ54_POSES = ("sit_read", "seesaw_low_read", "walk_read_open", "read", "sit_air_read")     # (v0.64, SITAIR64: and the sitter on nothing who reads)
 # v0.56 (TPDB_EYES56; people.EYES56, flaws_v055.md I7): with his head up the reading man looked ahead over his book. "B": in the poses above
 # the bone that carries his eyes (people.py, "gaze") is lowered EYES56_P["down"] head units along the head, so the eyes sit low on the face,
 # turned down to the page. "O": the eyes where every other pose has them
@@ -3101,6 +3160,9 @@ ACTIONS = [
     ("walk_basket", "walk", {}, "carry_basket", "carrying a basket", ["carry", "picnic", "move"]),
     ("sit_read", "sit", {"head_pitch": -26}, "read", "sitting and reading", ["sit", "read"]),
     ("sit_drink", "sit", {"head_pitch": 16}, "drink", "sitting with a drink", ["sit", "food"]),
+    # v0.64 (SITAIR64): the sitter on nothing's own two poses, leaning back with the legs stretched out
+    *([("sit_air_read", "sit", {"head_pitch": -26, "air64": True}, "read", "sitting and reading", ["sit", "read"]),
+       ("sit_air_drink", "sit", {"head_pitch": 16, "air64": True}, "drink", "sitting with a drink", ["sit", "food"])] if SITAIR64 != "O" else []),
     ("sit_ice_cream", "sit", {"head_pitch": ICE49_PITCH}, "ice_cream", "sitting and eating ice cream", ["sit", "food"]),
     ("sit_feed_birds", "sit", {"lean": 10, "head_pitch": -26}, "feed_birds", "sitting and feeding the birds", ["sit", "birds"]),
     ("sit_clap", "sit", {"head_pitch": 4}, "clap", "sitting and clapping", ["sit", "emotion"]),

@@ -243,6 +243,12 @@ def _sw63(name):
     return _SCN.sw63(name)
 
 
+def _sw64(name):
+    """v0.64's switch NAME for the record being built (scene.sw64)."""
+    from . import scene as _SCN
+    return _SCN.sw64(name)
+
+
 # v0.45 (revision 43; bench round 1): SLIDE45 "B": the slide's ladder is the frame's own end, in the frame's red, its near rail running on up into the
 # hand rail over the deck (draw.slide ladder3); "O" as revision 42, a slate ladder leaning across the red upright ("drawn in front of/beside the red
 # frame", "slightly separate from/behind the red frame", "slanted and separate from the frame": three of six readers)
@@ -339,6 +345,10 @@ def can_rose63(ax, ay, bx, by):
     c1x, c1y = bx + ux * 5, by + uy * 5
     cone = [(c0x + nx * 5, c0y + ny * 5), (c1x + nx * 9, c1y + ny * 9), (c1x - nx * 9, c1y - ny * 9), (c0x - nx * 5, c0y - ny * 5)]
     return D.poly(cone, C["gray"], D.OW * 0.8) + D.ell(c1x, c1y, 2.6, 9, C["gray"], D.OW * 0.8, rot=math.degrees(math.atan2(uy, ux)))
+
+
+LINE64_FOOT = float(__import__("os").environ.get("TPDB_LINE64_FOOT", "662"))      # v0.64 (LINECLEAR "B"): where the washing line's posts meet the grass (v0.63: 705)
+POTS64_Y = 648.0           # v0.64 (POTS "B"): the depth of the front flower pot, at the fence's foot (v0.63: 700, on the open lawn)
 
 
 def build_garden(features, sky):
@@ -442,13 +452,35 @@ def build_garden(features, sky):
                          # v0.8: the path's real edges (y, left x, right x), so "on the path" means on it
                          "edges": [(y, 1448 + (1250 - 1448) * (y - 615) / 395, 1556 + 4 * (y - 615) / 395) for y in range(620, 1011, 10)]}
     S.walk = [(330, 650, 1560, 992)]
-    if "clothesline" in features:
+    # v0.64 (the scene's switch LINECLEAR; vision/flaws_v063.md R2: "unclear whether she stands in front of or behind the hanging clothes", 2
+    # pictures; a raker who "could look partly behind" a post; a thrown ball over a post's foot). Whoever hangs the washing is drawn over the
+    # line and the clothes, and her hands reach the line only where her shoes stand 11 to 21 units higher in the picture than the posts' feet,
+    # which is behind the posts. "B": the posts meet the grass at LINE64_FOOT, higher than her feet, and the line, the posts and the clothes
+    # lie at that depth (anchor z64: templates.HangLaundry); the line, the clothes and every figure stay where they were. With it the anchor
+    # line_posts64, for the rule that keeps other figures and a thrown ball off the posts (templates._posts_clear64). "C": the rule alone, the
+    # posts as v0.63 drew them. "O": v0.63's posts and no rule. (What the placement rules keep clear of is left as it was, so that nobody
+    # moves for the shorter posts alone: the ground at the posts' old feet, the element's box, and its mask, which is v0.63's drawing.)
+    # ("R": as "B", and the raker's wish is a rule, templates.Rake.)
+    lc64_ = _sw64("LINECLEAR") if "clothesline" in features else "O"
+    if lc64_ in ("B", "R"):
+        cl = D.rect(624, 390, 13, LINE64_FOOT - 390, C["wood"], 3) + D.rect(944, 390, 13, LINE64_FOOT - 390, C["wood"], 3)
+        cl += D.rect(608, 384, 45, 11, C["wood"], 3) + D.rect(928, 384, 45, 11, C["wood"], 3)
+        cl += f'<path d="M 630 396 Q 790 440 950 396" fill="none" stroke="{D.OUT}" stroke-width="3.5"/>'
+        S.add("clothesline", "Clothesline", cl, LINE64_FOOT, "setting", (608, 384, 973, 705), blocked=(600, 680, 660, 730))
+        S.elements[-1]["mask_svg"] = (D.rect(624, 390, 13, 315, C["wood"], 3) + D.rect(944, 390, 13, 315, C["wood"], 3) +
+                                      D.rect(608, 384, 45, 11, C["wood"], 3) + D.rect(928, 384, 45, 11, C["wood"], 3) +
+                                      f'<path d="M 630 396 Q 790 440 950 396" fill="none" stroke="{D.OUT}" stroke-width="3.5"/>')
+        S.blocked.append((920, 680, 980, 730))
+        S.anchors["clothesline"] = {"x0": 650, "x1": 930, "fn": line_y, "depth": 705, "z64": LINE64_FOOT}
+    elif "clothesline" in features:
         cl = D.rect(624, 390, 13, 315, C["wood"], 3) + D.rect(944, 390, 13, 315, C["wood"], 3)
         cl += D.rect(608, 384, 45, 11, C["wood"], 3) + D.rect(928, 384, 45, 11, C["wood"], 3)
         cl += f'<path d="M 630 396 Q 790 440 950 396" fill="none" stroke="{D.OUT}" stroke-width="3.5"/>'
         S.add("clothesline", "Clothesline", cl, 705, "setting", (608, 384, 973, 705), blocked=(600, 680, 660, 730))
         S.blocked.append((920, 680, 980, 730))
         S.anchors["clothesline"] = {"x0": 650, "x1": 930, "fn": line_y, "depth": 705}
+    if lc64_ != "O":
+        S.anchors["line_posts64"] = {"x": ((624, 637), (944, 957)), "y0": 384, "y1": LINE64_FOOT if lc64_ in ("B", "R") else 705}
     if "laundry" in features and "clothesline" in features:
         short = _rev() >= 19 and "laundry_short" in features
         drip = short and _rev() >= 36
@@ -457,7 +489,7 @@ def build_garden(features, sky):
             # v0.61 (PEG; vision/flaws_v060.md O18): the jeans' first drop a plain one ("an odd shape, like a small spout or tag")
             hem_ = line_y(652) + 120
             laundry = laundry.replace(D.drop(663, hem_, forming=True), D.drop(663, hem_ + 10))
-        S.add("laundry", "Clothes hanging on the line", laundry, 706, "setting", ((650, 396, 715, 548) if drip else (650, 396, 715, 520)) if short else (650, 396, 780, 560),
+        S.add("laundry", "Clothes hanging on the line", laundry, LINE64_FOOT + 1 if lc64_ in ("B", "R") else 706, "setting", ((650, 396, 715, 548) if drip else (650, 396, 715, 520)) if short else (650, 396, 780, 560),
               entity=E("Clothes are hanging on the line", ["clothes", "laundry", "washing", "clothesline", "clothes line", "towel", "pants"], "laundry"))
     if "swing" in features:
         # v0.15: the frame stands 55 px further from the path (its right legs stood on the paving: "the swing set's legs
@@ -542,7 +574,14 @@ def build_garden(features, sky):
     S.filler("bush_left", bx63_, by_ or 615, "Bush", lambda x, y: (D.bush(x, y, 0.9), (x - 70, y - 60, x + 70, y + 30)))
     S.filler("bush_mid", 1010, by_ or 612, "Bush", lambda x, y: (D.bush(x, y, 0.85), (x - 66, y - 56, x + 66, y + 28)))
     # by the fence, off the path (pots standing on the stepping stones read as odd)
-    S.filler("pots", 1130, 700, "Flower pots", lambda x, y: (D.pot(x, y, C["grass_dark"]) + D.pot(x + 60, y - 20, "#4fae4a"), (x - 30, y - 90, x + 90, y)), (1090, 650, 1230, 720))
+    # v0.64 (the scene's switch POTS; vision/flaws_v063.md, smaller oddities: "two potted plants stand on their own in the middle of the lawn",
+    # picture 50): "B" the two pots at the fence's foot, the front one at POTS64_Y, the other 20 units behind it as before, and the ground they
+    # keep clear moved with them. "O": v0.63's, 52 units further out on the lawn
+    if _sw64("POTS") != "O":
+        S.filler("pots", 1130, POTS64_Y, "Flower pots", lambda x, y: (D.pot(x, y, C["grass_dark"]) + D.pot(x + 60, y - 20, "#4fae4a"), (x - 30, y - 90, x + 90, y)),
+                 (1090, POTS64_Y - 50, 1230, POTS64_Y + 20))
+    else:
+        S.filler("pots", 1130, 700, "Flower pots", lambda x, y: (D.pot(x, y, C["grass_dark"]) + D.pot(x + 60, y - 20, "#4fae4a"), (x - 30, y - 90, x + 90, y)), (1090, 650, 1230, 720))
     # (revision 50, templates BARROWCOL: the plain barrow's tub in the square-wheeled barrow's colour, so that a garden's barrow is one barrow)
     S.filler("wheelbarrow", 920, 975, "Wheelbarrow", lambda x, y: D.wheelbarrow(x, y, 1.0, both=_rev() >= 7, bracket=_rev() >= 10, low=_rev() >= 15, stand=_rev() >= 18,
                                                                                 **({"tray": C["red"]} if _sw56("BARROWCOL") != "O" else {})), (890, 940, 1080, 990))

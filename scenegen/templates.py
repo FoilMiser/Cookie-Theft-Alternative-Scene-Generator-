@@ -731,6 +731,13 @@ class Rake(T):
         gr62 = SCN.sw62("GROUND") if (A62 and A62.get("edges")) else "O"
         spots62 = self.stand_spots()
         face62 = sc.rng.choice([1, -1])
+        if SCN.sw64("LINECLEAR") != "O":
+            # v0.64 (the scene's switch LINECLEAR; vision/flaws_v063.md R2: the raker 12 units from a post of the washing line, "close enough
+            # that it could look like she is partly behind it"): a place where the raker, behind the posts or level with them and facing
+            # either way, has her box within LINE64_GAP units of a post (_posts_clear64, beside HangLaundry). "B" a wish: such places come
+            # last in the list, after every other place. "R" and "C" a rule: they are left out. It takes no random draw. "O": v0.63's order
+            near64 = [q_ for q_ in spots62 if not all(_posts_clear64(sc, sc.placed(self.vp, q_[0], q_[1], m_, None, ep).bbox(), feet=q_[1]) for m_ in (False, True))]
+            spots62 = [q_ for q_ in spots62 if q_ not in near64] + (near64 if SCN.sw64("LINECLEAR") == "B" else [])
         p = None
         if gr62 != "O":
             from .settings import on_path
@@ -1472,6 +1479,29 @@ class Swing(T):
 BASKET38 = "C"
 
 
+# v0.64 (the scene's switch LINECLEAR; vision/flaws_v063.md R2: "she is close enough that it could look like she is partly behind it", a raker
+# 12 units from a post; "the ball sits right at the foot of the left washing-line post"): how far the box of a figure of another event keeps
+# from each post of the washing line over the post's height, and how far a thrown ball's disc keeps from a post and from its foot
+LINE64_GAP = float(__import__("os").environ.get("TPDB_LINE64_GAP", "36"))
+LINE64_BALL = 14.0
+LINE64_LEVEL = 20.0     # a figure whose ground line is this far or more below the posts' feet stands in front of the line, and the rule leaves it
+
+
+def _posts_clear64(sc, box, gap=LINE64_GAP, under=0.0, feet=None):
+    """v0.64 (LINECLEAR): True when `box` keeps `gap` units clear of each post of the garden's washing line (settings' anchor line_posts64,
+    written only when the switch acts) beside the post, over its height and `under` units below its foot. `feet`: a figure's ground line;
+    a figure that stands LINE64_LEVEL units or more in front of the posts' feet passes (it is drawn over a post, plainly in front).
+    Called by Rake and PlayCatch."""
+    A = sc.S.anchors.get("line_posts64")
+    if A is None:
+        return True
+    if feet is not None and feet >= A["y1"] + LINE64_LEVEL:
+        return True
+    if box[3] <= A["y0"] or box[1] >= A["y1"] + under:
+        return True
+    return all(box[2] + gap <= x0 or box[0] - gap >= x1 for x0, x1 in A["x"])
+
+
 class HangLaundry(T):
     id = "hang_laundry"
     settings = ("garden",)
@@ -1606,6 +1636,11 @@ class HangLaundry(T):
                     if bk is None:
                         continue
                 p.z = A["depth"] + 2          # in front of the line and the hung clothes
+                if "z64" in A:
+                    # v0.64 (the scene's switch LINECLEAR "B", settings.build_garden): the posts stand behind her feet, and the line and the
+                    # clothes lie at the posts' depth (the anchor z64). She is drawn at the depth of her own feet, in front of them; she
+                    # stands where she stood
+                    p.z = max(p.Y, A["z64"] + 2)
                 sc.assets[ep] = p
                 yt = A["fn"]((x0 + x1) / 2)
                 shirt = D.poly([(x0 - 4 * s, yt), (x1 + 4 * s, yt), (x1 + sl, yt + 24 * s), (x1 + 2 * s, yt + 32 * s), (x1 - 2 * s, yt + sh),
@@ -1638,6 +1673,8 @@ class HangLaundry(T):
                     sbb = (sbb[0], sbb[1], sbb[2], yt + sh + 28 * s)
                 es = sc.eid("shirt")
                 sc.svg(es, "Shirt being pinned up", shirt + pegs, A["depth"] + 1.5, sbb, "scored")
+                if "z64" in A:
+                    sc.svgs[es]["z"] = A["z64"] + 1.5          # (v0.64, LINECLEAR "B": the shirt at the line's depth, just in front of the hung clothes)
                 sc.legib_ok |= {("clothesline", ep), ("laundry", ep), (es, ep)}
                 els = [ep, es]
                 if peg61 != "O":
@@ -1853,6 +1890,15 @@ class PlayCatch(T):
             if SCN.sw58("CATCHRAIL") != "O" and not self._rail_clear58(bez, t, r):
                 continue
             if SCN.sw59("CATCHFOOT") != "O" and not self._foot_clear59(bez, t, r):
+                continue
+            if SCN.sw64("LINECLEAR") != "O" and not (
+                    _posts_clear64(sc, pa.bbox(), feet=Y) and _posts_clear64(sc, pb.bbox(), feet=Yb) and
+                    all(_posts_clear64(sc, (q_[0] - r, q_[1] - r, q_[0] + r, q_[1] + r), LINE64_BALL, LINE64_BALL) for q_ in (bez(t * k_ / 6) for k_ in range(7)))):
+                # v0.64 (the scene's switch LINECLEAR; vision/flaws_v063.md R2: "the ball sits right at the foot of the left washing-line post,
+                # so it looks as if it might hit the post"): a player who stands behind the washing line's posts or level with them keeps
+                # LINE64_GAP units clear of them, and the ball's disc, all along the drawn stretch from the hand, LINE64_BALL units clear
+                # of a post and of its foot (_posts_clear64, beside HangLaundry). A spot that fails is passed over; nothing is drawn
+                # differently. "O": no rule
                 continue
             if not sc.fits((bx - r * 2, by - r * 2, bx + r * 2, by + r * 2), limit=0.02, ignore=(ea, eb)):
                 continue
@@ -2715,6 +2761,31 @@ class PaintFence(T):
                     if sc.air_clear((tbb[0] - 4, tbb[1], tbb[2] + 4, tbb[3])) and sc.fits(tbb, limit=0.05, ignore=(ep,)):
                         sc.svg(sc.eid("painttin"), "Tin of paint", tin, p.Y + 12, tbb, "prop")
                         break
+                # v0.64 (the scene's switch TINSIDE; vision/flaws_v063.md, smaller oddities: "the paint tin is a little way off beside the seated
+                # boy, not beside the woman painting the fence", picture 4, where the boy was placed after her, against the tin). The tin has
+                # room round it, room64 units to each side, above and in front, at the painter's scale. "B": if a figure placed before the
+                # painter is in that room, the tin goes to the first of its places where none is. "C": that, and nobody placed later comes
+                # into the room (an air zone, as the game of catch keeps); with it picture 4's own seed finds no layout. The tin's own places
+                # and their order are v0.63's. "O": no room
+                tin64 = next((k_ for k_ in sc.svgs if k_.startswith("painttin")), None) if SCN.sw64("TINSIDE") != "O" else None
+                if tin64 is not None:
+                    room64 = (26.0, 6.0, 56.0)
+
+                    def zone64(b_):
+                        return (b_[0] - room64[0] * s0, b_[1] - room64[1] * s0, b_[2] + room64[0] * s0, b_[3] + room64[2] * s0)
+
+                    def lone64(b_):
+                        z_ = zone64(b_)
+                        return not any(k_ != ep and min(z_[2], q_.bbox()[2]) > max(z_[0], q_.bbox()[0]) and min(z_[3], q_.bbox()[3]) > max(z_[1], q_.bbox()[1])
+                                       for k_, q_ in sc.assets.items())
+                    if not lone64(sc.svgs[tin64]["bbox"]):
+                        for dx in (-44, 50, -58, 64, -88, 92):
+                            tin, tbb = D.paint_tin(x + f0 * dx * s0, p.Y + 12, s0 * 1.3, col=_paint56()[0], v56=SCN.sw56("TRAY") != "O")
+                            if lone64(tbb) and sc.air_clear((tbb[0] - 4, tbb[1], tbb[2] + 4, tbb[3])) and sc.fits(tbb, limit=0.05, ignore=(ep,)):
+                                sc.svgs[tin64].update(svg=tin, bbox=tbb)
+                                break
+                    if SCN.sw64("TINSIDE") == "C":
+                        sc.airzones.append(zone64(sc.svgs[tin64]["bbox"]))
             self.p_el = (ep, es)
             self.act(self.p, "painting the fence", ["painting the fence", "painting", "paint roller", "painting the wall"], "paint", [ep, es])
             return True
@@ -4457,6 +4528,10 @@ class BlockedHose(T):
                 # v0.56 (templates.HOSE56): "N" and "B" draw the cues that the tap is on; "B" also the hose pressed flat, with no swelling
                 h56 = SCN.sw56("HOSE")
                 hose, hb = _pinched_hose47(sc, (rx, ry), pinch, rear[0], low, (hx, hy), Y, s, flat56=h56 == "B")
+                if SCN.sw64("HOSELEG") != "O":
+                    # v0.64 (the scene's switch HOSELEG; vision/flaws_v063.md R4): "B" the hose's stretch from the ground to the hand keeps
+                    # clear of the holder's legs and dress (_pinched_hose47, holder64). "O": v0.63's, bowed back over them
+                    hose, hb = _pinched_hose47(sc, (rx, ry), pinch, rear[0], low, (hx, hy), Y, s, flat56=h56 == "B", holder64=p)
                 eh = sc.svg(sc.eid("hose"), "Garden hose, pinched under the paw", hose, ay - 1, hb, "scored")
                 sc.keepout.append((hb[0], pinch[1] - 30 * s, hb[2], max(pinch[1], Y) + 34 * s))
                 nx, ny = p.anchor("nozzle")
@@ -4654,7 +4729,10 @@ HOSE56_NOZZLE = 62.0           # the larger nozzle's length in the library's pix
 HOSE56_LIP = 12.0              # how far below the mouth's centre its lower lip lies, in the library's pixels
 
 
-def _pinched_hose47(sc, reel, pinch, rear_x, low, hand, Y, s, flat56=False):
+HOSELEG64_GAP = float(__import__("os").environ.get("TPDB_HOSELEG64_GAP", "10"))      # v0.64 (HOSELEG): the clear grass between the hose's rising stretch and the holder's legs, in units at scale 1
+
+
+def _pinched_hose47(sc, reel, pinch, rear_x, low, hand, Y, s, flat56=False, holder64=None):
     """Revision 44 (templates.HOSE47): the hose comes from the reel along the ground ahead of the dog, swells against the forepaw that is stepped out
     and planted on it, lies flat under that paw in a band wider than the paw, and runs on thin: turned toward the viewer just past the paw, so that
     it passes clear in front of the other three paws with grass between, and then up to the hand in the old long hanging curve. `pinch` is the
@@ -4757,6 +4835,49 @@ def _pinched_hose47(sc, reel, pinch, rear_x, low, hand, Y, s, flat56=False):
                         ((gx + gr) / 2, yr + 1 * s), (gr, yr - 3 * s),
                         (hm[0] - f * 2 * s, yr - 10 * s), hm,
                         (hx - f * 16 * s, hy + (py - hy) * 0.15), (hx, hy)], 0.5)
+    if holder64 is not None:
+        # v0.64 (the scene's switch HOSELEG; vision/flaws_v063.md R4: "the upright part of the hose runs along the woman's dress/leg; hard to
+        # tell whether it is in front of or behind her", and "passes very close to the man's leg"). The old stretch from the ground to the hand
+        # bows 30 units back toward the holder, which is where the legs are: it lay over a shoe and along the shin or the dress. "B": one
+        # curve from the ground to the hand, which leaves the ground where it did, on the dog's side, rises under the fist and comes into it
+        # along the slant of the hose that the two hands hold. It is moved toward the dog until every point of it is HOSELEG64_GAP units
+        # clear of the holder's own drawing below the fist (her mask, row by row). It is drawn over the figure as before and now meets it
+        # only at the fist. (Not a straight line: rising straight it was "a pole"; not bowed out toward the dog: "the dog stands inside
+        # the loop".)
+        from . import compose as K
+        import numpy as np
+        m64, ms64 = K.asset_mask(holder64, False), K.MASK_SCALE
+        hw64 = (9 * 0.5 + 2 * D.OW * 0.8) / 2             # half the thin hose's width, with its outline
+
+        def gap64(q):
+            """The clear grass between the hose at q and the holder's body at that height (None where there is no body beside it)."""
+            r_ = int(q[1] * ms64)
+            if q[1] < hy + 12 * s or not 0 <= r_ < m64.shape[0]:
+                return None
+            cols = np.nonzero(m64[r_])[0]
+            if not len(cols):
+                return None
+            return ((cols.min() / ms64 - q[0]) if f < 0 else (q[0] - (cols.max() + 1) / ms64)) - hw64
+        p0_, p3_ = (gr, yr - 3 * s), (hx, hy)
+        cx64, lean64 = hx, 1.0
+        for _ in range(8):
+            c1_ = (cx64, yr - 8 * s)                               # (off the ground under the fist)
+            c2_ = (hx - f * 11 * s * lean64, hy + 24 * s)          # (up to the fist along the slant of the hose in the two hands)
+            pts_ = [tuple((1 - t_) ** 3 * a_ + 3 * t_ * (1 - t_) ** 2 * b_ + 3 * t_ * t_ * (1 - t_) * e_ + t_ ** 3 * d_ for a_, b_, e_, d_ in zip(p0_, c1_, c2_, p3_))
+                    for t_ in (k_ / 40 for k_ in range(41))]
+            gaps_ = [g_ for g_ in (gap64(q_) for q_ in pts_) if g_ is not None]
+            short_ = HOSELEG64_GAP * s - min(gaps_) if gaps_ else 0.0
+            if short_ <= 0:
+                break
+            cx64 += f * 2.2 * short_
+            lean64 *= 0.6
+        pre_ = [(px - f * 8 * s, cy + 1 * s),
+                (px - f * 17 * s, cy + 2 * s), (px - f * 24 * s, (cy + yr) / 2 + 1 * s),
+                (px - f * 31 * s, yr), (xa, yr),
+                ((xa + gx) / 2, yr + 2 * s), (gx, yr),
+                ((gx + gr) / 2, yr + 1 * s), p0_]
+        d64 = "M " + D.P(*pre_[0]) + "".join(f" Q {D.P(*pre_[i_])} {D.P(*pre_[i_ + 1])}" for i_ in range(1, 8, 2)) + f" C {D.P(*c1_)} {D.P(*c2_)} {D.P(*p3_)}"
+        down = D.stroke(d64, C["hose"], 9 * 0.5, D.OW * 0.8)       # (as draw.hose_path draws the thin run, with one cubic at its end)
     svg = up + down + bulge + flat
     xs = [rx, x0, gx, gr, hx]
     bb = (min(xs) - 12, min(ry, hy) - 10, max(xs) + 12, max(yr, Y) + 12 * s)
@@ -8871,6 +8992,9 @@ class FishInTree(T):
         return False
 
 
+SITAIR64_BACK = float(__import__("os").environ.get("TPDB_SITAIR64_BACK", "110"))      # revision 58 (SITAIR "B"): units behind the sitter's back that hold nothing standing
+
+
 class SittingOnAir(T):
     """Someone sits as if on a chair, but there is nothing under them."""
     id = "sitting_on_air"
@@ -8882,7 +9006,11 @@ class SittingOnAir(T):
         sc = self.sc
         self.p = sc.person(GROWN)
         self.pose = sc.rng.choice(["sit_read", "sit_drink"])
-        self.vp = sc.need(self.p, self.pose, sc.rng.choice(["focused", "smile", "neutral"]), 45)
+        if SCN.sw64("SITAIR") != "O":
+            # revision 58 (SITAIR; castlib.actions.SITAIR64): the sitter's own two poses, leaning back with the legs stretched out in front
+            self.vp = sc.need(self.p, {"sit_read": "sit_air_read", "sit_drink": "sit_air_drink"}[self.pose], sc.rng.choice(["focused", "smile", "neutral"]), 45)
+        else:
+            self.vp = sc.need(self.p, self.pose, sc.rng.choice(["focused", "smile", "neutral"]), 45)
 
     def place(self):
         sc = self.sc
@@ -8910,6 +9038,17 @@ class SittingOnAir(T):
                 # revision 56: and off the flower bed, which could pass for a seat (the new place of the pond's bush moved one sitter against it)
                 b = p.bbox()
                 if not sc.setting_clear((b[0] - 24, b[1], b[2] + 24, b[3] + 16), only=("flowers",)):
+                    return False
+            if SCN.sw64("SITAIR") == "B":
+                # revision 58 (SITAIR "B"; "C" is the new pose with revision 57's places): and nothing that stands within SITAIR64_BACK units of
+                # his back, the fence, the house and the street's buildings included (v063 pic_68, a tree's trunk 27 units behind him, and
+                # pic_04, his head before the fence: "a wall sit"). His back is the side of his box that his feet are not on
+                b = p.bbox()
+                if p.anchor("foot_L")[0] + p.anchor("foot_R")[0] > b[0] + b[2]:
+                    back = (b[0] - SITAIR64_BACK, b[1] - 10, b[0], b[3])
+                else:
+                    back = (b[2], b[1] - 10, b[2] + SITAIR64_BACK, b[3])
+                if not sc.setting_clear(back, only=HAT_STRUCT9 + ("hose_reel", "bench", "stall", "fence", "buildings", "swingseat")):
                     return False
             return True
         cands = [c for c in self.stand_spots(y_range=(sc.S.horizon + 180, 975), n=120)]

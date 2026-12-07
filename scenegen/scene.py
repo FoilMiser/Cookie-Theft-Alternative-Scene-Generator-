@@ -622,7 +622,25 @@ class PlacementError(Exception):
 #   lean with the wind: seen by no reader; nothing else moves 1 of 6, then 4 of 6), SEEDS (seeds fall straight down: a stylised straight
 #   line 0 of 7, then 3 of 7), BOXLID (a lid band on the floating box: named by no reader; birdhouse ideas 4, then 7 of 12) and ROLLER63
 #   (the painter nearer the fence: it gains 10 to 25 px only; not tested).
-PLACEMENT_REV = 57
+# revision 58 (v0.64): the list of v0.63's screen (vision/flaws_v063.md), each drawing behind a switch of its own (sw64, below). Counts are of
+# readings in v0.64's blind test (vision/isolation_v064.md): fresh readers of the old drawing, then of the new (and v0.63's screen, S, where said).
+#   LINECLEAR "B": the washing line's posts meet the grass higher up, behind whoever hangs the washing; a raker goes near a post only if she
+#   has no other place, and a game of catch keeps its players and its ball off the posts. Who or what is in front of a post or of the line
+#   called odd or unclear: S 4 of 6; 4 of 12, then 0 of 12.
+#   HOSELEG "B": the blocked hose rises to the hand clear of its holder's legs. "In front of or behind" the leg hard to tell, in the two
+#   pictures it was said of: S 2 of 2; 1 of 6, then 0 of 6 (one reader of the new: the hose's path "a bit odd ... it looks fine").
+#   POTS "B": the garden's two flower pots at the fence's foot. Said to be by or against the fence 4 of 10, then 8 of 10; called odd in
+#   place S 1 of 5; 0 of 10 both ways. Where the fence's foot is taken they are left out (one picture of the test).
+#   A filler keeps its gap from an event's prop (the painter's tin, a dug hole) as it does from a scored thing: not in the test; seen when
+#   v0.63's pictures were carried over, where the pots at the fence's foot stood behind the tin with its handle over a pot (one probe).
+#   Not taken: SITAIR with the cast's SITAIR64 (the figure who sits on nothing leans back with the legs stretched out: a squat offered 5 of
+#   12, then 0 of 12, but sitting on the ground 1 of 12, then 8 of 12, twice as plain fact, and one reader found no missing seat).
+#   TINSIDE (the painter's tin moves to another of its places when a figure placed before the painter stands against it: it does not mend
+#   the picture it was named in, v0.63's 4, where the figure was placed after; it moves the tin of one other picture, which no reader of
+#   either drawing remarked on, 2 readings each).
+#   The cast's WALK64 (the rear shoe ahead of its leg; "C" the leading sole flatter too) and LIP64 (the mouth lower under the moustache)
+#   are not taken either: see castlib/actions.py and castlib/face.py. v0.64's cast is v0.63's.
+PLACEMENT_REV = 58
 # v0.56: the revision from which v0.56's drawings of the scene act, each behind a switch of its own (TPDB_<NAME>56: "B" the new drawing,
 # "O" the drawing as v0.55 had it). The whole-scene bench sets TPDB_REV56=49, to build v0.55's own records again with them.
 REV56 = int(__import__("os").environ.get("TPDB_REV56", "50"))
@@ -747,6 +765,22 @@ def sw63(name):
     if env.get("TPDB_ONLY63") is not None and name not in env["TPDB_ONLY63"].split(","):
         return "O"         # (a bench arm: only the named switches act)
     return env.get("TPDB_" + name + "63", SW63_DEFAULT.get(name, "B"))
+
+
+# v0.64: the revision from which v0.64's drawings of the scene act, each behind a switch of its own (TPDB_<NAME>64: "B" the new drawing,
+# "O" the drawing as v0.63 had it). A whole-picture bench sets TPDB_REV64=57, to build v0.63's own records again with them.
+REV64 = int(__import__("os").environ.get("TPDB_REV64", "58"))
+SW64_DEFAULT = {"SITAIR": "O", "TINSIDE": "O"}      # a switch that is not named here is "B"; one that was not taken is named here with "O"
+
+
+def sw64(name):
+    """The value of v0.64's switch NAME for the record being built: "O" under revision REV64, else TPDB_<NAME>64 or its default."""
+    env = __import__("os").environ
+    if PLACEMENT_REV < REV64:
+        return "O"
+    if env.get("TPDB_ONLY64") is not None and name not in env["TPDB_ONLY64"].split(","):
+        return "O"         # (a bench arm: only the named switches act)
+    return env.get("TPDB_" + name + "64", SW64_DEFAULT.get(name, "B"))
 
 
 EDGE49 = __import__("os").environ.get("TPDB_EDGE49", "B")      # "O": revision 45's 4 px

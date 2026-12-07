@@ -174,6 +174,8 @@ python tools/cycle/isos.py 0,1,2,3 isomorph_summary_a.json   # tier 2-3 isomorph
 python tools/cycle/iso_t4.py 6111,7111,8111,9111,10111      # the tier-4 isomorph
 python tools/cycle/iso_t4_wide.py 164111,38111,94111,...    # when that finds none: only the pairs that can build (edit `pairs`), last release's seed first
 python tools/cycle/merge_iso.py                             # the part summaries into scenes<TAG>/isomorph_summary.json, each entry checked
+python tools/cycle/fix_summary.py                           # scenes<TAG>/showcase_summary.json written again from the records. Run it after a carry-over too:
+                                                            # carry_over.py copies the last release's summary and rewrites only renamed rows (v0.64)
 TPDB_EDGE49=O python tools/cycle/iso_one.py T4_park_s728923 street 164111 $TPDB_WORK/iso_o   # one isomorph call with a switch off: is a new rule what stops a search?
 ```
 
@@ -1117,3 +1119,49 @@ python tools/cycle/make_scorers.py 1-22,23-44,45-66,67-87   # scorer_a..d.txt an
 - **The day can matter more than the repair (v0.63).** In the final test the odd spots fell by 91% in the 24 unchanged pictures and by 86% in the changed ones.
   A fall that the unchanged pictures share cannot be credited to a repair. A rise against the day can be (the seesaw man's hands on his handle: 0 of 5
   pictures, then 4 of 5).
+- **A release whose test takes no figure keeps the cast, and proves it (v0.64).** All three cast drawings lost their blind test, so the cast, the library and the
+  gallery are v0.63's files under the new tag and `BUILDER_VERSION` stays. The switches stay in the source at "O". Check that "O" still builds the last cast:
+  build the cast from the new source into a scratch folder, compare the `.json` values (`$TPDB_WORK/v064/castjson_cmp.py`; the bytes differ in layout), render the
+  last library again from it and compare by pixels (`lib_all.sh`, `lib_cmp.py`, `lib_noise.py`). v0.64: 721 of 812 files the same, 91 differ by 1 to 57 pixels of
+  the renderer's noise, no mask and no size differs (`$TPDB_WORK/v064/lib_cmp.log`, `lib_noise.log`: keep both outputs).
+- **The set's summary went stale in three releases (v0.60, v0.62, v0.63).** `carry_over.py` copies the last release's `showcase_summary.json` and rewrites only renamed
+  rows, and `fix_summary.py` was not run after it: 2, 6 and 8 of 16 rows held older numbers than their records (`$TPDB_WORK/v064/summary_stale.py` reads each
+  release's commit). Nothing reads the file, and the records were right. Run `fix_summary.py` after every carry-over (step 5).
+- **A filler does not see an event's prop (v0.64).** The flower pots, moved to the fence's foot, came up right behind the painter's tin in one probe. The tin's
+  role is "prop": `add_fillers` looked at scored things, the setting's own drawings, other fillers and kept zones. Revision 58 adds props. Only looking at every
+  carried picture found it; no reader had seen that picture yet.
+- **A forced set is the whole plan (v0.64).** `build_one(forced=...)` draws nothing beside what the set names. A set with one contradiction alone has too little
+  content for tier 3, and every seed ends "estimate out of band ... pc~None". For pictures that only have to show one figure, force a whole small plan (a module,
+  the event, two more events) and say in the write-up if the band was not asked (`require_band=False`).
+- **Readers and scorers keep their model when the session's model changes (v0.64).** The session ran on another model than v0.57 to v0.63. Readers and scorers
+  were started with the Agent tool's `model: "opus"`, and each one's own record was read for the model that answered (`$TPDB_WORK/v064/bench_readers_check.py`).
+  Workers, analysts and the claims audit ran on the session's model. Say in the README which model read.
+- **One sentence keeps a reader to one picture at a time (v0.64, K1 of v0.63).** "Take the pictures one at a time: open one picture, write its file, and only then
+  open the next." All 24 readers of the bench did so (read, write, read, write in their records).
+- **The first commit on a branch can set off git's housekeeping.** The empty commit that opens a release branch started `git gc --auto`: `.git` went from 12.0 GiB
+  (41 packs, 39,443 loose files) to one pack of 2.89 GiB in some minutes. Let it finish; then `git fsck --connectivity-only`.
+- **Old scratch folders can be gone.** `tpdb_work/v038` to `v061`, old zips, builds and cast copies were cleared from E: on 2026-12-04 (they are in the backup on
+  C:). A `tools/cycle` script that names one of them is an old bench's own; `pixcmp.py` now writes into `$TPDB_WORK`.
+- The app can refuse a keep-awake request. It holds the machine awake during a turn anyway; long jobs run in the background and report when they end.
+- **Count the readers who name no cloud before the scores are read (v0.64).** Two of sixteen readers left the white clouds out of every one of their pictures that
+  has them: 13 of the screen's 15 items under full marks, and one of the set's two (the other is the same reader's half mark). The habit is known (v0.57 to v0.59) and had been absent for four screens. A loop over the descriptions
+  whose key has the cloud item, by reader, says so in a second. Do not read such a reader's pictures again: say whose the zeros are, and that the same pictures had
+  full marks in the last screen where they are the same to the pixel.
+- **The one-at-a-time sentence came with shorter descriptions (v0.64).** 385 words for 488 (482 without the two pictures that v0.63 read alone), with the same
+  pictures but for three small repairs. Most likely it is the sentence: the drawing test's files, written with it, have 422 words for 500 in v0.63's. But word
+  counts have moved between screens with no change of prompt, so say "came with", not "made". Word counts and odd-spot counts do not compare across that change.
+  Two readers still went back to a file of their own (an Edit after the Write): that is no breach, but `$TPDB_WORK/v064/screen_readers_check.py` prints
+  "readers not one picture at a time: 2" for it, so read the order it prints and say what the edit was (`reader_edits.py`).
+- **Put rows whose drawing did not change into the old-complaints brief (v0.64).** The same brief on both screens' descriptions (`$TPDB_WORK/v064/mk_oldc.py`) had
+  rows for the four drawings that lost their test. They moved as far as the repairs: the walk 4 of 123 pictures to 2, the doubted mark 8 of 28 files to 3, the
+  sitter's other posture 3 of 3 pictures to 2, the paint tin 1 of 9 to 0. Other sources moved as much with no new drawing: the scorers' flags on the sitter (9 of
+  9 items to 1) and a woman called a girl first (0 of 22 to 6, `who_cmp.py`). So the screen alone cannot show a repair of that size. Credit a repair on the
+  drawing test, where both drawings are read in one round (the washing line: 4 of 12 readings, then 0 of 12), and say whether the screen agrees (the washing
+  line: 3 of 5, then 0) or does not (the hose: 2 of 5 before and after, one reader each time). Do not put a rise down to the readers where the picture was drawn
+  again (the washing taken down: 0 of 5 pictures to 4, and 3 of 10 readings to 6 in the drawing test). A claims audit by a fresh agent found these points.
+- **A scorer may check its own output with one line of script (v0.64).** Three of five did, reading their own key and their own scores. `screen_scorers_check.py`
+  lists such a call as BAD; read the command before calling it a breach.
+- **The screen's helper scripts of v0.64 are in `$TPDB_WORK/v064`,** as they name this session's transcripts: `screen_ready.py` (which scorer ranges are fully
+  described), `screen_desc_check.py` (sections, own setting, near copies, words), `screen_readers_check.py` and `screen_scorers_check.py` (model and files from each
+  agent's own record), `cmp62.py` (two screens by carry-over verdict) and `mk_oldc.py` (the analysts' brief).
+- **Keep a removal out of a build command.** A removal of a path outside the project is refused by the app's own check, and the refusal stops the whole command.

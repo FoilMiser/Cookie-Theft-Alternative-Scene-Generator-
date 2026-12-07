@@ -153,7 +153,20 @@ if FACE48 == "B":
     GLASS47_EYE = dict(GLASS47_EYE, F=0.84)
 
 
-def build_people_face(face, eye_dx, eye_z, k, glasses=False, blush_key="pink", skin_key="skin1", mouth_col=None):
+# v0.64 (TPDB_LIP64; vision/flaws_v063.md R5): the man in the red shirt wears a moustache a shade darker than his hair, and his mouth is a line of
+# that same dark brown close under it. At picture size the two were one mark, and a smile's raised corners met the moustache's ends in a ring:
+# "a small dark mark under his nose could be a moustache or an open mouth" (eight of his 29 pictures in v0.63's screen, three-quarter and side
+# views, four expressions). "B": on a face whose moustache has the mouth line's own colour (people.py passes lip64) every mouth is set
+# LIP64_P["down"] head units lower and LIP64_P["wide"] as wide, and the smile's corners rise LIP64_P["rise"] and not 0.011, so that skin shows
+# between the moustache and the mouth. The moustache, the anchor "mouth" and every other face are as they were. "O": v0.63's face
+# NOT TAKEN (v0.64's test; 24 readings each by fresh readers): the mark doubted 0 and 0 (7 of 11 in v0.63's screen: that day's readers);
+# the moustache named 9, then 8; a glum, sad or worried look 3, then 7; "boy" and no other word 0, then 3. The default is "O".
+LIP64 = __import__("os").environ.get("TPDB_LIP64", "O")
+LIP64_P = dict(down=0.012, wide=0.85, rise=0.004)
+LIP64_P.update(__import__("json").loads(__import__("os").environ.get("TPDB_LIP64_P", "{}")))
+
+
+def build_people_face(face, eye_dx, eye_z, k, glasses=False, blush_key="pink", skin_key="skin1", mouth_col=None, lip64=False):
     ek = face.ek = GLASS47_EYE.get(GLASS47, 1.0) if glasses else 1.0      # v0.47 (TPDB_GLASS47): smaller eyes behind glasses
     bsc = face.bsc = tuple(a * b for a, b in zip(BROW_SC, getattr(face, "brow_k", (1.0, 1.0, 1.0))))      # v0.48: a face's own brows
     EW, EH = EYE_W * ek, EYE_H * ek
@@ -198,6 +211,9 @@ def build_people_face(face, eye_dx, eye_z, k, glasses=False, blush_key="pink", s
     def mouths(pre):
         mz = eye_z + MOUTH_DZ * k
         mw = MOUTH_W * k
+        if lip64:
+            mz -= LIP64_P["down"] * k           # v0.64 (LIP64): lower and narrower under a moustache of the line's own colour
+            mw *= LIP64_P["wide"]
         # v0.27, chosen on the bench: thinner, in a lip colour (a black line near the edge of the face: "a dark mark around the mouth could be a mouth or a small beard or moustache", four cut-outs)
         m27 = __import__("os").environ.get("TPDB_MOUTH", "B") == "B"
         lw = LINE * k * (0.86 if m27 else 1.0)
@@ -241,7 +257,11 @@ def build_people_face(face, eye_dx, eye_z, k, glasses=False, blush_key="pink", s
                 ob.lineart.usage = "EXCLUDE"
             return ob
 
-        if FACE48 == "B":
+        if FACE48 == "B" and lip64:
+            up = LIP64_P["rise"] * k            # v0.64 (LIP64): the corners rise less, clear of the moustache's ends
+            mline(pre + "m_smile", smooth_curve([(-mw, mz + up), (-mw * 0.55, mz - 0.004 * k), (0, mz - 0.010 * k), (mw * 0.55, mz - 0.004 * k),
+                                           (mw, mz + up)], 6), lw)
+        elif FACE48 == "B":
             mline(pre + "m_smile", smooth_curve([(-mw, mz + 0.011 * k), (-mw * 0.55, mz - 0.004 * k), (0, mz - 0.010 * k), (mw * 0.55, mz - 0.004 * k),
                                            (mw, mz + 0.011 * k)], 6), lw)
         else:

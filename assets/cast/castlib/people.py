@@ -7,7 +7,7 @@ import bmesh
 from mathutils import Quaternion, Vector
 
 from .core import HEAD48, HEAD49, ISECT39, Rig, anchor, cut_field, cyl, ellipsoid, flatten_above, flatten_below, head_f, head_g, head_pt, lathe, lathe_lid, link, mat, no_isect, open_branch, open_end, rest_shade, set_head, shell_over, skin_like, skin_object, smooth_curve, squircle, tube, tube_mesh, upd, _mesh_object
-from .face import FACE48, MOUTH_DZ, PROF48, PROF48_MOUTH, Face, build_people_face, people_expression_states
+from .face import FACE48, LIP64, MOUTH_DZ, PROF48, PROF48_MOUTH, Face, build_people_face, people_expression_states
 
 # v0.23 (TPDB_HEAD; the release builds with B): the older man's fringe of hair kept to the back, and a fuller nose
 HEAD_STYLE = __import__("os").environ.get("TPDB_HEAD", "B")   # v0.23: B (bench: both readers had him walking the right way)
@@ -951,7 +951,11 @@ def build_person(spec):
                                                 Vector((sg * 0.11 * S, -0.135 * S, J["sh_z"] * S)), Vector((sg * 0.125 * S, -0.150 * S, (J["chest"] - 0.06) * S)),
                                                 Vector((sg * 0.165 * S, -0.065 * S, (J["chest"] - 0.14) * S))],
                         [(0.026 * S, 0.010 * S)] * 5, spec.get("backpack2", "charcoal"), rig, bone="chest")
-    build_people_face(face, eye_dx, eye_z, kf, glasses=spec.get("glasses", False), skin_key=spec["skin"], mouth_col="red" if AF else None)
+    if LIP64 != "O" and FACE48 == "B" and spec.get("facial_hair") == "mustache" and spec.get("facial_hair_col", spec["hair_col"]) == "hair_brown" and spec["skin"] != "skin3":
+        # v0.64 (face.LIP64): a brown moustache is drawn in the dark brown of the mouth's line (build_facial_hair, "dark"): the mouth under it sits lower
+        build_people_face(face, eye_dx, eye_z, kf, glasses=spec.get("glasses", False), skin_key=spec["skin"], mouth_col="red" if AF else None, lip64=True)
+    else:
+        build_people_face(face, eye_dx, eye_z, kf, glasses=spec.get("glasses", False), skin_key=spec["skin"], mouth_col="red" if AF else None)
     if "gaze" in bones:
         # v0.56 (EYES56): every shape of the eyes on the bone that a reading pose lowers; the brows stay on the head
         for _key, _ob in face.objs.items():

@@ -27,9 +27,9 @@ tpl = open(ROOT + "tools/cycle/README.template.md", encoding="utf-8").read().spl
 site = open(ROOT + "scenegen/site.py", encoding="utf-8").read()
 site_q = "\n".join(re.findall(r"'([^'\n]{6,})'", site[site.index("REDRAWN_NOTES"):site.index("def webp(src, dst")]))
 tmpl = open(ROOT + "scenegen/site_template.html", encoding="utf-8").read()
-a = tmpl.index('Fresh readers, who never saw')
+a = tmpl.index('<b>What is new.</b>')      # (v0.64: the page's intro has had other words since v0.61; before, 'Fresh readers, who never saw')
 srcs = {"template": tpl, "text.json": "\n".join(T.values()), "flaws": open(ROOT + f"vision/flaws_v{TAG}.md", encoding="utf-8").read(), "limits": open(ROOT + "vision/limits.txt", encoding="utf-8").read(),
-        "site.py": "\n".join('"%s"' % q for q in site_q.split("\n")), "site tmpl": tmpl[a:tmpl.index("</p>", a)]}
+        "site.py": "\n".join('"%s"' % q for q in site_q.split("\n")), "site tmpl": tmpl[a:tmpl.index("</p>", tmpl.index("<b>What the final test found.</b>", a))]}
 bad = 0
 for name, s in srcs.items():
     for q in re.findall(r'"([^"\n]{4,}?)"', s):

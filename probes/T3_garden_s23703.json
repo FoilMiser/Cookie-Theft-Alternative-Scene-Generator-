@@ -6,7 +6,7 @@
  "seed": 23703,
  "mirror": true,
  "versions": {
-  "generator": "0.63.0",
+  "generator": "0.64.0",
   "cast_builder": "0.63.0",
   "weights": "spec-starting-v1",
   "salience_ref": {
@@ -547,9 +547,9 @@
  },
  "clutter": {
   "objects": 21,
-  "edge_density": 0.0437,
-  "png_bytes": 215730,
-  "jpeg_bytes": 196804
+  "edge_density": 0.0435,
+  "png_bytes": 215737,
+  "jpeg_bytes": 196075
  },
  "signature": [
   [
@@ -736,6 +736,51 @@
    }
   },
   {
+   "id": "clothesline",
+   "label": "Clothesline",
+   "role": "setting",
+   "z": 662.0,
+   "bbox": [
+    624.0,
+    382.0,
+    994.0,
+    708.0
+   ],
+   "area_px": 13848,
+   "visible_px": 13320,
+   "occlusion": 0.038
+  },
+  {
+   "id": "laundry",
+   "label": "Clothes hanging on the line",
+   "role": "setting",
+   "z": 663.0,
+   "bbox": [
+    886.0,
+    398.0,
+    952.0,
+    552.0
+   ],
+   "area_px": 7764,
+   "visible_px": 7764,
+   "occlusion": 0.0
+  },
+  {
+   "id": "shirt_2",
+   "label": "Shirt being pinned up",
+   "role": "scored",
+   "z": 663.5,
+   "bbox": [
+    694.0,
+    406.0,
+    802.0,
+    542.0
+   ],
+   "area_px": 8016,
+   "visible_px": 7700,
+   "occlusion": 0.039
+  },
+  {
    "id": "leaves_6",
    "label": "Pile of leaves",
    "role": "scored",
@@ -751,70 +796,10 @@
    "occlusion": 0.0
   },
   {
-   "id": "washbasket_4",
-   "label": "Basket of washing at her feet",
-   "role": "scored",
-   "z": 693.68,
-   "bbox": [
-    682.0,
-    628.0,
-    786.0,
-    696.0
-   ],
-   "area_px": 6376,
-   "visible_px": 6376,
-   "occlusion": 0.0
-  },
-  {
-   "id": "clothesline",
-   "label": "Clothesline",
-   "role": "setting",
-   "z": 705,
-   "bbox": [
-    624.0,
-    382.0,
-    994.0,
-    708.0
-   ],
-   "area_px": 13848,
-   "visible_px": 13320,
-   "occlusion": 0.038
-  },
-  {
-   "id": "laundry",
-   "label": "Clothes hanging on the line",
-   "role": "setting",
-   "z": 706,
-   "bbox": [
-    886.0,
-    398.0,
-    952.0,
-    552.0
-   ],
-   "area_px": 7764,
-   "visible_px": 7764,
-   "occlusion": 0.0
-  },
-  {
-   "id": "shirt_2",
-   "label": "Shirt being pinned up",
-   "role": "scored",
-   "z": 706.5,
-   "bbox": [
-    694.0,
-    406.0,
-    802.0,
-    542.0
-   ],
-   "area_px": 8016,
-   "visible_px": 7700,
-   "occlusion": 0.039
-  },
-  {
    "id": "hanger_1",
    "label": "person.ben__hang_washing__neutral__y090",
    "role": "scored",
-   "z": 707,
+   "z": 687.04,
    "bbox": [
     780.0,
     406.0,
@@ -851,7 +836,22 @@
    "id": "pegs_3",
    "label": "Peg in the hand",
    "role": "background",
-   "z": 707.1
+   "z": 687.14
+  },
+  {
+   "id": "washbasket_4",
+   "label": "Basket of washing at her feet",
+   "role": "scored",
+   "z": 693.68,
+   "bbox": [
+    682.0,
+    628.0,
+    786.0,
+    696.0
+   ],
+   "area_px": 6376,
+   "visible_px": 6376,
+   "occlusion": 0.0
   },
   {
    "id": "house",
@@ -1022,7 +1022,7 @@
     "sweep"
    ]
   },
-  "placement_rev": 57
+  "placement_rev": 58
  },
  "probe": true
 }

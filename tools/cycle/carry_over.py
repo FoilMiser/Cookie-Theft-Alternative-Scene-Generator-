@@ -10,7 +10,8 @@ use for every cell after it, and the probes follow the set (RUNBOOK, Lessons, v0
 
 Prints, for each record, SAME (to the pixel), DRAWN (same name, templates and cast, other pixels), MOVED (same name and templates, a
 figure moved by more than 12 units or another cast), OTHER (another seed or other templates) or FAILED, and writes OUT/carry_over.json.
-The summaries of SRC (showcase_summary.json, isomorph_summary.json) are copied with the entries of renamed records rewritten."""
+The summaries of SRC (showcase_summary.json, isomorph_summary.json) are copied with the entries of renamed records rewritten;
+run fix_summary.py afterwards, which writes the showcase summary again from the new records (v0.62 and v0.63 shipped stale rows)."""
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from cfg import ROOT, WORK, TAG, PREV  # noqa: E402
@@ -121,4 +122,5 @@ if not only:
             if v != k:
                 txt = txt.replace('"' + k + '"', '"' + v + '"')
         open(os.path.join(out, "isomorph_summary.json"), "w", encoding="utf-8").write(txt)
-        print("summaries written; an isomorph whose record changed needs its check run again (tools/cycle/merge_iso.py)")
+        print("summaries written; an isomorph whose record changed needs its check run again (tools/cycle/merge_iso.py);")
+        print("then run tools/cycle/fix_summary.py: the showcase summary is the last release's, with only renamed rows rewritten (v0.64)")

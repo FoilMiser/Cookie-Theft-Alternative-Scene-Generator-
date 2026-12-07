@@ -18,7 +18,7 @@ from . import scene as SCN
 from .scene import PlacementError, Scene
 from .settings import FEATURES, build as build_setting
 
-GENERATOR_VERSION = "0.63.0"
+GENERATOR_VERSION = "0.64.0"
 
 # how many template instances (scene load) and inference units each tier uses
 TIER_PLAN = {
@@ -502,6 +502,10 @@ def add_fillers(sc, target):
                 continue
             if any(min(g[2], z[2]) > max(g[0], z[0]) and min(g[3], z[3]) > max(g[1], z[1]) for z in list(sc.airzones) + list(sc.keepout) + list(getattr(sc, "groundzones", []))):
                 continue
+        if SCN.PLACEMENT_REV >= 58 and any(sc.overlap(g, e["bbox"]) > 0 for e in sc.svgs.values() if e["role"] == "prop" and e.get("bbox")):
+            # revision 58: nor at an event's prop, which is neither scored nor setting (the pots, moved to the fence's foot, stood behind the
+            # painter's tin with its handle over a pot: probe T3_garden_s23042, seen when v0.63's pictures were carried over)
+            continue
         if SCN.sw56("LANE") != "O" and any(min(bb[2], z[2]) > max(bb[0], z[0]) and min(bb[3], z[3]) > max(bb[1], z[1]) for z, _ in getattr(sc, "lanes", ())):
             # revision 50 (LANE): no rock, crate or bin in a walker's lane (a pram "headed for a rock", v0.55 picture 83, three readers)
             continue

@@ -1,6 +1,8 @@
-"""probe_angle.py [N] : the probe pass stratified by angle (from v0.39; revision 40 adds the birds, so the table is templates.yaw_table()).
+"""probe_angle.py [N [SCENES PROBES]] : the probe pass stratified by angle (from v0.39; revision 40 adds the birds, so the table is templates.yaw_table()).
 Every animal template of the table gets at least N screened pictures (default 2) at each of its yaws, the yaw forced through forced["yaws"]
-and kept in the record, so the probe rebuilds exactly. Run after probes.py; must end SHORT {}."""
+and kept in the record, so the probe rebuilds exactly. Run after probes.py; must end SHORT {}.
+SCENES and PROBES (default scenes<TAG>, probes<TAG>) name the folders counted, and PROBES takes the new probes: after a carry-over and the
+swap, `probe_angle.py 2 scenes probes` (v0.64; v0.63 found one angle short only after its screen). A seed whose probe exists is skipped."""
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from cfg import ROOT, WORK, TAG, PREV  # noqa: E402
@@ -18,7 +20,8 @@ from scenegen.library import Library
 from scenegen.planner import USAGE
 
 N = int(sys.argv[1]) if len(sys.argv) > 1 else 2
-OUT = f"probes{TAG}"
+SC = sys.argv[2] if len(sys.argv) > 3 else f"scenes{TAG}"
+OUT = sys.argv[3] if len(sys.argv) > 3 else f"probes{TAG}"
 kind_of = {c.id: k for k, lst in (("events", TT.EVENTS), ("modules", TT.MODULES), ("contradictions", TT.CONTRADICTIONS)) for c in lst}
 
 
@@ -38,7 +41,7 @@ def yaws_of(r):
 
 def count():
     c = collections.Counter()
-    for f in glob.glob(f"scenes{TAG}/T*.json") + glob.glob(OUT + "/T*.json"):
+    for f in glob.glob(SC + "/T*.json") + glob.glob(OUT + "/T*.json"):
         if f.endswith("summary.json"):
             continue
         for k in yaws_of(json.load(open(f))):
@@ -63,6 +66,8 @@ for t, y in want:
         if comp != t and comp not in forced.get("events", []) and not (t == "ice_cream_drop" and comp == "ice_cream"):
             forced.setdefault("events", []).append(comp)
         seed += 1
+        while glob.glob(f"{OUT}/T*_s{seed}.json") or glob.glob(f"{SC}/T*_s{seed}.json"):
+            seed += 1
         USAGE.clear()
         rec, sc, fin = build_one(lib, 3, st, seed, OUT, forced=forced, require_band=False, max_tries=6, log=lambda *a: None)
         if not rec:
