@@ -249,6 +249,12 @@ def _sw64(name):
     return _SCN.sw64(name)
 
 
+def _sw65(name):
+    """v0.65's switch NAME for the record being built (scene.sw65)."""
+    from . import scene as _SCN
+    return _SCN.sw65(name)
+
+
 # v0.45 (revision 43; bench round 1): SLIDE45 "B": the slide's ladder is the frame's own end, in the frame's red, its near rail running on up into the
 # hand rail over the deck (draw.slide ladder3); "O" as revision 42, a slate ladder leaning across the red upright ("drawn in front of/beside the red
 # frame", "slightly separate from/behind the red frame", "slanted and separate from the frame": three of six readers)
@@ -577,7 +583,14 @@ def build_garden(features, sky):
     # v0.64 (the scene's switch POTS; vision/flaws_v063.md, smaller oddities: "two potted plants stand on their own in the middle of the lawn",
     # picture 50): "B" the two pots at the fence's foot, the front one at POTS64_Y, the other 20 units behind it as before, and the ground they
     # keep clear moved with them. "O": v0.63's, 52 units further out on the lawn
-    if _sw64("POTS") != "O":
+    # v0.65 (the scene's switch POTLINE; vision/flaws_v064.md R1: "the right one seems slightly raised, as if on the fence rail or just further
+    # back", pictures 65 and 67; the pot 20 units behind stood with its rim's top at 580, right under the lower rail's foot at 581): "B" both
+    # pots stand on one line, POTS64_Y, 33 units in front of the fence's foot, 8 units of grass between their rims; the slot, its box and the
+    # ground it keeps clear are v0.64's, so the same pictures have pots and nothing else moves. "O": v0.64's, one pot 20 units behind
+    if _sw65("POTLINE") != "O" and _sw64("POTS") != "O":
+        S.filler("pots", 1130, POTS64_Y, "Flower pots", lambda x, y: (D.pot(x - 2, y, C["grass_dark"]) + D.pot(x + 62, y, "#4fae4a"), (x - 30, y - 90, x + 90, y)),
+                 (1090, POTS64_Y - 50, 1230, POTS64_Y + 20))
+    elif _sw64("POTS") != "O":
         S.filler("pots", 1130, POTS64_Y, "Flower pots", lambda x, y: (D.pot(x, y, C["grass_dark"]) + D.pot(x + 60, y - 20, "#4fae4a"), (x - 30, y - 90, x + 90, y)),
                  (1090, POTS64_Y - 50, 1230, POTS64_Y + 20))
     else:
@@ -852,8 +865,18 @@ def build_playground(features, sky):
     if "seesaw" in features:
         # revision 6: an empty seesaw rests with one end on the ground (level, it read as balanced on air)
         from . import scene as _SCN
-        ss, si = D.seesaw(1185, 860, sz(860), tilt=-math.degrees(math.asin(82 / 212)) if _SCN.PLACEMENT_REV >= 6 else 0.0,
-                          **({"arch": (True, True)} if _SCN.PLACEMENT_REV >= 47 and SEESAW50 == "B" else {}))
+        if _sw65("SEESAWSEAT") != "O":
+            # v0.65 (SEESAWSEAT; vision/flaws_v064.md, picture 102: "The seesaw shows only handles, no seats drawn"): the empty seesaw was a bare
+            # plank with two handles, while a ridden one has had a yellow seat with a back on each end since v0.57 (templates SEAT). "B": the
+            # same seat on each end of the empty one (draw.seesaw `seat57`), and its handles 22 units in from where they stood, at the pad's
+            # inner end, as a ridden seesaw's are (draw.SEESAW_IN28). The plank, its tilt, the pivot and the box the planner is given are as
+            # they were (the low end's seat back is drawn 7 units past that box, inside the strip that is blocked for standing), and a seesaw
+            # with riders is drawn by its template, which does not read this drawing. "O": v0.64's
+            ss, si = D.seesaw(1185, 860, sz(860), tilt=-math.degrees(math.asin(82 / 212)), seat57=True, inset=D.SEESAW_IN28,
+                              **({"arch": (True, True)} if SEESAW50 == "B" else {}))
+        else:
+            ss, si = D.seesaw(1185, 860, sz(860), tilt=-math.degrees(math.asin(82 / 212)) if _SCN.PLACEMENT_REV >= 6 else 0.0,
+                              **({"arch": (True, True)} if _SCN.PLACEMENT_REV >= 47 and SEESAW50 == "B" else {}))
         S.anchors["seesaw"] = {"cx": 1185, "base_y": 860, "depth": 860}
         S.add("seesaw", "Seesaw", ss, 860, "setting", si["bbox"], entity=E("There is a seesaw", ["seesaw", "see-saw", "teeter-totter"], "seesaw"),
               blocked=(si["bbox"][0] - 20, 790, si["bbox"][2] + 20, 900))

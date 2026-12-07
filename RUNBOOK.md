@@ -176,6 +176,8 @@ python tools/cycle/iso_t4_wide.py 164111,38111,94111,...    # when that finds no
 python tools/cycle/merge_iso.py                             # the part summaries into scenes<TAG>/isomorph_summary.json, each entry checked
 python tools/cycle/fix_summary.py                           # scenes<TAG>/showcase_summary.json written again from the records. Run it after a carry-over too:
                                                             # carry_over.py copies the last release's summary and rewrites only renamed rows (v0.64)
+                                                            # After a carry-over merge_iso.py has no part summaries to merge: check the copied
+                                                            # isomorph_summary.json against the records instead ($TPDB_WORK/v065/iso_refresh.py, v0.65)
 TPDB_EDGE49=O python tools/cycle/iso_one.py T4_park_s728923 street 164111 $TPDB_WORK/iso_o   # one isomorph call with a switch off: is a new rule what stops a search?
 ```
 
@@ -1165,3 +1167,41 @@ python tools/cycle/make_scorers.py 1-22,23-44,45-66,67-87   # scorer_a..d.txt an
   described), `screen_desc_check.py` (sections, own setting, near copies, words), `screen_readers_check.py` and `screen_scorers_check.py` (model and files from each
   agent's own record), `cmp62.py` (two screens by carry-over verdict) and `mk_oldc.py` (the analysts' brief).
 - **Keep a removal out of a build command.** A removal of a path outside the project is refused by the app's own check, and the refusal stops the whole command.
+- **A rule's last try leaves a picture behind (v0.65).** The pram's rule looks for a place on the path, then for one clear of it,
+  and tries the old rule last so that no picture is lost. One probe was drawn by that last try and stayed v0.64's to the pixel. The final test's one remark
+  on a pram's place that its reader does not wave off is on that picture (v0.64's reader of the same pixels had none). When a rule falls back to the old
+  one, list the pictures it draws that way before the screen (the carry-over calls them SAME, which hides them), and deal them anew or name them in the
+  write-up.
+- **A rule for one figure can push another into the fault it mends (v0.65).** In one test scene the pram's rule moved a standing man half onto the path's
+  edge, and both readers of that picture said so. Look at the whole picture after a placement rule, not only at the figure the rule is for.
+- **A fresh reader may not see the old fault at all (v0.65).** No reader of the bench called a part of the empty seesaw missing, the roller's head loose or
+  the rod's grip odd with the old drawing (0 of 12 each; one reader of v0.64's screen had). There a new drawing can only lose. Say before the test what else
+  counts as a gain (the seesaw: readers name its seats), and do not keep a drawing on a fault that nobody named.
+- **One side count in some 200 will split by chance (v0.65).** The fisher's place was named in the unsure section in 10 of 12 readings of the old rod and
+  2 of 12 of the new, and the two drawings differ by 13 to 26 pixels that show nowhere at picture size. Before a split is credited to a drawing, look at how
+  far the two arms' pictures differ.
+- **The blind numbers come from the names (v0.65).** One probe came back on another seed and so has another name. `vision/prepare_screen.py` sorts the
+  names and shuffles them with a fixed seed, so the twelve park pictures between that probe's old and new place in the sorted list got other numbers than
+  in v0.64. Set two screens against each other by name: `cmp62.py` does, and
+  `$TPDB_WORK/v065/mk_oldc65.py` finds each row's pictures from the records (by template or element), so each test's brief has its own numbers.
+- **Two analysts with one brief can apply a row differently (v0.65).** One counted a bulge of the hose as "another idea" where the other did not, they
+  differed on what counts as naming the lamp post, and one counted a remark on the pram's place that its reader waves off ("minor") where the other set two
+  such remarks apart ("harmless", "reads as normal"). The claims audit found the third: the write-ups had a fall from 3 of 6 pictures to 1 that one rule
+  does not give. All three rows were counted again from the analysts' quotes by one rule, and the record says so. Give every
+  row of the brief one example that counts and one that does not.
+- **Every scorer ran a script, and one wrote its score file with one (v0.65).** All five checked their item ids with one line that read their own key and
+  their own scores. One typed its notes for each item into a script that read the key for the ids and wrote a draft into a scratch folder; the scorer read the
+  draft and wrote the score file itself, with two entries other than the draft's. Its marks are its own; read each command in the record before calling it a breach, and say in the write-up what was done.
+- **The page's template holds two paragraphs written by hand (v0.65).** "What is new" and "What the final test found" in `scenegen/site_template.html` are
+  each release's own text. The second kept v0.64's numbers and was found only in the preview. After the page is built, search `index.html` for the last
+  release's item totals.
+- **The last screen's column in a drawing test's table is not a rate (v0.65).** The pictures built again for the bench are picked because their readers
+  remarked: the pots' six of 23 gave "4 of 6", and over all 23 the same rule gives 4 of 23, the fresh readers' own rate. Say under the table how each
+  row's pictures were chosen.
+- **Say that a repair "shows" only past the test's own margin (v0.65).** The write-ups called 2 of 12 against 0 of 12 a repair that shows, a few lines
+  from "a gap of one or two is chance". Where both tests point one way and neither is past its margin, say that. Count a waved-off remark ("minor",
+  "harmless") the same way in both tests, and name the rule beside each count when two tests count differently.
+- **The README template lost two placeholders at v0.60** (`__INSPECTION__`, `__CALIB_NOTE__`), so those two text pieces printed nowhere in v0.60 to
+  v0.64. They are back in v0.65's. After `fill_readme.py`, check that every key of the text JSON has left a trace in the README.
+- **The screen's helper scripts of v0.65 are in `$TPDB_WORK/v065`:** those of v0.64 under the same names, `cloud_check.py` (the readers who name no cloud,
+  before the scores are read), `iso_refresh.py` and `mk_oldc65.py`.

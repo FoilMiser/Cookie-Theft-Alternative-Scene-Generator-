@@ -49,36 +49,33 @@ DESCR = {
 }
 
 # the screens the page compares: the current one and the one before it
-PREV, CUR = "v063", "v064"
+PREV, CUR = "v064", "v065"
 
-# v0.64: v0.63's set and probes with three small repairs from vision/flaws_v063.md. The drawings of the scene are behind scene.sw64 (placement revision 58).
-# No figure changed: the cast is v0.63's (builder 0.63.0), its three trial drawings are off. The blind tests of single drawings are vision/isolation_v064.md,
-# the final test is vision/flaws_v064.md
+# v0.65: v0.64's set and probes with three small repairs from vision/flaws_v064.md. The drawings of the scene are behind scene.sw65 (placement revision 59).
+# No figure changed: the cast is v0.63's (builder 0.63.0), its two trial drawings are off. The blind tests of single drawings are vision/isolation_v065.md,
+# the final test is vision/flaws_v065.md
 REDRAWN_NOTES = {
-    "hang_laundry": "The posts of the washing line meet the grass higher up, behind the person who hangs the washing. In the blind test of this drawing no reading was unsure who stands in front (4 of 12 with the old posts). In the final test nobody was (3 of 5 pictures in v0.63), though a fall of that size is within what readers do.",
-    "blocked_hose": "The hose rises to the hand in one curve, clear of the legs. In the blind test its path was called odd in 1 of 12 readings (2 of 12 with the old one). In the final test one reader still calls it unclear by the legs, in 2 of 5 pictures, as one did in v0.63. So this repair does not show in the final test.",
-    "rake": "A raker goes near a post of the washing line only if she has no other place.",
-    "play_catch": "The players and their ball keep off the posts of the washing line.",
+    "push_stroller": "Where a scene has a path, a pram and its pusher are both on it or both off it. In the park the path is too narrow for both, so they are on the grass. In the blind test of this rule no reader put the pram at or over the path's edge (7 of 12 readings with the old rule), and their place off the path was raised in 4 of 12 (8 of 12). In the final test their place is still remarked on in 3 of 6 pictures, as in v0.64: two readers call it harmless or normal, and the third remark is on the one park picture where the rule found no place.",
 }
 
-# the next list: every template under 0.9, and every one that fails the gate. v0.64 has none of either; the list for v0.65 is vision/flaws_v064.md
+# the next list: every template under 0.9, and every one that fails the gate. v0.65 has none of either; the list for v0.66 is vision/flaws_v065.md
 WEAK_NOTES = {}
 SCREEN_NOTE = ("In the final test, 16 AI readers described 123 pictures: the 21 of the set and 102 test pictures. "
                "Each event was read in at least three pictures, and each angle of an animal in at least two. "
-               "All 64 events pass. Of 1,281 things to find, 1,266 had full marks, and none was misread. "
-               "All 15 others come from two of the sixteen readers, who named the white clouds in none of their pictures that have them; one of them also left out a tree and gave one inference only as a doubt. "
-               "The other fourteen readers named every cloud. Nothing was changed after the test. "
-               "The pictures are those of v0.63 with three small repairs, and 82 of the 123 are the same to the pixel. "
-               "Several counts moved between the two tests though their drawings are the same, so the final test alone cannot show a repair of this size. The washing line's repair shows in the blind test of its drawing; the hose's does not. "
+               "All 64 events pass. Of 1,284 things to find, 1,277 had full marks, and none was misread. "
+               "The 7 others are five white clouds, which three readers left out of one or two of their pictures each, and two half marks where a reader was not sure that the bird steals the sandwich. "
+               "Nothing was changed after the test. "
+               "The pictures are those of v0.64 with three small repairs, and 96 of the 123 are the same to the pixel. "
+               "Several counts moved between the two tests though nothing of theirs was drawn again, so the final test alone cannot show a repair of this size. The blind tests of single drawings are small too. For the flower pots both tests point the same way. For the pram the drawing test shows that it no longer stands at the path's edge. "
                "AI readers describe everything they see, so this test finds drawings that cannot be read. It cannot say how hard each event is for people. That is the job of the pilot study.")
 
 
-FIXES = [("crop:probes_v063/T3_garden_s23701.png@560,340,1040,760>probes/T3_garden_s23701.png@560,340,1040,760", "The washing line",
-          "Before: the posts end lower in the picture than her shoes, so she could seem to stand behind them. Now: the posts meet the grass behind her. In the blind test of this drawing nobody was unsure who stands in front (4 of 12 readings with the old posts, 0 of 12 with the new)."),
-         ("crop:probes_v063/T3_garden_s23068.png@440,600,880,1000>probes/T3_garden_s23068.png@440,600,880,1000", "The stopped hose",
-          "Before: the hose bows back over her shoe and along the dress. Now: it rises in one curve, clear of the legs. In the final test one reader still calls its path by the legs unclear, in 2 of 5 pictures, as one did before."),
-         ("crop:probes_v063/T3_garden_s23704.png@700,440,1300,860>probes/T3_garden_s23704.png@700,440,1300,860", "The flower pots",
-          "Before: two pots out on the lawn. Now: at the foot of the fence. Every reader names them. One finds one pot higher than the other, as if on the rail of the fence (2 pictures); that is on the list for v0.65.")]
+FIXES = [("crop:probes_v064/T3_garden_s23704.png@860,400,1400,740>probes/T3_garden_s23704.png@860,400,1400,740", "The flower pots",
+          "Before: one pot stands behind the other, with its rim at the rail of the fence, and could seem to stand on the rail. Now: both stand on one line. In the final test no reader remarks on their height or doubts their place (a remark in 6 of 23 pictures before)."),
+         ("crop:probes_v064/T3_playground_s23715.png@900,560,1480,940>probes/T3_playground_s23715.png@900,560,1480,940", "The seesaw that nobody rides",
+          "Before: a bare plank with two handles, and one reader missed the seats. Now: the yellow seats of a ridden seesaw. In the blind test of this drawing seats were named in 4 of 12 readings (0 of 12 before)."),
+         ("crop:probes_v064/T3_park_s24029.png@800,400,1380,920>probes/T3_park_s24029.png@800,400,1380,920", "The pram and its pusher",
+          "Before: she walks on the grass beside the path, with the pram at the path's edge. Now: both are on the grass. In the blind test of this rule no reader put the pram at or over the path's edge (7 of 12 readings before). One park picture is left as it was, as the rule found no place for it.")]
 
 
 

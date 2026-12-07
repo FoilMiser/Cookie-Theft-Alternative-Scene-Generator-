@@ -640,7 +640,27 @@ class PlacementError(Exception):
 #   either drawing remarked on, 2 readings each).
 #   The cast's WALK64 (the rear shoe ahead of its leg; "C" the leading sole flatter too) and LIP64 (the mouth lower under the moustache)
 #   are not taken either: see castlib/actions.py and castlib/face.py. v0.64's cast is v0.63's.
-PLACEMENT_REV = 58
+# revision 59 (v0.65): the list of v0.64's screen (vision/flaws_v064.md), each drawing behind a switch of its own (sw65, below), tested as
+#   whole pictures by 24 blind readers of 8 (vision/isolation_v065.md). Counts: S is v0.64's screen; then the fresh readers of the old
+#   drawing; then those of the new.
+#   POTLINE "B": the garden's rear flower pot stood 20 above the front one, its rim at the fence's lower rail and its leaves over it, and
+#   was read as standing on the rail; both pots' feet are on one line now (POTS64_Y). An odd place or height offered (on the rail,
+#   hovering, not on the ground): S 4 of 6; 2 of 12, then 0 of 12. Two heights noticed: S 5 of 6; 2 of 12, then 0 of 12.
+#   SEESAWSEAT "B": the seesaw that nobody rides gets the ridden seesaw's yellow seats (it was a bare plank with two handles: "only handles,
+#   no seats drawn", S 1 of 1). No fresh reader called a part missing (0 of 12 both ways). Seats named 0 of 12, then 4 of 12; handles
+#   named 4, then 11; no part named 3, then 0; nothing about the parts called odd in either.
+#   PRAMPATH "C": a pram and its pusher stand on one surface: from the rear heel to the front wheel's rim all on the path (PRAM65_IN
+#   inside it), or nothing of them within PRAM65_GAP of it (in the park that is the grass: its path is never wide enough for both). The
+#   old rule is the last try, so that no picture is lost. Their place off the path raised: S 2 of 2; 8 of 12, then 4 of 12; with the
+#   word odd, unusual or unclear 3, then 0; the pram at or over the path's edge 7, then 0.
+#   Not taken: PLANTCUE (an empty pot on its side by the kneeling planter: planting read with no other idea 20 of 24, then 14 of 24;
+#   pulling up or weeding offered as well 4, then 6; how the pot came to lie there left open in 19 of 24). GOATROPE (the goat's rope
+#   leaves the collar's lower end, hangs clear of the legs and runs on the grass to the knot: the rope called odd 1 of 12, then 6 of 12;
+#   a rope "lying on the ground" or "trailing", not tied, offered 0, then 3). RUNBENCH and POINTLAMP (a rule for one picture each, not
+#   tested: the first deals its picture anew, the second leaves 3 of 12 park layouts).
+#   The cast's ROD65 (the rod's butt ends at the rear fist) and ROLLER65 (the roller's frame in the pole's colour) are not taken either:
+#   see castlib/actions.py. v0.65's cast is v0.63's.
+PLACEMENT_REV = 59
 # v0.56: the revision from which v0.56's drawings of the scene act, each behind a switch of its own (TPDB_<NAME>56: "B" the new drawing,
 # "O" the drawing as v0.55 had it). The whole-scene bench sets TPDB_REV56=49, to build v0.55's own records again with them.
 REV56 = int(__import__("os").environ.get("TPDB_REV56", "50"))
@@ -781,6 +801,22 @@ def sw64(name):
     if env.get("TPDB_ONLY64") is not None and name not in env["TPDB_ONLY64"].split(","):
         return "O"         # (a bench arm: only the named switches act)
     return env.get("TPDB_" + name + "64", SW64_DEFAULT.get(name, "B"))
+
+
+# v0.65: the revision from which v0.65's drawings of the scene act, each behind a switch of its own (TPDB_<NAME>65: "B" the new drawing,
+# "O" the drawing as v0.64 had it). A whole-picture bench sets TPDB_REV65=58, to build v0.64's own records again with them.
+REV65 = int(__import__("os").environ.get("TPDB_REV65", "59"))
+SW65_DEFAULT = {"PLANTCUE": "O", "GOATROPE": "O", "RUNBENCH": "O", "POINTLAMP": "O", "PRAMPATH": "C"}      # a switch that is not named here is "B"; one that was not taken is named here with "O"
+
+
+def sw65(name):
+    """The value of v0.65's switch NAME for the record being built: "O" under revision REV65, else TPDB_<NAME>65 or its default."""
+    env = __import__("os").environ
+    if PLACEMENT_REV < REV65:
+        return "O"
+    if env.get("TPDB_ONLY65") is not None and name not in env["TPDB_ONLY65"].split(","):
+        return "O"         # (a bench arm: only the named switches act)
+    return env.get("TPDB_" + name + "65", SW65_DEFAULT.get(name, "B"))
 
 
 EDGE49 = __import__("os").environ.get("TPDB_EDGE49", "B")      # "O": revision 45's 4 px

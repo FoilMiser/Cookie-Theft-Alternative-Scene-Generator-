@@ -879,6 +879,8 @@ Dig.place10 = _dig_place10
 
 
 SEEDLING56_DX = 80.0     # v0.56 (switch SEEDLING): how far along the bed from the seedling's hole the tray's middle stands, in units at scale 1
+PLANTCUE65_DX = (54.0, 88.0, 122.0)     # v0.65 (switch PLANTCUE): how far from the seedling's hole, on the planter's side, the empty pot's middle lies; its places in order
+PLANTCUE65_DY = 8.0                     # and how far in front of the tray's ground line it lies, clear of the planter's knees (units at scale 1)
 
 
 class PlantFlowers(T):
@@ -957,6 +959,20 @@ class PlantFlowers(T):
                     for dx_, dy_, r_ in ((21, 5, 2.8), (17, -6, 2.3), (27, -1, 1.9)):
                         soil += D.ell(gx_ + want * dx_ * s, gy_ + dy_ * s, r_ * s, r_ * 0.7 * s, C["soil"], D.OW * 0.4)
                     sc.svg(sc.eid("dugsoil"), "Hole dug by the trowel", soil, p.z - 1, (gx_ - 30 * s, gy_ - 9 * s, gx_ + 30 * s, gy_ + 9 * s), "prop")
+                if tray56 and SCN.sw65("PLANTCUE") != "O":
+                    # v0.65 (the scene's switch PLANTCUE; vision/flaws_v064.md R3: "he could be planting it or pulling a plant up", in the unsure
+                    # section of 4 of 5 pictures, with the hole, the clods and the tray of seedlings all drawn). "B": one empty flower pot lying
+                    # on its side on the grass in front of the planter's knees (draw.empty_pot65), PLANTCUE65_DY in front of the tray's ground
+                    # line, its mouth toward the hole: what the plant in the hands came out of. A prop, as the painter's tin is: it goes to the first of its places
+                    # (PLANTCUE65_DX) that is clear of earlier figures and of standing things, and is left out where none is; the planter and
+                    # the tray are placed as before. Its id takes the planter's number, so that every other id is as it was. "O": no pot.
+                    # (A plant still in its pot beside the bed is what stood there up to v0.55, where the tray is now.)
+                    for dx65_ in PLANTCUE65_DX:
+                        cue65, cb65 = D.empty_pot65(tx - want * dx65_ * s, py_ + PLANTCUE65_DY * s, s, f=want)
+                        if sc.air_clear((cb65[0] - 4, cb65[1], cb65[2] + 4, cb65[3]), 6, use_exempt=True) and sc.fits(cb65, limit=0.05, ignore=(ep,)):
+                            sc.svg("emptypot_" + ep.rsplit("_", 1)[-1], "Empty flower pot lying on its side", cue65, py_ + PLANTCUE65_DY * s, cb65, "prop")
+                            sc.groundthings.append((cb65, sc.placing))      # (nobody placed later stands on it, as with the basket of washing)
+                            break
                 self.act(self.p, "planting flowers", ["planting flowers", "planting", "gardening", "kneeling in the garden"], "planting", [ep, eo])
                 return True
         return False
@@ -2862,6 +2878,13 @@ class PaintFence(T):
         return out
 
 
+# v0.65 (RUNBENCH; vision/flaws_v064.md, picture 69: the runner behind a bench, his feet 18 units above its top rail, "could be read as about to
+# jump over it"). "O": no rule. "B": the runner is not set down straight behind a bench with its top close under his feet: where his box, a
+# sixth of his height wider on each side, stands over the bench's, the bench's top is more than RUNBENCH65 of his height below his feet, or
+# above them (he is then beside or in front of it, as before).
+RUNBENCH65 = 0.35
+
+
 class Run(T):
     id = "run"
     settings = ("park", "street", "playground")
@@ -2881,6 +2904,14 @@ class Run(T):
         def accept(p):
             if SCN.PLACEMENT_REV < 17:
                 return True
+            if SCN.sw65("RUNBENCH") != "O":
+                # v0.65 (RUNBENCH, above): not straight behind a bench with its top close under the feet
+                e65 = next((e_ for e_ in sc.S.elements if e_["id"] == "bench" and e_.get("bbox")), None)
+                if e65 is not None:
+                    q65, b65 = e65["bbox"], p.bbox()
+                    h65 = b65[3] - b65[1]
+                    if b65[0] - h65 / 6 < q65[2] and b65[2] + h65 / 6 > q65[0] and p.Y - 10 <= q65[1] <= p.Y + RUNBENCH65 * h65:
+                        return False
             # revision 17: motion lines streaming back from the runner (without them a runner on the grass read as
             # "striding or jogging", "walking briskly")
             svg, bb = self.speed_lines(p, want)
@@ -3482,6 +3513,16 @@ class GoatGrazing(AnimalEvent):
         return out
 
 
+# v0.65 (GOATROPE; vision/flaws_v064.md R5, picture 36: the rope "loops across the goat's chest and front leg, which could read as the rope passing
+# through the goat's leg"). "O": v0.64's rope, from the collar's hidden middle, bowed out over the head at 45 degrees, down to the ground beside the
+# near forefoot, where it lay over the far foreleg (45) or the far hoof (90). "B": the rope leaves the collar's lower end and hangs in open grass,
+# ahead of both forelegs at 90 and between them at 45, lands clear of both hooves, and lies on the grass round the hoof between it and the stake, a
+# rope's width clear of it. The stake, its knot and the rope's end are where they were. By the goat's angle, in units of the size at its depth:
+# the start from the collar's anchor (x toward the head), the hang's two control points from its two ends, the landing from the near forefoot
+# (x) and the ground line (y), and the line the rope lies on under the hoof. The numbers are read off animal.goat_01's "graze" cut-outs.
+GOATROPE65 = {90: (-4.9, 9.3, 2.8, 16.0, 0.0, -21.5, 24.5, 2.0, 15.0), 45: (-9.9, 8.5, -16.6, 13.3, -2.4, -21.4, 13.6, 8.0, 18.0)}
+
+
 def _goat_tether(sc, a, f, s):
     """Revision 40 (templates.GOAT42 "T"): a rope from the goat's collar falls to the ground in front of its near forefoot and runs along the ground,
     toward the viewer and back under its belly, to a peg. The side under the belly first (ahead, the peg met the tuft at the muzzle); a peg on
@@ -3506,6 +3547,12 @@ def _goat_tether(sc, a, f, s):
             if U_ is not None and U_[int(max(0, pb[1] - 10) * k_):int((pb[3] + 10) * k_) + 1, int(max(0, pb[0] - 10) * k_):int((pb[2] + 10) * k_) + 1].any():
                 continue
         run = (min(g1[0], peg[0]) - 4 * s, min(g1[1], peg[1] - ph_ * s), max(g1[0], peg[0]) + 4 * s, peg[1] + 3 * s)
+        rope65 = None
+        if st50 and SCN.PLACEMENT_REV >= 41 and TETHER43 == "R" and SCN.sw65("GOATROPE") != "O" and a.m["variant"]["yaw_deg"] in GOATROPE65:
+            # v0.65 (GOATROPE, above): where the rope leaves the collar and where it lands; the ground it lies on reaches as far as the landing
+            r65 = GOATROPE65[a.m["variant"]["yaw_deg"]]
+            rope65 = ((cx + f * r65[0] * s, cy + r65[1] * s), (fp[0] + f * r65[6] * s, a.Y + r65[7] * s))
+            run = (min(run[0], rope65[1][0] - 4 * s), run[1], max(run[2], rope65[1][0] + 4 * s), run[3])
         if any(sc.overlap(run, b) > 0 for b in others):
             continue
         top = (peg[0], peg[1] - 19 * s)
@@ -3531,6 +3578,15 @@ def _goat_tether(sc, a, f, s):
                 knot = "".join(f'<ellipse cx="{peg[0]:.1f}" cy="{kz_ + dz_ * s:.1f}" rx="{6.4 * s:.1f}" ry="{2.6 * s:.1f}" fill="none" stroke="{D.OUT}" stroke-width="{4.4 * s:.1f}"/>'
                                f'<ellipse cx="{peg[0]:.1f}" cy="{kz_ + dz_ * s:.1f}" rx="{6.4 * s:.1f}" ry="{2.6 * s:.1f}" fill="none" stroke="#c9a56a" stroke-width="{2.4 * s:.1f}"/>'
                                for dz_ in (0, 4.5))
+                if rope65:
+                    # v0.65 (GOATROPE, above): down from the collar's lower end to the landing, along the grass to a low line under the hoof that
+                    # stands between the landing and the stake, and up to the knot
+                    c65, g65 = rope65
+                    l65 = ((g65[0] + foot[0]) / 2, max(a.Y + r65[8] * s, foot[1] + 5 * s))
+                    d65 = 1 if foot[0] > g65[0] else -1
+                    rope = (f"M {D.P(*c65)} C {D.P(c65[0] + f * r65[2] * s, c65[1] + r65[3] * s)} {D.P(g65[0] + f * r65[4] * s, g65[1] + r65[5] * s)} {D.P(*g65)} "
+                            f"C {D.P(g65[0], g65[1] + (l65[1] - g65[1]) * 0.7)} {D.P(l65[0] - d65 * abs(l65[0] - g65[0]) * 0.6, l65[1])} {D.P(*l65)} "
+                            f"C {D.P(l65[0] + d65 * abs(foot[0] - l65[0]) * 0.55, l65[1])} {D.P(foot[0] - d65 * 3 * s, foot[1] + (l65[1] - foot[1]) * 0.5 + 3 * s)} {D.P(*foot)}")
         rw = (6.6, 4.2) if SCN.PLACEMENT_REV >= 46 and ROPE49 == "B" else (4.6, 2.6)        # revision 46 (ROPE49)
         svg = (f'<path d="{rope}" fill="none" stroke="{D.OUT}" stroke-width="{rw[0] * s:.1f}" stroke-linecap="round"/>'
                f'<path d="{rope}" fill="none" stroke="#c9a56a" stroke-width="{rw[1] * s:.1f}" stroke-linecap="round"/>')
@@ -4396,6 +4452,27 @@ class SlidePlay(T):
         return True
 
 
+# v0.65 (PRAMPATH; vision/flaws_v064.md R7: "the pushchair stands partly off the edge of the path on the grass", picture 56; "the man walks on the
+# grass while the pram's wheels are on the path", 76). "O": revision 50's rule (PRAM), two points under the pram's body on the path and nothing asked
+# of the pusher. In v0.64's four park pictures the pusher's feet are 12 to 162 units off the path, and a front wheel is 11 and 30 units past its far
+# edge in two. "B": the pram and its pusher on one surface. From the pusher's rear heel to the front wheel's rim, on the ground line and a little
+# above it, either every point is on the path, PRAM65_IN units inside its edges, or none is within PRAM65_GAP units of it. A place on the path is
+# looked for first. The park's path is 58 to 186 units wide and the two need 208 to 312 across it, so in the park they are on the grass.
+# "C": as B, and where no such place is found, revision 50's rule is tried last (the pram on the path and the pusher wherever he then stands).
+PRAM65_GAP = 16.0
+PRAM65_IN = 6.0
+
+
+def _pram_ground65(sc, p, x, f, s, want):
+    """PRAMPATH: are the pusher p and the pram at x (drawn toward f, size s) wholly on the path (want "path") or wholly clear of it ("grass")?"""
+    feet = [p.anchor(n)[0] for n in ("foot_L", "foot_R") if p.has_anchor(n)] or [p.X]
+    lo, hi = sorted(((min(feet) if f > 0 else max(feet)) - f * 14 * s, x + f * 60 * s))
+    m = PRAM65_IN if want == "path" else PRAM65_GAP
+    xs = [lo - m + (hi - lo + 2 * m) * i / 24.0 for i in range(25)]
+    on = [sc.on_element("path", x_, y_) for y_ in (p.Y + 2, p.Y - 9 * s, p.Y - 18 * s) for x_ in xs]
+    return all(on) if want == "path" else not any(on)
+
+
 class PushStroller(T):
     id = "push_stroller"
     settings = ("park", "street", "playground")
@@ -4423,13 +4500,24 @@ class PushStroller(T):
             b = self.pr[1]["bbox"]
             if SCN.PLACEMENT_REV >= 11 and not sc.setting_clear((b[0] - 12, b[1] - 12, b[2] + 12, b[3] + 6), only=("stall",)):
                 return None     # revision 11: clear of the market stall (a pram "partly inside or under the stall")
+            if SCN.sw65("PRAMPATH") != "O" and self.want65 != "old":
+                # v0.65 (PRAMPATH, above): the pram and its pusher wholly on the path or wholly clear of it, in place of revision 50's rule
+                return [b] if self.want65 is None or _pram_ground65(sc, p, x, f, s, self.want65) else None
             if SCN.sw56("PRAM") != "O" and any(e["id"] == "path" for e in sc.S.elements) \
                     and not all(sc.on_element("path", b[0] + (b[2] - b[0]) * t_, b[3] - 4) for t_ in (0.25, 0.75)):
                 # revision 50 (PRAM): where the setting has a path, the pram's wheels are on it (on the grass beside the path it was
                 # "a little unusual" to two readers of v0.55's picture 93)
                 return None
             return [b]
-        p = self.place_with(ep, self.vp, self.stand_spots(), want_face=sc.rng.choice([1, -1]), extras=pram)
+        if SCN.sw65("PRAMPATH") != "O":
+            # v0.65 (PRAMPATH): the same spots and the same way to face, tried for a place on the path and then for one clear of it
+            spots65, face65 = self.stand_spots(), sc.rng.choice([1, -1])
+            for self.want65 in ((("path", "grass") + (("old",) if SCN.sw65("PRAMPATH") == "C" else ())) if any(e["id"] == "path" for e in sc.S.elements) else (None,)):
+                p = self.place_with(ep, self.vp, spots65, want_face=face65, extras=pram)
+                if p:
+                    break
+        else:
+            p = self.place_with(ep, self.vp, self.stand_spots(), want_face=sc.rng.choice([1, -1]), extras=pram)
         if not p:
             return False
         svg, info = self.pr
@@ -5036,6 +5124,7 @@ RainComing.hand_clear = _rain_hand_clear
 
 RAIN_STRUCT9 = ("lamp", "stall", "tree", "tree_small", "clothesline", "laundry", "swing", "swing_seat", "slide", "seesaw", "feeder",
                 "hose_reel", "house", "bench")
+POINTLAMP65 = float(__import__("os").environ.get("TPDB_POINTLAMP65_DEG", "18"))      # v0.65 (POINTLAMP, in _rain_line_clear): the least angle, in degrees, between the pointing line and a lamp post's head
 
 
 def _rain_line_clear(self, p, box, corridor=18, half_angle=28.0):
@@ -5090,6 +5179,19 @@ def _rain_line_clear(self, p, box, corridor=18, half_angle=28.0):
                     d = math.hypot(dx, dy) or 1.0
                     if d < dfar and math.degrees(math.acos(max(-1.0, min(1.0, (dx * ux + dy * uy) / d)))) < half_angle:
                         return False
+        if SCN.sw65("POINTLAMP") != "O":
+            # v0.65 (POINTLAMP; vision/flaws_v064.md, picture 60: "he could be pointing at the clouds (weather) or at the lamp", whose head lay
+            # 471 units along the pointing line and 19 off it, under the clouds' foot). A lamp post is of the setting, so the scored check
+            # passes it, and revision 9's check of structures ends 220 units from the fingertip. "B": the head of a lamp post, short of the
+            # top of the cloud bank, is at least POINTLAMP65 degrees off the line. "O": no such rule
+            for e65 in sc.S.elements:
+                if e65["id"] == "lamp" and e65.get("bbox"):
+                    b65 = e65["bbox"]
+                    for qx, qy in (((b65[0] + b65[2]) / 2, b65[1] + 8), ((b65[0] + b65[2]) / 2, b65[1] + 40), (b65[0], b65[1] + 24), (b65[2], b65[1] + 24)):
+                        dx, dy = qx - tip[0], qy - tip[1]
+                        d = math.hypot(dx, dy) or 1.0
+                        if d < dfar and math.degrees(math.acos(max(-1.0, min(1.0, (dx * ux + dy * uy) / d)))) < POINTLAMP65:
+                            return False
         if SCN.PLACEMENT_REV >= 9:
             # revision 9: the fingertip and the first stretch of the line clear of standing structures (a hand
             # ending at the corner of the produce stall read as pointing at it), and the whole line clear of

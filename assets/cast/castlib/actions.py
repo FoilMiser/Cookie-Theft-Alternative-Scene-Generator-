@@ -2333,6 +2333,17 @@ def _paint56(P):
     P.panchor("roller_low", c + Vector((0, -0.058 * u, -rr)))        # the sleeve's underside: the scene's wet paint begins there
 
 
+# v0.65 (TPDB_ROLLER65; vision/flaws_v064.md, picture 57: "The roller head is held up high and looks a little detached from the pole"): the
+# upright sleeve hangs from a wire frame in pale grey, 2 cm thick, which a picture draws about two pixels wide over the fence's wood, and the
+# dark pole ends short of the sleeve. "B": the frame in the pole's colour and ROLLER65_R of the body's unit thick (the pole is 0.018), so
+# that pole and frame are one dark line up and into the sleeve's top; the frame's path, the sleeve, its caps and the anchor `roller` are
+# where they were. "O": v0.64's. NOT TAKEN (vision/isolation_v065.md): no fresh reader called the head loose in either drawing
+# (S 1 of 5; 0 of 12 both ways), and with "B" the painting was read with no other idea in 5 of 12 for 10 of 12: where the roller is against
+# the painted part was left open in 6 for 1.
+ROLLER65 = _os44.environ.get("TPDB_ROLLER65", "O")
+ROLLER65_R = float(_os44.environ.get("TPDB_ROLLER65_R", "0.014"))
+
+
 def up_paint(P):
     if ROLLER56 not in ("O", "D"):
         _paint56(P)
@@ -2361,8 +2372,16 @@ def up_paint(P):
             e0 = head - d * 0.04 * u
             by = max(e0.y, c.y + (rr + 0.035) * u)
             zt = c.z + (hl + 0.05) * u
-            P.prop("frame", tube_mesh("frame", [e0, Vector((e0.x, by, e0.z + 0.02 * u)), Vector((e0.x, by, zt)), Vector((c.x, c.y, zt)),
-                                                Vector((c.x, c.y, c.z + hl * u))], 0.010 * u, "gray"))
+            if ROLLER65 != "O":
+                # v0.65 (TPDB_ROLLER65): see the switch. (The frame's top run is lower by 0.7071 of the difference of the two thicknesses: between
+                # two square corners the tube is that much of its radius high. Its top edge, which is the top of the whole drawing on a short
+                # painter, is then where it was within 0.0001 m, and the drawing keeps its size and its ground point)
+                zt = zt - (ROLLER65_R - 0.010) * u * 0.7071
+                P.prop("frame", tube_mesh("frame", [e0, Vector((e0.x, by, e0.z + 0.02 * u)), Vector((e0.x, by, zt)), Vector((c.x, c.y, zt)),
+                                                    Vector((c.x, c.y, c.z + hl * u))], ROLLER65_R * u, "slate"))
+            else:
+                P.prop("frame", tube_mesh("frame", [e0, Vector((e0.x, by, e0.z + 0.02 * u)), Vector((e0.x, by, zt)), Vector((c.x, c.y, zt)),
+                                                    Vector((c.x, c.y, c.z + hl * u))], 0.010 * u, "gray"))
             P.prop("roller", cyl("roller", c + Vector((0, 0, -hl * u)), c + Vector((0, 0, hl * u)), rr * u, rcol56, seg=24))
             for nm_, sg in (("cap0", -1), ("cap1", 1)):
                 P.prop(nm_, cyl(nm_, c + Vector((0, 0, sg * hl * u)), c + Vector((0, 0, sg * (hl + 0.016) * u)), rr * 0.80 * u, ("slate" if ROLLER56 == "D" else "navy") if ROLLER51 == "B" else "cream", seg=24))
@@ -2854,6 +2873,17 @@ def up_walk_dog(P):
     P.panchor("leash_end", g + Vector((0, -0.02, -0.02)) * u)
 
 
+# v0.65 (TPDB_ROD65; vision/flaws_v064.md R6, picture 70: "The fishing rod's lower end seems to rest against/through the fisher's hands and body
+# slightly awkwardly"): seen from the side, the butt ran on 0.14 of the body's unit behind the rear hand, hidden under the near forearm, and its
+# end came out below that forearm at the trunk's outline (on the child and on the man in the waistcoat right against the clothes). "B": the butt
+# ends ROD65_BUTT behind the rear hand's grip, so that the rod ends at the rear fist and nothing of it is near the trunk; the grips, the tip, the
+# reel and the anchor `rod_tip` are where they were. "O": v0.64's. NOT TAKEN (vision/isolation_v065.md): a picture shows 0 to 26 pixels of
+# it, and no fresh reader called the rod's lower end or the grip odd as R6 does in either drawing (S 1 of 1; 0 of 12 both ways): nothing to
+# change ten figures for. (The grip itself, two closed fists with the reel under the rear one, is not drawn anew.)
+ROD65 = _os44.environ.get("TPDB_ROD65", "O")
+ROD65_BUTT = float(_os44.environ.get("TPDB_ROD65_BUTT", "0.05"))
+
+
 def up_fish(P):
     u = P.u
     pel = P.lm("pelvis")
@@ -2863,6 +2893,8 @@ def up_fish(P):
     gR, gL = P.grip("R"), P.grip("L")
     d = (gL - gR).normalized()
     butt = gR - d * 0.14 * u
+    if ROD65 != "O":
+        butt = gR - d * ROD65_BUTT * u
     tip = gR + d * 1.55 * u
     P.prop("rod", cyl("rod", butt, tip, 0.016 * u, "charcoal", r1=0.005 * u))
     P.prop("reel", cyl("reel", gR + d * 0.06 * u + Vector((0, 0, -0.03 * u)), gR + d * 0.06 * u + Vector((0, 0, -0.07 * u)), 0.03 * u, "gray"))

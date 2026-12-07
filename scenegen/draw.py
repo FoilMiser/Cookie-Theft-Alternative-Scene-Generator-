@@ -1361,6 +1361,12 @@ def _sw64(name):
     return scn.sw64(name) if scn is not None and hasattr(scn, "sw64") else "O"
 
 
+def _sw65(name):
+    """v0.65: the scene's switch NAME (scenegen.scene.sw65), as _sw64 is for v0.64's."""
+    scn = sys.modules.get("scenegen.scene")
+    return scn.sw65(name) if scn is not None and hasattr(scn, "sw65") else "O"
+
+
 def _splat28(x, y, s, col, lump):
     """v0.28: ice cream that has hit the ground and burst: a lobed splat lying flat, no dome, with flecks thrown clear of it and the sprinkles still on it."""
     rim = ((180, 47), (152, 27), (126, 42), (96, 24), (66, 40), (36, 26), (6, 48), (-24, 29), (-52, 40), (-88, 25), (-122, 39), (-154, 28))
@@ -1515,6 +1521,19 @@ def seed_tray(x, y, s=1.0, f=1, gap=3, bud=None):
         svg += ell(px + 7.5 * s, y - 33 * s, 8.5 * s, 4.2 * s, C["green"], OW * 0.55, rot=-32)
         svg += ell(px, y - 43 * s, 5 * s, 6 * s, bud, OW * 0.55)
     return svg, (x - 44 * s, y - 50 * s, x + 44 * s, y)
+
+
+def empty_pot65(x, y, s=1.0, f=1):
+    """v0.65 (templates.PlantFlowers, the scene's switch PLANTCUE): a small empty flower pot lying on its side on the ground, its middle at x and
+    its lowest line at y, the mouth turned to the side f and a little toward the viewer, dark inside. In the colour of the garden's pots (pot)."""
+    col = "#c0643a"
+    mx, bx = x + f * 15 * s, x - f * 20 * s
+    svg = poly([(mx - f * 8 * s, y - 33 * s), (bx, y - 25 * s), (bx, y - 2 * s), (mx - f * 8 * s, y - 2.5 * s)], col, OW * 0.7)   # the body, narrowing to its base
+    svg += poly([(mx - f * 10 * s, y - 36 * s), (mx, y - 36 * s), (mx, y), (mx - f * 10 * s, y)], col, OW * 0.7)                   # the rim's band
+    svg += ell(mx, y - 18 * s, 4.5 * s, 18 * s, C["hole"], OW * 0.7)                                                               # the mouth, with nothing in it
+    for dx, dy, r in ((10, 1.5, 2.6), (16, 4.5, 2.0), (21, 1.0, 1.7)):                                                             # crumbs of earth before it
+        svg += ell(mx + f * dx * s, y - dy * s, r * s, r * 0.7 * s, C["soil"], OW * 0.4)
+    return svg, (min(bx, mx + f * 23 * s) - 2 * s, y - 38 * s, max(bx, mx + f * 23 * s) + 2 * s, y + 1 * s)
 
 
 def paw_prints(pts, s_fn, col=None):
