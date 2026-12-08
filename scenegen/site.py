@@ -49,33 +49,33 @@ DESCR = {
 }
 
 # the screens the page compares: the current one and the one before it
-PREV, CUR = "v064", "v065"
+PREV, CUR = "v065", "v066"
 
-# v0.65: v0.64's set and probes with three small repairs from vision/flaws_v064.md. The drawings of the scene are behind scene.sw65 (placement revision 59).
-# No figure changed: the cast is v0.63's (builder 0.63.0), its two trial drawings are off. The blind tests of single drawings are vision/isolation_v065.md,
-# the final test is vision/flaws_v065.md
+# v0.66: v0.65's set and probes with two small repairs from vision/flaws_v065.md. The drawings of the scene are behind scene.sw66 (placement revision 60).
+# No figure changed: the cast is v0.63's (builder 0.63.0), and v0.66 has no cast switch. The blind tests of single drawings are vision/isolation_v066.md,
+# the final test is vision/flaws_v066.md
 REDRAWN_NOTES = {
-    "push_stroller": "Where a scene has a path, a pram and its pusher are both on it or both off it. In the park the path is too narrow for both, so they are on the grass. In the blind test of this rule no reader put the pram at or over the path's edge (7 of 12 readings with the old rule), and their place off the path was raised in 4 of 12 (8 of 12). In the final test their place is still remarked on in 3 of 6 pictures, as in v0.64: two readers call it harmless or normal, and the third remark is on the one park picture where the rule found no place.",
+    "rain_coming": "A lamp post no longer stands on the line of the pointing arm. Where its head was within 30 degrees of that line, it now stands beyond the pond's far end; that is one picture. In the blind test of this rule the lamp post was offered as what the worker points at in 4 of 24 readings (15 of 24 before), and rain was read as coming in all of them. In the final test that picture's reader has him point at the clouds 'most likely', and names the lamp post only as something he may point past.",
+    "square_wheel": "The pusher leans 7 degrees into the barrow. In the blind test pulling was the main reading in 0 of 24 readings (2 of 24 before), a gain within chance. It did not hold: in the final test the reader of the one picture where he goes right has him pull the barrow again.",
 }
 
-# the next list: every template under 0.9, and every one that fails the gate. v0.65 has none of either; the list for v0.66 is vision/flaws_v065.md
+# the next list: every template under 0.9, and every one that fails the gate. v0.66 has none of either; the list for v0.67 is vision/flaws_v066.md
 WEAK_NOTES = {}
 SCREEN_NOTE = ("In the final test, 16 AI readers described 123 pictures: the 21 of the set and 102 test pictures. "
                "Each event was read in at least three pictures, and each angle of an animal in at least two. "
-               "All 64 events pass. Of 1,284 things to find, 1,277 had full marks, and none was misread. "
-               "The 7 others are five white clouds, which three readers left out of one or two of their pictures each, and two half marks where a reader was not sure that the bird steals the sandwich. "
+               "All 64 events pass. Of 1,284 things to find, 1,273 had full marks, and none was misread. "
+               "The 11 others are six white clouds, which one reader left out of six of its seven pictures, and five half marks: three by one reader who was not sure that the dog stands on the hose, one where a reader was not sure that the bird steals the sandwich, and one where a reader was not sure that the child let the balloon go. "
                "Nothing was changed after the test. "
-               "The pictures are those of v0.64 with three small repairs, and 96 of the 123 are the same to the pixel. "
-               "Several counts moved between the two tests though nothing of theirs was drawn again, so the final test alone cannot show a repair of this size. The blind tests of single drawings are small too. For the flower pots both tests point the same way. For the pram the drawing test shows that it no longer stands at the path's edge. "
+               "The pictures are those of v0.65 with two small repairs, and 116 of the 123 are the same to the pixel. "
+               "In those 116, 1,203 of 1,210 things had full marks before and 1,199 have them now, so readers differ from test to test by more than these repairs can show. "
+               "The lamp post's repair rests on the blind test of its drawing. The barrow's did not hold: the final test's reader of its picture has the man pull the barrow again. "
                "AI readers describe everything they see, so this test finds drawings that cannot be read. It cannot say how hard each event is for people. That is the job of the pilot study.")
 
 
-FIXES = [("crop:probes_v064/T3_garden_s23704.png@860,400,1400,740>probes/T3_garden_s23704.png@860,400,1400,740", "The flower pots",
-          "Before: one pot stands behind the other, with its rim at the rail of the fence, and could seem to stand on the rail. Now: both stand on one line. In the final test no reader remarks on their height or doubts their place (a remark in 6 of 23 pictures before)."),
-         ("crop:probes_v064/T3_playground_s23715.png@900,560,1480,940>probes/T3_playground_s23715.png@900,560,1480,940", "The seesaw that nobody rides",
-          "Before: a bare plank with two handles, and one reader missed the seats. Now: the yellow seats of a ridden seesaw. In the blind test of this drawing seats were named in 4 of 12 readings (0 of 12 before)."),
-         ("crop:probes_v064/T3_park_s24029.png@800,400,1380,920>probes/T3_park_s24029.png@800,400,1380,920", "The pram and its pusher",
-          "Before: she walks on the grass beside the path, with the pram at the path's edge. Now: both are on the grass. In the blind test of this rule no reader put the pram at or over the path's edge (7 of 12 readings before). One park picture is left as it was, as the rule found no place for it.")]
+FIXES = [("crop:probes_v065/T3_park_s23709.png@420,0,1440,960>probes/T3_park_s23709.png@420,0,1440,960", "The lamp post and the pointing worker",
+          "Before: the lamp post's head stands on the line of his arm, under the clouds, and readers offered it as what he points at. Now: it stands beyond the pond's far end. In the blind test of this rule the lamp post was offered in 4 of 24 readings (15 of 24 before), and rain was read as coming in all of them."),
+         ("crop:probes_v065/T3_garden_s23003.png@600,560,1200,1000>probes/T3_garden_s23003.png@600,560,1200,1000", "The square-wheeled barrow's pusher",
+          "Before: he walks upright, and two of three fresh readers of this picture had him pull the barrow. Now: he leans 7 degrees into it. In the blind test all three readers of this picture had him push it, and over all pictures the gain was within chance. In the final test this picture's reader has him pull it again, so the remark stays on the list.")]
 
 
 

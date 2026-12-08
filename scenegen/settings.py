@@ -255,6 +255,12 @@ def _sw65(name):
     return _SCN.sw65(name)
 
 
+def _sw66(name):
+    """v0.66's switch NAME for the record being built (scene.sw66)."""
+    from . import scene as _SCN
+    return _SCN.sw66(name)
+
+
 # v0.45 (revision 43; bench round 1): SLIDE45 "B": the slide's ladder is the frame's own end, in the frame's red, its near rail running on up into the
 # hand rail over the deck (draw.slide ladder3); "O" as revision 42, a slate ladder leaning across the red upright ("drawn in front of/beside the red
 # frame", "slightly separate from/behind the red frame", "slanted and separate from the frame": three of six readers)
@@ -698,6 +704,31 @@ def build_park(features, sky):
     S.filler("bush_f", 1590, 960, "Bush", lambda x, y: (D.bush(x, y, 0.9), (x - 70, y - 60, x + 70, y + 30)), (1520, 920, 1600, 995))
     S.filler("bin_p2", 30, 980, "Bin", lambda x, y: (D.bin_(x, y, sz(y)), (x - 32 * sz(y), y - 82 * sz(y), x + 32 * sz(y), y)), (0, 945, 65, 995))
     return S
+
+
+# v0.66 (LAMPSKY; vision/flaws_v065.md R6, picture 82: a worker who points at the storm clouds "or at the lamppost top"; the lamp post's head
+# lies on his pointing line, under the clouds' foot). "B": when the storm pointer of a park picture is placed and his line is known
+# (templates.RainComing.place, _rain_lamp66), a lamp post whose head is within LAMP66_DEG degrees of the line is moved to the first of
+# LAMP66_SPOTS whose head is that far off it and where nothing stands (beyond the pond's left end, its head against the open sky left of
+# the clouds), or left out where none is. The pointer and everything placed before him keep their places; the lamp post's old place stays
+# closed to the figures placed after. "O": the lamp post stays (build_park's, above).
+# Tried and taken out: (1306, 652), the other side of the path. The post stands behind the big tree there, hidden from 345 to 575 by the
+# canopy with its head above it, and is no longer a thing to find (7 of 12 seeds took that place when it was first in the list).
+LAMP66_SPOTS = ((240, 552),)
+LAMP66_DEG = 30.0
+
+
+def park_lamp66(S, spot):
+    """LAMPSKY: the park's lamp post moved to spot (x, its foot's y), or taken out of the picture and of the things to find (spot None)."""
+    S.elements = [e for e in S.elements if e["id"] != "lamp"]
+    S.anchors.pop("lamp_top", None)
+    if spot is None:
+        S.entities.pop("lamp", None)
+        return
+    x, y = spot
+    ls, li = D.lamp(x, y, sz(y), 520)
+    S.add("lamp", "Lamp post", ls, y, "setting", li["bbox"], blocked=(x - 25, y - 20, x + 25, y + 20))
+    S.anchors["lamp_top"] = (li["top"][0], li["top"][1] + 2, y)
 
 
 # ======================================================================= street

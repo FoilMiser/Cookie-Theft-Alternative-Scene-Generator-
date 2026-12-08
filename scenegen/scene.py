@@ -660,7 +660,28 @@ class PlacementError(Exception):
 #   tested: the first deals its picture anew, the second leaves 3 of 12 park layouts).
 #   The cast's ROD65 (the rod's butt ends at the rear fist) and ROLLER65 (the roller's frame in the pole's colour) are not taken either:
 #   see castlib/actions.py. v0.65's cast is v0.63's.
-PLACEMENT_REV = 59
+# revision 60 (v0.66): the list of v0.65's screen (vision/flaws_v065.md), each drawing behind a switch of its own (sw66, below), tested as
+#   whole pictures by 24 blind readers of 8 (vision/isolation_v066.md). Counts: S is v0.65's screen; then the fresh readers of the old
+#   drawing; then those of the new.
+#   LAMPSKY "B": the park's lamp post stood on the pointing line of the worker who points at the storm clouds ("or at the lamppost top",
+#   S 1 of 1). When its head is within LAMP66_DEG degrees of that line it is moved beyond the pond's far end (settings.LAMP66_SPOTS).
+#   The lamp post offered as what is pointed at: 15 of 24, then 4 of 24 (8 of 12 readers, then 3). Rain said to be coming in 24 of 24
+#   both ways. The lamp post called odd ("very tall", both of one picture): 0, then 2.
+#   BARROWPUSH "B": the wheelbarrow's pusher leans BARROW66_LEAN degrees into the barrow. A small gain that did not hold in v0.66's screen (vision/flaws_v066.md): pulling as the main reading S 1
+#   of 3; 2 of 24, then 0 of 24 (all of v0.65's picture 42, where he goes right). With a doubt in the unsure section counted too
+#   (pulling, dragging or facing away offered) it is 2 of 24 both ways; on the six pictures where he goes right 2 of 18, then 1 of 18.
+#   The posture called odd 0 both ways; pushing with no other idea 21 of 24, then 22.
+#   PRAMLAST "B": PRAMPATH's last try (revision 50's rule) is no longer made: a pram and its pusher are on the path or clear of it, or
+#   the layout is given up. Not tested as a row: the one picture that the last try drew (v0.65's 56: "The pushchair has left the path",
+#   S 1 of 1) can no longer be built, and another probe takes its place.
+#   Not taken: RUNBENCH (v0.65's rule with RUNBENCH66_MORE more spots: the runner tied to the bench S 1 of 1; 7 of 24, then 0 of 24; but
+#   another thing said to stand oddly or in the runner's way 0, then 7, and the runner said to run into a flower bed 0, then 5: in the
+#   four new pairs the rule found no place for him and the picture was planned anew. A runner in the foreground drew no jump, leap or
+#   hover, 0 of 19 readings, for 12 of 24 where he stands farther back: a lead, as the pictures differ in more; the next thing to try is his depth, not the bench). PANPOUR
+#   (the pan's sheet of water narrower toward its end: the water called odd S 1 of 5; 10 of 24, then 14 of 24). SWINGFWD (a swing's
+#   seat drawn forward and low: it reads as a seat that hangs low on long ropes; left by the worker who drew it, not tested).
+#   v0.66 has no cast switch and changes no figure: its cast is v0.63's.
+PLACEMENT_REV = 60
 # v0.56: the revision from which v0.56's drawings of the scene act, each behind a switch of its own (TPDB_<NAME>56: "B" the new drawing,
 # "O" the drawing as v0.55 had it). The whole-scene bench sets TPDB_REV56=49, to build v0.55's own records again with them.
 REV56 = int(__import__("os").environ.get("TPDB_REV56", "50"))
@@ -817,6 +838,22 @@ def sw65(name):
     if env.get("TPDB_ONLY65") is not None and name not in env["TPDB_ONLY65"].split(","):
         return "O"         # (a bench arm: only the named switches act)
     return env.get("TPDB_" + name + "65", SW65_DEFAULT.get(name, "B"))
+
+
+# v0.66: the revision from which v0.66's drawings of the scene act, each behind a switch of its own (TPDB_<NAME>66: "B" the new drawing,
+# "O" the drawing as v0.65 had it). A whole-picture bench sets TPDB_REV66=59, to build v0.65's own records again with them.
+REV66 = int(__import__("os").environ.get("TPDB_REV66", "60"))
+SW66_DEFAULT = {"SWINGFWD": "O", "RUNBENCH": "O", "PANPOUR": "O"}      # a switch that is not named here is "B"; one that was not taken is named here with "O"
+
+
+def sw66(name):
+    """The value of v0.66's switch NAME for the record being built: "O" under revision REV66, else TPDB_<NAME>66 or its default."""
+    env = __import__("os").environ
+    if PLACEMENT_REV < REV66:
+        return "O"
+    if env.get("TPDB_ONLY66") is not None and name not in env["TPDB_ONLY66"].split(","):
+        return "O"         # (a bench arm: only the named switches act)
+    return env.get("TPDB_" + name + "66", SW66_DEFAULT.get(name, "B"))
 
 
 EDGE49 = __import__("os").environ.get("TPDB_EDGE49", "B")      # "O": revision 45's 4 px

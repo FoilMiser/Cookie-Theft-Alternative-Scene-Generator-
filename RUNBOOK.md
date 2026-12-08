@@ -1205,3 +1205,40 @@ python tools/cycle/make_scorers.py 1-22,23-44,45-66,67-87   # scorer_a..d.txt an
   v0.64. They are back in v0.65's. After `fill_readme.py`, check that every key of the text JSON has left a trace in the README.
 - **The screen's helper scripts of v0.65 are in `$TPDB_WORK/v065`:** those of v0.64 under the same names, `cloud_check.py` (the readers who name no cloud,
   before the scores are read), `iso_refresh.py` and `mk_oldc65.py`.
+- **Write each bench row's remark and its harm down before any description is read (v0.66).** The runner's remark fell from 7 of 24 readings to none,
+  and by that count alone the rule would have been kept. The rule written beforehand also named a harm (another thing said to stand oddly or in the
+  runner's way), and that rose from none to 7. A fall with a harm of its size is not a gain, so the rule was not taken. Without the harm on paper first
+  it would not have been counted.
+- **A rule that only refuses a place can change the whole picture (v0.66).** In four of the runner's five test scenes the rule found him no place, the plan
+  was given up and the scene was planned anew: the runner came to the foreground, and in one he runs at a flower bed. Such a row compares whole pictures,
+  not one moved figure. Before the bench, list for each pair whether both arms kept one plan, and say in the write-up where they did not.
+- **Keep what a lost row shows on the side (v0.66).** With the runner in the foreground no reader offered a jump, a leap or a hover (0 of 19 readings,
+  for 12 of 24 where he stands farther back). That is a lead and not a result, as those pictures differ in more than his depth. It is the next thing to try, and it came from a row that lost. Write such a finding into the next list
+  at once.
+- **A gain of one reading does not hold in the screen (v0.66).** The lean of the barrow's pusher was kept on 2 of 18 readings against 1 of 18, and the
+  bench's three readers of the one picture it was for all had him push. The screen's reader of that picture has him pull the barrow again. The write-up
+  called the gain small and within chance, and it was. Give each row's rule a least fall (three readings or more, and in more than one picture) before
+  a drawing is kept on it, and where a drawing is kept on less, say that the screen may not agree.
+- **Read the cloud count by reader, not its last line (v0.66).** `cloud_check.py` ended with "readers with none: []" while one reader had named a cloud
+  in 1 of its 7 pictures. Six of the screen's eleven items under full marks are that reader's clouds. The script should also print every reader under half.
+- **After a rule loses its last try, a record of the last release can fail to build, and the carry-over says which (v0.66).** `carry_over.py` called one
+  probe FAILED: the picture that the pram's last try had drawn. A new probe with the same events took its place (`tools/cycle/probes.py` printed
+  `SHORT {}` afterwards, and `probe_angle.py` too). Its name sorts elsewhere, so six pictures have other blind numbers; compare by name.
+- **A `cd` inside a compound command moves the session's folder (v0.66).** Commands that went into `assets` and into the work folder left the next
+  command there. Start every command with a `cd` to the repository's root.
+- **Look at the System log for disk events during a build, and check again what was written (v0.66).** The stick logged one retried operation (provider
+  "disk", id 153) while the set was built. Nothing was lost: the cast folders matched v0.65's by hash, the pictures that the carry-over calls SAME were
+  v0.65's files, `verify_all.py` and `verify_probes.py` passed after the event and `git fsck` was clean. No repair was run; that is Sam's to decide.
+- **Every scorer again ran one short script, in one command (v0.66).** Each compared its item ids with its key and printed its means, reading only its own key and its
+  own scores (`$TPDB_WORK/v066/scorer_cmds.py` prints each command in full). `screen_scorers_check.py` flags any such call; read the command before
+  calling it a breach.
+- **The screen's helper scripts of v0.66 are in `$TPDB_WORK/v066`:** those of v0.65 under the same names, `mk_oldc66.py` (the old complaints, with seven
+  new rows), `screen_detail.py` (every item under full marks, every call, name word and odd spot, with what the same picture had in the last screen),
+  `flags_cmp.py` (the scorers' flags by event, two screens side by side) and `scorer_cmds.py`.
+- **Quote a reader's sentence to its end before a count rests on it (v0.66).** The record cut one remark on a pusher on the grass before "; he is not near
+  enough to the water to seem in danger" and said that the reader says no more of it. The claims audit found it. A row like "not waved off" needs the whole
+  sentence, and where it can be counted both ways the record gives both.
+- **A cause is not in the count (v0.66).** The audit found three causes stated where only a difference was seen: the pusher's stride, the runner's depth and a
+  moustache that "goes with the picture" (the same readers' batches hold those pictures in both screens). Write what the readers wrote, and call the rest a lead.
+- **The README template's stretch before the screen's section holds two fill-in marks (v0.66).** `__INSPECTION__` and `__CALIB_NOTE__` were dropped when that
+  stretch was written anew, as in v0.60. After `fill_readme.py`, check that every key of the text file left a trace in the README.

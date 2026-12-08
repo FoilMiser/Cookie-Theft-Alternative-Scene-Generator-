@@ -1332,6 +1332,56 @@ class Swing(T):
         self.act(self.p, "on the swing", ["on the swing", "swinging", "playing on the swing", "sitting on a swing"], "swing", [ep])
         return True
 
+    # v0.66 (vision/flaws_v065.md R5; the scene's switch SWINGFWD of sw66): "the swing does not look tilted, so it could also read as sitting
+    # still" (v065 pic_81), "the swing hangs fairly straight down" (pic_103): 2 of 6, both the taller child. FRONT61 draws the seat 42
+    # ABOVE its rest and 1.12 times as large, the ropes shorter than they hang at rest; the garden is seen from above (draw.Y_ZERO lies far
+    # over the picture's top), where a thing that comes nearer goes DOWN the picture as it grows. "B": the seat FWD66["dy"] below its rest
+    # at the same size, so that the ropes are longer than they could hang inside the frame and spread to the seat's ends, the child's feet
+    # come just below the line of the frame's feet, and the shadow lies FWD66["shade"] in front of that line with a gap up to the feet;
+    # the short lines stay under the seat's ends; the seat is a plain board (its underside, which showed for a seat seen from below, is
+    # gone). The frame, its place and the ground it keeps clear (settings.swing_frame) are as they were. "O": v0.65's (forward61).
+    # NOT BENCHED, and the worker who drew it would leave the default at "O": in v0.65's six pictures built again it looks like a seat
+    # that hangs low on long ropes, not like one that has come forward, and its shadow lies under the filler can that stands in front
+    # of the swing in three of the six. Two more tries by TPDB_SWINGFWD66_P: dy -70 (higher still: the taller child's head on the
+    # fence's boards, five things of picture 81 moved) and dy 62 with shade 100 (the feet below the frame's feet: the seat's ends
+    # touch the frame's inner legs, the filler can of picture 81 is not placed). The frame is drawn flat, both feet of each A on one
+    # line, so the picture has no ground line to set the seat against; what is left is the cast's pose (`sit_swing`: the shins out
+    # toward the viewer with the soles showing, the trunk back on straight arms), which this package did not touch.
+    FWD66 = dict(k=150, dy=30, shade=62)
+    FWD66.update(__import__("json").loads(__import__("os").environ.get("TPDB_SWINGFWD66_P", "{}")))
+
+    def forward66(self, ep, A):
+        sc = self.sc
+        (t1, t2) = A["rope_top"]
+        lt, rt = (t1, t2) if t1[0] < t2[0] else (t2, t1)
+        cx, sy = (lt[0] + rt[0]) / 2, A["seat"][1] + self.FWD66["dy"]
+        k = sz(A["depth"] + self.FWD66["k"]) / sz(A["depth"])
+        for mirror in (False, True):
+            p = sc.placed(self.vp, 0, 0, mirror, depth_y=A["depth"] + self.FWD66["k"], eid=ep)
+            p.move_anchor_to("seat", (cx, sy - 4 * k))
+            p.z = A["depth"] + 1
+            if sc.fits(p.bbox(), limit=0.15):
+                sc.assets[ep] = p
+                break
+        else:
+            return False
+        sc.S.elements = [e for e in sc.S.elements if e["id"] != "swing_seat"]
+        sc.legib_ok.add(("swing", ep))
+        left, right = sorted([p.anchor("rope_L"), p.anchor("rope_R")])
+        hw, se = 42 * k, 40 * k
+        ropes = D.line(lt[0], lt[1], left[0], left[1], D.OUT, 4) + D.line(left[0], left[1], cx - se, sy, D.OUT, 4.6)
+        ropes += D.line(rt[0], rt[1], right[0], right[1], D.OUT, 4) + D.line(right[0], right[1], cx + se, sy, D.OUT, 4.6)
+        seat = D.rect(cx - hw, sy - 4, 2 * hw, 13 * k, C["red"], 3)
+        for sg in (-1, 1):
+            for x0, y0, x1, y1 in ((hw - 5, 27, hw - 10, 64), (hw - 19, 32, hw - 23, 58)):
+                seat += D.line(cx + sg * x0, sy + y0, cx + sg * x1, sy + y1, D.OUT, 2.6).replace("/>", ' stroke-opacity="0.7"/>')
+        gy = A["depth"] + self.FWD66["shade"]
+        shade = f'<ellipse cx="{cx:.1f}" cy="{gy:.1f}" rx="{hw * 1.05:.1f}" ry="{hw * 0.24:.1f}" fill="{D.OUT}" fill-opacity="0.16"/>'
+        sc.svg(ep + "_shade", "Shadow under the swing", shade, A["depth"] - 3, (cx - hw * 1.05, gy - hw * 0.24, cx + hw * 1.05, gy + hw * 0.24), "background")
+        sc.svg(sc.eid("swingseat"), "Swing seat and ropes", ropes + seat, A["depth"] + 0.5, (cx - hw - 25, lt[1], cx + hw + 25, sy + 13 * k + 2), "setting")
+        self.act(self.p, "on the swing", ["on the swing", "swinging", "playing on the swing", "sitting on a swing"], "swing", [ep])
+        return True
+
     def side61(self, ep, A):
         sc = self.sc
         from .settings import swing_frame
@@ -1396,6 +1446,8 @@ class Swing(T):
         sc = self.sc
         A = sc.S.anchors["swing"]
         ep = sc.eid("swinger")
+        if SCN.sw61("SWING") == "B" and SCN.sw66("SWINGFWD") != "O":
+            return self.forward66(ep, A)        # v0.66 (SWINGFWD): see FWD66
         if SCN.sw61("SWING") in ("B", "C"):
             return (self.forward61 if SCN.sw61("SWING") == "B" else self.side61)(ep, A)
         sx, sy = A["seat"]
@@ -2885,6 +2937,24 @@ class PaintFence(T):
 RUNBENCH65 = 0.35
 
 
+# v0.66 (RUNBENCH; vision/flaws_v065.md R6, picture 69, the same picture and remark as v0.64's: "(less likely) as about to leap over it").
+# "B": v0.65's rule (RUNBENCH65, above, which v0.65 left off and untested), acting from revision 60; where it refuses the one place the
+# first eighty spots gave the runner, RUNBENCH66_MORE more spots are tried for him before the layout is given up. "O": no rule.
+# NOT TAKEN (vision/isolation_v066.md): the runner tied to the bench in 7 of 24 readings, then 0 of 24; but another thing said to stand
+# oddly or in his way 0, then 7 (a flower bed in 5), in pictures that were planned anew where the rule found him no place.
+RUNBENCH66_MORE = 240
+
+
+def _run_bench66(sc, p):
+    """RUNBENCH: may the runner p stand here? Not straight behind a bench with its top close under the feet."""
+    e = next((e_ for e_ in sc.S.elements if e_["id"] == "bench" and e_.get("bbox")), None)
+    if e is None:
+        return True
+    q, b = e["bbox"], p.bbox()
+    h = b[3] - b[1]
+    return not (b[0] - h / 6 < q[2] and b[2] + h / 6 > q[0] and p.Y - 10 <= q[1] <= p.Y + RUNBENCH65 * h)
+
+
 class Run(T):
     id = "run"
     settings = ("park", "street", "playground")
@@ -2922,10 +2992,24 @@ class Run(T):
             # man running from the stall like one who had snatched something from it)
             if not sc.setting_clear(bb, only=("pond", "stall")) or not sc.setting_clear(p.bbox(), only=("stall",)):
                 return False
+            if SCN.sw66("RUNBENCH") != "O" and not _run_bench66(sc, p):
+                # v0.66 (RUNBENCH, above), asked last, so that it is known when the rule alone refused a place
+                got["bench66"] = got.get("bench66") or sc.lanes_ok(p)
+                return False
             got["lines"] = (svg, bb)
             return True
-        if not sc.try_put(ep, self.vp, self.stand_spots(), want_face=want, accept=accept):
-            return False
+        if SCN.sw66("RUNBENCH") != "O":
+            p66 = sc.try_put(ep, self.vp, self.stand_spots(), want_face=want, accept=accept)
+            if not p66 and got.get("bench66"):
+                # v0.66 (RUNBENCH): the rule refused a place and the eighty spots held no other. More spots for the runner alone, so that
+                # the layout and all that is placed before him are kept (v0.65's picture 69 took another layout without this, and its fed
+                # birds came to stand just above the bench's top rail)
+                p66 = sc.try_put(ep, self.vp, self.stand_spots(n=RUNBENCH66_MORE), want_face=want, accept=accept)
+            if not p66:
+                return False
+        else:
+            if not sc.try_put(ep, self.vp, self.stand_spots(), want_face=want, accept=accept):
+                return False
         if "lines" in got:
             svg, bb = got["lines"]
             sc.airzones.append(bb)      # and nobody placed later stands in them
@@ -4512,7 +4596,12 @@ class PushStroller(T):
         if SCN.sw65("PRAMPATH") != "O":
             # v0.65 (PRAMPATH): the same spots and the same way to face, tried for a place on the path and then for one clear of it
             spots65, face65 = self.stand_spots(), sc.rng.choice([1, -1])
-            for self.want65 in ((("path", "grass") + (("old",) if SCN.sw65("PRAMPATH") == "C" else ())) if any(e["id"] == "path" for e in sc.S.elements) else (None,)):
+            # v0.66 (PRAMLAST; vision/flaws_v065.md R1, picture 56, the one park picture drawn by PRAMPATH's last try: "The pushchair has left
+            # the path and is on/near the edge of the grass"; its wheels are on the path, the front one at its edge, the man's feet on the
+            # grass). "B": revision 50's rule is no longer tried last (the rule is PRAMPATH's "B": the path, then the grass, nothing else).
+            # "O": v0.65's, the old rule as the last try
+            last66 = ("old",) if SCN.sw65("PRAMPATH") == "C" and SCN.sw66("PRAMLAST") == "O" else ()
+            for self.want65 in ((("path", "grass") + last66) if any(e["id"] == "path" for e in sc.S.elements) else (None,)):
                 p = self.place_with(ep, self.vp, spots65, want_face=face65, extras=pram)
                 if p:
                     break
@@ -5071,6 +5160,9 @@ class RainComing(T):
         p = sc.try_put(ep, self.vp, cands, want_face=self.face_to(cx), accept=accept)
         if not p:
             return False
+        if SCN.sw66("LAMPSKY") != "O" and sc.setting_id == "park" and not self.feel:
+            # v0.66 (LAMPSKY; settings.park_lamp66): the park's lamp post out of the pointing line, now that the line is known
+            self.lamp_sky66(p, box)
         sc.checks[f"{ep}_looks_at_clouds"] = sc.gaze_ok(p, box)
         self.ent("Dark clouds are coming", ["dark clouds", "storm clouds", "clouds", "cloudy", "storm", "gray sky"], "clouds", ["clouds_dark"])
         if self.feel:
@@ -5220,6 +5312,66 @@ def _rain_line_clear(self, p, box, corridor=18, half_angle=28.0):
 
 
 RainComing.line_clear = _rain_line_clear
+
+
+def _rain_lamp66(self, p, box):
+    """v0.66 (LAMPSKY; settings.park_lamp66, where the rule is written out): the pointer p is placed and his line is known. A park's lamp
+    post whose head is within LAMP66_DEG degrees of the line, short of the top of the cloud bank, goes to the first of LAMP66_SPOTS that
+    is clear of the line and of everything placed, or out of the picture. A lamp post with something scored at its head stays."""
+    from . import settings as ST66
+    sc = self.sc
+    lamp = next((e for e in sc.S.elements if e["id"] == "lamp" and e.get("bbox")), None)
+    side = next((s for s in ("L", "R") if p.has_anchor(f"fingertip_{s}")), None)
+    if lamp is None or not side or not (p.has_anchor(f"hand_{side}_grip") and p.has_anchor("chest")):
+        return
+    tip, hand, chest = p.anchor(f"fingertip_{side}"), p.anchor(f"hand_{side}_grip"), p.anchor("chest")
+
+    def unit(a, b):
+        dx, dy = b[0] - a[0], b[1] - a[1]
+        n = math.hypot(dx, dy) or 1.0
+        return dx / n, dy / n
+    u1, u2 = unit(hand, tip), unit(chest, tip)
+    ux, uy = u1[0] + u2[0], u1[1] + u2[1]
+    n = math.hypot(ux, uy) or 1.0
+    ux, uy = ux / n, uy / n
+    if uy >= 0:
+        return
+    dfar = (box[1] - tip[1]) / uy
+
+    def off(b):
+        """The least angle between the line and the head of a lamp post whose box is b."""
+        out = 180.0
+        for qx, qy in (((b[0] + b[2]) / 2, b[1] + 8), ((b[0] + b[2]) / 2, b[1] + 40), (b[0], b[1] + 24), (b[2], b[1] + 24)):
+            dx, dy = qx - tip[0], qy - tip[1]
+            d = math.hypot(dx, dy) or 1.0
+            if d < dfar:
+                out = min(out, math.degrees(math.acos(max(-1.0, min(1.0, (dx * ux + dy * uy) / d)))))
+        return out
+    b0 = lamp["bbox"]
+    if off(b0) >= ST66.LAMP66_DEG:
+        return
+    head = (b0[0] - 24, b0[1] - 70, b0[2] + 24, b0[1] + 70)
+    if any(sc.overlap(head, b) > 0 for k, b, _ in sc.scored_boxes(ignore=(getattr(p, "id", None),)) if "cloud" not in k):
+        return
+    taken = [a.bbox() for a in sc.assets.values()] + [e["bbox"] for e in sc.svgs.values() if e.get("bbox")]
+    # the post's old place stays closed, as revision 24 closed it (scene.rev14_ok: nobody across a lamp post's middle, whatever the depth),
+    # so that the pond's rule (scene.heads_off62) and those placed after the pointer find the ground they found before. (Without it the
+    # pointer of picture 82, whom the pond's rule could not move while the post stood there, went 276 units to the post's old place.)
+    # (As a pointing line of nobody's down the post's middle: it holds for people and animals, 34 units each side where revision 24 has
+    # 26 to 31, and not for the fillers, which stood beside the post before: a lane there took the bush beside it out of picture 82.)
+    sc.point_lines.append((((b0[0] + b0[2]) / 2, 0.0), ((b0[0] + b0[2]) / 2, float(D.H)), None))
+    for x, y in ST66.LAMP66_SPOTS:
+        s = sz(y)
+        nb = (x - 30 * s, y - 536 * s, x + 30 * s, y)
+        g = (nb[0] - 30, nb[1] - 30, nb[2] + 30, nb[3] + 24)
+        if off(nb) < ST66.LAMP66_DEG or any(sc.overlap(g, b) > 0 for b in taken):
+            continue
+        ST66.park_lamp66(sc.S, (x, y))
+        return
+    ST66.park_lamp66(sc.S, None)
+
+
+RainComing.lamp_sky66 = _rain_lamp66
 
 
 class CatStalksBird(T):
@@ -8096,6 +8248,7 @@ class WaterUpward(WaterFlowers):
 # v0.57 (the switch PANFLOW; vision/flaws_v056.md R2): how far inside the rim the sheet's top edge lies, as a part of the way to the pan's
 # middle; how far the sheet drifts the way it leaves, as a part of its fall; and how narrow its end is, as a part of its width at the rim
 PAN57_IN, PAN57_DRIFT, PAN57_END = 0.13, 0.10, 0.34
+PAN66_END, PAN66_POW = 0.16, 0.5        # v0.66 (PANPOUR "B", the comment in _pan_sheet57)
 
 
 def _pan_sheet57(p, s, length):
@@ -8112,8 +8265,18 @@ def _pan_sheet57(p, s, length):
     drift = (1 if m0[0] >= cx else -1) * PAN57_DRIFT * L
     ey = m0[1] + L * 0.92
 
+    # v0.66 (the scene's switch PANPOUR of sw66; vision/flaws_v065.md, picture 16: "The amount of water pouring from a shallow pan looks
+    # larger than the pan could hold"; "how so much water came from a pan is unclear" in an earlier screen: 2 readings of 45 since v0.57).
+    # The sheet is 23 units wide just under the rim, where the pan's dark inside is 64 across, and about 115 long before its drops, and
+    # it shows 1.8 times as many pixels of water as the pan shows of its inside (1376 for 743 in picture 16). "B": it leaves the rim as
+    # wide as it did, on the same anchors, and ends where it did, but narrows sooner and to a thinner end (PAN66_END of its width for
+    # PAN57_END, by the power PAN66_POW of the way down for 0.8): 887 pixels of water in picture 16, 0.64 of what it was. "O": v0.65's.
+    # NOT TAKEN (vision/isolation_v066.md): the water called odd in 10 of 24 readings, then 14 of 24 (its amount 5, then 6; a steady or
+    # long stream from a pan 3, then 7); watering with a frying pan is the main reading in all 48.
+    end_, pow_ = (PAN66_END, PAN66_POW) if SCN.sw66("PANPOUR") != "O" else (PAN57_END, 0.8)
+
     def side(q, t):
-        k = 1.0 - (1.0 - PAN57_END) * t ** 0.8
+        k = 1.0 - (1.0 - end_) * t ** pow_
         return (m0[0] + drift * t * t + (q[0] - m0[0]) * k, q[1] + (ey - 7 * s - q[1]) * t)
     N = 16
     ea = [side(rim[0], k / N) for k in range(N + 1)]
@@ -8989,6 +9152,18 @@ class SquareWheel(T):
         a, b = sorted(("hand_L_grip", "hand_R_grip"), key=lambda n_: -A[n_]["depth_m"])
         return p.pt(A[a]["px"]), p.pt(A[b]["px"])
 
+    # v0.66 (BARROWPUSH "B", the comment in _barrow58): how far the barrow's pusher leans into it, in degrees.
+    BARROW66_LEAN = float(__import__("os").environ.get("TPDB_BARROW66_LEAN", "7"))
+
+    @staticmethod
+    def _lean66(p, deg):
+        """v0.66 (BARROWPUSH "B"): turn the placed walker p `deg` degrees (clockwise in the picture) about the foot it has on the ground,
+        the lower of its two foot anchors, as library.Placed draws a turned figure (rot)."""
+        A = p.m["anchors"]
+        p.rot = None
+        fx, fy = max((p.pt(A[n_]["px"]) for n_ in ("foot_L", "foot_R")), key=lambda q: q[1])
+        p.rot = (deg, fx, fy)
+
     def _barrow58(self, X, Y, s, f, tray):
         """One spot for the wheeled barrow: (X, Y) is the ground point under its wheel, as for the parked one. True when it is placed."""
         sc = self.sc
@@ -8996,16 +9171,32 @@ class SquareWheel(T):
             return False        # (nobody is free to wheel it: no barrow, as there is no bicycle without its owner)
         wheel = "C" if SCN.sw58("BARROW") == "HC" else None
         v = self.v58
+        # v0.66 (vision/flaws_v065.md R3; the scene's switch BARROWPUSH of sw66). The figure, its hands on the grips and the barrow are one
+        # drawing in both views, each the other's mirror image (v0.65's picture 42 is picture 05 turned over), and the drawing is as the
+        # template means it: he faces the wheel, a fist on each grip. In the screens of v0.60 to v0.65 (31 readings, counted by the way
+        # the reader has him go) the barrow was pushed in 21 of 21 where he goes left and in 8 of 10 where he goes right; the two that
+        # doubted are the last two screens' readers of picture 42 ("his feet and stride seem to point left", v0.64; "he is pulling it
+        # rather than pushing it", v0.65). The doubt is the walk's (castlib WALK64, not taken), so the one change offered here needs no
+        # new pose: "B" the figure leans into the barrow, turned BARROW66_LEAN degrees about its leading foot toward the wheel (the dog
+        # walker's trunk leans 7 as posed), and the barrow follows the hands as it did. "O": v0.65's.
+        # (Tried and left, a rule for the side: with the handles to the right only, so that he always goes left, picture 42 is dealt on
+        #  another layout, its pusher at the path's edge and the barrow on the grass, and in a park with a dog walker and a reader 2 seeds
+        #  of 12 place for 5; with the handles to the right first at each spot, 1 of 24 placed barrows turns, and not picture 42's.)
+        lean66 = self.BARROW66_LEAN if SCN.sw66("BARROWPUSH") != "O" else 0.0
         for ff in (f, -f):
             mirror = sc.mirror_for(v, -ff)          # the figure stands at the handles, on the side ff of the wheel, and faces the wheel
             Yp = Y + BARROW58H["front"] * s
             p = sc.placed(v, X, Yp, mirror, None, "owner58")
+            if lean66:
+                self._lean66(p, -ff * lean66)
             near, far = self._hands58(p)
             # the barrow is as large as the near hand's height asks, and the figure stands where that hand is on the near grip
             sb = (Y - near[1]) / -D.barrow_grip58(0.0, 0.0, 1.0, ff, wheel)[1]
             if not BARROW58H["size"][0] <= sb / s <= BARROW58H["size"][1]:
                 continue
             p = sc.placed(v, X + (D.barrow_grip58(X, Y, sb, ff, wheel)[0] - near[0]), Yp, mirror, None, "owner58")
+            if lean66:
+                self._lean66(p, -ff * lean66)
             near, far = self._hands58(p)
             svg, bb = D.wheelbarrow_held58(X, Y, sb, ff, far=(far[0] - near[0], far[1] - near[1]), wheel58=wheel, tray=tray)
             if not sc.S.walkable(p.X, p.Y) or not sc.fits(p.bbox(), limit=0.12) or not sc.lanes_ok(p):
