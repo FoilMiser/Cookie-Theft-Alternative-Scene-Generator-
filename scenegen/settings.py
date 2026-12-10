@@ -261,6 +261,12 @@ def _sw66(name):
     return _SCN.sw66(name)
 
 
+def _sw67(name):
+    """v0.67's switch NAME for the record being built (scene.sw67)."""
+    from . import scene as _SCN
+    return _SCN.sw67(name)
+
+
 # v0.45 (revision 43; bench round 1): SLIDE45 "B": the slide's ladder is the frame's own end, in the frame's red, its near rail running on up into the
 # hand rail over the deck (draw.slide ladder3); "O" as revision 42, a slate ladder leaning across the red upright ("drawn in front of/beside the red
 # frame", "slightly separate from/behind the red frame", "slanted and separate from the frame": three of six readers)
@@ -293,6 +299,24 @@ def swing_frame(dx, w_=0, side=False):
     sw += D.stroke(D.poly_d([(1292 + dx, 845), (1330 + dx, 468)]), C["slate"], 12) + D.stroke(D.poly_d([(1368 + dx, 845), (1330 + dx, 468)]), C["slate"], 12)
     sw += D.stroke(D.poly_d([(1130 + dx - w_, 470), (1340 + dx, 470)]), C["slate"], 13)
     return sw, (1090 + dx - w_, 460, 1378 + dx, 850), (1070 + dx - w_, 760, 1400 + dx, 930)
+
+
+# v0.67 (the scene's switch SWINGSIDE; vision/flaws_v066.md R4): the garden's swing frame seen from its END, for a child who swings along
+# the picture (templates.Swing.side67): ONE plain A, its two legs spread on the ground on one line, and the beam's end a round cap where
+# they meet. (v0.61's side view, swing_frame side=True, drew a near A and a far A with a short beam running back between them: "The swing
+# frame is drawn at an angle and looks narrow", "a very short top bar", 6 of its 8 readers.) END67_W is half the A's width on the ground.
+# (Not taken: SWINGSIDE's default is "O"; 23 of 24 readings called this frame odd or incomplete, templates.Swing.SIDE67.)
+END67_W = float(__import__("os").environ.get("TPDB_END67_W", "92"))
+
+
+def swing_end67(ax, w=None):
+    """The frame as SVG, its box and the ground its feet keep clear; `ax` is where the beam is, across."""
+    w = END67_W if w is None else w
+    top, foot = 470, 845
+    sw = D.stroke(D.poly_d([(ax - w, foot), (ax, top), (ax + w, foot)]), C["slate"], 12)
+    sw += D.circ(ax, top, 10, C["slate"])
+    return sw, (ax - w - 10, 456, ax + w + 10, 853), (ax - w - 30, 760, ax + w + 22, 930)
+
 
 def path_edges(left, right, y0=640, y1=1010, step=10):
     """Sample two cubic Bezier edges of a winding path into (y, left x, right x) rows."""

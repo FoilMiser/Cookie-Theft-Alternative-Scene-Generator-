@@ -1279,9 +1279,9 @@ class Swing(T):
         self.p = sc.person(KIDS)
         # revision 7: facing the viewer, between the two ropes (turned three-quarters, one rope ran
         # through the child's head and the feet stuck out past the seat)
-        # (v0.61, SWING "C": side on, for a swing seen from its side)
+        # (v0.61, SWING "C": side on, for a swing seen from its side; v0.67, SWINGSIDE: the same)
         self.vp = sc.need(self.p, "sit_swing", sc.rng.choice(["happy", "laughing", "smile"]),
-                          90 if SCN.sw61("SWING") == "C" else 0 if SCN.PLACEMENT_REV >= 7 else 45)
+                          90 if SCN.sw61("SWING") == "C" or SCN.sw67("SWINGSIDE") != "O" else 0 if SCN.PLACEMENT_REV >= 7 else 45)
 
     # v0.61 (vision/flaws_v060.md O2; the scene's switch SWING): the child faced us and swung along the beam (`swung`, below), which no swing
     # does ("the child is swinging sideways across the picture although the child faces us", v060 pic_51; six pictures).
@@ -1442,10 +1442,101 @@ class Swing(T):
         self.act(self.p, "on the swing", ["on the swing", "swinging", "playing on the swing", "sitting on a swing"], "swing", [ep])
         return True
 
+    # v0.67 (vision/flaws_v066.md R4; the scene's switch SWINGSIDE of sw67): "the girl appears roughly still but motion lines suggest movement"
+    # (v066 pic_02), "the swing could be read as moving or simply hanging still" (pic_81). From the front a swing's ropes cannot lean; from
+    # its side they do. "B": the swing from its side. The frame is ONE plain A seen from its end (settings.swing_end67), SIDE67["ax"] to the
+    # house's side of the old frame's middle (its foot there 29 beyond where the old frame's stood). The child in profile is swung
+    # SIDE67["tilt"] degrees out, toward the path and beyond the A's leg, so that neither the child nor the rope crosses the frame; the
+    # taller child's feet end 20 short of the path's edge (with the A 43 from the middle its shoes lay on that line). ONE rope shows
+    # (the far one lies behind it), from the beam's end through both hands to the board under the thighs. The short arcs of
+    # SIDE67["arcs"] (how far from the rope's length, and from how many degrees behind the rope to how many) trail the seat and the
+    # child's back on the side they came from, in the air between the child and the leg, none under the frame.
+    # SIDE67["rope"]: how much longer the rope is than the standing swing's, so that the taller child's head comes clear below the
+    # fence's foot (with the standing swing's length its hair lay along that line). SIDE67["ahead"]: the room ahead of the child's
+    # feet that nobody else may stand in or reach into (the frame's box when it is placed, the ground, and the air for whoever comes
+    # later; v0.61's "C" had 60 and the ground only). It lies over the path's near side.
+    # "C": the same drawing turned round: the A SIDE67["axc"] to the path's side of the old frame's middle (its foot there where the old
+    # frame's stood) and the child swung out away from the path, over the lawn, where the lawn's bench and the child of a kite in the
+    # tree stand.
+    # "O": v0.66's (forward61). side61, above, is v0.61's "C" and stays as it was (a near and a far A with a short beam between them: 6
+    # of its 8 readers found that frame odd, 7 the child close to its legs or hard to place against them).
+    # NOT TAKEN (v0.67's test, vision/isolation_v067.md): "B" ended the doubt whether the swing moves (8 of 24 readings, then 0; "high"
+    # said in 22), but its frame was called odd or incomplete in 23 of 24 ("no crossbar" in 21) and its single rope in 23. The default is
+    # "O". "C" was not tested.
+    SIDE67 = dict(tilt=36, rope=25, ax=72, axc=43, ahead=100, arcs=((5, 6.5, 14.5), (-30, 9, 15.5), (-64, 11, 16)))
+    SIDE67.update(__import__("json").loads(__import__("os").environ.get("TPDB_SWINGSIDE67_P", "{}")))
+
+    def side67(self, ep, A):
+        sc = self.sc
+        from .settings import swing_end67
+        P_ = self.SIDE67
+        d_ = -1 if SCN.sw67("SWINGSIDE") == "C" else 1          # "B": the child swung out toward the path; "C": away from it
+        tilt = P_["tilt"]
+        pivot = (A["seat"][0] - d_ * P_["axc" if d_ < 0 else "ax"], 472)
+        R0 = A["seat"][1] - pivot[1] + P_["rope"]
+        a_ = math.radians(tilt * d_)
+        ux, uy = math.cos(a_), -math.sin(a_)   # along the seat board, from its front end to its back end
+        nx, ny = math.sin(a_), math.cos(a_)    # down the rope, from the beam
+        bx, by = pivot[0] + R0 * nx, pivot[1] + R0 * ny          # the middle of the board's top
+        p = sc.placed(self.vp, 0, 0, sc.mirror_for(self.vp, d_), depth_y=A["depth"] - 1, eid=ep)
+        s = sz(A["depth"])
+        # the board lies under the thighs, its middle under the hands; the figure is turned with the rope, so both hands lie on the rope's line
+        ax, ay = p.anchor("seat")
+        hx = (p.anchor("rope_L")[0] + p.anchor("rope_R")[0]) / 2
+        under = _under50(sc.lib, p, p.v)
+        off = hx - ax                          # (before the figure is turned) how far ahead of its seat anchor the hands are
+        tx, ty = bx - off * ux - under * nx, by - off * uy - under * ny
+        p.move_anchor_to("seat", (tx, ty))
+        p.rot = (-tilt * d_, tx, ty)
+        if not sc.fits(p.bbox(), limit=0.15):
+            return False
+        sw, sbb, sbl = swing_end67(pivot[0])
+        pb = p.bbox()
+        fx0, fx1 = (pb[0] - P_["ahead"], pb[0] + 10) if d_ < 0 else (pb[2] - 10, pb[2] + P_["ahead"])      # the room ahead of the feet, across
+        box = (min(fx0 - 4, sbb[0]), sbb[1], max(fx1 + 4, sbb[2]), sbb[3])
+        if not sc.fits(box, ignore=(ep,), limit=0.02):
+            return False
+        sc.assets[ep] = p
+        for e in sc.S.elements:
+            if e["id"] == "swing":
+                e["svg"], e["bbox"] = sw, sbb
+        sc.S.blocked.append((min(sbl[0], fx0), sbl[1], max(sbl[2], fx1), sbl[3]))
+        # nor may anybody placed later reach into the air ahead of the child's feet, from nearer ground (a kicker's head, in picture 81)
+        sc.airzones.append((fx0, pb[1] - 20, fx1, pb[3] + 30))
+        sc.S.elements = [e for e in sc.S.elements if e["id"] != "swing_seat"]
+        sc.legib_ok.add(("swing", ep))
+        near = p.anchor("rope_R") if not p.mirror else p.anchor("rope_L")
+        hw = 20 * s
+        # behind the child: the rope from the beam down to the board, and the board; in front: the rope from the near hand on down
+        back = D.line(pivot[0], pivot[1], bx, by, D.OUT, 4.4)
+        ang = math.degrees(math.atan2(uy, ux))
+        mx, my = bx + 5 * nx, by + 5 * ny
+        back += f'<g transform="rotate({ang:.2f} {mx:.2f} {my:.2f})">' + D.rect(mx - hw, my - 5.5, 2 * hw, 12, C["red"], 3) + '</g>'
+        front = D.line(near[0], near[1], bx, by + 1, D.OUT, 4.4)
+        arcs, axs, ays = "", [], []
+        for dr, b0, b1 in P_["arcs"]:
+            R_ = R0 + dr
+            pts_ = [(pivot[0] + d_ * R_ * math.sin(math.radians(tilt - b0 - (b1 - b0) * i / 6)), pivot[1] + R_ * math.cos(math.radians(tilt - b0 - (b1 - b0) * i / 6)))
+                    for i in range(7)]
+            arcs += (f'<path d="{D.poly_d(pts_)}" fill="none" stroke="{D.OUT}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" '
+                     f'stroke-opacity="0.7"/>')
+            axs += [q[0] for q in pts_]
+            ays += [q[1] for q in pts_]
+        xs = [pivot[0], bx - hw, bx + hw, near[0]]
+        bb = (min(xs) - 6, pivot[1] - 6, max(xs) + 6, by + hw * abs(uy) + 14)
+        sc.svg(sc.eid("swingseat"), "Swing seat and ropes", back, A["depth"] - 2, bb, "setting")
+        sc.svg(ep + "_rope", "The rope from the near hand down, in front of the child", front, A["depth"] + 0.6, bb, "background")
+        if arcs:
+            sc.svg(ep + "_arcs", "Motion lines behind the swing", arcs, A["depth"] - 5, (min(axs) - 2, min(ays) - 2, max(axs) + 2, max(ays) + 2), "background")
+        self.act(self.p, "on the swing", ["on the swing", "swinging", "playing on the swing", "sitting on a swing"], "swing", [ep])
+        return True
+
     def place(self):
         sc = self.sc
         A = sc.S.anchors["swing"]
         ep = sc.eid("swinger")
+        if SCN.sw67("SWINGSIDE") != "O":
+            return self.side67(ep, A)           # v0.67 (SWINGSIDE): see SIDE67
         if SCN.sw61("SWING") == "B" and SCN.sw66("SWINGFWD") != "O":
             return self.forward66(ep, A)        # v0.66 (SWINGFWD): see FWD66
         if SCN.sw61("SWING") in ("B", "C"):
@@ -2955,6 +3046,75 @@ def _run_bench66(sc, p):
     return not (b[0] - h / 6 < q[2] and b[2] + h / 6 > q[0] and p.Y - 10 <= q[1] <= p.Y + RUNBENCH65 * h)
 
 
+# v0.67 (the scene's switch RUNNEAR of sw67; vision/flaws_v066.md R2, picture 69 for the third time: "about to run into or jump over it").
+# The list's lead is his depth, not the bench. In v0.66's screen and drawing test a jump, a leap or a hover was offered where his ground
+# line stood at Y 669 to 702 (12 of 24 readings, and the screen's own; at 636 two of five had him float) and never where it stood at 884
+# to 991 (0 of 21 readings); no picture had him between. But in the foreground that test's readers had him run into or trample the park's
+# flower bed (5 of 19 readings: 4 of 5 with the bed 2 units ahead of his front edge, 1 of 4 with it 0.64 of his height ahead, and at 0.57
+# two of five named it as where he heads) and run into, through or bump into the woman who feeds the birds (4: three of five with her
+# 1.28 heights ahead and her birds 1.67 to 1.86, the other two of those five had him startle the birds). No picture shows a thing ahead
+# of him of which nothing is said, so the readings give no distance; RUNNEAR67_AHEAD is the list's own figure.
+# "B": the runner is set down in the foreground with his way clear:
+#   his ground line at RUNNEAR67_Y or lower in the picture (880 is also the line in front of the park's bench, and every setting's bench
+#   stands behind it);
+#   his box and his shadow off the flower bed's box, and nothing in the box ahead of him (_run_way67: from his front edge RUNNEAR67_AHEAD of
+#   his height forward, from his head down to his ground line): no figure, animal or seeds of another event, no bed, no bench. What is
+#   placed after him keeps out of that box as out of a walker's lane (it is added to scene.lanes), the fillers too (a bin, a rock);
+#   and a place where scene.heads_off62 leaves him (_run_stays67). When the picture stands it moves a figure whose head lies across the
+#   pond's front edge, or whose box meets the pond's outline, by up to 70 units in depth or 420 to the side, and a runner set down in
+#   front of the pond with his way clear was then carried to where it was not ("W" is "B" without this line).
+# First those of the usual eighty spots that keep all this, in their own order, so that a runner whom v0.66 set down there keeps his
+# place; then RUNNEAR67_MORE more spots on that strip for him alone (as far from the picture's sides as the usual spots, his middle 110
+# units or more; the random state put back, so that whoever is placed after him is dealt the spots v0.66 dealt); and as the last try the
+# eighty spots with no rule, which is v0.66's own place for him, and nothing is kept out of his way there: the rule gives no layout up.
+# `near67` of the template says which of the three placed him ("rule", "more", "last"). "D": the depth alone, in the first two tries.
+# "T": as "B", and no tree drawn in the box ahead of him. In the park the ground that "B" leaves him lies between the pond and the big
+# tree: placed first he runs at its trunk in 11 of 14 places of the first two tries (the trunk 0.06 to 0.83 of his height ahead, its foot
+# 120 to 200 units behind his line), and placed after the woman who feeds the birds, in a park with a bench, his hand is 11 to 19 units
+# short of the trunk or over it in 5 of 6 pairs. With "T" the last try draws 10 and 8 of 12 where "B" draws 4 and 6, and the others
+# stand at the picture's side.
+# "O": v0.66's placing.
+# (Not tried: the other way of running. In v0.66's picture 69 the only foreground place has him run at the woman who feeds the birds.)
+# TAKEN, "B" (v0.67's test, vision/isolation_v067.md; the counts are in scene.py's header for revision 61). "W", "D" and "T" were not
+# tested by readers.
+RUNNEAR67_Y = float(__import__("os").environ.get("TPDB_RUNNEAR67_Y", "880"))
+RUNNEAR67_MORE = 240
+RUNNEAR67_AHEAD = float(__import__("os").environ.get("TPDB_RUNNEAR67_AHEAD", "1.5"))
+
+
+def _run_way67(sc, p, f, ep):
+    """RUNNEAR: the box ahead of the runner p (element ep) who runs to the side f, or None where his way is not clear. The box reaches from
+    his front edge RUNNEAR67_AHEAD of his height forward (cut at the picture's side) and from his head down to his ground line. Not clear:
+    his own box or his shadow on the flower bed's box; or in the box ahead the bed, the bench, a figure or an animal, a thing that another
+    event drew (seeds), a filler (a bin). The pond is not asked."""
+    b = p.bbox()
+    h = b[3] - b[1]
+    x0, x1 = (b[2], min(float(D.W), b[2] + RUNNEAR67_AHEAD * h)) if f > 0 else (max(0.0, b[0] - RUNNEAR67_AHEAD * h), b[0])
+    way = (x0, b[1], x1, max(p.Y, b[1] + 1.0))
+    cx, cy, rx, ry = p.own_shadow()
+    own = (min(b[0], cx - rx), b[1], max(b[2], cx + rx), max(b[3], cy + ry))
+
+    def hit(a, q):
+        return min(a[2], q[2]) > max(a[0], q[0]) and min(a[3], q[3]) > max(a[1], q[1])
+    for e in sc.S.elements:
+        if e.get("bbox") and ((e["id"] in ("flowers", "bench") and hit(way, e["bbox"])) or (e["id"] == "flowers" and hit(own, e["bbox"]))):
+            return None
+    if any(k != ep and hit(way, a.bbox()) for k, a in sc.assets.items()):
+        return None
+    if any(k != ep and e.get("bbox") and (e["role"] == "filler" or (k in sc.ev_of and e["role"] in ("scored", "setting"))) and hit(way, e["bbox"])
+           for k, e in sc.svgs.items()):
+        return None
+    return way
+
+
+def _run_stays67(sc, p):
+    """RUNNEAR: will scene.heads_off62 leave the runner p where he is set down? (It moves a figure whose head lies across the front edge of
+    the pond or of the stall, and since v0.63 one whose box meets the pond's outline, that one by up to 420 units to the side.)"""
+    if SCN.sw62("HEADEDGE") == "O" or sc.setting_id not in ("park", "street"):
+        return True
+    return not sc.head_edge62(p) and not (SCN.sw63("POND") != "O" and sc.body_edge63(p))
+
+
 class Run(T):
     id = "run"
     settings = ("park", "street", "playground")
@@ -2998,18 +3158,55 @@ class Run(T):
                 return False
             got["lines"] = (svg, bb)
             return True
-        if SCN.sw66("RUNBENCH") != "O":
-            p66 = sc.try_put(ep, self.vp, self.stand_spots(), want_face=want, accept=accept)
-            if not p66 and got.get("bench66"):
-                # v0.66 (RUNBENCH): the rule refused a place and the eighty spots held no other. More spots for the runner alone, so that
-                # the layout and all that is placed before him are kept (v0.65's picture 69 took another layout without this, and its fed
-                # birds came to stand just above the bench's top rail)
-                p66 = sc.try_put(ep, self.vp, self.stand_spots(n=RUNBENCH66_MORE), want_face=want, accept=accept)
-            if not p66:
+        if SCN.sw67("RUNNEAR") != "O":
+            # v0.67 (RUNNEAR, above): in the foreground with his way clear ("D": in the foreground); v0.66's own place is the last try
+            way67 = SCN.sw67("RUNNEAR") != "D"
+
+            def near67(p):
+                if not accept(p):
+                    return False
+                got["way67"] = _run_way67(sc, p, want, ep) if way67 else None
+                if way67 and (got["way67"] is None or not (SCN.sw67("RUNNEAR") == "W" or _run_stays67(sc, p))):
+                    return False
+                # ("T": and no tree drawn in the box ahead of him; see the note on "T" above)
+                return SCN.sw67("RUNNEAR") != "T" or sc.setting_clear(got["way67"], only=("tree", "tree_small"))
+            spots67 = self.stand_spots()
+            self.near67 = "rule"
+            p67 = sc.try_put(ep, self.vp, [q for q in spots67 if q[1] >= RUNNEAR67_Y], want_face=want, accept=near67)
+            if not p67:
+                # (v0.66's place for him is looked up first, and nothing is placed by it: where the eighty spots hold none, the layout is
+                #  given up as v0.66 gave it up. With the more spots tried there as well, v0.66's picture 107 took its first layout and
+                #  not its seventh.)
+                old67 = []
+                sc.try_put(ep, self.vp, spots67, want_face=want, accept=lambda p: bool(not old67 and accept(p) and sc.lanes_ok(p) and old67.append(p)))
+                if not old67:
+                    return False
+                st67 = sc.rng.getstate()
+                more67 = self.stand_spots(y_range=(RUNNEAR67_Y, D.H - 12), n=RUNNEAR67_MORE)
+                sc.rng.setstate(st67)
+                self.near67 = "more"
+                p67 = sc.try_put(ep, self.vp, more67, want_face=want, accept=near67)
+                if not p67:
+                    self.near67 = "last"
+                    p67 = sc.try_put(ep, self.vp, [(old67[0].X, old67[0].Y)], want_face=want, accept=accept)
+            if not p67:
                 return False
+            if way67 and self.near67 != "last":
+                # and what is placed after him keeps out of the box ahead of him as out of a walker's lane (scene.rev14_ok; a filler too)
+                sc.lanes.append((got["way67"], sc.placing))
         else:
-            if not sc.try_put(ep, self.vp, self.stand_spots(), want_face=want, accept=accept):
-                return False
+            if SCN.sw66("RUNBENCH") != "O":
+                p66 = sc.try_put(ep, self.vp, self.stand_spots(), want_face=want, accept=accept)
+                if not p66 and got.get("bench66"):
+                    # v0.66 (RUNBENCH): the rule refused a place and the eighty spots held no other. More spots for the runner alone, so that
+                    # the layout and all that is placed before him are kept (v0.65's picture 69 took another layout without this, and its fed
+                    # birds came to stand just above the bench's top rail)
+                    p66 = sc.try_put(ep, self.vp, self.stand_spots(n=RUNBENCH66_MORE), want_face=want, accept=accept)
+                if not p66:
+                    return False
+            else:
+                if not sc.try_put(ep, self.vp, self.stand_spots(), want_face=want, accept=accept):
+                    return False
         if "lines" in got:
             svg, bb = got["lines"]
             sc.airzones.append(bb)      # and nobody placed later stands in them
@@ -5603,6 +5800,12 @@ class StuckInTree(T):
                     # v0.62 (BOUGH; _bough62): the ball on a branch that comes out from behind the leaves, its inner rim behind them
                     # (all in one drawing, as the ball, its twig and its leaves were: the area it covers sets how hard the item is. `wide` keeps the
                     #  share of it that stands off in grey)
+                    if SCN.sw67("TREEHOLD") != "O":
+                        # v0.67 (TREEHOLD; _ball_hold67): no branch; the ball in an opening in the leaves, its lowest eighth behind a leaf bump
+                        # (still one drawing, and about as large as v0.66's). Where the crown has no room for the opening, v0.66's drawing
+                        h67 = _ball_hold67(T_, x, y, r, side)
+                        if h67:
+                            return h67[0] + D.beach_ball(x, y, r, C["blue"], wide=BALL62_WIDE) + h67[1], (x - r, y - r, x + r, y + r)
                     br62, fr62, _ = _bough62(T_, (x + side * 0.9 * r, y + 1.14 * r), (x - side * 1.75 * r, y + 1.12 * r), 0.44 * r, rr=0.74 * r,
                                              under=(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r:.1f}"/>',))      # (v0.63, BOUGH: and over the ball's rim)
                     return br62 + D.beach_ball(x, y, r, C["blue"], wide=BALL62_WIDE) + fr62, (x - r, y - r, x + r, y + r)
@@ -5840,6 +6043,99 @@ def _leaf_clusters(tree, clusters, cid):
         body += "".join(f'<circle cx="{a:.1f}" cy="{b:.1f}" r="{r:.1f}" fill="{LEAF_HI}" stroke="{LEAF_EDGE}" stroke-width="2.6"/>' for a, b, r in parts)
         body += "".join(f'<circle cx="{a:.1f}" cy="{b:.1f}" r="{max(0.5, r - 1.6):.1f}" fill="{LEAF_HI}"/>' for a, b, r in parts)
     return _crown_clip(tree, cid) + f'<g clip-path="url(#{cid})">{body}</g>'
+
+
+# v0.67 (the scene's switch TREEHOLD of sw67; vision/flaws_v066.md R3: a ball "looks slightly pasted on but reads as stuck in the tree", a fish
+# "almost like a cut-out pasted onto the tree", a ball "balanced on a stick rather than tangled in leaves", pictures 43, 86, 87, 88: a level
+# branch from an outlined scallop of leaves, its end free on the flat green, and the thing whole on top of it).
+# "B": no branch. The thing sits in an opening in the leaves: a round of darker green with a thin edge, and bumps of the crown's own green over
+# the opening's lower part and over the thing's lower rim. "O": v0.62's branch (_bough62). The kite and the bird's branch keep _bough62.
+# NOT TAKEN (v0.67's test, vision/isolation_v067.md): the branch called odd 12 of 24 readings, then 0; but the opening named as a thing in
+# 19 of 24 and called a cut-out or given a second reading (a hole in the tree, a nest, a picture of a fish) in 14. The default is "O".
+HOLD67_COL = "#215627"      # the opening's green (grey 71; the crown's is 116 and the ball's blue 98)
+HOLD67_RIM = 7.0            # units of leaves kept between the opening and the crown's outline
+
+
+def _hold67_fits(tree, cx, cy, rx, ry, m=HOLD67_RIM):
+    """v0.67 (TREEHOLD): whether an opening (an ellipse) lies inside the crown with m units of leaves round it."""
+    for i in range(36):
+        t = math.radians(10 * i)
+        px, py = cx + (rx + m) * math.cos(t), cy + (ry + m) * math.sin(t)
+        if not any(math.hypot(px - a, py - b) <= r - D.OW for a, b, r in tree["parts"]):
+            return False
+    return True
+
+
+def _hold67(tree, key, cx, cy, rx, ry, bumps):
+    """v0.67 (TREEHOLD): an opening in the leaves at (cx, cy), rx by ry, and the leaf bumps (x, y, r) that lie over its lower part. Returns the
+    svg that goes behind the thing (the opening, with its edge drawn where no bump lies over it) and the svg that goes in front of it (the
+    bumps, in the crown's own green, drawn inside the opening only: outside it they are the crown)."""
+    col, ow, hid = tree["col"], D.OW * 0.7, f"ho{key}"
+    deep = lambda t: min(math.hypot(cx + rx * math.cos(t) - a, cy + ry * math.sin(t) - b) - (r - ow / 2) for a, b, r in bumps) <= -3.0
+    ta = tb = -math.pi / 2          # (from the top, down either side, to where the edge goes in under a bump)
+    while ta < 1.5 * math.pi and not deep(ta):
+        ta += math.radians(2)
+    while tb > -2.5 * math.pi and not deep(tb):
+        tb -= math.radians(2)
+    n = max(2, int((ta - tb) / math.radians(3)))
+    arc = D.poly_d([(cx + rx * math.cos(tb + (ta - tb) * i / n), cy + ry * math.sin(tb + (ta - tb) * i / n)) for i in range(n + 1)])
+    back = (f'<ellipse cx="{cx:.1f}" cy="{cy:.1f}" rx="{rx:.1f}" ry="{ry:.1f}" fill="{HOLD67_COL}"/>'
+            f'<path d="{arc}" fill="none" stroke="{D.OUT}" stroke-width="{ow:.1f}" stroke-linejoin="round"/>')
+    edge = "".join(f'<circle cx="{a:.1f}" cy="{b:.1f}" r="{r:.1f}" fill="{col}" stroke="{D.OUT}" stroke-width="{ow:.1f}"/>' for a, b, r in bumps)
+    fill = "".join(f'<circle cx="{a:.1f}" cy="{b:.1f}" r="{max(0.5, r - ow * 0.5):.1f}" fill="{col}"/>' for a, b, r in bumps)
+    # (the bumps' green a little way past the opening's edge, so that no dark seam is left under them; their outlines inside the edge only)
+    front = (f'<defs><clipPath id="{hid}"><ellipse cx="{cx:.1f}" cy="{cy:.1f}" rx="{rx + ow / 2:.1f}" ry="{ry + ow / 2:.1f}"/></clipPath>'
+             f'<clipPath id="{hid}w"><ellipse cx="{cx:.1f}" cy="{cy:.1f}" rx="{rx + 3:.1f}" ry="{ry + 3:.1f}"/></clipPath></defs>'
+             f'<g clip-path="url(#{hid}w)">{fill}</g><g clip-path="url(#{hid})">{edge}</g><g clip-path="url(#{hid}w)">{fill}</g>')
+    # (the last fill under the wider clip: under the edges' own clip a hidden edge left a faint mark where it crossed the clip's rim)
+    return back, front
+
+
+def _ball_hold67(tree, x, y, r, side):
+    """v0.67 (TREEHOLD): the opening round the ball in the tree and the leaf bumps over the ball's lower rim (_hold67), or None where the crown
+    has no room for it. side: 1 when the trunk is to the ball's right. The ball's own place and box are not changed."""
+    # (the opening is as large as what v0.66's ball, branch and leaves covered together, 7,236 px at r 31, 5,776 at 27 and 5,028 at 25: the
+    #  area the drawing covers sets how hard the item is, see `wide`)
+    #  (a drawing 3% larger was enough to send v0.66's picture 43 to another layout: an earlier layout's inference score rose from 0.2798 to
+    #   0.2802, over the band's edge at 0.28)
+    rx, ry = 1.375 * r + 5.1, 1.261 * r + 4.7
+    tx, tcy, _ = tree["canopy"]
+    d = math.hypot(tx - x, tcy - y) or 1.0
+    for s in (0.0, 3.0, 6.0, 9.0):          # (moved toward the crown's middle where its edge is near)
+        cx, cy = x + (tx - x) / d * s, y - 0.05 * r + (tcy - y) / d * s
+        if _hold67_fits(tree, cx, cy, rx, ry):
+            # a wide bump under the ball, which hides its lowest eighth, and a small one on either side of it (the ball stays round: two bumps
+            # that met under its middle made its lower rim a point)
+            bumps = [(x + side * 0.22 * r, y + 2.36 * r, 1.6 * r), (x + side * 1.45 * r, y + 1.22 * r, 0.85 * r), (x - side * 1.42 * r, y + 1.30 * r, 0.72 * r)]
+            return _hold67(tree, "%d%d" % (abs(int(x)), abs(int(y))), cx, cy, rx, ry, bumps)
+    return None
+
+
+def _fish_hold67(tree, x, y, k, f):
+    """v0.67 (TREEHOLD): the opening round the fish in the tree (fish of size k at (x, y), facing f) and one wide leaf bump under its belly, or
+    None where the crown has no room. Returns the svg for the tree's own element (the opening and the bump) and the svg that goes over the
+    fish in the fish's own element: the same bump, drawn inside the fish's body only, so that the fish's drawing covers what it covered."""
+    lt, ln, up, dn = 64 * k, 49 * k, 29 * k, 25 * k           # the opening's reach from the fish's middle: tail side, nose side, up, down
+    x0, x1 = (x - lt, x + ln) if f > 0 else (x - ln, x + lt)
+    cy, ry = y + (dn - up) / 2, (up + dn) / 2
+    out = 1 if x >= tree["canopy"][0] else -1
+    for _ in range(40):
+        # (no nearer the crown's edge than HOLD67_RIM: the fish's outer end may then lie over the opening's edge)
+        cx, rx = (x0 + x1) / 2, (x1 - x0) / 2
+        if rx < 40 * k:
+            return None
+        if _hold67_fits(tree, cx, cy, rx, ry):
+            break
+        x0, x1 = (x0, x1 - 2) if out > 0 else (x0 + 2, x1)
+    else:
+        return None
+    bumps = [(x, y + 71 * k, 57 * k)]
+    key = "%d%d" % (abs(int(x)), abs(int(y)))
+    back, front = _hold67(tree, key, cx, cy, rx, ry, bumps)
+    _, front2 = _hold67(tree, key + "f", cx, cy, rx, ry, bumps)
+    over = (f'<defs><clipPath id="hb{key}"><ellipse cx="{x:.1f}" cy="{y:.1f}" rx="{36 * k + D.OW / 2 + 0.6:.1f}" ry="{18 * k + D.OW / 2 + 0.6:.1f}"/></clipPath></defs>'
+            f'<g clip-path="url(#hb{key})">{front2}</g>')
+    return back + front, over
 
 
 def _autumn(sc):
@@ -8862,6 +9158,19 @@ BIKE56 = dict(pose="hold_bike", grip="bike_grip", behind=8.0, size=(0.8, 1.45), 
 # ahead of the wheel the ground is kept clear of other events and of standing things, in units (a walker's own lane is 170 from the foot;
 # at 120 v0.57's tier-4 garden set placed the barrow on none of its seeds, at 90 on its third, as with no lane at all).
 BARROW58H = dict(pose="walk_dog", expr="smile", size=(1.1, 1.65), front=3.0, lane=90.0)
+# v0.67 (the scene's switch BARROWPOSE of sw67; vision/flaws_v066.md R1): whoever wheels the barrow stands in a pose of its own,
+# `push_barrow` (castlib.actions, TPDB_PUSH67: the trunk leans into the push, both arms go down and forward to the grips, the rear leg
+# is stretched back and the leading knee bent), and v0.66's turn of the whole figure (BARROW66_LEAN) is not added to it. "O": v0.66's,
+# the dog walker's pose turned 7 degrees.
+# NOT TAKEN (v0.67's test, vision/isolation_v067.md): not shown. Drawn as v0.66 draws it, the figure pushed the barrow in 24 of 24
+# readings of six new pictures in which it goes right (three with the man with the beard); with the new pose in 23 of 24, and two
+# readings called the handles stretched. The default is "O", and the release's cast has no `push_barrow`.
+BARROW67_POSE = "push_barrow"
+
+
+def _barrow_pose67():
+    """The pose of whoever wheels the barrow: v0.67's own (BARROWPOSE) or the dog walker's (BARROW58H)."""
+    return BARROW67_POSE if SCN.sw67("BARROWPOSE") != "O" else BARROW58H["pose"]
 
 
 class SquareWheel(T):
@@ -8882,7 +9191,7 @@ class SquareWheel(T):
             # revision 52 (BARROW58H): whoever wheels the barrow is cast with everybody else, as the bicycle's owner is
             # (a record of revision 51 built again for the bench casts the figure when the barrow is placed, _owner58)
             self.own58 = self.sc.person(GROWN, avoid=(SCN.WORKER,))
-            self.v58 = self.sc.need(self.own58, BARROW58H["pose"], BARROW58H["expr"], 90)
+            self.v58 = self.sc.need(self.own58, _barrow_pose67(), BARROW58H["expr"], 90)
 
     def place(self):
         sc = self.sc
@@ -9141,7 +9450,7 @@ class SquareWheel(T):
             pool = sorted(f_ for f_ in sc.lib.people(GROWN) if f_ not in sc.fams and f_ != SCN.WORKER)
             self.own58 = rng.choice(pool) if pool else None
             if self.own58:
-                self.v58 = sc.need(self.own58, BARROW58H["pose"], BARROW58H["expr"], 90)
+                self.v58 = sc.need(self.own58, _barrow_pose67(), BARROW58H["expr"], 90)
                 sc.lib.ensure([self.v58], log=lambda *a: None)      # (cast after the plan's variants were rendered)
         return self.own58
 
@@ -9164,6 +9473,13 @@ class SquareWheel(T):
         fx, fy = max((p.pt(A[n_]["px"]) for n_ in ("foot_L", "foot_R")), key=lambda q: q[1])
         p.rot = (deg, fx, fy)
 
+    def _grips67(self, p):
+        """v0.67 (BARROWPOSE): the two grip points of whoever wheels the barrow, the one that sets the barrow's size first. In the dog
+        walker's pose that is _hands58's order. In the pusher's own pose, where the fists are side by side, it is the hand on the camera's
+        side, which is the lower of the two in the picture, as the near handle is."""
+        a, b = self._hands58(p)
+        return (b, a) if SCN.sw67("BARROWPOSE") != "O" else (a, b)
+
     def _barrow58(self, X, Y, s, f, tray):
         """One spot for the wheeled barrow: (X, Y) is the ground point under its wheel, as for the parked one. True when it is placed."""
         sc = self.sc
@@ -9182,14 +9498,14 @@ class SquareWheel(T):
         # (Tried and left, a rule for the side: with the handles to the right only, so that he always goes left, picture 42 is dealt on
         #  another layout, its pusher at the path's edge and the barrow on the grass, and in a park with a dog walker and a reader 2 seeds
         #  of 12 place for 5; with the handles to the right first at each spot, 1 of 24 placed barrows turns, and not picture 42's.)
-        lean66 = self.BARROW66_LEAN if SCN.sw66("BARROWPUSH") != "O" else 0.0
+        lean66 = self.BARROW66_LEAN if SCN.sw66("BARROWPUSH") != "O" and SCN.sw67("BARROWPOSE") == "O" else 0.0      # (v0.67: the new pose leans by itself)
         for ff in (f, -f):
             mirror = sc.mirror_for(v, -ff)          # the figure stands at the handles, on the side ff of the wheel, and faces the wheel
             Yp = Y + BARROW58H["front"] * s
             p = sc.placed(v, X, Yp, mirror, None, "owner58")
             if lean66:
                 self._lean66(p, -ff * lean66)
-            near, far = self._hands58(p)
+            near, far = self._grips67(p)
             # the barrow is as large as the near hand's height asks, and the figure stands where that hand is on the near grip
             sb = (Y - near[1]) / -D.barrow_grip58(0.0, 0.0, 1.0, ff, wheel)[1]
             if not BARROW58H["size"][0] <= sb / s <= BARROW58H["size"][1]:
@@ -9197,7 +9513,7 @@ class SquareWheel(T):
             p = sc.placed(v, X + (D.barrow_grip58(X, Y, sb, ff, wheel)[0] - near[0]), Yp, mirror, None, "owner58")
             if lean66:
                 self._lean66(p, -ff * lean66)
-            near, far = self._hands58(p)
+            near, far = self._grips67(p)
             svg, bb = D.wheelbarrow_held58(X, Y, sb, ff, far=(far[0] - near[0], far[1] - near[1]), wheel58=wheel, tray=tray)
             if not sc.S.walkable(p.X, p.Y) or not sc.fits(p.bbox(), limit=0.12) or not sc.lanes_ok(p):
                 continue
@@ -9253,7 +9569,8 @@ class FishInTree(T):
             # (well out from the trunk, so the limb shows: on the trunk's own line it "overlaps the tree trunk and the branch with no visible connection to either")
             pts = sorted(pts, key=lambda q: -abs(q[0] - T_["canopy"][0]))
         for (x, y) in pts:
-            svg, bb = D.fish(x, y, self.k3(1.25, 0.9, 0.7), C["orange"], f=sc.rng.choice([1, -1]))
+            f67 = sc.rng.choice([1, -1])          # (v0.67: the same draw as before, named for TREEHOLD below)
+            svg, bb = D.fish(x, y, self.k3(1.25, 0.9, 0.7), C["orange"], f=f67)
             if not sc.fits(bb, limit=0.03):
                 continue
             ef = sc.svg(sc.eid("treefish"), "Fish sitting in the tree", svg, T_["bbox"][3] + 0.6, bb, "scored")
@@ -9268,6 +9585,13 @@ class FishInTree(T):
                     k62, g62 = self.k3(1.25, 0.9, 0.7), 1 if x >= T_["canopy"][0] else -1
                     br62, fr62, lbb = _bough62(T_, (x - g62 * 58 * k62, y + 21 * k62), (x + g62 * 47 * k62, y + 20 * k62), 12 * k62)
                     lsvg = br62 + fr62
+                    if SCN.sw67("TREEHOLD") != "O":
+                        # v0.67 (TREEHOLD; _fish_hold67): no branch; the fish in an opening in the leaves, its belly on a leaf bump. The opening
+                        # is the tree's (this element); the bump over the belly is drawn again with the fish. Where the crown has no room, v0.66's
+                        h67 = _fish_hold67(T_, x, y, k62, f67)
+                        if h67:
+                            lsvg = h67[0]
+                            sc.svgs[ef]["svg"] = svg + h67[1]
                 if SCN.PLACEMENT_REV >= 28 and FISH30 == "F":
                     # revision 28: the limb runs on past the fish, so the fish lies on it (ending under the fish: "almost looks like it is growing out of the end of the branch")
                     lsvg, lbb = _limb_to(T_, (bb[2] + 16) if x >= T_["canopy"][0] else (bb[0] - 16), ly_ + 3, 9, fork=False, tip=True)

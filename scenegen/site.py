@@ -49,33 +49,32 @@ DESCR = {
 }
 
 # the screens the page compares: the current one and the one before it
-PREV, CUR = "v065", "v066"
+PREV, CUR = "v066", "v067"
 
-# v0.66: v0.65's set and probes with two small repairs from vision/flaws_v065.md. The drawings of the scene are behind scene.sw66 (placement revision 60).
-# No figure changed: the cast is v0.63's (builder 0.63.0), and v0.66 has no cast switch. The blind tests of single drawings are vision/isolation_v066.md,
-# the final test is vision/flaws_v066.md
+# v0.67: v0.66's set and probes, all the same to the pixel, under placement revision 61, which places a runner in the foreground where there is
+# room (scene.sw67, RUNNEAR); four new probes show the rule at work. No figure changed: the cast is v0.63's (builder 0.63.0), and v0.67's cast switch is
+# off. The blind tests of single drawings are vision/isolation_v067.md, the final test is vision/flaws_v067.md
 REDRAWN_NOTES = {
-    "rain_coming": "A lamp post no longer stands on the line of the pointing arm. Where its head was within 30 degrees of that line, it now stands beyond the pond's far end; that is one picture. In the blind test of this rule the lamp post was offered as what the worker points at in 4 of 24 readings (15 of 24 before), and rain was read as coming in all of them. In the final test that picture's reader has him point at the clouds 'most likely', and names the lamp post only as something he may point past.",
-    "square_wheel": "The pusher leans 7 degrees into the barrow. In the blind test pulling was the main reading in 0 of 24 readings (2 of 24 before), a gain within chance. It did not hold: in the final test the reader of the one picture where he goes right has him pull the barrow again.",
+    "run": "A runner is set down in the foreground, with his way clear, where there is room; where there is none, he keeps v0.66's place. In the blind test of this rule he was tied to a bench in 1 of 24 readings (4 of 24 before), the smallest fall the test allowed. It changes none of v0.66's pictures. Four new test pictures show it at work, and they have full marks. In the final test no reader ties a runner to a bench, but the picture that had the remark is the same to the pixel, so the final test cannot show the rule.",
 }
 
-# the next list: every template under 0.9, and every one that fails the gate. v0.66 has none of either; the list for v0.67 is vision/flaws_v066.md
-WEAK_NOTES = {}
-SCREEN_NOTE = ("In the final test, 16 AI readers described 123 pictures: the 21 of the set and 102 test pictures. "
+# the next list: every template under 0.9, and every one that fails the gate; the list for v0.68 is vision/flaws_v067.md
+WEAK_NOTES = {
+    "seesaw_heavy": "Fails the gate at 0.867, in five pictures that are v0.66's to the pixel and had full marks there. One reader held three of the five. In two it read the girl up high as ordinary play, and in one of those it writes that nothing looks wrong beyond the seesaw going up and down; in the third it gave the man's weight as the reason his end is down. Its two zeros are the event's only marks under full. A script now counts, before the readers start, how each event's pictures fall among them.",
+    "wave": "Fails the gate at 0.833: three pictures, three items and one half mark. A reader had the woman's raised fist waving or knocking. In both wave poses the raised hand is drawn closed, like a fist, and in another picture the waving man was called a woman, as in v0.66. Next: an open hand, and more pictures of the wave.",
+}
+SCREEN_NOTE = ("In the final test, 16 AI readers described 127 pictures: the 21 of the set and 106 test pictures. "
                "Each event was read in at least three pictures, and each angle of an animal in at least two. "
-               "All 64 events pass. Of 1,284 things to find, 1,273 had full marks, and none was misread. "
-               "The 11 others are six white clouds, which one reader left out of six of its seven pictures, and five half marks: three by one reader who was not sure that the dog stands on the hose, one where a reader was not sure that the bird steals the sandwich, and one where a reader was not sure that the child let the balloon go. "
-               "Nothing was changed after the test. "
-               "The pictures are those of v0.65 with two small repairs, and 116 of the 123 are the same to the pixel. "
-               "In those 116, 1,203 of 1,210 things had full marks before and 1,199 have them now, so readers differ from test to test by more than these repairs can show. "
-               "The lamp post's repair rests on the blind test of its drawing. The barrow's did not hold: the final test's reader of its picture has the man pull the barrow again. "
+               "62 of 64 events pass; all 64 had passed in each test since v0.57. Of 1,319 things to find, 1,314 had full marks, and none was misread. "
+               "The five others are two zeros at the seesaw, both by one reader who had three of its five pictures, a half mark at the wave, a zero at the bird thief's inference and one white cloud left out. "
+               "All five are in pictures that are v0.66's to the pixel. Nothing was changed after the test. "
+               "All 123 pictures of v0.66's test are the same to the pixel; in them, 1,273 of 1,284 things had full marks before and 1,279 have them now, so readers differ from test to test by more than a small change can show. "
+               "The runner's rule rests on the blind test of its drawing, which it passed only just, on the smallest fall that test's rule allowed. "
                "AI readers describe everything they see, so this test finds drawings that cannot be read. It cannot say how hard each event is for people. That is the job of the pilot study.")
 
 
-FIXES = [("crop:probes_v065/T3_park_s23709.png@420,0,1440,960>probes/T3_park_s23709.png@420,0,1440,960", "The lamp post and the pointing worker",
-          "Before: the lamp post's head stands on the line of his arm, under the clouds, and readers offered it as what he points at. Now: it stands beyond the pond's far end. In the blind test of this rule the lamp post was offered in 4 of 24 readings (15 of 24 before), and rain was read as coming in all of them."),
-         ("crop:probes_v065/T3_garden_s23003.png@600,560,1200,1000>probes/T3_garden_s23003.png@600,560,1200,1000", "The square-wheeled barrow's pusher",
-          "Before: he walks upright, and two of three fresh readers of this picture had him pull the barrow. Now: he leans 7 degrees into it. In the blind test all three readers of this picture had him push it, and over all pictures the gain was within chance. In the final test this picture's reader has him pull it again, so the remark stays on the list.")]
+FIXES = [("crop:tpdb_work/v067/rp/O/T3_park_s23879.png@150,300,1050,960>probes/T3_park_s23879.png@150,300,1050,960", "The runner's place",
+          "Before: v0.66's rules put the runner far back, above the bench. Now: she runs in the foreground, with her way clear. This is one of four new test pictures that show the rule at work; the rule changes none of v0.66's pictures. The final test's reader of this picture has her running, with speed lines behind her, and finds nothing that floats or passes through anything.")]
 
 
 

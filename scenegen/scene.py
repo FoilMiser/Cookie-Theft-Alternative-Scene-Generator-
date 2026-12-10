@@ -681,7 +681,26 @@ class PlacementError(Exception):
 #   (the pan's sheet of water narrower toward its end: the water called odd S 1 of 5; 10 of 24, then 14 of 24). SWINGFWD (a swing's
 #   seat drawn forward and low: it reads as a seat that hangs low on long ropes; left by the worker who drew it, not tested).
 #   v0.66 has no cast switch and changes no figure: its cast is v0.63's.
-PLACEMENT_REV = 60
+# revision 61 (v0.67): the list of v0.66's screen (vision/flaws_v066.md), each drawing behind a switch of its own (sw67, below), tested as
+#   whole pictures by 24 blind readers of 8 (vision/isolation_v067.md). Counts: the fresh readers of the drawing as v0.66 had it (24
+#   readings by 12 readers), then those of the new one (24 by 12 others).
+#   RUNNEAR "B": a runner is set down in the foreground with his way clear (templates.Run.place; the rule and its three tries are
+#   written at templates.RUNNEAR67_Y). The runner tied to the bench (a leap over it, his feet or his shadow at its top, his place behind
+#   it called unclear): 4 of 24, then 1 of 24, which is the least fall that the test's rule takes, and it rests on how two hedged lines
+#   are sorted (vision/isolation_v067.md). Beside it: a jump or a leap offered at all 5, then 0; off the ground, lifted or floating 10,
+#   then 2; running with no other idea 11, then 19. Run into, through or over a thing 0 both ways. Another figure or thing said to
+#   stand oddly 2, then 4 (the feeder before the pond, the lamp post: the rule moves neither).
+#   The rule changes none of v0.66's pictures: its picture 69, whose remark opened the row, is drawn by the rule's last try, which is
+#   v0.66's own place for him. Of 35 park seeds on which he stood above the bench, the feeder placed before him, the rule brought him
+#   forward on 6.
+#   Not taken: BARROWPOSE (a pushing pose of its own for whoever wheels the barrow; the cast's TPDB_PUSH67. With v0.66's drawing none
+#   of 24 readings of six new pictures had the figure pull the barrow or face away from it, so the test could show no repair; the new
+#   pose drew the one push-or-pull doubt and two remarks on stretched handles). TREEHOLD (the ball or the fish in an opening of the
+#   leaves and no branch: the branch called odd 12 of 24, then 0; but the opening called a cut-out, or given a second reading as a hole,
+#   a nest or a picture, 0, then 14). SWINGSIDE (the swing seen from its side, the child swung out: a doubt whether the swing moves 8
+#   of 24, then 0; but the frame called odd or incomplete 0, then 23, and its single rope 0, then 23).
+#   v0.67 changes no figure: its cast is v0.63's.
+PLACEMENT_REV = 61
 # v0.56: the revision from which v0.56's drawings of the scene act, each behind a switch of its own (TPDB_<NAME>56: "B" the new drawing,
 # "O" the drawing as v0.55 had it). The whole-scene bench sets TPDB_REV56=49, to build v0.55's own records again with them.
 REV56 = int(__import__("os").environ.get("TPDB_REV56", "50"))
@@ -854,6 +873,23 @@ def sw66(name):
     if env.get("TPDB_ONLY66") is not None and name not in env["TPDB_ONLY66"].split(","):
         return "O"         # (a bench arm: only the named switches act)
     return env.get("TPDB_" + name + "66", SW66_DEFAULT.get(name, "B"))
+
+
+# v0.67: the revision from which v0.67's drawings of the scene act, each behind a switch of its own (TPDB_<NAME>67: "B" the new drawing,
+# "O" the drawing as v0.66 had it). A whole-picture bench sets TPDB_REV67=60, to build v0.66's own records again with them.
+REV67 = int(__import__("os").environ.get("TPDB_REV67", "61"))
+SW67_DEFAULT = {"BARROWPOSE": "O", "TREEHOLD": "O", "SWINGSIDE": "O"}      # a switch that is not named here is "B" (RUNNEAR); one that was not taken is named here with "O"
+# (BARROWPOSE "B" also needs a cast built with TPDB_PUSH67=B: the release's cast has no such pose)
+
+
+def sw67(name):
+    """The value of v0.67's switch NAME for the record being built: "O" under revision REV67, else TPDB_<NAME>67 or its default."""
+    env = __import__("os").environ
+    if PLACEMENT_REV < REV67:
+        return "O"
+    if env.get("TPDB_ONLY67") is not None and name not in env["TPDB_ONLY67"].split(","):
+        return "O"         # (a bench arm: only the named switches act)
+    return env.get("TPDB_" + name + "67", SW67_DEFAULT.get(name, "B"))
 
 
 EDGE49 = __import__("os").environ.get("TPDB_EDGE49", "B")      # "O": revision 45's 4 px

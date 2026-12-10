@@ -3328,6 +3328,53 @@ if REEL58 == "C":
                     "reaching up with one hand, the other open and empty at their side", ["look_up", "reach"]))
 
 
+# v0.67 (TPDB_PUSH67; vision/flaws_v066.md R1): whoever wheels the barrow with the square wheel. The figure stood in the dog walker's pose
+# (`walk_dog`: a walk, the near fist low and a little forward, the far arm hanging), and in the one picture where the man with the beard
+# goes right he was read as walking away from the barrow and pulling it by three screens' readers running and by two of three fresh
+# readers ("his feet and stride seem to point left", v0.64; "faces away from it and holds the handles behind his back", v0.66's bench).
+# v0.66 turned the whole figure 7 degrees toward the barrow: pushed to its bench's three readers, pulled again to its screen's.
+# "B": a pose of its own, `push_barrow` (lo_push67, up_push67): the trunk leans PUSH67_P["lean"] degrees into the push from the hips, the
+# rear leg is stretched PUSH67_P["rear"] back on its toe (the sole PUSH67_P["toe"] degrees up from the ground), the leading foot stands
+# flat PUSH67_P["lead"] ahead under a bent knee (the hips PUSH67_P["drop"] lower than the stride asks), both arms go straight down and
+# forward to the grips, a fist at PUSH67_P["hand"] (to the
+# side, forward and up from the pelvis, in body units) on each side, and the head looks along the handles at the barrow. No pose of
+# v0.66 is changed by it. "O": no such pose: the cast is then v0.63's, file for file.
+# NOT TAKEN (v0.67's test, vision/isolation_v067.md: not shown; see templates.BARROW67_POSE). The default stays "O".
+PUSH67 = _os44.environ.get("TPDB_PUSH67", "O")
+PUSH67_P = dict(lean=15.0, pitch=-6.0, rear=0.33, lift=0.085, toe=46.0, lead=-0.12, lead_up=0.0, drop=0.03, back=0.0, hand=(0.17, -0.40, 0.0))
+PUSH67_P.update(__import__("json").loads(_os44.environ.get("TPDB_PUSH67_P", "{}")))
+# (a long dress does not follow a bent knee: the leading knee of the woman in the dress came through its front. Her leading leg is straight.)
+PUSH67_DRESS = dict(rear=0.31, lead=-0.16, drop=0.0)
+
+
+def lo_push67(P):
+    """v0.67 (TPDB_PUSH67 "B"): the pusher's legs and trunk. See the switch."""
+    q = dict(PUSH67_P, **PUSH67_DRESS) if P.c.spec.get("bottom") == "dress" else PUSH67_P
+    feet = {"L": (0.0, q["rear"], q["lift"] * P.s), "R": (0.0, q["lead"], 0.0)}
+    P.torso(lean=q["lean"], drop=max(0.0, P.drop_hips_for(feet)) + q["drop"] * P.u, back=q["back"] * P.u, head_pitch=q["pitch"])
+    P.place_legs(feet, hint={"L": (0, -1, -0.1), "R": (0, -1, 0.25)})
+    a = math.radians(q["toe"])
+    P.rig.aim_dir("foot_L", (0, -math.cos(a), -math.sin(a)))            # the rear foot on its toe, the heel up
+    if q["lead_up"]:
+        P.rig.aim_dir("foot_R", (0, -1, 0.02 + math.tan(math.radians(q["lead_up"]))))
+    if SOLE45 == "H":
+        P.hides.setdefault(P.cur, []).extend(["Sole_L", "Sole_R"])
+
+
+def up_push67(P):
+    """v0.67 (TPDB_PUSH67 "B"): both fists low and forward, one at each side, on arms as straight as they reach."""
+    u = P.u
+    pel = P.lm("pelvis")
+    x, y, z = PUSH67_P["hand"]
+    P.arms({"R": (pel + Vector((-x, y, z)) * u, (-1, 0.5, -0.4)), "L": (pel + Vector((x, y, z)) * u, (1, 0.5, -0.4))})
+
+
+LOWER["push67"] = lo_push67
+UPPER["push67"] = up_push67
+if PUSH67 != "O":
+    ACTIONS.append(("push_barrow", "push67", {}, "push67", "pushing a wheelbarrow", ["push", "move"]))
+
+
 def _x_wave(d):
     def f(P):
         P.arms({"R": (P.lm("sh_R") + nrm(d) * P.A, (-1, 0.2, -0.6)), "L": P.rest_arm("L")})

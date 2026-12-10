@@ -217,6 +217,8 @@ python tools/cycle/make_scorers.py 1-22,23-44,45-66,67-87   # scorer_a..d.txt an
 ```
 
 - With more than 99 pictures the blind names sort as text, so `make_readers.py` gives the second reader pictures 9, 10 and 100 to 105; scorers take ranges by number.
+- Then `python tools/cycle/deal_check.py` (from v0.67): it prints every event of which one reader holds more than half the pictures (and at least two). Deal those again by
+  hand before the readers start, or say in the record that the event rests on that reader. The dealing goes by name, so it can fall that way.
 - Give each reader prompt, verbatim, to a fresh reader (a subagent with no other context); it writes
   `vision/v<TAG>/desc_pic_NN.md`. When a scorer's pictures are all described, give it its scorer prompt; it writes
   `scores_<a|b|c>.json` and `scores_summary_<a|b|c>.md`. Readers and scorers must never see the code, the keys (readers)
@@ -1242,3 +1244,35 @@ python tools/cycle/make_scorers.py 1-22,23-44,45-66,67-87   # scorer_a..d.txt an
   moustache that "goes with the picture" (the same readers' batches hold those pictures in both screens). Write what the readers wrote, and call the rest a lead.
 - **The README template's stretch before the screen's section holds two fill-in marks (v0.66).** `__INSPECTION__` and `__CALIB_NOTE__` were dropped when that
   stretch was written anew, as in v0.60. After `fill_readme.py`, check that every key of the text file left a trace in the README.
+- **A row decided on the least fall its rule takes hangs on single hedged lines (v0.67).** The runner's remark fell from 4 readings to 1, the least the rule
+  took. One reader of the new placing wrote of two pictures that the speed lines could read as coming from the bench ("could briefly read as coming from the bench", in one of them), and the analyst left both
+  unsure; counted, they would have failed the row. Before any description exists, write into the row how a line counts that offers the remark and takes it
+  back in one sentence, and give the brief one such example.
+- **Name a catch-all in a row's harm (v0.67).** Any thing that only the new arm's readers call a hazard or odd. A rock "someone might trip on" (4 readings
+  for none) stood outside the runner's harm as it was written.
+- **Read the old drawing alone on new pictures before a repair for one picture's remark (v0.67).** The barrow's row spent 48 readings to learn that v0.66's
+  drawing draws no such remark on six new pictures: the remark lives in one picture. A dozen readings of the old drawing first would have shown it.
+- **A repair that takes one detail away and adds another will have the new detail named and doubted (v0.67).** The opening in the leaves was named in 19
+  of 24 readings and doubted in 14. Prefer a repair that adds no new shape; where one is added, the harm row must name it (it did, and it decided the row).
+- **A rule that keeps the old place as its last try changes no old picture (v0.67).** So the carry-over is SAME throughout, and without probes of its own the
+  final test would read nothing the rule drew. Build its own probes, picked by a rule written down (the first seed on which the rule's own try moved him), not by looks. Count on new seeds
+  how often the rule's own tries place him and how often the last try does (`$TPDB_WORK/v067/rule_probe_try.py`). Of 35 park seeds with the bench under
+  him and the feeder placed first (the drawing test's pair search), the rule brought the runner forward in 6; of the new probes' fourth set, in 1 of 5.
+- **This shell's `tail` takes `-n N`, not `-N` (v0.67).** A chain with `&&` after a failed `tail` skips the rest without a word (a library comparison was
+  skipped once), and a background command that ends in a failed `tail` reports "failed" though its jobs ended well. Read the jobs' own JOB_EXIT lines, and
+  check that each log a chain should write exists.
+- **Take a check script's picture ranges from the keys (v0.67).** `screen_scorers_check.py` had v0.66's ranges written in it, and its first run flagged all
+  five scorers. The ranges are in `keys_<x>.json`.
+- **Count how the pictures are dealt (v0.67).** The readers get their pictures by the order of the names, and one reader held three of the seesaw's five
+  pictures. It read the girl up high as ordinary play in two of them, and those two zeros failed the event, in pictures that had full marks in v0.66. Step 7
+  now runs `tools/cycle/deal_check.py` after `make_readers.py`.
+- **A clothes pattern misses a sleeve word (v0.67).** `who_cmp.py`'s "purple top" did not match "purple short-sleeved top" and printed "no line" twice. It
+  now allows a sleeve word. When it prints "no line", read the lines.
+- **Odd spots rise with the scorers, not only the drawings (v0.67).** In the 123 pictures that did not change, the scorers' odd spots went from 20 to 35,
+  and two of the five scorers logged 26 of the 38. Count odd spots by scorer before a rise is read as the drawings'.
+- **The session's model changed mid-release (v0.67).** At Sam's ask the session moved to Opus 5.5 after the screen, as Sam's Fable usage had run out. Readers, scorers
+  and bench readers were Opus 5.5 throughout; the workers, the bench's four analysts and the two old-complaints analysts ran on the session's earlier
+  model (Claude Fable 5.2); the claims audit ran on Opus 5.5. Say in the record which model did what.
+- **The screen's helper scripts of v0.67 are in `$TPDB_WORK/v067`:** those of v0.66 under the same names, `mk_oldc67.py` (the old complaints, with four new
+  rows), `cmp62.py` (the two screens by name), `byname.py` (the blind numbers of two screens, by name, with each picture's reader) and `qcheck.py`
+  (every quotation of a record, looked up in the descriptions and scores of two screens).

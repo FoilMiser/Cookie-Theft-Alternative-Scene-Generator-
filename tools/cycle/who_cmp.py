@@ -8,8 +8,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from cfg import ROOT, TAG, PREV  # noqa: E402
 import collections, json, re
 os.chdir(ROOT)
-PAT = {"person.ana": r"purple (top|t-?shirt|shirt|tee|blouse|sweater|jumper)", "person.mei": r"yellow (sun)?dress",
-       "person.ben": r"red (t-?shirt|shirt|top|tee)", "person.dev": r"green (t-?shirt|shirt|top|tee)"}
+SL = r"((short|long)[- ]sleeved? |sleeveless )?"      # (v0.67: "purple short-sleeved top" had no line, twice)
+PAT = {"person.ana": r"purple " + SL + r"(top|t-?shirt|shirt|tee|blouse|sweater|jumper)", "person.mei": r"yellow (sun)?dress",
+       "person.ben": r"red " + SL + r"(t-?shirt|shirt|top|tee)", "person.dev": r"green " + SL + r"(t-?shirt|shirt|top|tee)"}
 WORD = re.compile(r"\b(young woman|woman|lady|girl|teenager|teen|boy|young man|man|child|kid|person|adult)\b")
 YOUNG = {"girl", "boy", "teenager", "teen", "child", "kid"}
 for tag, sdir, pdir in ((PREV, f"scenes_v{PREV}", f"probes_v{PREV}"), (TAG, "scenes", "probes")):
