@@ -35,9 +35,9 @@ from castlib.actions import make_people_actions  # noqa: E402
 from castlib.animals import build_bird, build_quadruped  # noqa: E402
 from castlib.specs import BIRDS, PEOPLE, PERSON_AFFORDANCES, QUAD_AFFORDANCES, QUADRUPEDS  # noqa: E402
 
-BUILDER_VERSION = "0.63.0"      # (v0.64 changes no figure: its three cast switches, WALK64, LIP64 and SITAIR64, were tested and not taken, so the cast is v0.63's.
-                                # v0.65 neither: ROD65 and ROLLER65 were tested and not taken. v0.66 has no cast switch. v0.67's one,
-                                # PUSH67, was tested and not taken.)
+BUILDER_VERSION = "0.68.0"      # (v0.68: the wave's open hand, actions.WAVE68 "B", taken; DUCKLOOK68 not taken. Before it, v0.63's: v0.64 changed no
+                                # figure (WALK64, LIP64 and SITAIR64 were tested and not taken), v0.65 neither (ROD65, ROLLER65), v0.66 had no cast
+                                # switch, and v0.67's one, PUSH67, was tested and not taken.)
 # the postures with both thighs swung forward of the trunk, in which a skirt is drawn as a wrap of the thighs (people.py, TPDB_SEAT47)
 SEATED47 = {"sit", "sit_swing", "sit_ground", "sit_dangle", "sit_hang", "sit_low", "sit_slide", "crouch", "jump_tuck"}
 # v0.55: the postures drawn with the seated lower body (people.py, TPDB_SEAT55): on a seat, the thighs forward of the trunk and the knees bent

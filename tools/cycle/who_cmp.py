@@ -9,7 +9,7 @@ from cfg import ROOT, TAG, PREV  # noqa: E402
 import collections, json, re
 os.chdir(ROOT)
 SL = r"((short|long)[- ]sleeved? |sleeveless )?"      # (v0.67: "purple short-sleeved top" had no line, twice)
-PAT = {"person.ana": r"purple " + SL + r"(top|t-?shirt|shirt|tee|blouse|sweater|jumper)", "person.mei": r"yellow (sun)?dress",
+PAT = {"person.ana": r"purple " + SL + r"(top|t-?shirt|shirt|tee|blouse|sweater|jumper)", "person.mei": r"yellow " + SL + r"(sun)?dress",
        "person.ben": r"red " + SL + r"(t-?shirt|shirt|top|tee)", "person.dev": r"green " + SL + r"(t-?shirt|shirt|top|tee)"}
 WORD = re.compile(r"\b(young woman|woman|lady|girl|teenager|teen|boy|young man|man|child|kid|person|adult)\b")
 YOUNG = {"girl", "boy", "teenager", "teen", "child", "kid"}

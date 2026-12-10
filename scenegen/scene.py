@@ -700,7 +700,21 @@ class PlacementError(Exception):
 #   a nest or a picture, 0, then 14). SWINGSIDE (the swing seen from its side, the child swung out: a doubt whether the swing moves 8
 #   of 24, then 0; but the frame called odd or incomplete 0, then 23, and its single rope 0, then 23).
 #   v0.67 changes no figure: its cast is v0.63's.
-PLACEMENT_REV = 61
+# revision 62 (v0.68): the list of v0.67's screen (vision/flaws_v067.md), each drawing behind a switch of its own (sw68, below), tested as
+#   whole pictures by 36 blind readers, one picture of a row each, 18 readings an arm and row (vision/isolation_v068.md). Counts: the fresh
+#   readers of the drawing as v0.67 had it, then those of the new one.
+#   No drawing of the scene was taken, so revision 62 places as revision 61 does. The one drawing taken is the cast's: TPDB_WAVE68 "B", the
+#   wave's open hand (the raised hand read with another act, hailing, signalling, reaching or a fist: 12 of 18, then 2; counted broadly, with
+#   "trying to get attention", 14, then 10; nothing about the hand or the arm called odd either way).
+#   Not taken: SLIDESEAT (the child's seat and shoes on the chute: the child said to hover over it 4, then 2, a fall of two). TREELEAF "C"
+#   (leaves over the thing's lower part, no branch: the branch called a shelf, sticking out or pasted on 9, then 3; but the ball offered as
+#   an umbrella, the fish as a leaf or a bird, the thing partly hidden, the bird perched or flying off: 0, then 9). KITELOOP (the string with
+#   no loop: its slack on the grass called odd 5, then 8, and its straight rise to the kite 1, then 10). SWINGOUT (the frame turned three
+#   quarters, the child swung out: a doubt that the swing moves 10, then 0; but the child at or through the frame's leg 0, then 17, and the
+#   swing going sideways 0, then 14; "C", the shadow alone taken away, was not tested). The cast's TPDB_DUCKLOOK68 (tipped 1, then 4: not
+#   shown) stays "O"; templates.DUCKFIT68, the bread's arc for that duck, acts on its pose only and so changes nothing with the release's.
+#   v0.67's seesaw pictures were read again (the girl stuck up high 14 of 15): they stand.
+PLACEMENT_REV = 62
 # v0.56: the revision from which v0.56's drawings of the scene act, each behind a switch of its own (TPDB_<NAME>56: "B" the new drawing,
 # "O" the drawing as v0.55 had it). The whole-scene bench sets TPDB_REV56=49, to build v0.55's own records again with them.
 REV56 = int(__import__("os").environ.get("TPDB_REV56", "50"))
@@ -890,6 +904,22 @@ def sw67(name):
     if env.get("TPDB_ONLY67") is not None and name not in env["TPDB_ONLY67"].split(","):
         return "O"         # (a bench arm: only the named switches act)
     return env.get("TPDB_" + name + "67", SW67_DEFAULT.get(name, "B"))
+
+
+# v0.68: the revision from which v0.68's drawings of the scene act, each behind a switch of its own (TPDB_<NAME>68: "B" the new drawing,
+# "O" the drawing as v0.67 had it). A whole-picture bench sets TPDB_REV68=61, to build v0.67's own records again with them.
+REV68 = int(__import__("os").environ.get("TPDB_REV68", "62"))
+SW68_DEFAULT = {"SLIDESEAT": "O", "TREELEAF": "O", "KITELOOP": "O", "SWINGOUT": "O"}      # a switch that is not named here is "B"; one that was not taken is named here with "O"
+
+
+def sw68(name):
+    """The value of v0.68's switch NAME for the record being built: "O" under revision REV68, else TPDB_<NAME>68 or its default."""
+    env = __import__("os").environ
+    if PLACEMENT_REV < REV68:
+        return "O"
+    if env.get("TPDB_ONLY68") is not None and name not in env["TPDB_ONLY68"].split(","):
+        return "O"         # (a bench arm: only the named switches act)
+    return env.get("TPDB_" + name + "68", SW68_DEFAULT.get(name, "B"))
 
 
 EDGE49 = __import__("os").environ.get("TPDB_EDGE49", "B")      # "O": revision 45's 4 px

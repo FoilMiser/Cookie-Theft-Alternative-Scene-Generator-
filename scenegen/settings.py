@@ -267,6 +267,12 @@ def _sw67(name):
     return _SCN.sw67(name)
 
 
+def _sw68(name):
+    """v0.68's switch NAME for the record being built (scene.sw68)."""
+    from . import scene as _SCN
+    return _SCN.sw68(name)
+
+
 # v0.45 (revision 43; bench round 1): SLIDE45 "B": the slide's ladder is the frame's own end, in the frame's red, its near rail running on up into the
 # hand rail over the deck (draw.slide ladder3); "O" as revision 42, a slate ladder leaning across the red upright ("drawn in front of/beside the red
 # frame", "slightly separate from/behind the red frame", "slanted and separate from the frame": three of six readers)
@@ -316,6 +322,52 @@ def swing_end67(ax, w=None):
     sw = D.stroke(D.poly_d([(ax - w, foot), (ax, top), (ax + w, foot)]), C["slate"], 12)
     sw += D.circ(ax, top, 10, C["slate"])
     return sw, (ax - w - 10, 456, ax + w + 10, 853), (ax - w - 30, 760, ax + w + 22, 930)
+
+
+# v0.68 (the scene's switch SWINGOUT; vision/flaws_v067.md R10): the garden's swing frame turned three-quarters, for a child swung out along
+# the view (templates.Swing.out68). The same frame as swing_frame's (a top bar on two A-ends, slate), turned TURN68["turn"] degrees about its
+# middle, so that the bar's length still shows and the A-ends are seen at an angle: the bar runs from the far A-end (higher, behind the
+# child) down to the near one, each A's legs part along the way the seat swings. A point (u across, v toward the viewer, h up, in picture
+# px at the frame's depth) is drawn at (gx + u, gy + dv v - h): dv is how much of a depth shows on the ground (the cast's camera looks
+# 10 degrees down, sin 10 = 0.17). (v0.61's side view, a near and a far A with a short beam: "drawn at an angle and looks narrow", 6 of 8;
+# v0.67's end view, one A: "no crossbar" 21 of 24.)
+TURN68 = dict(turn=40, bar=270, spread=50, dv=0.2)     # (its box as wide as the standing frame's, within a pixel on either side)
+TURN68.update(__import__("json").loads(__import__("os").environ.get("TPDB_SWINGOUT68_F", "{}")))
+
+
+def swing_turned68(gx, foot, top, side=-1, P=None):
+    """The turned frame: its far part (the far A and the bar) and its near A as SVG, its box, the ground its feet keep clear, the projection
+    (u, v, h) -> picture, the bar's direction b and the swing's forward direction f (both (u, v)), the ground line under the bar's middle and the
+    bar's height over it. `side`: the way, across, that the seat swings forward (-1 left); the near A-end is then on the other side. The
+    nearest foot stands on `foot` (the standing frame's feet line, so that the frame keeps to the ground the garden gave it), the bar's middle
+    is at `top`."""
+    P = dict(TURN68, **(P or {}))
+    t = math.radians(P["turn"])
+    dv = P["dv"]
+    f = (side * math.sin(t), math.cos(t))
+    b = (math.cos(t), -side * math.sin(t))
+    if b[1] < 0:
+        b = (-b[0], -b[1])                 # b points to the near end
+    gy = foot - dv * (P["bar"] / 2 * b[1] + P["spread"] * abs(f[1]))
+    H = gy - top
+
+    def proj(u, v, h):
+        return (gx + u, gy + dv * v - h)
+    ends = []
+    for e in (-1, 1):                      # the far end, then the near end
+        cu, cv = e * P["bar"] / 2 * b[0], e * P["bar"] / 2 * b[1]
+        apex = proj(cu, cv, H)
+        feet = [proj(cu + g * P["spread"] * f[0], cv + g * P["spread"] * f[1], 0) for g in (1, -1)]
+        ends.append((apex, feet))
+    (fa, ff), (na, nf) = ends
+    over = 10.0 / math.hypot(na[0] - fa[0], na[1] - fa[1])
+    bar = [(fa[0] - over * (na[0] - fa[0]), fa[1] - over * (na[1] - fa[1])), (na[0] + over * (na[0] - fa[0]), na[1] + over * (na[1] - fa[1]))]
+    far = D.stroke(D.poly_d([ff[0], fa, ff[1]]), C["slate"], 11.5) + D.stroke(D.poly_d(bar), C["slate"], 13)
+    near = D.stroke(D.poly_d([nf[0], na, nf[1]]), C["slate"], 12.5)
+    xs = [q[0] for q in ff + nf + bar]
+    ys = [q[1] for q in ff + nf + bar]
+    box = (min(xs) - 9, min(ys) - 9, max(xs) + 9, max(ys) + 9)
+    return far, near, box, (min(xs) - 30, 760, max(xs) + 22, 930), proj, b, f, gy, H
 
 
 def path_edges(left, right, y0=640, y1=1010, step=10):

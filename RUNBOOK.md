@@ -212,13 +212,15 @@ Look at every probe too. Then swap: `scenes -> scenes_v<PREV>`, `probes -> probe
 
 ```bash
 python vision/prepare_screen.py scenes,probes vision/v<TAG>   # blind/pic_NN.png, keys.json, key_map.json
-python tools/cycle/make_readers.py 11    # <WORK>/v<TAG>prompts/reader_1..11.txt (7-8 pictures each: pictures / 8, rounded up)
+python tools/cycle/make_readers.py 11 --spread   # <WORK>/v<TAG>prompts/reader_1..11.txt (7-8 pictures each: pictures / 8, rounded up)
 python tools/cycle/make_scorers.py 1-22,23-44,45-66,67-87   # scorer_a..d.txt and keys_a..d.json (four near-equal parts; no ranges gives three)
 ```
 
 - With more than 99 pictures the blind names sort as text, so `make_readers.py` gives the second reader pictures 9, 10 and 100 to 105; scorers take ranges by number.
-- Then `python tools/cycle/deal_check.py` (from v0.67): it prints every event of which one reader holds more than half the pictures (and at least two). Deal those again by
-  hand before the readers start, or say in the record that the event rests on that reader. The dealing goes by name, so it can fall that way.
+- From v0.68 `--spread` deals the pictures again before the prompts are written: with a fixed seed it swaps pictures between readers until no reader holds
+  more than two pictures of one event, nor more than half of them; each reader keeps the number of pictures it would have had. Without it the deal goes by name.
+- Then `python tools/cycle/deal_check.py` (from v0.67): it prints every event of which one reader holds more than half the pictures (and at least two). With
+  `--spread` it prints none; if it prints one, deal again before the readers start, or say in the record that the event rests on that reader.
 - Give each reader prompt, verbatim, to a fresh reader (a subagent with no other context); it writes
   `vision/v<TAG>/desc_pic_NN.md`. When a scorer's pictures are all described, give it its scorer prompt; it writes
   `scores_<a|b|c>.json` and `scores_summary_<a|b|c>.md`. Readers and scorers must never see the code, the keys (readers)
@@ -1276,3 +1278,21 @@ python tools/cycle/make_scorers.py 1-22,23-44,45-66,67-87   # scorer_a..d.txt an
 - **The screen's helper scripts of v0.67 are in `$TPDB_WORK/v067`:** those of v0.66 under the same names, `mk_oldc67.py` (the old complaints, with four new
   rows), `cmp62.py` (the two screens by name), `byname.py` (the blind numbers of two screens, by name, with each picture's reader) and `qcheck.py`
   (every quotation of a record, looked up in the descriptions and scores of two screens).
+- **Deal the pictures apart (v0.68).** `make_readers.py --spread` gave the seesaw's five pictures to five readers, and all 15 items had full marks on the
+  pixels whose two zeros failed it in v0.67, when one reader held three. Before that, the five pictures were read again by fifteen fresh readers, one
+  picture each, under a rule written first (stuck in 12 or more of 15): 14 of 15. Read a failed event's own pictures again before any drawing changes.
+- **A repair can be read on its own pictures and new probes at once (v0.68).** The open hand changed three pictures; four probes picked by a rule (the
+  first seed on which the wave and a partner event of the drawing test placed) took the wave from three pictures to seven, so one half mark no longer
+  decides the event.
+- **Remarks on unchanged pictures come and go with the readers (v0.68).** On 124 pictures that are v0.67's to the pixel, four remarks of v0.67's list
+  drew none (the slide's hover, the tipped duck, the kicker, the kneeler), the walker's fell from 7 to 1, and two remarks of v0.66 came back in one picture each (the runner by
+  the bench, the barrow pulled). This test's readers wrote 567 words a description (410) and offered 94 second readings (58). Put a remark on the list
+  when it is named in two tests or in the drawing test, and say so beside it.
+- **Look up a quotation's figure before a record names it (v0.68).** The drawing test's picture 94 and the final test's picture 105 are one man (by name,
+  in both key maps); a first draft called them two men. Compare pictures of two tests by name only.
+- **`who_cmp.py`'s pattern for the woman in yellow missed a sleeve word (v0.68).** "yellow short-sleeved dress" and "yellow sleeveless dress" printed "no
+  line" in seven files. The pattern now allows a sleeve word, as v0.67 did for the woman in purple; the earlier screen's count is the same with it.
+- **A rule for a trial drawing stays only if it changes nothing without it (v0.68).** `templates.DUCKFIT68` mends the bread's arc for the trial duck. With
+  the release's duck, five pictures built with it in place were identical to v0.67's to the pixel, and `verify_all` and `verify_probes` rebuilt all 131.
+- **The screen's helper scripts of v0.68 are in `$TPDB_WORK/v068`:** those of v0.67 under the same names (with v0.68's picture ranges and this session's
+  transcript), `mk_oldc68.py` (the old complaints, with seven new rows, L1 to L7), `prior_would_move.py` and `iso_refresh.py`.

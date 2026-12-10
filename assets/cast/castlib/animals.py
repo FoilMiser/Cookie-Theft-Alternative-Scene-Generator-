@@ -2539,6 +2539,17 @@ def build_bird(spec):
 STEAL56 = os.environ.get("TPDB_STEAL56", "B")
 # (degrees: the body's lean back, the neck above level, the face below level, the legs' slope forward and how far each leg is from it; the tail's slope)
 STEAL56_P = dict(lean=16.0, neck=38.0, face=6.0, brace=14.0, split=5.0, tail=-0.30)
+# v0.68 (TPDB_DUCKLOOK68; vision/flaws_v067.md R4): the duck that reaches for the bread (swim_look) was "drawn tilted, almost lying on its side
+# with its head low" and "tipping over". Its body was always swim's; only its head turned, 51 degrees forward about the head's root, so the head
+# sat on the breast with the crown forward and the bill pointing nearly straight down, no neck showing, and the whole front end read as rolled
+# forward. "B": the body, the tail and the waterline as in swim; the neck, drawn longer, leans forward from the breast and shows between the
+# ring and the head, and the head is bent down so that the bill is near the water ahead of the breast (its tip 6 cm above the waterline, v0.67's
+# 10). "C": the same neck raised, the head held about as high as in swim and bent less, looking down at the water ahead (the bill 11 cm above it).
+# "O": v0.67's swim_look. Not taken (vision/isolation_v068.md): tipped 1 of 18, then 4 of 18, and diving offered 0, then 4; the release's
+# duck is v0.67's.
+DUCKLOOK68 = os.environ.get("TPDB_DUCKLOOK68", "O")
+# (degrees: the neck bone above level (swim's rest 54, v0.67's 49); the face below level (v0.67's 51); the neck's length, 1 as built)
+DUCKLOOK68_P = {"B": dict(neck=25.0, face=65.0, reach=1.4), "C": dict(neck=40.0, face=50.0, reach=1.4)}
 
 
 def make_bird_poses(rig, S, duck, bz):
@@ -2623,6 +2634,19 @@ def make_bird_poses(rig, S, duck, bz):
     def swim_look():
         # v0.29 bench: as swim, the neck arched forward and the head bent down over a crumb just ahead of it
         swim()
+        if DUCKLOOK68 != "O":
+            # v0.68 (TPDB_DUCKLOOK68): see the switch
+            p68 = DUCKLOOK68_P[DUCKLOOK68]
+            a = math.radians(p68["neck"])
+            rig.aim_dir("neck", (0, -math.cos(a), math.sin(a)))
+            if p68.get("reach", 1.0) != 1.0:
+                # (the neck drawn longer along its bone; the head keeps its size. No other pose scales the neck)
+                rig.arm.data.bones["head"].inherit_scale = "NONE"
+                rig.arm.pose.bones["neck"].scale = (1.0, p68["reach"], 1.0)
+                upd()
+            a = math.radians(p68["face"])
+            rig.aim_dir("head", (0, -math.sin(a), math.cos(a)))
+            return
         rig.aim_dir("neck", (0, -0.62, 0.72))
         rig.aim_dir("head", (0, -0.78, 0.62))
 

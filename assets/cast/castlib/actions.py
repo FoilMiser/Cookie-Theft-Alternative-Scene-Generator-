@@ -961,6 +961,51 @@ def up_kick_swing(P):
             "L": (P.lm("sh_L") + Vector((0.10, 0.30, -0.18)) * u, (0, 0.4, -1))})
 
 
+# v0.68 (TPDB_WAVE68; vision/flaws_v067.md R2): the waving hand. "O": v0.67's, Poser.hand's "open" hand (a palm with four finger tips only
+# 2 to 3 cm past it, almost parallel and overlapping), its palm turned to the figure's front, so that at 45 degrees, the view every grown
+# figure waves in, the palm is half turned away. "B": the wave's own hand (_fan_hand68): four long fingers spread like a fan and the thumb
+# out, the palm turned to the camera of the view the scenes draw the wave in (a grown figure at 45 degrees, a child facing us). Every other
+# pose keeps Poser.hand's "open" hand. Taken (vision/isolation_v068.md): another act read in the raised hand 12 of 18, then 2.
+WAVE68 = _os44.environ.get("TPDB_WAVE68", "B")
+WAVE68_P = dict(palm=(-0.71, -0.71, 0.0), palm_child=(0.0, -1.0, 0.0), size=1.06, palm_c=0.050, palm_r=(0.044, 0.017, 0.052),
+                f_base=0.028, f_x=(-0.026, -0.009, 0.008, 0.025), f_len=(0.050, 0.062, 0.066, 0.060), f_ang=(-28, -10, 8, 24),
+                f_r=(0.0115, 0.0095), f_tip=0.85, th_base=(0.028, -0.010), th_ang=48, th_n=0.15, th_len=0.044, th_r=0.0125, isect=True)
+WAVE68_P.update(__import__("json").loads(_os44.environ.get("TPDB_WAVE68_P", "{}")))
+
+
+def _fan_hand68(P, sd, palm, p=None):
+    """v0.68 (WAVE68 "B"): an open hand for the wave, in place of the mitten: a palm, four fingers fanned out in the palm's plane and the
+    thumb out to its side, built like Poser.hand's "open" hand (world space at the current pose, on the hand bone)."""
+    from .core import lathe as _lathe68, no_isect as _noisect68
+    p = p or WAVE68_P
+    k = P.c.k * p["size"]
+    skin = P.c.spec["skin"]
+    w, d, n, t = P.hand_frame(sd, palm)
+    rot = Matrix((t, n, d)).transposed().to_quaternion()
+    bone = f"hand_{sd}"
+    c = w + d * p["palm_c"] * k
+    rx, ry, rz = p["palm_r"]
+    P.prop(f"wpalm{sd}", ellipsoid(f"wpalm{sd}", c, (rx * k, ry * k, rz * k), skin, rot=rot), bone)
+    parts = []
+    for i, (fx, ln, ang) in enumerate(zip(p["f_x"], p["f_len"], p["f_ang"])):
+        a = math.radians(ang)
+        fd = (d * math.cos(a) + t * math.sin(a)).normalized()
+        b = c + d * p["f_base"] * k + t * fx * k
+        fr, fry = p["f_r"]
+        prof = [(0.0, fr * k, fry * k, 0.0), (1.0, fr * k * p["f_tip"], fry * k * p["f_tip"], 0.0)]
+        parts.append(P.prop(f"wfing{sd}{i}", _lathe68(f"wfing{sd}{i}", b, b + fd * ln * k, prof, skin, side=t, seg=16, dome=5), bone))
+    a = math.radians(p["th_ang"])
+    td = (d * math.cos(a) + t * math.sin(a) + n * p["th_n"]).normalized()
+    b = c + t * p["th_base"][0] * k + d * p["th_base"][1] * k
+    tr = p["th_r"] * k
+    parts.append(P.prop(f"wthumb{sd}", _lathe68(f"wthumb{sd}", b, b + td * p["th_len"] * k, [(0.0, tr, tr, 0.0), (1.0, tr * 0.9, tr * 0.9, 0.0)],
+                                                  skin, side=t, seg=16, dome=5), bone))
+    if not p["isect"]:
+        for ob in parts:
+            _noisect68(ob)
+    P.hides.setdefault(P.cur, []).extend([f"Hand_{sd}", f"Thumb_{sd}"])
+
+
 def up_wave(P):
     # v0.8: a big, high wave: the hand up above the head and out to the side, forearm upright, open palm
     # facing forward (the hand at ear height read as scratching the head or leaning); clear of the head
@@ -972,7 +1017,10 @@ def up_wave(P):
         # wider slant, the hand at the height of the top of the head and well clear of it
         d = nrm((-0.60, 0.05, 0.80))
     P.arms({"R": (P.lm("sh_R") + d * P.A, (-1, 0.2, -0.6)), "L": P.rest_arm("L")})
-    P.hand("R", "open", palm=(0, -1, 0))
+    if WAVE68 != "O":
+        _fan_hand68(P, "R", WAVE68_P["palm_child" if P.c.spec.get("age") == "child" else "palm"])
+    else:
+        P.hand("R", "open", palm=(0, -1, 0))
 
 
 def up_point(P):
