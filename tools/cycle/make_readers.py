@@ -11,6 +11,16 @@ S = WORK
 SPREAD = "--spread" in sys.argv
 if SPREAD:
     sys.argv.remove("--spread")
+# v0.71 (vision/flaws_v070.md, "For the way the test is run"): the same seed deals the same bundles, so a screen of the same pictures reads
+# the last screen's bundles again. --seed N (with --spread) starts the swap search from another seed: the same pictures in other bundles.
+# 68 is the seed of v0.68 to v0.70 and stays the default, so their deals rebuild; v0.71 used --seed 71.
+SEED = 68
+for a_ in list(sys.argv):
+    if a_.startswith("--seed"):
+        SEED = int(a_.split("=", 1)[1]) if "=" in a_ else int(sys.argv[sys.argv.index(a_) + 1])
+        if "=" not in a_:
+            sys.argv.pop(sys.argv.index(a_) + 1)
+        sys.argv.remove(a_)
 V = os.path.join(ROOT, "vision", "v" + TAG)
 pics = sorted(glob.glob(f"{V}/blind/pic_*.png"))
 n = len(pics); k = int(sys.argv[1]) if len(sys.argv) > 1 else 9
@@ -44,7 +54,7 @@ if SPREAD:
                     h[e] = h.get(e, 0) + 1
             c += sum(max(0, n - cap[e]) for e, n in h.items())
         return c
-    rng = random.Random(68)
+    rng = random.Random(SEED)
     c0 = cost(deal)
     for step in range(200000):
         if c0 == 0:
@@ -59,7 +69,7 @@ if SPREAD:
             deal[a][ia], deal[b][ib] = deal[b][ib], deal[a][ia]
     for mine_ in deal:
         mine_.sort()
-    print("spread: events over their cap after the search:", c0, "(steps", step, ")")
+    print("spread: events over their cap after the search:", c0, "(steps", step, "; seed", SEED, ")")
     assert c0 == 0, "the search did not spread every event"
 for r, mine in enumerate(deal, 1):
     sz = len(mine)

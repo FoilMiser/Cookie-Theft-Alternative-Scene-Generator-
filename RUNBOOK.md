@@ -1339,3 +1339,22 @@ python tools/cycle/make_scorers.py 1-22,23-44,45-66,67-87   # scorer_a..d.txt an
   the swing out of v0.69's and v0.70's picture 118). The old picture must still be on disk when the page is built (`probes_v069`).
 - **The screen's helper scripts of v0.70 are in `$TPDB_WORK/v070`:** those of v0.69 under the same names (with this session's transcript), `cmp64.py`,
   `mk_oldc70.py` (the old complaints, with two new rows, L9 and L10, both on the swing's six pictures), and the drawing test's `bench_prepare.py`.
+- **When nothing is drawn, change the deal (v0.71).** `tools/cycle/make_readers.py --spread --seed N` deals the pictures; the default, 68, gives
+  v0.68 to v0.70's deals again (check: with the default, the prompts are the last release's byte for byte but the folder). v0.71 used 71: no reader
+  had the last test's bundle, and the old complaints moved about as much as with the same bundles (46 of 78 rows the same, against 42 of the same 78), so the
+  deal adds nothing that can be seen beside the readers' own chance. To compare drawings, keep the seed.
+- **Read a row that splits one figure two ways by its sum (v0.71).** R8b (a) and (b) (the man in red's mark named plainly or doubted) and S (c) and
+  (d) (the seesaw's girl stuck plainly or with a hedge) moved by three to six pictures each between two tests of the same pixels, while their sums
+  moved by one at most. One file can sit in both of R8b's columns (v0.70's picture 3): count files, not ticks.
+  And two analysts can file one picture two ways (105, whose reader calls the man in red "a woman": v0.70's analyst counted it, v0.71's
+  did not). Check the rows that moved most against the readers' own files.
+- **Full marks on every item leave the score no room (v0.71).** 1,352 of 1,352: a better drawing can no longer raise the score. Only the drawing
+  test, the scorers' flags and odd spots, and the old complaints can show it.
+- **The check scripts take an ids-only file in reader order (v0.71).** Writing `N=id` lines is fine for the record, but `prompt_given.py` and
+  `screen_readers_check.py` need the ids alone: `cut -d= -f2` (keep the numbered copy). `gate_yaw.py` needs its arguments
+  (`vision/v071 scenes,probes`); `summarize.sh` takes none.
+- **`oldc_quotes.py` reads a count in a quote line as a picture (v0.71).** Row E has one picture (20), and the analyst wrote "(a) 1/1: ..." under
+  "### E (picture 20)": the script looked in picture 1 and missed both quotes. Look up such misses by hand (`grep -il` over the descriptions).
+- **The screen's helper scripts of v0.71 are in `$TPDB_WORK/v071`:** those of v0.70 under the same names (with this session's transcript),
+  `mk_oldc71.py` (v0.70's brief, word for word but the folder) and `cmp64.py` (copy `scenes/carry_over.json` and `probes/carry_over.json` to
+  `$TPDB_WORK/v071/carry_scenes.json` and `carry_probes.json` first).
