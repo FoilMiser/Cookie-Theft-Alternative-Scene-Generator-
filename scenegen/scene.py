@@ -723,7 +723,17 @@ class PlacementError(Exception):
 #   (the layout given up); harm in both: a rock behind him, his face or pose, his place against the pond's edge (2, then 6 and 8).
 #   PONDEND (body_edge63 and heads_off62, POND69_SIDE: a standing figure at the pond's depth set clear of its outline and off the lamp post;
 #   R5): at the rim, very close or the feet unclear 1 of 18 (not shown), then 5; very close to the post, contact denied, 2, then 9.
-PLACEMENT_REV = 63
+# revision 64 (v0.70): the list of v0.69's screen (vision/flaws_v069.md), each drawing behind a switch of its own (sw70, below), tested as
+#   whole pictures by 18 blind readers, four pictures each, 18 readings an arm and row (vision/isolation_v070.md). Counts: the fresh readers
+#   of the drawing as v0.69 had it, then those of the new one.
+#   Taken: SWINGSHADE (templates.py, Swing.place: no shadow under a swing that swings; R4). The shadow called odd (to one side of the seat,
+#   or in front of the frame) 4 of 18, in three pictures, then 0; harm 1 (the ropes "hard to see"). Beside the rule, as set down before: the movement doubted
+#   14, then 14; the ropes said to hang straight 12, then 7; the lines under the seat read as something else 3, then 6.
+#   Not taken: TREEFORK (templates.py, _fork70 and _fork70_tip: the branch under a ball or fish in a tree forks; R5). The branch called a
+#   shelf, a ledge, sticking out or pasted on 10 of 18, then 8; the fish called a toy or ornament 5 of 9, then 8. The ball said stuck or
+#   caught "in the branches" 1, then 8 (a loose count; caught in a fork or between branches, as set down before, 0, then 1).
+#   So revision 64 places as revision 63 does, and draws a swing that swings with no shadow.
+PLACEMENT_REV = 64
 # v0.56: the revision from which v0.56's drawings of the scene act, each behind a switch of its own (TPDB_<NAME>56: "B" the new drawing,
 # "O" the drawing as v0.55 had it). The whole-scene bench sets TPDB_REV56=49, to build v0.55's own records again with them.
 REV56 = int(__import__("os").environ.get("TPDB_REV56", "50"))
@@ -945,6 +955,22 @@ def sw69(name):
     if env.get("TPDB_ONLY69") is not None and name not in env["TPDB_ONLY69"].split(","):
         return "O"         # (a bench arm: only the named switches act)
     return env.get("TPDB_" + name + "69", SW69_DEFAULT.get(name, "B"))
+
+
+# v0.70: the revision from which v0.70's drawings of the scene act, each behind a switch of its own (TPDB_<NAME>70: "B" the new drawing,
+# "O" the drawing as v0.69 had it). A whole-picture bench sets TPDB_REV70=63, to build v0.69's own records again with them.
+REV70 = int(__import__("os").environ.get("TPDB_REV70", "64"))
+SW70_DEFAULT = {"TREEFORK": "O", "SWINGSHADE": "B"}      # a switch that is not named here is "B"; one that was not taken is named here with "O"
+
+
+def sw70(name):
+    """The value of v0.70's switch NAME for the record being built: "O" under revision REV70, else TPDB_<NAME>70 or its default."""
+    env = __import__("os").environ
+    if PLACEMENT_REV < REV70:
+        return "O"
+    if env.get("TPDB_ONLY70") is not None and name not in env["TPDB_ONLY70"].split(","):
+        return "O"         # (a bench arm: only the named switches act)
+    return env.get("TPDB_" + name + "70", SW70_DEFAULT.get(name, "B"))
 
 
 EDGE49 = __import__("os").environ.get("TPDB_EDGE49", "B")      # "O": revision 45's 4 px

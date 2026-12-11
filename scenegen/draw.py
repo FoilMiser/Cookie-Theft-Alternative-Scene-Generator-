@@ -1391,6 +1391,12 @@ def _sw69(name):
     return scn.sw69(name) if scn is not None and hasattr(scn, "sw69") else "O"
 
 
+def _sw70(name):
+    """v0.70: the scene's switch NAME (scenegen.scene.sw70), as _sw69 is for v0.69's."""
+    scn = sys.modules.get("scenegen.scene")
+    return scn.sw70(name) if scn is not None and hasattr(scn, "sw70") else "O"
+
+
 def _splat28(x, y, s, col, lump):
     """v0.28: ice cream that has hit the ground and burst: a lobed splat lying flat, no dome, with flecks thrown clear of it and the sprinkles still on it."""
     rim = ((180, 47), (152, 27), (126, 42), (96, 24), (66, 40), (36, 26), (6, 48), (-24, 29), (-52, 40), (-88, 25), (-122, 39), (-154, 28))

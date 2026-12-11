@@ -161,12 +161,12 @@ footer { margin-top: 56px; font-size: 13px; color: var(--muted); }
 
 <div class="wrap">
   <header class="top">
-    <div class="eyebrow">Tiered Picture Description Battery · v0.69</div>
+    <div class="eyebrow">Tiered Picture Description Battery · v0.70</div>
     <h1>TPDB Scene Generator</h1>
     <p>Every picture below was assembled by code from a library of rendered characters and drawn settings, aimed at one of four difficulty tiers, and scored item by item with the difficulty model's starting weights. Open any scene to see its scoring key, the predicted probability that an average healthy older adult mentions each item, and where each item sits in the picture.</p>
     <div class="stats" id="stats"></div>
     <nav class="jump" aria-label="Sections">
-      <a href="#scenes">Scenes</a><a href="#viewer">Viewer</a><a href="#fixes">What v0.69 changed</a><a href="#isomorphs">Isomorph pairs</a><a href="#counts">How many scenes</a>
+      <a href="#scenes">Scenes</a><a href="#viewer">Viewer</a><a href="#fixes">What v0.70 changed</a><a href="#isomorphs">Isomorph pairs</a><a href="#counts">How many scenes</a>
       <a href="#templates">Templates</a><a href="#cast">Cast</a><a href="#actions">Actions</a><a href="#model">Model</a>
     </nav>
   </header>
@@ -203,10 +203,10 @@ footer { margin-top: 56px; font-size: 13px; color: var(--muted); }
 
   <section id="fixes" aria-labelledby="h-fixes">
     <div class="eyebrow">Inspection and blind screen</div>
-    <h2 id="h-fixes">What v0.69 changed</h2>
-    <p class="muted"><b>How pictures are tested.</b> AI readers who have never seen the answer key describe every picture, the way a person taking the test would. Other AI scorers then mark each thing in the key as found, half found, missed or misread. This final test has now run on sixty-six releases, v0.4 to v0.69.</p>
-    <p class="muted"><b>What is new.</b> Nothing in the pictures. Two new placings were tested blind and not kept (18 readings an arm, in a round of 90): a last place for the runner off the bench's line, which lowered the readings that offer a bench idea by one of 18 and put a rock just behind him, and a figure at the pond's end set clear of the pond, where the test could show no repair. The pictures are those of v0.68, built again; all 131 are the same to the pixel. Each reader had the same pictures as v0.68's reader with the same number, so the final test is a repeat.</p>
-    <p class="muted"><b>What the final test found.</b> 17 fresh readers described the same 131 pictures. All 64 events pass, as in v0.68. Of 1,352 things to find, 1,344 have full marks, and none was misread; seven of the others are the white clouds, which one reader left out, and one is a half mark at a duck that swims to the bread. The old complaints moved both ways on the same pixels: a swing that hangs straight though it moves was named in 4 of 6 pictures (1 before), a figure at the pond's rim in 4 of 37 (7), the runner by the bench came back in the same one picture, and the barrow was pushed in all five (one reader first offered another reading, then took it out). Two analysts who counted the same descriptions differ by one picture in four rows of 76, so these moves are the readers'. Nothing was changed after the test.</p>
+    <h2 id="h-fixes">What v0.70 changed</h2>
+    <p class="muted"><b>How pictures are tested.</b> AI readers who have never seen the answer key describe every picture, the way a person taking the test would. Other AI scorers then mark each thing in the key as found, half found, missed or misread. This final test has now run on sixty-seven releases, v0.4 to v0.70.</p>
+    <p class="muted"><b>What is new.</b> One thing changed: the swing has no shadow under it. It was kept after a blind test (18 readings an arm, in a round of 72): the shadow was called odd, to one side of the seat or in front of the frame, in 4 of 18 readings of the old swing, and with no shadow no reader named one or said one was missing. The six pictures with a swing are drawn again; the other 125 are those of v0.69, the same to the pixel. Each reader had the same picture numbers as v0.69's reader with the same number. A fork in the branch that holds a ball or a fish in a tree was tested and not kept: the branch was called odd in 8 readings of 18 instead of 10, and the fish was called a toy more often.</p>
+    <p class="muted"><b>What the final test found.</b> 17 fresh readers described 131 pictures. All 64 events pass. Of 1,352 things to find, 1,351 have full marks, and none was misread; the other is a half mark at a kite that may be stuck in a tree or just in front of it. In the six swing pictures no reader names a shadow or says one is missing; two say the swing hangs straight though it moves, and call it normal (four said so in v0.69). On the same pixels the old complaints moved both ways again: the seesaw's girl, the man in red's mark and a lamp post called very tall or out on the open grass. Two analysts who counted the same descriptions agree in 75 rows of 77, so these moves are the readers'. Nothing was changed after the test.</p>
     <div class="screen" id="screen"></div>
     <h3 id="fixhead">Redrawn, before and after</h3>
     <div class="fixgrid" id="fixgrid"></div>
@@ -258,7 +258,7 @@ footer { margin-top: 56px; font-size: 13px; color: var(--muted); }
     <p class="muted" id="model-notes"></p>
   </section>
 
-  <footer>TPDB v0.69 · procedural stand-in cast (Blender) composed in SVG · weights are the spec's starting values, to be replaced by the pilot fit · the blind screen used AI readers as a stand-in for people, so it flags illegible drawing, not human difficulty.</footer>
+  <footer>TPDB v0.70 · procedural stand-in cast (Blender) composed in SVG · weights are the spec's starting values, to be replaced by the pilot fit · the blind screen used AI readers as a stand-in for people, so it flags illegible drawing, not human difficulty.</footer>
 </div>
 
 <script>
@@ -368,7 +368,7 @@ if (start) show(start.name);
 // fixes and the blind screen
 if (D.screen) {
   const SS = D.screen;
-  const VS = ["v04", "v05", "v06", "v07", "v08", "v09", "v010", "v011", "v012", "v013", "v014", "v015", "v016", "v017", "v018", "v019", "v020", "v021", "v022", "v023", "v024", "v025", "v026", "v027", "v028", "v029", "v030", "v031", "v032", "v033", "v034", "v035", "v036", "v037", "v038", "v039", "v040", "v041", "v042", "v043", "v044", "v045", "v046", "v047", "v048", "v049", "v050", "v051", "v052", "v053", "v054", "v055", "v056", "v057", "v058", "v059", "v060", "v061", "v062", "v063", "v064", "v065", "v066", "v067", "v068"].map(k => SS[k] || {}), N = SS.v069 || {};
+  const VS = ["v04", "v05", "v06", "v07", "v08", "v09", "v010", "v011", "v012", "v013", "v014", "v015", "v016", "v017", "v018", "v019", "v020", "v021", "v022", "v023", "v024", "v025", "v026", "v027", "v028", "v029", "v030", "v031", "v032", "v033", "v034", "v035", "v036", "v037", "v038", "v039", "v040", "v041", "v042", "v043", "v044", "v045", "v046", "v047", "v048", "v049", "v050", "v051", "v052", "v053", "v054", "v055", "v056", "v057", "v058", "v059", "v060", "v061", "v062", "v063", "v064", "v065", "v066", "v067", "v068", "v069"].map(k => SS[k] || {}), N = SS.v070 || {};
   const old = (xs, d) => `<small>${xs.map((x, i) => `v0.${i + 4} ${x == null ? "—" : fmt(x, d)}`).join(" · ")}</small>`;
   const cell = (k, xs, c, d = 2) => el("div", { class: "metric" }, [el("div", { class: "k", text: k }), el("div", { class: "v", html: `${c == null ? "—" : fmt(c, d)} ${old(xs, d)}` })]);
   for (const [k, lab] of [["entity", "Things mentioned"], ["action", "Actions mentioned"], ["inference", "Inferences stated"], ["contradiction", "Contradictions caught"], ["overall", "All items"]]) $("#screen").append(cell(lab, VS.map(x => (x.mean || {})[k]), (N.mean || {})[k]));
@@ -386,13 +386,13 @@ if (D.screen) {
     const rows = SS.redrawn.map(w => el("tr", {}, [el("td", { class: "mono", text: w.id.replace(/_/g, " ") }), el("td", { class: "mono", text: `${fmt(w.before, 2)} (${w.before_items})` }),
       el("td", { class: "mono", text: w.after == null ? "not drawn" : `${fmt(w.after, 2)} (${w.after_items})` }), el("td", { class: "tnote", text: w.note })]));
     blocks.push(el("h3", { text: "What this release worked, screened again" }),
-      el("p", { class: "muted", text: "Mean score of each template's scored items (items in brackets). The v0.69 column includes the test pictures, so that every event was read at least three times." }),
-      el("div", { class: "tbl" }, [el("table", {}, [el("thead", {}, [el("tr", {}, [el("th", { text: "Template" }), el("th", { text: "v0.68" }), el("th", { text: "v0.69" }), el("th", { text: "What changed" })])]), el("tbody", {}, rows)])]));
+      el("p", { class: "muted", text: "Mean score of each template's scored items (items in brackets). The v0.70 column includes the test pictures, so that every event was read at least three times." }),
+      el("div", { class: "tbl" }, [el("table", {}, [el("thead", {}, [el("tr", {}, [el("th", { text: "Template" }), el("th", { text: "v0.69" }), el("th", { text: "v0.70" }), el("th", { text: "What changed" })])]), el("tbody", {}, rows)])]));
   }
   if ((SS.weak || []).length) {
     const rows = SS.weak.map(w => el("tr", {}, [el("td", { class: "mono", text: w.id.replace(/_/g, " ") }), el("td", { class: "mono", text: `${fmt(w.mean, 2)} (${w.items})` }), el("td", { class: "tnote", text: w.note })]));
     blocks.push(el("h3", { text: "Still hard to read: the next list" }),
-      el("div", { class: "tbl" }, [el("table", {}, [el("thead", {}, [el("tr", {}, [el("th", { text: "Template" }), el("th", { text: "v0.69 mean (items)" }), el("th", { text: "What the readers saw" })])]), el("tbody", {}, rows)])]));
+      el("div", { class: "tbl" }, [el("table", {}, [el("thead", {}, [el("tr", {}, [el("th", { text: "Template" }), el("th", { text: "v0.70 mean (items)" }), el("th", { text: "What the readers saw" })])]), el("tbody", {}, rows)])]));
   }
   if (blocks.length) $("#fixhead").before(...blocks);
 } else { $("#screen").remove(); }
@@ -400,8 +400,8 @@ for (const f of (D.fixes || [])) {
   $("#fixgrid").append(el("div", { class: "fix" }, [
     el("div", { class: "lab", text: f.label }),
     el("div", { class: "pair" }, [
-      el("figure", {}, [el("img", { src: f.old.src, alt: `${f.label}, v0.68`, loading: "lazy" }), el("figcaption", { text: "v0.68" })]),
-      el("figure", {}, [el("img", { src: f.new.src, alt: `${f.label}, v0.69`, loading: "lazy" }), el("figcaption", { text: "v0.69" })]),
+      el("figure", {}, [el("img", { src: f.old.src, alt: `${f.label}, v0.69`, loading: "lazy" }), el("figcaption", { text: "v0.69" })]),
+      el("figure", {}, [el("img", { src: f.new.src, alt: `${f.label}, v0.70`, loading: "lazy" }), el("figcaption", { text: "v0.70" })]),
     ]),
     el("div", { class: "note", text: f.note }),
   ]));

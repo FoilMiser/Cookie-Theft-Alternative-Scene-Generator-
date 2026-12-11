@@ -49,25 +49,29 @@ DESCR = {
 }
 
 # the screens the page compares: the current one and the one before it
-PREV, CUR = "v068", "v069"
+PREV, CUR = "v069", "v070"
 
-# v0.69: v0.68's set and probes under placement revision 63, which places as revision 62 does: the two placings tested for v0.69 (the runner's
-# last try, a figure at the pond's end) were not taken. No figure changed: the cast is v0.68's (builder 0.68.0). All 131 pictures are v0.68's to
-# the pixel. The blind tests of single placings are vision/isolation_v069.md, the final test is vision/flaws_v069.md
-REDRAWN_NOTES = {}
+# v0.70: v0.69's set and probes under placement revision 64, which places as revision 63 does and draws the swing with no shadow under it
+# (SWINGSHADE "B" in scene.sw70). The fork in a branch that holds a thing in a tree (TREEFORK) was tested and not taken. No figure changed: the
+# cast is v0.69's (builder 0.68.0). 125 of the 131 pictures are v0.69's to the pixel; the six with a swing differ only where the shadow was. The
+# blind tests of single drawings are vision/isolation_v070.md, the final test is vision/flaws_v070.md
+REDRAWN_NOTES = {
+    "swing": "The swing has no shadow under it now. Before, readers called the shadow odd: off to one side, too low, a worn patch of ground. In the blind test of this drawing the shadow was called odd in 4 of 18 readings of the old swing, and no reader of the new one named a shadow or said one was missing; one reading found the ropes hard to see. In the final test the swing has full marks in all six of its pictures, as before, and no reader names a shadow.",
+}
 
-# the next list: every template under 0.9, and every one that fails the gate. v0.69 has none of either; the list for v0.70 is vision/flaws_v069.md
+# the next list: every template under 0.9, and every one that fails the gate. v0.70 has none of either; the list for v0.71 is vision/flaws_v070.md
 WEAK_NOTES = {}
 SCREEN_NOTE = ("In the final test, 17 AI readers described 131 pictures: the 21 of the set and 110 test pictures. "
                "Each event was read in at least three pictures, and each angle of an animal in at least two. "
-               "All 64 events pass, 63 of them at 1.00, as in v0.68. Of 1,352 things to find, 1,344 had full marks, and none was misread. "
-               "Seven of the others are the white clouds, which one reader left out of seven of its eight pictures; the eighth is a half mark at a duck that swims to the bread. "
-               "Every picture is v0.68's to the pixel, and each reader had the same pictures as v0.68's reader with the same number, so this test repeats v0.68's with fresh readers. "
-               "On the same pixels v0.68's readers had 1,351 full marks, and the old complaints moved both ways by up to four pictures, so readers differ from test to test by more than a small change can show. Nothing was changed after the test. "
+               "All 64 events pass, 63 of them at 1.00. Of 1,352 things to find, 1,351 had full marks, and none was misread. "
+               "The other is a half mark at a kite at a tree's edge, which the reader saw as stuck in the tree or just in front of it. "
+               "The six pictures with a swing are drawn again with no shadow under it; the other 125 are v0.69's to the pixel, and each reader had the same picture numbers as v0.69's reader with the same number. "
+               "On the same pixels the old complaints moved both ways by up to four pictures, so readers differ from test to test by more than a small change can show. Nothing was changed after the test. "
                "AI readers describe everything they see, so this test finds drawings that cannot be read. It cannot say how hard each event is for people. That is the job of the pilot study.")
 
 
-FIXES = []
+FIXES = [("crop:probes_v069/T3_garden_s24705.png@1000,440,1360,890>probes/T3_garden_s24705.png@1000,440,1360,890", "The swing",
+          "Before: a shadow lies on the grass under the swing, low and off to one side, and readers called it odd. Now: there is no shadow. In the blind test of this drawing the shadow was called odd in 4 of 18 readings of the old swing; with none, no reader named a shadow or said one was missing.")]
 
 
 

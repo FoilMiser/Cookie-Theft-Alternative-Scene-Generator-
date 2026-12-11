@@ -1317,3 +1317,25 @@ python tools/cycle/make_scorers.py 1-22,23-44,45-66,67-87   # scorer_a..d.txt an
   that shell closed (exit 120); run on its own it ended with exit 0 and the repo's values.
 - **The screen's helper scripts of v0.69 are in `$TPDB_WORK/v069`:** those of v0.68 under the same names (with this session's transcript), `cmp63.py`,
   `mk_oldc69.py` (the old complaints, with one new row, L8), `oldc_quotes.py`, `oldc_cmp.py`, and the drawing test's `new_pairs.py` and `bench_prepare.py`.
+- **A drawing that takes a thing away needs its harm set down with care (v0.70).** SWINGSHADE `B` takes the swing's shadow out. A reader calls a
+  missing thing odd only if it looks for it, so the drawing test's "a shadow said to be missing" (0 of 18) shows that no reader did, not that none
+  would. Two things follow. Add a row for the missing thing to the final test's old complaints (v0.70: L9), so the whole set is counted. And write
+  down before any answer which new readings of what stays count as harm: v0.70's catch-all counted only what is called odd, wrong, unclear or a
+  hazard, and five readings of the motion lines as "decoration" or bouncing, counted beside the rule, would have kept the old drawing had they
+  counted as harm (`isolation_v070.md` says so; L10 counts them in the final test).
+- **A part added to a scored thing goes in its own element (v0.70).** The ball's second arm, first drawn inside the ball's scored drawing, made the
+  grey check read it as part of the ball, and two pictures were planned anew. Drawn as its own background element just above the ball's drawing,
+  every picture kept its plan. Before the bench, rebuild the row with the switch alone and check with `regen.py` that templates, cast and places are
+  the same, and with `pixsame.py` that only the changed part's box differs.
+- **Look at a new part where the picture is small (v0.70).** The fish's arm, first at the branch's outer end, stood at the crown's edge and once in
+  the sky, and turned upright it read as a post. Moved to the inner end, it leans into the leaves.
+- **Check the names `patch_base.py` writes (v0.70).** The previous release's script moved on by one left two names one release behind (a flaw
+  list and a library folder). Grep for the old tag after it runs.
+- **`prompt_given.py` takes an ids-only file (v0.70).** The scorers' ids file holds letter=id: `cut -d= -f2` first. The scorers' prompt files end in
+  a newline that is not sent (v0.67 to v0.70); the rest is word for word.
+- **`cmp64.py` reads the carry-over's verdicts from the work folder (v0.70):** copy `scenes/carry_over.json` and `probes/carry_over.json` to
+  `$TPDB_WORK/v070/carry_scenes.json` and `carry_probes.json` after the carry-over.
+- **The page shows a drawing of the scene before and after with a `crop:` entry in `FIXES`** (`old.png@x0,y0,x1,y1>new.png@x0,y0,x1,y1`; v0.70 cuts
+  the swing out of v0.69's and v0.70's picture 118). The old picture must still be on disk when the page is built (`probes_v069`).
+- **The screen's helper scripts of v0.70 are in `$TPDB_WORK/v070`:** those of v0.69 under the same names (with this session's transcript), `cmp64.py`,
+  `mk_oldc70.py` (the old complaints, with two new rows, L9 and L10, both on the swing's six pictures), and the drawing test's `bench_prepare.py`.

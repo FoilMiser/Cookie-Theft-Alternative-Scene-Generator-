@@ -279,6 +279,12 @@ def _sw69(name):
     return _SCN.sw69(name)
 
 
+def _sw70(name):
+    """v0.70's switch NAME for the record being built (scene.sw70)."""
+    from . import scene as _SCN
+    return _SCN.sw70(name)
+
+
 # v0.45 (revision 43; bench round 1): SLIDE45 "B": the slide's ladder is the frame's own end, in the frame's red, its near rail running on up into the
 # hand rail over the deck (draw.slide ladder3); "O" as revision 42, a slate ladder leaning across the red upright ("drawn in front of/beside the red
 # frame", "slightly separate from/behind the red frame", "slanted and separate from the frame": three of six readers)

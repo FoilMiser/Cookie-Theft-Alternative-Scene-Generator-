@@ -1663,6 +1663,14 @@ class Swing(T):
             return ok
         if SCN.sw67("SWINGSIDE") != "O":
             return self.side67(ep, A)           # v0.67 (SWINGSIDE): see SIDE67
+        if SCN.sw70("SWINGSHADE") == "B" and SCN.sw61("SWING") == "B" and SCN.sw66("SWINGFWD") == "O":
+            # v0.70 (the scene's switch SWINGSHADE of sw70; vision/flaws_v069.md R4): v0.69's swing (forward61) with no shadow. Its shadow lies
+            # "well below the seat and slightly offset" (v0.67's test), "a little lower than expected" (v0.69's picture 118), "detached"; in v0.68's
+            # test 5 of 18 readings called it so. v0.68's SWINGOUT "C" drew this and it was never read. "O": v0.69's (forward61, with the shadow)
+            ok = self.forward61(ep, A)
+            if ok:
+                sc.svgs.pop(ep + "_shade", None)
+            return ok
         if SCN.sw61("SWING") == "B" and SCN.sw66("SWINGFWD") != "O":
             return self.forward66(ep, A)        # v0.66 (SWINGFWD): see FWD66
         if SCN.sw61("SWING") in ("B", "C"):
@@ -6033,6 +6041,16 @@ class StuckInTree(T):
         svg, bb = self.draw_thing(x, y)
         tree_base = T_["bbox"][3]
         eo = sc.svg(sc.eid(self.thing + "intree"), f"{self.thing.capitalize()} stuck in the tree", svg, tree_base + 0.5, bb, "scored")
+        if (SCN.PLACEMENT_REV >= 26 and self.thing == "ball" and SCN.sw62("BOUGH") != "O" and SCN.sw68("TREELEAF") == "O" and SCN.sw67("TREEHOLD") == "O"
+                and SCN.sw70("TREEFORK") == "B"):
+            # v0.70 (TREEFORK; _fork70): a second arm of the branch rises from under the ball's outer side, so the ball sits in a fork. Its own element
+            # of the tree, just above the ball's drawing (which holds the branch, so the arm's fill covers the branch's edge where they join); inside
+            # the ball's scored drawing the grey check would read it with the ball
+            r70, s70 = self.k3(31, 27, 25), 1 if x < T_["canopy"][0] else -1
+            e0 = (x - s70 * 0.74 * r70, y + 1.13 * r70)
+            e1 = _fork70_tip(T_, e0, (x - s70 * 1.42 * r70, y - 0.28 * r70), turn=False)
+            sc.svg(eo + "_fork", "A second arm of the branch, beside the ball", _fork70(e0, e1, 0.13 * r70, 0.06 * r70, 0.18 * r70), tree_base + 0.55,
+                   (min(e0[0], e1[0]) - 0.2 * r70, e1[1] - 0.2 * r70, max(e0[0], e1[0]) + 0.2 * r70, e0[1] + 0.2 * r70), "background")
         if SCN.PLACEMENT_REV >= 26 and self.thing == "ball":
             lsvg, lbb = _limb_to(T_, *self.limb_end)
             if SCN.sw62("BOUGH") != "O":
@@ -6232,6 +6250,45 @@ def _bough62(tree, at, tip, w, cover=(), rr=None, under=()):
     fr += arcs
     xs, ys = (root[0], tip[0]), (root[1], tip[1])
     return br, _crown_clip(tree, cid) + f'<g clip-path="url(#{cid})">{fr}</g>', (min(xs) - 2 * r, min(ys) - 2 * r, max(xs) + 2 * r, max(ys) + 2 * r)
+
+
+# v0.70 (the scene's switch TREEFORK of sw70; vision/flaws_v069.md R5): the branch under a ball or a fish in a tree "looks slightly unattached, like a
+# shelf" (v0.69's picture 99), "a short ledge sticking out of the leaves" (35); in v0.68's drawing test 9 of 18 readings of v0.68's branch called it
+# odd. A shelf is level and does not fork. "B": a second arm of the same wood grows up from the branch beside the thing's outer end (under the ball's
+# outer side, so the ball sits in the fork; past the fish's head or tail, the branch run on to it), tapering to a round tip on the leaves. Nothing
+# else changes: the branch, its leaves and the thing are v0.69's. "O": v0.69's (the branch alone).
+def _fork70_tip(tree, s, e, m=11.0, turn=True):
+    """v0.70 (TREEFORK): the arm's tip, e or the nearest of its trials that lies m units or more inside the crown (and its round end with it):
+    turned toward upright from s by up to 40 degrees (turn), then shortened to 0.85 and 0.72 of its length."""
+    def inside(q, mm):
+        return any(math.hypot(q[0] - a, q[1] - b) <= r - mm for a, b, r in tree["parts"])
+    L, a0 = math.hypot(e[0] - s[0], e[1] - s[1]), math.atan2(e[1] - s[1], e[0] - s[0])
+    up = -math.pi / 2
+    for f in (1.0, 0.85, 0.72):
+        for k in ((0, 0.25, 0.5, 0.75, 1.0) if turn else (0,)):
+            a = a0 + (up - a0) * k * min(1.0, math.radians(40) / max(1e-6, abs(up - a0)))
+            q = (s[0] + f * L * math.cos(a), s[1] + f * L * math.sin(a))
+            if inside(q, m):
+                return q
+    return (s[0] + 0.72 * L * math.cos(a0), s[1] + 0.72 * L * math.sin(a0))
+
+
+def _fork70(s, e, hb, he, bh):
+    """v0.70 (TREEFORK): an arm from s, on the branch's middle line, to its round tip at e; hb and he its half-widths there, bh the branch's half-width
+    at s (the arm's edges start where they leave the branch, and its fill covers the branch's edge between them)."""
+    dx, dy = e[0] - s[0], e[1] - s[1]
+    n = math.hypot(dx, dy) or 1.0
+    ux, uy = dx / n, dy / n
+    vx, vy = -uy, ux
+    d0 = bh / max(0.3, abs(uy)) + 0.5
+    a0, b0 = (s[0] + vx * hb, s[1] + vy * hb), (s[0] - vx * hb, s[1] - vy * hb)
+    a1, b1 = (e[0] + vx * he, e[1] + vy * he), (e[0] - vx * he, e[1] - vy * he)
+    cap = (e[0] + ux * 1.6 * he, e[1] + uy * 1.6 * he)
+    fill = D.flat(f"M {D.P(*a0)} L {D.P(*a1)} Q {D.P(*cap)} {D.P(*b1)} L {D.P(*b0)} Z", C["wood"])
+    sa, sb = (a0[0] + ux * d0, a0[1] + uy * d0), (b0[0] + ux * d0, b0[1] + uy * d0)
+    edge = (f'<path d="M {D.P(*sa)} L {D.P(*a1)} Q {D.P(*cap)} {D.P(*b1)} L {D.P(*sb)}" fill="none" stroke="{D.OUT}" '
+            f'stroke-width="{D.OW * 0.8:.1f}" stroke-linecap="round" stroke-linejoin="round"/>')
+    return fill + edge
 
 
 def _leaf_clusters(tree, clusters, cid):
@@ -9912,6 +9969,13 @@ class FishInTree(T):
                     # v0.62 (BOUGH; _bough62): the branch under the fish from behind the leaves, its end just past the fish
                     k62, g62 = self.k3(1.25, 0.9, 0.7), 1 if x >= T_["canopy"][0] else -1
                     br62, fr62, lbb = _bough62(T_, (x - g62 * 58 * k62, y + 21 * k62), (x + g62 * 47 * k62, y + 20 * k62), 12 * k62)
+                    if SCN.sw70("TREEFORK") == "B":
+                        # v0.70 (TREEFORK; _fork70): a second arm rises from the branch just past the fish's inner end (its tail or its head),
+                        # leaning in toward the trunk and up into the leaves over the branch's root, so the fish lies on a branch that forks; the
+                        # branch is v0.69's
+                        s70 = (x - g62 * (55 if f67 == g62 else 39) * k62, y + 20.5 * k62)
+                        e70 = _fork70_tip(T_, s70, (s70[0] - g62 * 15 * k62, y - 24 * k62), turn=False)
+                        br62 += _fork70(s70, e70, 4.4 * k62, 2.0 * k62, 4.4 * k62)
                     lsvg = br62 + fr62
                     if SCN.sw67("TREEHOLD") != "O":
                         # v0.67 (TREEHOLD; _fish_hold67): no branch; the fish in an opening in the leaves, its belly on a leaf bump. The opening
