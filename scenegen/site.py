@@ -49,28 +49,25 @@ DESCR = {
 }
 
 # the screens the page compares: the current one and the one before it
-PREV, CUR = "v067", "v068"
+PREV, CUR = "v068", "v069"
 
-# v0.68: v0.67's set and probes under placement revision 62, which places as revision 61 does. One figure changed: the waving hand is drawn open
-# (TPDB_WAVE68, builder 0.68.0); the three pictures with a waver have the new hand, and four new probes show the wave. The blind tests of single
-# drawings are vision/isolation_v068.md, the final test is vision/flaws_v068.md
-REDRAWN_NOTES = {
-    "wave": "The raised hand of the wave is drawn open, with spread fingers and the palm to the viewer; before, it was closed, like a fist. In the blind test of this drawing another act (hailing, signalling, reaching, a raised fist) was read in the hand in 2 of 18 readings (12 of 18 before), and nothing about the hand was called odd. In the final test the wave has full marks in all seven of its pictures, three drawn again and four new, and no reader offers knocking, a fist or reaching; one says the waver could also be signalling.",
-}
+# v0.69: v0.68's set and probes under placement revision 63, which places as revision 62 does: the two placings tested for v0.69 (the runner's
+# last try, a figure at the pond's end) were not taken. No figure changed: the cast is v0.68's (builder 0.68.0). All 131 pictures are v0.68's to
+# the pixel. The blind tests of single placings are vision/isolation_v069.md, the final test is vision/flaws_v069.md
+REDRAWN_NOTES = {}
 
-# the next list: every template under 0.9, and every one that fails the gate. v0.68 has none of either; the list for v0.69 is vision/flaws_v068.md
+# the next list: every template under 0.9, and every one that fails the gate. v0.69 has none of either; the list for v0.70 is vision/flaws_v069.md
 WEAK_NOTES = {}
 SCREEN_NOTE = ("In the final test, 17 AI readers described 131 pictures: the 21 of the set and 110 test pictures. "
                "Each event was read in at least three pictures, and each angle of an animal in at least two. "
-               "All 64 events pass, 63 of them at 1.00; in v0.67 two failed. Of 1,352 things to find, 1,351 had full marks, and none was misread. "
-               "The one other is a half mark at the duck in the set's tier-4 park picture: the reader sees it swim fast to the crumbs but never says it wants them. That picture is v0.67's to the pixel and had full marks there. "
-               "The readers were dealt so that none held more than two pictures of one event; the seesaw's five pictures went to five readers, and all its items have full marks. Nothing was changed after the test. "
-               "124 of v0.67's 127 pictures are the same to the pixel; in them, 1,279 of 1,283 things had full marks before and 1,282 have them now, but this test's readers wrote longer and offered more second readings, so readers differ from test to test by more than a small change can show. "
+               "All 64 events pass, 63 of them at 1.00, as in v0.68. Of 1,352 things to find, 1,344 had full marks, and none was misread. "
+               "Seven of the others are the white clouds, which one reader left out of seven of its eight pictures; the eighth is a half mark at a duck that swims to the bread. "
+               "Every picture is v0.68's to the pixel, and each reader had the same pictures as v0.68's reader with the same number, so this test repeats v0.68's with fresh readers. "
+               "On the same pixels v0.68's readers had 1,351 full marks, and the old complaints moved both ways by up to four pictures, so readers differ from test to test by more than a small change can show. Nothing was changed after the test. "
                "AI readers describe everything they see, so this test finds drawings that cannot be read. It cannot say how hard each event is for people. That is the job of the pilot study.")
 
 
-FIXES = [("person.kai__wave__smile__y000", "The waving hand",
-          "Before: the raised hand is closed, like a fist, and readers offered hailing, knocking or reaching beside the wave. Now: it is open, with spread fingers and the palm to the viewer. In the blind test of this drawing another act was read in the hand in 2 of 18 readings (12 of 18 before). In the final test no reader of the wave's seven pictures offers knocking, a fist or reaching.")]
+FIXES = []
 
 
 

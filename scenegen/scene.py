@@ -714,7 +714,16 @@ class PlacementError(Exception):
 #   swing going sideways 0, then 14; "C", the shadow alone taken away, was not tested). The cast's TPDB_DUCKLOOK68 (tipped 1, then 4: not
 #   shown) stays "O"; templates.DUCKFIT68, the bread's arc for that duck, acts on its pose only and so changes nothing with the release's.
 #   v0.67's seesaw pictures were read again (the girl stuck up high 14 of 15): they stand.
-PLACEMENT_REV = 62
+# revision 63 (v0.69): the list of v0.68's screen (vision/flaws_v068.md), each placing behind a switch of its own (sw69, below), tested as
+#   whole pictures by 18 blind readers, five pictures each, 18 readings an arm and row (vision/isolation_v069.md). Counts: the fresh readers
+#   of the placing as v0.68 had it, then those of the new one.
+#   Nothing was taken, so revision 63 places as revision 62 does, and the cast is v0.68's.
+#   Not taken: RUNLAST (templates.py, above _run_stays67: the runner's last try off the bench's line; R1). The runner read with a bench idea
+#   (a leap, a run into it, or only heading for it) 4 of 18, then 3 in "B" (the first spot off the bench's line, the plan kept) and 4 in "C"
+#   (the layout given up); harm in both: a rock behind him, his face or pose, his place against the pond's edge (2, then 6 and 8).
+#   PONDEND (body_edge63 and heads_off62, POND69_SIDE: a standing figure at the pond's depth set clear of its outline and off the lamp post;
+#   R5): at the rim, very close or the feet unclear 1 of 18 (not shown), then 5; very close to the post, contact denied, 2, then 9.
+PLACEMENT_REV = 63
 # v0.56: the revision from which v0.56's drawings of the scene act, each behind a switch of its own (TPDB_<NAME>56: "B" the new drawing,
 # "O" the drawing as v0.55 had it). The whole-scene bench sets TPDB_REV56=49, to build v0.55's own records again with them.
 REV56 = int(__import__("os").environ.get("TPDB_REV56", "50"))
@@ -920,6 +929,22 @@ def sw68(name):
     if env.get("TPDB_ONLY68") is not None and name not in env["TPDB_ONLY68"].split(","):
         return "O"         # (a bench arm: only the named switches act)
     return env.get("TPDB_" + name + "68", SW68_DEFAULT.get(name, "B"))
+
+
+# v0.69: the revision from which v0.69's drawings of the scene act, each behind a switch of its own (TPDB_<NAME>69: "B" the new drawing,
+# "O" the drawing as v0.68 had it). A whole-picture bench sets TPDB_REV69=62, to build v0.68's own records again with them.
+REV69 = int(__import__("os").environ.get("TPDB_REV69", "63"))
+SW69_DEFAULT = {"RUNLAST": "O", "PONDEND": "O"}      # a switch that is not named here is "B"; one that was not taken is named here with "O"
+
+
+def sw69(name):
+    """The value of v0.69's switch NAME for the record being built: "O" under revision REV69, else TPDB_<NAME>69 or its default."""
+    env = __import__("os").environ
+    if PLACEMENT_REV < REV69:
+        return "O"
+    if env.get("TPDB_ONLY69") is not None and name not in env["TPDB_ONLY69"].split(","):
+        return "O"         # (a bench arm: only the named switches act)
+    return env.get("TPDB_" + name + "69", SW69_DEFAULT.get(name, "B"))
 
 
 EDGE49 = __import__("os").environ.get("TPDB_EDGE49", "B")      # "O": revision 45's 4 px
@@ -2021,9 +2046,13 @@ class Scene:
                 q.X, q.Y, q.depth_y, q.z = a.X + dx, a.Y + dy, a.depth_y + dy, a.z + dy
                 return q
 
+            lamp69 = sw69("PONDEND") != "O" and self.pond_end69(p)     # (v0.69, PONDEND: such a figure is not moved onto the lamp post)
+
             def ok(dx, dy, low):
                 q = moved(p, dx, dy)
                 if edge(q) or not (t.id == "picnic" or (self.S.walkable(q.X, q.Y) and not self.S.in_soft(q.X, q.Y) and self.feet_free(q.X, q.Y))):
+                    return False
+                if lamp69 and not self.setting_clear(q.bbox(), only=("lamp",)):
                     return False
                 if t.id == "picnic" and abs(dx) + abs(dy) > 16:
                     return False            # (on the blanket, which stays)
@@ -2129,12 +2158,40 @@ class Scene:
     #  in front of the edge or clearly away from the pond. A grown figure is taller than the ground in front of the pond is deep, so it goes
     #  to the side. "O": heads_off62's test of the head and its way.
     POND63_GAP = 8.0       # the open ground between a figure's box and the pond's outline, or the stall table's front edge
+    # v0.69 (the switch PONDEND of sw69; vision/flaws_v068.md R5, pictures 92 and 101: a man eating an ice cream stands beside the pond's right
+    # end, his feet at the pond's own depth and his box 11 and 23 units from its outline: "it is not completely clear whether his feet are on
+    # the grass beside the pond or right on its rim", "right at the edge of the pond's far rim"). "B": body_edge63 also holds a person on the
+    # ground whose ground line lies within the pond's depth (its outline's top to its bottom) and whose feet (the box's lowest strip, from
+    # 12 units over the ground line down) come nearer than POND69_SIDE to any point of the outline (pond_end69): heads_off62 then moves the
+    # figure, with what its event drew, by the shortest way that clears it (MOVE63), and for such a figure no move that sets its box on the
+    # lamp post (at the pond's end in the park: the first move offered in picture 92 stood the man against it). "O": POND63_GAP alone.
+    POND69_SIDE = float(__import__("os").environ.get("TPDB_POND69_SIDE", "48"))
     MOVE63 = (420, 70)     # how far a figure may be moved, side to side and in depth (from the middle of the pond to past its end)
 
     def moves63(self):
         """(POND) The moves heads_off62 tries, the shortest first."""
         mx, my = self.MOVE63
         return sorted(((dx, dy) for dx in range(-mx, mx + 1, 6) for dy in range(-my, my + 1, 2) if (dx, dy) != (0, 0)), key=lambda q: math.hypot(*q))
+
+    def pond_end69(self, p):
+        """(PONDEND) True where a person on the ground stands within the pond's depth with its feet nearer than POND69_SIDE to the pond's
+        outline (with its sandy shore). False for an event that has its place at the pond, and for a person off the ground."""
+        A = self.S.anchors.get("pond")
+        if not (A and "center" in A) or "pond" in getattr(self, "exempt", ()) or not p.family.startswith("person.") or abs(p.Y - p.depth_y) > 30:
+            return False
+        (cx, cy), rx, ry = A["center"], A["rx"], A["ry"]
+        if abs(p.Y - cy) >= ry:
+            return False
+        b = p.bbox()
+        f0, f1 = min(p.Y - 12, b[3]), b[3]
+        for i in range(360):
+            a = math.radians(i)
+            x, y = cx + rx * math.cos(a), cy + ry * math.sin(a)
+            dx = max(b[0] - x, 0.0, x - b[2])
+            dy = max(f0 - y, 0.0, y - f1)
+            if dx * dx + dy * dy < self.POND69_SIDE ** 2:
+                return True
+        return False
 
     def body_edge63(self, p):
         """(POND) True where the box of a person on the ground meets the pond's outline (with its sandy shore) widened by POND63_GAP, or
@@ -2149,6 +2206,8 @@ class Scene:
                 t = abs(x - cx) / rx
                 if t < 1.0 and b[1] < cy + ry * (1 - t * t) ** 0.5 and b[3] > cy - ry * (1 - t * t) ** 0.5:
                     return True
+            if sw69("PONDEND") != "O" and self.pond_end69(p):
+                return True         # v0.69 (PONDEND, at POND69_SIDE): at the pond's own depth, its feet well clear of the outline
         st = next((e["bbox"] for e in self.S.elements if e["id"] == "stall" and e.get("bbox")), None) if "stall" not in ex else None
         if st is not None and p.Y > st[3]:
             s_ = (st[3] - st[1]) / 248.0                # (as head_edge62)

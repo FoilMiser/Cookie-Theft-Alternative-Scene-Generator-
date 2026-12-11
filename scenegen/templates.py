@@ -3233,6 +3233,17 @@ def _run_way67(sc, p, f, ep):
     return way
 
 
+# v0.69 (the scene's switch RUNLAST of sw69; vision/flaws_v068.md R1, picture 112 = T3_park_s23030: "so close behind the bench that he
+# could look like he is leaping over it"; v0.66's readers of the same pixels had it too, v0.67's did not). RUNNEAR's last try sets the
+# runner down on v0.66's own place, and in that one picture of the screen v0.66's place stands straight behind the park's bench with its
+# top close under his feet (RUNBENCH65's test, _run_bench66). "B": where v0.66's place fails that test, the last try is the first of the
+# usual eighty spots that passes it, with every other test of v0.66's place (accept, the lanes), then of RUNBENCH66_MORE more spots at any
+# depth (the random state put back, so that whoever is placed after him is dealt what v0.68 dealt); where none does, v0.66's place as before.
+# The layout is never given up for it (v0.66's RUNBENCH gave it up, and the pictures planned anew had him run at a flower bed).
+# "C": where v0.66's place fails that test, the layout is given up, and the picture is planned anew ("let the cell move").
+# "O": v0.68's last try, v0.66's place whatever stands under it.
+
+
 def _run_stays67(sc, p):
     """RUNNEAR: will scene.heads_off62 leave the runner p where he is set down? (It moves a figure whose head lies across the front edge of
     the pond or of the stall, and since v0.63 one whose box meets the pond's outline, that one by up to 420 units to the side.)"""
@@ -3314,7 +3325,22 @@ class Run(T):
                 p67 = sc.try_put(ep, self.vp, more67, want_face=want, accept=near67)
                 if not p67:
                     self.near67 = "last"
-                    p67 = sc.try_put(ep, self.vp, [(old67[0].X, old67[0].Y)], want_face=want, accept=accept)
+                    last69 = [(old67[0].X, old67[0].Y)]
+                    if SCN.sw69("RUNLAST") != "O" and not _run_bench66(sc, old67[0]):
+                        # v0.69 (RUNLAST, above _run_stays67): v0.66's place is straight behind a bench with its top close under his feet
+                        if SCN.sw69("RUNLAST") == "C":
+                            return False
+                        alt69 = []
+                        st69 = sc.rng.getstate()
+                        sc.try_put(ep, self.vp, spots67, want_face=want,
+                                   accept=lambda p: bool(not alt69 and accept(p) and sc.lanes_ok(p) and _run_bench66(sc, p) and alt69.append(p)))
+                        if not alt69:
+                            sc.try_put(ep, self.vp, self.stand_spots(n=RUNBENCH66_MORE), want_face=want,
+                                       accept=lambda p: bool(not alt69 and accept(p) and sc.lanes_ok(p) and _run_bench66(sc, p) and alt69.append(p)))
+                        sc.rng.setstate(st69)
+                        if alt69:
+                            self.last69, last69 = True, [(alt69[0].X, alt69[0].Y)]      # (near67 stays "last": nothing is kept out of his way)
+                    p67 = sc.try_put(ep, self.vp, last69, want_face=want, accept=accept)
             if not p67:
                 return False
             if way67 and self.near67 != "last":

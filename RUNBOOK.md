@@ -1296,3 +1296,24 @@ python tools/cycle/make_scorers.py 1-22,23-44,45-66,67-87   # scorer_a..d.txt an
   the release's duck, five pictures built with it in place were identical to v0.67's to the pixel, and `verify_all` and `verify_probes` rebuilt all 131.
 - **The screen's helper scripts of v0.68 are in `$TPDB_WORK/v068`:** those of v0.67 under the same names (with v0.68's picture ranges and this session's
   transcript), `mk_oldc68.py` (the old complaints, with seven new rows, L1 to L7), `prior_would_move.py` and `iso_refresh.py`.
+- **A release may take nothing (v0.69).** Both placings tested failed the rule, so the switches stay at `O`, revision 63 places as revision 62, and
+  the carry-over is SAME for all 131 records. Carry the cast over as copies (`out069`, `lib069`, `gallery069` = v0.68's, checked by md5, file by file),
+  bump `GENERATOR_VERSION` but not `BUILDER_VERSION`, and still run the whole cycle: verify, calibration (the same bytes), prune, validate, combos.
+- **The same pictures and the fixed seed deal the same bundles (v0.69).** `make_readers.py --spread` gave 17 of 17 readers v0.68's reader's very
+  pictures. That made the final test a clean repeat, and a measure of chance: of 76 rows of old complaints, 42 kept their count and 34 moved, five by
+  three pictures or more, both ways. Say so beside any count that moved; to read the same pictures with other bundles, change the seed.
+- **Count the counting too (v0.69).** A second analyst counted the last release's descriptions with the same rows (`oldc_brief_v<PREV>.txt` under the new
+  brief): 72 of 76 rows the same, four by one picture. `oldc_cmp.py` sets the counts side by side by row (until the audit it read only the
+  row ids with a digit, 67 of 76, and left out the seesaw's; one analyst writes R4a where another writes R4 (a): read its unmatched rows), and `oldc_quotes.py` looks up every quote in its
+  own description file (a quote cut with "..." piece by piece).
+- **Run the blind check before the bench, not after (v0.69).** It was left out before v0.69's drawing test, looked at afterwards, and run once
+  before the carry-over, but not again just before the screen's readers. Put it first in the bench's own steps, and run it again just before the screen.
+- **A reader's mended line can touch a complaint (v0.69).** The thirteenth reader took out of a file it had just written that the barrow's man "could
+  also be read as him walking while looking back". The one-at-a-time order held, and the analysts count the file as it stands; but read every Edit in
+  the readers' records (`screen_readers_check.py` prints the order; the Edit's old and new text is in the record) and say what it changed.
+- **`screen_scorers_check.py` takes letter=id pairs (v0.69)**, not a comma list as the readers' check does. Any shell command a scorer runs is listed as
+  BAD: read each one and say which files it touched (v0.69: only the scorer's own scores, summary and key).
+- **Start long jobs in the background with their own shell (v0.69).** `scenegen.combos` started with `&` inside a foreground command was cut off when
+  that shell closed (exit 120); run on its own it ended with exit 0 and the repo's values.
+- **The screen's helper scripts of v0.69 are in `$TPDB_WORK/v069`:** those of v0.68 under the same names (with this session's transcript), `cmp63.py`,
+  `mk_oldc69.py` (the old complaints, with one new row, L8), `oldc_quotes.py`, `oldc_cmp.py`, and the drawing test's `new_pairs.py` and `bench_prepare.py`.
