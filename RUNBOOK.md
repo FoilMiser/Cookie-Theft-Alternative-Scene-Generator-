@@ -1377,3 +1377,15 @@ python tools/cycle/make_scorers.py 1-22,23-44,45-66,67-87   # scorer_a..d.txt an
 - **The screen's helper scripts of v0.72 are in `$TPDB_WORK/v072`:** those of v0.71 under the same names, `mk_oldc72.py`, `cmp72.py`,
   `flags_cmp.py` and `oldc_byname72.py` (copy `scenes/carry_over.json` and `probes/carry_over.json` to `$TPDB_WORK/v072/carry_scenes.json`
   and `carry_probes.json` first).
+- **A second reading of the same pictures (v0.73).** When a list asks whether a jump holds, carry every picture to the pixel, add no probe and
+  deal again with a new seed (`make_readers.py 19 --spread --seed 73`). With no new probe, `prepare_screen.py` gives every picture its old
+  number and the keys the same values, so the scorers' prompts are the last test's but the folder. The two tests are still compared by name
+  (`cmp73.py`, `flags_cmp.py`, `oldc_byname73.py`); `cmp73.py` also reports how many pictures changed their number (0 here).
+- **Check the analyst's quotes by hand where the script cannot find them (v0.73).** `oldc_quotes.py` files a quote under the first picture
+  number on its line, and it does not undo escaped quote marks. Look each missing quote up with `grep -F` in the picture it names; all six
+  that it missed this time were there.
+- **Two analysts may draw a row's line differently (v0.73).** v0.73's analyst counted jumpers said to be in the air under P4, and fishers
+  placed well back from the pond under R6b where the reader called it fine; v0.72's did neither. v0.72's and v0.73's analysts both counted
+  slack kite strings under P2; v0.71's did not. Before calling a row's jump a finding, read its quotes against the row's own words.
+- **The screen's helper scripts of v0.73 are in `$TPDB_WORK/v073`:** those of v0.72 under the same names, `mk_oldc73.py`, `cmp73.py`,
+  `flags_cmp.py` and `oldc_byname73.py`.
