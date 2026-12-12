@@ -49,21 +49,21 @@ DESCR = {
 }
 
 # the screens the page compares: the current one and the one before it
-PREV, CUR = "v072", "v073"
+PREV, CUR = "v073", "v074"
 
-# v0.73: v0.72's set and probes under placement revision 67, which places and draws as revision 66 does (v0.70's switches, scene.sw70, act
-# unchanged). Nothing new was drawn or tested, and no probe was added. No figure changed: the cast is v0.72's (builder 0.68.0). All 149
-# pictures are v0.72's to the pixel and keep their blind numbers; they were read again with another deal, as v0.72's list asked.
-# The final test is vision/flaws_v073.md
+# v0.74: v0.73's set and probes under placement revision 68, which places and draws as revision 67 does (v0.70's switches, scene.sw70, act
+# unchanged). Nothing new was drawn or tested, and no probe was added. No figure changed: the cast is v0.73's (builder 0.68.0). All 149
+# pictures are v0.73's to the pixel and keep their blind numbers; they were read a third time with another deal, as v0.73's list asked.
+# The final test is vision/flaws_v074.md
 REDRAWN_NOTES = {}
 
-# the next list: every template under 0.9, and every one that fails the gate. v0.73 has none of either; the list for v0.74 is vision/flaws_v073.md
+# the next list: every template under 0.9, and every one that fails the gate. v0.74 has none of either; the list for v0.75 is vision/flaws_v074.md
 WEAK_NOTES = {}
-SCREEN_NOTE = ("In the final test, 19 AI readers described 149 pictures: the 21 of the set and 128 test pictures, all of them v0.72's to the pixel. "
+SCREEN_NOTE = ("In the final test, 19 AI readers described 149 pictures: the 21 of the set and 128 test pictures, all of them v0.73's to the pixel. "
                "Each event was read in at least five pictures, and each angle of an animal in at least two. "
                "All 64 events pass, all of them at 1.00. Of 1,536 things to find, all 1,536 had full marks, and none was misread. "
-               "The pictures were read again by other readers with other bundles, to see whether the last test's jumps would hold. One held clearly: where a pointing figure points was given another reading in 4 of 5 pictures in both tests, each time as a second thought. Most of the others fell back. "
-               "On the same pixels the old complaints moved both ways, by up to six pictures in a row, so readers, and the analysts who count their words, differ from test to test by more than a small change can show. Nothing was changed after the test. "
+               "The pictures were read a third time by other readers with other bundles, to see whether the one jump that held clearly in both earlier tests would hold again. It did not: where a pointing figure points was given another reading in 2 of 5 pictures, after 4 and 4, each time as a second thought. "
+               "On the same pixels the old complaints moved both ways, by up to seven pictures in a row, so readers, and the analysts who count their words, differ from test to test by more than a small change can show. Nothing was changed after the test. "
                "AI readers describe everything they see, so this test finds drawings that cannot be read. It cannot say how hard each event is for people. That is the job of the pilot study.")
 
 

@@ -1389,3 +1389,18 @@ python tools/cycle/make_scorers.py 1-22,23-44,45-66,67-87   # scorer_a..d.txt an
   slack kite strings under P2; v0.71's did not. Before calling a row's jump a finding, read its quotes against the row's own words.
 - **The screen's helper scripts of v0.73 are in `$TPDB_WORK/v073`:** those of v0.72 under the same names, `mk_oldc73.py`, `cmp73.py`,
   `flags_cmp.py` and `oldc_byname73.py`.
+- **A third reading of the same pictures (v0.74).** A jump that held in a second test may still be chance: the pointer's target ran 4, 4
+  and then 2 of 5. Three readings of the same pixels give the size of chance: a row of old complaints moves by up to seven pictures
+  between two tests, and a sum over files (the man in red's mark) by eleven. A fourth reading would measure the same again, so the next
+  test that should move a row is one where something was drawn or placed. Before comparing a sum across tests, check that each analyst
+  put the same pictures in it: v0.73's analyst counted the waver's own picture under the man in red's mark, the others did not.
+- **A reader may reword the file it has just written (v0.74).** The prompt allows a change before the next picture is opened.
+  `screen_readers_check.py` lists each reader's writes, edits and reads; check by hand that an edit comes before the next picture's read,
+  and note it in the list's K1.
+- **Scorers may run their checks from the session's scratch folder (v0.74).** `screen_scorers_check.py` flags every command as outside;
+  read each by hand and check that it touches only the scorer's own files.
+- **The screen's helper scripts of v0.74 are in `$TPDB_WORK/v074`:** those of v0.73 under the same names (`flags_cmp.py` now sets v0.73
+  beside v0.74), and `copy_cast.py`, `mk_oldc74.py`, `cmp74.py`, `oldc_byname74.py`, `who_split.py` (the who-words picture by picture, old
+  pictures and new) and `analyst_check.py` (the analyst's calls and the session's model, from their own records).
+- **`gate_yaw.py` also writes (v0.74).** Besides printing, it rewrites `vision/v0XX/gate_yaw.json`. An audit brief that calls the count
+  scripts read-only should leave it out.
