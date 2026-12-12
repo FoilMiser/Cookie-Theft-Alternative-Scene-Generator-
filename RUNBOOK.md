@@ -1358,3 +1358,22 @@ python tools/cycle/make_scorers.py 1-22,23-44,45-66,67-87   # scorer_a..d.txt an
 - **The screen's helper scripts of v0.71 are in `$TPDB_WORK/v071`:** those of v0.70 under the same names (with this session's transcript),
   `mk_oldc71.py` (v0.70's brief, word for word but the folder) and `cmp64.py` (copy `scenes/carry_over.json` and `probes/carry_over.json` to
   `$TPDB_WORK/v071/carry_scenes.json` and `carry_probes.json` first).
+- **New probes on a carried folder need seeds of their own (v0.72).** `tools/cycle/probes.py NEED FIRST_SEED` takes the first seed as an option
+  now; the default, 23000, gives the earlier passes again. The carried probes use seeds 23001 to 40601, so v0.72 ran `probes.py 5 72000` (new
+  names from 72001). Then `probes.py 3 72000` and `probe_angle.py 2` on the full folder must build nothing (SHORT {}).
+- **New probes renumber every picture (v0.72).** `prepare_screen.py` numbers the pictures anew, so the old pictures keep their pixels but not their
+  numbers. Compare two tests by name through each test's `key_map.json`: `cmp72.py`, `flags_cmp.py old|new` and `oldc_byname72.py` do. The
+  old-complaints brief's picture lists must be rebuilt for the new numbers; `mk_oldc72.py` checks that the last test's lists rebuild its brief
+  letter for letter and that each row's old pictures are the last test's by name.
+- **Read a row's own words when its count jumps (v0.72).** P2 asks for a kite string "called odd"; this test's analyst counted six strings: four that
+  readers only described (slack or looping, or passing the fence) and two that they called odd. Report the count by the row's words, and say both.
+- **A remark that comes back in one picture test after test: look at the picture as well as the drawing, and at the record further back (v0.72).**
+  The man in red who waves was called a woman, or a person, in ten tests running (v0.63 to v0.72), mostly with his hair tied back, and the lists
+  filed it as a word for the figure, under the wave and then under the mark under his nose. A crop of the figure in the picture beside its
+  library drawing showed a fence seam behind his neck, running down from the back of his hair. But v0.61's and v0.62's readers called the same
+  figure, in the same place, a man with a moustache, so the seam is at most a cue. It was not tried.
+- **The scorers' ranges are set by hand in `screen_scorers_check.py` (v0.72).** Its `RNG` holds each scorer's first and last picture; six scorers
+  over 149 pictures took 1-25, 26-50, 51-75, 76-100, 101-125 and 126-149. Check it against `make_scorers.py`'s split before the scorers start.
+- **The screen's helper scripts of v0.72 are in `$TPDB_WORK/v072`:** those of v0.71 under the same names, `mk_oldc72.py`, `cmp72.py`,
+  `flags_cmp.py` and `oldc_byname72.py` (copy `scenes/carry_over.json` and `probes/carry_over.json` to `$TPDB_WORK/v072/carry_scenes.json`
+  and `carry_probes.json` first).

@@ -736,7 +736,10 @@ class PlacementError(Exception):
 # revision 65 (v0.71): every row of v0.70's list (vision/flaws_v070.md) says leave, so no drawing and no placing was tested. Revision 65
 #   places and draws as revision 64 does; v0.70's switches (sw70) act from revision 64 on, so they are the same here. v0.70's set and probes
 #   were built again under it, and the sixty-eighth blind screen reads them with another deal (tools/cycle/make_readers.py --spread --seed 71).
-PLACEMENT_REV = 65
+# revision 66 (v0.72): every row of v0.71's list (vision/flaws_v071.md) says leave, and none has a new idea, so no drawing and no placing
+#   was tested. Revision 66 places and draws as revision 65 does. v0.71's set and probes were built again under it, and new probes
+#   (tools/cycle/probes.py 5, from seed 72001) put every event type in at least five pictures of the sixty-ninth blind screen.
+PLACEMENT_REV = 66
 # v0.56: the revision from which v0.56's drawings of the scene act, each behind a switch of its own (TPDB_<NAME>56: "B" the new drawing,
 # "O" the drawing as v0.55 had it). The whole-scene bench sets TPDB_REV56=49, to build v0.55's own records again with them.
 REV56 = int(__import__("os").environ.get("TPDB_REV56", "50"))

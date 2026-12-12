@@ -1,4 +1,6 @@
 """Probe pictures for v0.10: every template must appear in at least three screened pictures (set + probes).
+probes.py [NEED] [FIRST_SEED]: v0.72 added FIRST_SEED (default 23000, as before), so that a pass over a carried folder makes its probes
+on seeds no carried probe uses (a probe is named by its setting and seed, and a new one on a carried name would overwrite it).
 Greedy: pick a setting, force up to 5 templates still short of two appearances (respecting settings and
 shared resources), build a tier-3 picture, repeat. Records are marked "probe": true."""
 import os, sys
@@ -60,7 +62,7 @@ kind_of = {c.id: k for k, lst in (("events", TT.EVENTS), ("modules", TT.MODULES)
 cls = TT.ALL_TEMPLATES
 lib = Library()
 rng = random.Random(78)
-seed = 23000
+seed = int(sys.argv[2]) if len(sys.argv) > 2 else 23000      # v0.72: the first seed is seed + 1, as before
 fails = collections.Counter()
 solo = set()      # templates whose group failed: probed alone from then on
 MAXG = 3

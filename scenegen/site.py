@@ -49,20 +49,21 @@ DESCR = {
 }
 
 # the screens the page compares: the current one and the one before it
-PREV, CUR = "v070", "v071"
+PREV, CUR = "v071", "v072"
 
-# v0.71: v0.70's set and probes under placement revision 65, which places and draws as revision 64 does (v0.70's switches, scene.sw70, act
-# unchanged). Nothing new was drawn or tested. No figure changed: the cast is v0.70's (builder 0.68.0). All 131 pictures are v0.70's to the
-# pixel; the final test read them with another deal (make_readers.py --spread --seed 71). The final test is vision/flaws_v071.md
+# v0.72: v0.71's set and probes under placement revision 66, which places and draws as revision 65 does (v0.70's switches, scene.sw70, act
+# unchanged). Nothing new was drawn or tested. No figure changed: the cast is v0.71's (builder 0.68.0). The 131 old pictures are v0.71's to the
+# pixel; 18 new probes (tools/cycle/probes.py 5 72000) put every event in at least five pictures, and every picture has a new blind number.
+# The final test is vision/flaws_v072.md
 REDRAWN_NOTES = {}
 
-# the next list: every template under 0.9, and every one that fails the gate. v0.71 has none of either; the list for v0.72 is vision/flaws_v071.md
+# the next list: every template under 0.9, and every one that fails the gate. v0.72 has none of either; the list for v0.73 is vision/flaws_v072.md
 WEAK_NOTES = {}
-SCREEN_NOTE = ("In the final test, 17 AI readers described 131 pictures: the 21 of the set and 110 test pictures. "
-               "Each event was read in at least three pictures, and each angle of an animal in at least two. "
-               "All 64 events pass, all of them at 1.00. Of 1,352 things to find, all 1,352 had full marks, and none was misread. "
-               "Every picture is v0.70's to the pixel, but the pictures were dealt anew, so no reader had the same pictures as v0.70's reader with the same number. "
-               "On the same pixels the old complaints moved both ways, by up to six pictures in a row, so readers differ from test to test by more than a small change can show. Nothing was changed after the test. "
+SCREEN_NOTE = ("In the final test, 19 AI readers described 149 pictures: the 21 of the set and 128 test pictures, 18 of them new. "
+               "Each event was read in at least five pictures, and each angle of an animal in at least two. "
+               "All 64 events pass, all of them at 1.00. Of 1,536 things to find, all 1,536 had full marks, and none was misread. "
+               "The 131 old pictures are v0.71's to the pixel, read by other readers with other bundles. "
+               "On the same pixels the old complaints moved both ways, by up to seven pictures in a row, so readers, and the analysts who count their words, differ from test to test by more than a small change can show. Nothing was changed after the test. "
                "AI readers describe everything they see, so this test finds drawings that cannot be read. It cannot say how hard each event is for people. That is the job of the pilot study.")
 
 
