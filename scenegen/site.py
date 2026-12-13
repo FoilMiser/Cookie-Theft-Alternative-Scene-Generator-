@@ -49,27 +49,26 @@ DESCR = {
 }
 
 # the screens the page compares: the current one and the one before it
-PREV, CUR = "v074", "v075"
+PREV, CUR = "v075", "v076"
 
-# v0.75: v0.74's set and probes under placement revision 69, which places as revision 68 does but for one rule (SEAM "B" in scene.sw75): a
-# garden figure who waves, carries or walks a dog moves sideways when a fence gap hangs from their head. v0.70's switches act unchanged. No
-# figure changed: the cast is v0.74's (builder 0.68.0). Only 103 moves (its waver, 10 units); the other 148 pictures are v0.74's to the pixel
-# and all keep their blind numbers. The blind test of the placing is vision/isolation_v075.md, the final test is vision/flaws_v075.md
+# v0.76: v0.75's set and probes under placement revision 70, which places and draws as revision 69 does (v0.75's switch, scene.sw75, and
+# v0.70's switches, scene.sw70, act unchanged). Nothing new was drawn or tested, and no probe was added. No figure changed: the cast is
+# v0.75's (builder 0.68.0). All 149 pictures are v0.75's to the pixel and keep their blind numbers; they were read again with another deal,
+# as v0.75's list asked for the man who waves in 103 and the slide in 122. The final test is vision/flaws_v076.md
 REDRAWN_NOTES = {}
 
-# the next list: every template under 0.9, and every one that fails the gate. v0.75 has none of either; the list for v0.76 is vision/flaws_v075.md
+# the next list: every template under 0.9, and every one that fails the gate. v0.76 has none of either; the list for v0.77 is vision/flaws_v076.md
 WEAK_NOTES = {}
-SCREEN_NOTE = ("In the final test, 19 AI readers described 149 pictures: the 21 of the set and 128 test pictures. "
+SCREEN_NOTE = ("In the final test, 19 AI readers described 149 pictures: the 21 of the set and 128 test pictures, all of them v0.75's to the pixel. "
                "Each event was read in at least five pictures, and each angle of an animal in at least two. "
                "All 64 events pass, 63 of them at 1.00. Of 1,536 things to find, 1,533 had full marks, and none was misread. "
-               "One reader left the white clouds out of two gardens, and one gave the boy on a slide two readings, climbing up or sliding down backwards. "
-               "Only one picture changed: a man who waves at a garden fence stands a little to one side, and its reader called him a man, where every reader since v0.63 had called him a woman or a person. "
-               "On the same pixels the old complaints moved both ways, by up to four pictures in a row, so readers, and the analysts who count their words, differ from test to test by more than a small change can show. Nothing was changed after the test. "
+               "One reader left the white clouds out of two pictures, and one gave a bird by a sandwich two readings, stealing it or just standing by it. "
+               "The man who waves at a garden fence, moved a little to one side in v0.75, was called a man again, with no remark on his place. "
+               "On the same pixels the old complaints moved both ways, by up to five pictures in a row, so readers, and the analysts who count their words, differ from test to test by more than a small change can show. Nothing was changed after the test. "
                "AI readers describe everything they see, so this test finds drawings that cannot be read. It cannot say how hard each event is for people. That is the job of the pilot study.")
 
 
-FIXES = [("crop:probes_v074/T3_garden_s23044.png@330,350,590,610>probes/T3_garden_s23044.png@330,350,590,610", "The man who waves at the fence",
-          "Before: the dark gap between two fence boards started behind his hair and came out under the back of his head, beside his neck, where a ponytail would hang. Readers called him a woman. Now he stands 10 units to one side, and no gap hangs from his head. In the blind test of this placing, on this picture and five new ones, he was called a woman or his hair tied back in 7 of 18 readings with the old placing and in none of 18 with the new. Remarks on his place against the fence or a pole rose from 2 to 7 of 18. Each reader saw one arm only, three readings a picture and arm.")]
+FIXES = []
 
 
 

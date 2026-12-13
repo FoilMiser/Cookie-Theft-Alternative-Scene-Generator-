@@ -1422,3 +1422,11 @@ python tools/cycle/make_scorers.py 1-22,23-44,45-66,67-87   # scorer_a..d.txt an
 - **The screen's helper scripts of v0.75 are in `$TPDB_WORK/v075`:** those of v0.74 under the same names, `mk_oldc75.py`, `cmp75.py`,
   `flags_cmp.py`, `oldc_byname75.py` and `who_split.py`; the bench's own are `new_pairs.py`, `seam_survey.py`, `band_try.py`,
   `bench_prepare.py`, `bench_tally.py` and `bench_blind_check.py`.
+- **`who_called.py` takes the first line that holds the clothes word (v0.76).** With "red" it caught an older woman's red camera strap
+  and a woman's red shoes, and counted "woman" twice for the man in red. Give the word with its garment (`"red (t-?shirt|top|shirt)"`) and
+  read the lines with `full` before a count goes into a write-up.
+- **Compare an analyst's row with the last one's line before reading a jump (v0.76).** The kite's string went from 5 to 0 because this
+  analyst did not count slack strings; counted the earlier way it was the same five pictures. Read the row's quotes and "apart" lines in both
+  files before a row that moved by three or more goes into the list.
+- **The screen's helper scripts of v0.76 are in `$TPDB_WORK/v076`:** those of v0.75 under the same names, with `mk_oldc76.py`, `cmp76.py`
+  and `oldc_byname76.py` for v0.75's three. `gate_yaw.py` is `tools/cycle/gate_yaw.py`, not under `vision/`.

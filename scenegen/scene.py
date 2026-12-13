@@ -754,7 +754,11 @@ class PlacementError(Exception):
 #   no gap hangs from the head; R1). The man called a woman, or his hair tied back, 7 of 18, in four of the six pictures, then 0; whom he
 #   waves at unclear 17, then 18; his place against the fence or a pole remarked on 2, then 7 (four of the seven taken back in the same
 #   sentence). Of the release's 149 pictures it moves only 103's waver (10 units). The cast is v0.74's.
-PLACEMENT_REV = 69
+# revision 70 (v0.76): every row of v0.75's list (vision/flaws_v075.md) says leave or watch; two say to watch the next test (R1, the man in red
+#   who waves in 103, moved by SEAM in revision 69; R5, the slide in 122, given two readings once). Revision 70 places and draws as revision
+#   69 does. v0.75's set and probes were built again under it, and the seventy-third blind screen read the same 149 pictures again with
+#   another deal.
+PLACEMENT_REV = 70
 # v0.56: the revision from which v0.56's drawings of the scene act, each behind a switch of its own (TPDB_<NAME>56: "B" the new drawing,
 # "O" the drawing as v0.55 had it). The whole-scene bench sets TPDB_REV56=49, to build v0.55's own records again with them.
 REV56 = int(__import__("os").environ.get("TPDB_REV56", "50"))
