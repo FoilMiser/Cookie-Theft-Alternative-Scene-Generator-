@@ -745,7 +745,16 @@ class PlacementError(Exception):
 # revision 68 (v0.74): every row of v0.73's list (vision/flaws_v073.md) says leave, so no drawing and no placing was tested. Revision 68
 #   places and draws as revision 67 does. v0.73's set and probes were built again under it, and the seventy-first blind screen read the
 #   same 149 pictures a third time with another deal, to see whether the pointer's 4 of 5 holds (v0.73's list, R10).
-PLACEMENT_REV = 68
+# revision 69 (v0.75): the list of v0.74's screen (vision/flaws_v074.md), its first row (the man in red who waves, in 103, called a woman in
+#   every screen since v0.63, or a person) tried at Sam's word, its placing behind a switch of its own (sw75, below), tested as whole pictures by 12 blind
+#   readers, three pictures each, 18 readings an arm: 103 and five new garden pictures (vision/isolation_v075.md). Counts: the fresh readers
+#   of the placing as v0.74 had it, then those of the new one.
+#   Taken: SEAM (Scene.gap_hang75 and Scene.seams75: a person of HEAD62_EVENTS on the garden's lawn whose outline hides the top end of a gap
+#   of the fence and lets it out first between eye level and the chest is moved side to side, the shortest way and at most 40 units, until
+#   no gap hangs from the head; R1). The man called a woman, or his hair tied back, 7 of 18, in four of the six pictures, then 0; whom he
+#   waves at unclear 17, then 18; his place against the fence or a pole remarked on 2, then 7 (four of the seven taken back in the same
+#   sentence). Of the release's 149 pictures it moves only 103's waver (10 units). The cast is v0.74's.
+PLACEMENT_REV = 69
 # v0.56: the revision from which v0.56's drawings of the scene act, each behind a switch of its own (TPDB_<NAME>56: "B" the new drawing,
 # "O" the drawing as v0.55 had it). The whole-scene bench sets TPDB_REV56=49, to build v0.55's own records again with them.
 REV56 = int(__import__("os").environ.get("TPDB_REV56", "50"))
@@ -983,6 +992,22 @@ def sw70(name):
     if env.get("TPDB_ONLY70") is not None and name not in env["TPDB_ONLY70"].split(","):
         return "O"         # (a bench arm: only the named switches act)
     return env.get("TPDB_" + name + "70", SW70_DEFAULT.get(name, "B"))
+
+
+# v0.75: the revision from which v0.75's placings act, each behind a switch of its own (TPDB_<NAME>75: "B" the new placing, "O" the
+# placing as v0.74 had it). A whole-picture bench sets TPDB_REV75=68, to build v0.74's own records again with them.
+REV75 = int(__import__("os").environ.get("TPDB_REV75", "69"))
+SW75_DEFAULT = {"SEAM": "B"}      # a switch that is not named here is "B"; one that was not taken is named here with "O"
+
+
+def sw75(name):
+    """The value of v0.75's switch NAME for the record being built: "O" under revision REV75, else TPDB_<NAME>75 or its default."""
+    env = __import__("os").environ
+    if PLACEMENT_REV < REV75:
+        return "O"
+    if env.get("TPDB_ONLY75") is not None and name not in env["TPDB_ONLY75"].split(","):
+        return "O"         # (a bench arm: only the named switches act)
+    return env.get("TPDB_" + name + "75", SW75_DEFAULT.get(name, "B"))
 
 
 EDGE49 = __import__("os").environ.get("TPDB_EDGE49", "B")      # "O": revision 45's 4 px
@@ -2187,6 +2212,129 @@ class Scene:
             if min(h[2], st[2] - 16 * s_) > max(h[0], st[0] + 16 * s_) and h[1] < edge + g and h[3] > edge - g:
                 return True
         return False
+
+    # ------------------------------------------------------------ v0.75: no fence gap hanging from a head (the switch SEAM)
+    # (vision/flaws_v074.md R1, picture 103: the man in red who waves stands at the garden's fence with his head at the boards' tops. The gap
+    #  between two boards has its top end behind his hair, comes out under the back of his head and runs down beside his neck to the shoulder,
+    #  where a ponytail would hang. That picture's readers have called him a woman, or a person, in all twelve tests since v0.63, in ten
+    #  the hair "tied back" or "in a ponytail"; v0.61's and v0.62's readers, a man with a moustache.) "B": when the whole picture stands
+    #  (compose.elements_of), a person of HEAD62_EVENTS in the garden whose outline hides the top end of a gap of the fence and lets it out
+    #  between eye level and the chest (gap_hang75) is moved side to side, with all that its event drew, by the shortest way (at most
+    #  SEAM75_MOVE units) that clears it and passes heads_off62's tests of a place. Where no move passes, it stays. No number is drawn and
+    #  nothing else of the picture moves. "O": no move.
+    SEAM75_MOVE = 40
+    SEAM75_GAPS = tuple(354 + 46 * k for k in range(24))     # settings.build_garden: boards every 46 units from 310, 44 wide (none in the gate)
+    SEAM75_RAILS = ((480, 496), (565, 581))
+    SEAM75_BAND = (-1, 3)       # the columns tried, from the gap's left side: the gap (2 units) and one unit of the boards' outline either side
+    #                             (the outline's outer unit lies against the figure's own outline and reads as part of it; band_try.py)
+    _MASK75 = {}
+
+    def gap_hang75(self, p):
+        """(SEAM) True where a person on the garden's lawn hides with its outline the top end of a gap of the fence (the gap's first row below
+        the boards' shoulders, or under the flat rail of FENCETOP) and the gap comes out from under the outline first between eye level and
+        the chest anchor, so that it seems to hang from the head. The outline is the figure's library mask at its scene size. Every column of
+        the dark line a gap draws but its outer edges is tried (SEAM75_BAND): one column that hangs is enough."""
+        if (self.setting_id != "garden" or not p.family.startswith("person.") or getattr(p, "rot", None) or p.depth_y <= 615
+                or not p.has_anchor("chest")):
+            return False
+        import numpy as np
+        from PIL import Image
+        mk = self._MASK75.get(p.v)
+        if mk is None:
+            mk = np.asarray(Image.open(__import__("os").path.join(p.lib.lib_dir, p.m["files"]["mask"]["path"])).convert("L")) > 127
+            self._MASK75[p.v] = mk
+        y0 = 452 if self.S.anchors.get("fence_flat62") else 441
+        ey, cy = p.eye_mid()[1], p.anchor("chest")[1]
+
+        def covered(x, y):
+            u, v = int(round(p.gx + (x - p.X) / (p.s * p.k))), int(round(p.gy + (y - p.Y) / p.k))
+            return 0 <= v < mk.shape[0] and 0 <= u < mk.shape[1] and bool(mk[v, u])
+
+        b = p.bbox()
+        for g in self.SEAM75_GAPS:
+            for c in range(g + self.SEAM75_BAND[0], g + self.SEAM75_BAND[1]):
+                if not b[0] <= c <= b[2] or not covered(c, y0):
+                    continue
+                y = y0
+                while y <= 615 and (covered(c, y) or any(a <= y <= z for a, z in self.SEAM75_RAILS)):
+                    y += 1
+                if ey <= y <= cy:
+                    return True
+        return False
+
+    def seams75(self):
+        """(SEAM) Move a person whose outline hides a gap's top end and lets the gap hang from its head (gap_hang75), as heads_off62 moves
+        one: side to side only, the shortest way first, its event's things with it; the layout must pass the last tests (stands62) before
+        and after. Once a layout."""
+        if sw75("SEAM") == "O" or self.setting_id != "garden" or getattr(self, "seams75_done", None) is self.ev_of:
+            return
+        import copy
+        self.seams75_done = self.ev_of
+        moves = sorted((dx for dx in range(-self.SEAM75_MOVE, self.SEAM75_MOVE + 1, 2) if dx), key=lambda d: (abs(d), d))
+        for eid in list(self.assets):
+            p = self.assets[eid]
+            t = next((t for t in self.templates if t.ev == self.ev_of.get(eid)), None)
+            if t is None or t.id not in self.HEAD62_EVENTS or not self.gap_hang75(p):
+                continue
+            own_a = {k: a for k, a in self.assets.items() if self.ev_of.get(k) == t.ev}
+            own_s = {k: e for k, e in self.svgs.items() if self.ev_of.get(k) == t.ev}
+            all_a, air, lanes = self.assets, self.airzones, self.lanes
+            self.assets = {k: a for k, a in all_a.items() if k not in own_a}
+            # (the zones the figure already stands in are not held against its move: the room its own event keeps round it, as the wave's)
+            b0 = [a.bbox() for a in own_a.values()]
+            self.airzones = [z for z in air if not any(z == e.get("bbox") for e in own_s.values())
+                             and not any(min(b[2], z[2]) > max(b[0], z[0]) and min(b[3], z[3]) > max(b[1], z[1]) for b in b0)]
+            self.lanes = [z for z in lanes if z[1] is not t]
+            self.exempt, self.placing = t.features(self.setting_id) | set(t.uses) | set(t.exclusive), t
+            ign = tuple(own_s)
+            fill = [e["bbox"] for e in self.svgs.values() if e["role"] == "filler" and e.get("bbox")]
+
+            def moved(a, dx):
+                q = copy.copy(a)
+                q.X = a.X + dx
+                return q
+
+            def ok(dx):
+                q = moved(p, dx)
+                if self.gap_hang75(q) or not (t.id == "picnic" or (self.S.walkable(q.X, q.Y) and not self.S.in_soft(q.X, q.Y) and self.feet_free(q.X, q.Y))):
+                    return False
+                if t.id == "picnic" and abs(dx) > 16:
+                    return False            # (on the blanket, which stays)
+                for a in own_a.values():
+                    c = moved(a, dx)
+                    self.nudge62 = (c.X, c.Y)
+                    if not self.fits(c.bbox(), ign, 0.15 if t.id == "picnic" else 0.12) or not self.lanes_ok(c):
+                        return False
+                    if a is not p and not self.S.walkable(c.X, c.Y):
+                        return False
+                    b = c.bbox()
+                    if any(self.overlap((b[0], b[3] - 0.3 * (b[3] - b[1]), b[2], b[3]), z) > 0.02 for z in fill):
+                        return False
+                for k, e in own_s.items():
+                    b = e.get("bbox")
+                    if not b or not b[2] > b[0]:
+                        continue
+                    z = (b[0] + dx, b[1], b[2] + dx, b[3])
+                    if not self.fits(z, ign, 0.06) and self.fits(b, ign, 0.06):
+                        return False
+                return True
+            got = next((dx for dx in moves if ok(dx)), None)
+            self.assets, self.airzones, self.lanes, self.exempt, self.placing, self.nudge62 = all_a, air, lanes, (), None, None
+            self.seam75_log = getattr(self, "seam75_log", []) + [(eid, got)]
+            if got is None or not self.stands62():
+                continue
+            back = (dict(self.assets), {k: dict(e) for k, e in own_s.items()})
+            for k, a in own_a.items():
+                self.assets[k] = moved(a, got)
+            for k, e in own_s.items():
+                b = e.get("bbox")
+                e["svg"] = f'<g transform="translate({got} 0)">{e["svg"]}</g>'
+                if b:
+                    e["bbox"] = (b[0] + got, b[1], b[2] + got, b[3])
+            if not self.stands62():
+                self.assets = back[0]
+                self.svgs.update(back[1])
+                self.seam75_log[-1] = (eid, "refused at the last tests")
 
     # ------------------------------------------------------------ v0.63: whole figures off the pond's front edge (the switch POND)
     # (vision/flaws_v062.md R1: a figure overlaps the pond's front edge, v0.62's pictures 48, 59, 68, 69, 71, 84, 97, 120, and the stall in 111.

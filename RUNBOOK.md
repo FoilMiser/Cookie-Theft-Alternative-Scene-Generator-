@@ -1404,3 +1404,21 @@ python tools/cycle/make_scorers.py 1-22,23-44,45-66,67-87   # scorer_a..d.txt an
   pictures and new) and `analyst_check.py` (the analyst's calls and the session's model, from their own records).
 - **`gate_yaw.py` also writes (v0.74).** Besides printing, it rewrites `vision/v0XX/gate_yaw.json`. An audit brief that calls the count
   scripts read-only should leave it out.
+- **A reader may change an earlier file after it opens the next picture (v0.75).** `screen_readers_check.py` shows it as an E after the next
+  R. Read the edit: if the next picture could have caused it (v0.75: the same boy's cap, seen again), put the file back to the reader's own
+  first write, taken from its record, before any score exists. Check that the first write plus the edit gives the file the reader left, and
+  keep the edited copy outside the folder the scorers read.
+- **Count the clouds by sky clouds (v0.75).** `cloud_check.py` matches the word, so "a little dust cloud" passed for a white cloud. A
+  scorer found it. Leave out dust, smoke, steam, spray, mist and water clouds when the count is read.
+- **A placing rule for one picture can be tested on new pictures (v0.75).** 103's fault was in one picture of the release, and the rule asks
+  for a fall in more than one. New pictures were built until five more showed the same fault by a survey's test, picked by a rule written
+  down before any reader saw one (a fixed order, the first in which only the man moves, no two alike). Searches for the man in red alone kept
+  4 pictures in 372 builds; widening them to every short-haired man of the garden kept the same four, and running two searches further gave
+  the fifth (all five the man in red). Take such counts from the search logs, not from a note written while the searches ran.
+- **A rule's keep-clear zones can stop the figure it is moving (v0.75).** 103's waver could not move at first: its own wave zone blocked
+  every place. Zones that the figure's own event already overlaps (round the figure, a box or a dog) are no longer held against its move.
+- **A rule that reads a thin gap must read its edges (v0.75).** Read at its middle only, a fence gap still came out beside the neck after
+  some moves. Read it with one unit of the board's outline on each side, then check the moved picture by eye before any reader sees it.
+- **The screen's helper scripts of v0.75 are in `$TPDB_WORK/v075`:** those of v0.74 under the same names, `mk_oldc75.py`, `cmp75.py`,
+  `flags_cmp.py`, `oldc_byname75.py` and `who_split.py`; the bench's own are `new_pairs.py`, `seam_survey.py`, `band_try.py`,
+  `bench_prepare.py`, `bench_tally.py` and `bench_blind_check.py`.
