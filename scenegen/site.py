@@ -49,22 +49,23 @@ DESCR = {
 }
 
 # the screens the page compares: the current one and the one before it
-PREV, CUR = "v075", "v076"
+PREV, CUR = "v076", "v077"
 
-# v0.76: v0.75's set and probes under placement revision 70, which places and draws as revision 69 does (v0.75's switch, scene.sw75, and
+# v0.77: v0.76's set and probes under placement revision 71, which places and draws as revision 70 does (v0.75's switch, scene.sw75, and
 # v0.70's switches, scene.sw70, act unchanged). Nothing new was drawn or tested, and no probe was added. No figure changed: the cast is
-# v0.75's (builder 0.68.0). All 149 pictures are v0.75's to the pixel and keep their blind numbers; they were read again with another deal,
-# as v0.75's list asked for the man who waves in 103 and the slide in 122. The final test is vision/flaws_v076.md
+# v0.76's (builder 0.68.0). All 149 pictures are v0.76's to the pixel and keep their blind numbers; they were read again with another deal,
+# as v0.76's list asked for the bird by the sandwich in 115. The final test is vision/flaws_v077.md
 REDRAWN_NOTES = {}
 
-# the next list: every template under 0.9, and every one that fails the gate. v0.76 has none of either; the list for v0.77 is vision/flaws_v076.md
+# the next list: every template under 0.9, and every one that fails the gate. v0.77 has none of either; the list for v0.78 is vision/flaws_v077.md
 WEAK_NOTES = {}
-SCREEN_NOTE = ("In the final test, 19 AI readers described 149 pictures: the 21 of the set and 128 test pictures, all of them v0.75's to the pixel. "
+SCREEN_NOTE = ("In the final test, 19 AI readers described 149 pictures: the 21 of the set and 128 test pictures, all of them v0.76's to the pixel. "
                "Each event was read in at least five pictures, and each angle of an animal in at least two. "
-               "All 64 events pass, 63 of them at 1.00. Of 1,536 things to find, 1,533 had full marks, and none was misread. "
-               "One reader left the white clouds out of two pictures, and one gave a bird by a sandwich two readings, stealing it or just standing by it. "
-               "The man who waves at a garden fence, moved a little to one side in v0.75, was called a man again, with no remark on his place. "
-               "On the same pixels the old complaints moved both ways, by up to five pictures in a row, so readers, and the analysts who count their words, differ from test to test by more than a small change can show. Nothing was changed after the test. "
+               "All 64 events pass, all of them at 1.00. All 1,536 things to find had full marks, and none was misread. "
+               "The bird by a sandwich, whose stealing was offered only as a doubt in the last test, was read as stealing it, with full marks. "
+               "The man who waves at a garden fence was called a man a third time, with no remark on his place. "
+               "Two analysts counted the old complaints in the same descriptions and agreed on 75 of 79 rows; between two tests on the same pixels, 42 rows kept their count. "
+               "So most of the move of a row between tests comes from the readers, apart from the lines the analysts draw. Nothing was changed after the test. "
                "AI readers describe everything they see, so this test finds drawings that cannot be read. It cannot say how hard each event is for people. That is the job of the pilot study.")
 
 

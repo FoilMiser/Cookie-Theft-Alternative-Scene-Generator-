@@ -1430,3 +1430,14 @@ python tools/cycle/make_scorers.py 1-22,23-44,45-66,67-87   # scorer_a..d.txt an
   files before a row that moved by three or more goes into the list.
 - **The screen's helper scripts of v0.76 are in `$TPDB_WORK/v076`:** those of v0.75 under the same names, with `mk_oldc76.py`, `cmp76.py`
   and `oldc_byname76.py` for v0.75's three. `gate_yaw.py` is `tools/cycle/gate_yaw.py`, not under `vision/`.
+- **Tell the old-complaints analyst to read the files itself (v0.77).** The first analyst given the brief started five forks of itself
+  (Agent, `subagent_type: "fork"`), about thirty files each, and merged their notes. `analyst_check.py` shows it as Agent calls and as
+  fewer than 149 description files read. Every table counts one analyst per test, so that count was set aside and a second analyst was
+  given the pointer prompt with one sentence more: "Do all the reading yourself: start no other agent and no fork." Put that sentence in
+  the pointer prompt from the start. Before another analyst starts, move a set-aside result file and its scratch files out of its reach.
+- **Two counts of the same files measure the counting (v0.77).** The forked count and the second analyst's agreed on 75 of 79 rows, the
+  other four by one or two pictures; between two tests on the same pixels 42 to 50 rows keep their count. A row that moves by three or
+  more between tests is the readers, or an analyst's line that the quotes show (`oldc_cmp.py A.md B.md` sets two counts side by side).
+- **The screen's helper scripts of v0.77 are in `$TPDB_WORK/v077`:** those of v0.76 under the same names, with `mk_oldc77.py`, `cmp77.py`
+  and `oldc_byname77.py` for v0.76's three. The set-aside count is `oldc_v077_forks.md`, its forks' notes are in `oldc_forks_parts/`, and
+  `oldc_forks_vs_second.log` sets the two counts side by side. `forks_check.py` reads the forks' own records (model, files, pictures).

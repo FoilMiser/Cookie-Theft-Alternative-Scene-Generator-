@@ -758,7 +758,10 @@ class PlacementError(Exception):
 #   who waves in 103, moved by SEAM in revision 69; R5, the slide in 122, given two readings once). Revision 70 places and draws as revision
 #   69 does. v0.75's set and probes were built again under it, and the seventy-third blind screen read the same 149 pictures again with
 #   another deal.
-PLACEMENT_REV = 70
+# revision 71 (v0.77): every row of v0.76's list (vision/flaws_v076.md) says leave but one, which says to watch the next test (R15, the
+#   bird by 115's sandwich, given a half mark once). Revision 71 places and draws as revision 70 does. v0.76's set and probes were built again
+#   under it, and the seventy-fourth blind screen read the same 149 pictures again with another deal.
+PLACEMENT_REV = 71
 # v0.56: the revision from which v0.56's drawings of the scene act, each behind a switch of its own (TPDB_<NAME>56: "B" the new drawing,
 # "O" the drawing as v0.55 had it). The whole-scene bench sets TPDB_REV56=49, to build v0.55's own records again with them.
 REV56 = int(__import__("os").environ.get("TPDB_REV56", "50"))
