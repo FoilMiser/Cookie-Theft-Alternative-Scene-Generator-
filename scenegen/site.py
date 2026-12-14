@@ -49,22 +49,22 @@ DESCR = {
 }
 
 # the screens the page compares: the current one and the one before it
-PREV, CUR = "v077", "v078"
+PREV, CUR = "v078", "v079"
 
-# v0.78: v0.77's set under placement revision 72, which places and draws as revision 71 does (v0.75's switch, scene.sw75, and v0.70's
-# switches, scene.sw70, act unchanged). Nothing new was drawn or tested. No figure changed: the cast is v0.77's (builder 0.68.0). The set's
-# 21 pictures are v0.77's to the pixel, under new blind numbers. v0.77's 128 probes were set aside and 94 new ones were built on new seeds,
-# under names no earlier set picture or probe had, as the new idea that v0.77's list asked for. The final test is vision/flaws_v078.md
+# v0.79: v0.78's set under placement revision 73, which places and draws as revision 72 does (v0.75's switch, scene.sw75, and v0.70's
+# switches, scene.sw70, act unchanged). Nothing new was drawn or tested. No figure changed: the cast is v0.78's (builder 0.68.0). The set's
+# 21 pictures are v0.78's to the pixel, under new blind numbers. v0.78's 94 probes were set aside and 103 new ones were built on new seeds,
+# under names no earlier set picture or probe had, so that the swing could be read on new pictures again. The final test is vision/flaws_v079.md
 REDRAWN_NOTES = {}
 
-# the next list: every template under 0.9, and every one that fails the gate. v0.78 has none of either; the list for v0.79 is vision/flaws_v078.md
+# the next list: every template under 0.9, and every one that fails the gate. v0.79 has none of either; the list for v0.80 is vision/flaws_v079.md
 WEAK_NOTES = {}
-SCREEN_NOTE = ("In the final test, 15 AI readers described 115 pictures: the 21 of the set, the same to the pixel as in the last release, and 94 new test pictures that no reader had seen. "
+SCREEN_NOTE = ("In the final test, 16 AI readers described 124 pictures: the 21 of the set, the same to the pixel as in the last release, and 103 new test pictures that no reader had seen. "
                "Each event was read in at least five pictures, and each angle of an animal in at least two. "
-               "All 64 events pass, all of them at 1.00. Of 1,271 things to find, 1,270 had full marks: one reader left out the clouds in a street. None was misread. "
-               "The new test pictures had full marks on all 980 of their things. "
-               "On them one old remark came back: in 3 of 4 new pictures with a swing, the reader says the swing hangs straight down though the lines show it moving. "
-               "On the same six swing pictures, read again in each test from v0.70 to v0.77, the count used had that remark in at most 1 of 6. Whether the rise is the pictures, the readers or the counting, one test cannot say. The next test is to read the swing on new pictures again. "
+               "All 64 events pass, 63 of them at 1.00 and the square wheel at 0.93. Of 1,344 things to find, 1,341 had full marks. One reader left out the clouds, and one saw a square wheel but offered it only as one of two readings. None was misread. "
+               "The new test pictures had full marks on 1,050 of their 1,053 things. "
+               "In the last test, 3 of 4 new pictures with a swing had the remark that the swing hangs straight down though the lines show it moving. "
+               "In this test none of the 4 new swing pictures had it, so the swing's drawing was left as it is. "
                "Nothing was changed after the test. "
                "AI readers describe everything they see, so this test finds drawings that cannot be read. It cannot say how hard each event is for people. That is the job of the pilot study.")
 

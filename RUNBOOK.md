@@ -1460,3 +1460,16 @@ python tools/cycle/make_scorers.py 1-22,23-44,45-66,67-87   # scorer_a..d.txt an
   being checked, so that the others keep their numbers.
 - **The screen's helper scripts of v0.78 are in `$TPDB_WORK/v078`:** those of v0.77 under the same names, with `mk_oldc78.py`,
   `cmp78.py` and `oldc_byname78.py` for v0.77's three, and `names_check.py`, `sheets.py` and `build.sh` for the fresh probes.
+- **A second fresh set of probes (v0.79).** Run as v0.78's, from `$TPDB_WORK/v079/build.sh`: `probes.py 5 84000`, then
+  `TPDB_SEED0=84400 probe_angle.py 2`, then `probes.py 5 84100` and `TPDB_SEED0=84500 probe_angle.py 2`. The first pass left 16 event
+  types short again (the seesaws, the sandbox and the slide at none); the second filled them, and the last `probe_angle.py` reported
+  `SHORT {}` with nothing to add. The names end at s88034, and no earlier probe has a seed from 90000 to 95999 (the one earlier name there, v0.19's
+  T4_street_s91001, is a tier-4 street, which no probe's name can be), so the next fresh set starts at 90001.
+- **A row that rises on new pictures is read on a second set before anything is drawn (v0.79).** Write the condition into the list
+  before the test, in numbers (v0.78's: a drawing test only if 3 or more of the new swing pictures have it). v0.78's swing had it in 3 of
+  4; v0.79's new swing pictures had it in none, so nothing was drawn.
+- **Tiles that touch on a contact sheet can look like one picture (v0.79).** A person seen twice on a sheet was two tiles side by side.
+  Before calling a person or a thing doubled, open the picture alone and check its record.
+- **The screen's helper scripts of v0.79 are in `$TPDB_WORK/v079`:** those of v0.78 under the same names, with `mk_oldc79.py`,
+  `cmp79.py` and `oldc_byname79.py` for v0.78's three. `screen_scorers_check.py` has this test's ranges in `RNG`. `quotes_flaws.py FILE`
+  looks up every quote of a write-up in the descriptions and scores of this test and the last, before `check_quotes.py` runs.
