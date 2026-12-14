@@ -50,7 +50,7 @@ def count():
 
 
 lib = Library()
-seed = 40500
+seed = int(os.environ.get("TPDB_SEED0", "40500"))   # v0.78: TPDB_SEED0 gives the first seed - 1 (fresh probes, names no earlier release used)
 cnt = count()
 want = [(t, y) for t, ys in TT.yaw_table().items() for y in ys if (t, y) not in TT.UNPLACED]
 print("BEFORE", {f"{t}@{y}": cnt[(t, y)] for t, y in want}, flush=True)

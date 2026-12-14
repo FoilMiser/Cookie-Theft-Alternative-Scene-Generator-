@@ -117,7 +117,7 @@ def count():
 
 
 lib = Library()
-seed = 23700
+seed = int(os.environ.get("TPDB_SEED0", "23700"))   # v0.78: TPDB_SEED0 gives the first seed - 1 (fresh probes, names no earlier release used)
 cnt = count()
 print("BEFORE", {t: cnt[t] for t in sorted({g[0] for g in GROUPS})}, flush=True)
 for target, setting, pick in GROUPS:

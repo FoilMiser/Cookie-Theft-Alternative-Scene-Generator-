@@ -1441,3 +1441,22 @@ python tools/cycle/make_scorers.py 1-22,23-44,45-66,67-87   # scorer_a..d.txt an
 - **The screen's helper scripts of v0.77 are in `$TPDB_WORK/v077`:** those of v0.76 under the same names, with `mk_oldc77.py`, `cmp77.py`
   and `oldc_byname77.py` for v0.76's three. The set-aside count is `oldc_v077_forks.md`, its forks' notes are in `oldc_forks_parts/`, and
   `oldc_forks_vs_second.log` sets the two counts side by side. `forks_check.py` reads the forks' own records (model, files, pictures).
+- **Fresh probes, when the list says leave (v0.78).** Keep the set and carry it over as usual; move the old probes aside with the swap
+  and build new ones on new seeds: `tools/cycle/probes.py 5 SEED` (`SEED` is the first seed - 1), then
+  `TPDB_SEED0=<a later block> tools/cycle/probe_angle.py` for the animal angles, so that they do not start on probes.py's seeds
+  (v0.78: `probes.py 5 78000` and `TPDB_SEED0=78400 probe_angle.py 2`, then 78100 and 78500; `more_probes.py` reads `TPDB_SEED0` too). `build_one` tries seed,
+  seed+1000, ..., seed+5000, so a probe's name is the seed that placed and the names run well past the first seed: v0.78's started at
+  78001 and its names end at s83104, so the next fresh set starts at 84001. Check the new names against every earlier `scenes*`,
+  `probes*` folder and key map before the screen (`$TPDB_WORK/v078/names_check.py`), and look at every new picture, four to a sheet
+  (`sheets.py`).
+- **`probes.py` can run out of rounds (v0.78).** Its first pass (80 rounds) left 13 event types short, the seesaw at none because its
+  child groups found no free child. A second pass from another seed counts the probes already in the folder and fills the rest. Run
+  `probe_angle.py` after each pass and check that it reports `SHORT {}`.
+- **New probes change the comparisons (v0.78).** The set keeps its pixels but not its blind numbers, so compare it by name; compare the
+  probes as rates (per 100 items, per picture). Build the old-complaints brief's picture lists from the records of the new test
+  (`mk_oldc78.py`, through `$TPDB_WORK/v070/mk_oldc70.py`), after checking that the same code rebuilds the last brief to the letter; a
+  row with no picture says "Pictures: none." The scorer check (`screen_scorers_check.py`) holds the scorers' ranges in `RNG`: set them
+  to this test's `make_scorers.py` ranges, and give it letter=id arguments. Give `screen_readers_check.py` a `-` for each reader not
+  being checked, so that the others keep their numbers.
+- **The screen's helper scripts of v0.78 are in `$TPDB_WORK/v078`:** those of v0.77 under the same names, with `mk_oldc78.py`,
+  `cmp78.py` and `oldc_byname78.py` for v0.77's three, and `names_check.py`, `sheets.py` and `build.sh` for the fresh probes.

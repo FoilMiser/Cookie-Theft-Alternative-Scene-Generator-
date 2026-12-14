@@ -49,23 +49,23 @@ DESCR = {
 }
 
 # the screens the page compares: the current one and the one before it
-PREV, CUR = "v076", "v077"
+PREV, CUR = "v077", "v078"
 
-# v0.77: v0.76's set and probes under placement revision 71, which places and draws as revision 70 does (v0.75's switch, scene.sw75, and
-# v0.70's switches, scene.sw70, act unchanged). Nothing new was drawn or tested, and no probe was added. No figure changed: the cast is
-# v0.76's (builder 0.68.0). All 149 pictures are v0.76's to the pixel and keep their blind numbers; they were read again with another deal,
-# as v0.76's list asked for the bird by the sandwich in 115. The final test is vision/flaws_v077.md
+# v0.78: v0.77's set under placement revision 72, which places and draws as revision 71 does (v0.75's switch, scene.sw75, and v0.70's
+# switches, scene.sw70, act unchanged). Nothing new was drawn or tested. No figure changed: the cast is v0.77's (builder 0.68.0). The set's
+# 21 pictures are v0.77's to the pixel, under new blind numbers. v0.77's 128 probes were set aside and 94 new ones were built on new seeds,
+# under names no earlier set picture or probe had, as the new idea that v0.77's list asked for. The final test is vision/flaws_v078.md
 REDRAWN_NOTES = {}
 
-# the next list: every template under 0.9, and every one that fails the gate. v0.77 has none of either; the list for v0.78 is vision/flaws_v077.md
+# the next list: every template under 0.9, and every one that fails the gate. v0.78 has none of either; the list for v0.79 is vision/flaws_v078.md
 WEAK_NOTES = {}
-SCREEN_NOTE = ("In the final test, 19 AI readers described 149 pictures: the 21 of the set and 128 test pictures, all of them v0.76's to the pixel. "
+SCREEN_NOTE = ("In the final test, 15 AI readers described 115 pictures: the 21 of the set, the same to the pixel as in the last release, and 94 new test pictures that no reader had seen. "
                "Each event was read in at least five pictures, and each angle of an animal in at least two. "
-               "All 64 events pass, all of them at 1.00. All 1,536 things to find had full marks, and none was misread. "
-               "The bird by a sandwich, whose stealing was offered only as a doubt in the last test, was read as stealing it, with full marks. "
-               "The man who waves at a garden fence was called a man a third time, with no remark on his place. "
-               "Two analysts counted the old complaints in the same descriptions and agreed on 75 of 79 rows; between two tests on the same pixels, 42 rows kept their count. "
-               "So most of the move of a row between tests comes from the readers, apart from the lines the analysts draw. Nothing was changed after the test. "
+               "All 64 events pass, all of them at 1.00. Of 1,271 things to find, 1,270 had full marks: one reader left out the clouds in a street. None was misread. "
+               "The new test pictures had full marks on all 980 of their things. "
+               "On them one old remark came back: in 3 of 4 new pictures with a swing, the reader says the swing hangs straight down though the lines show it moving. "
+               "On the same six swing pictures, read again in each test from v0.70 to v0.77, the count used had that remark in at most 1 of 6. Whether the rise is the pictures, the readers or the counting, one test cannot say. The next test is to read the swing on new pictures again. "
+               "Nothing was changed after the test. "
                "AI readers describe everything they see, so this test finds drawings that cannot be read. It cannot say how hard each event is for people. That is the job of the pilot study.")
 
 
