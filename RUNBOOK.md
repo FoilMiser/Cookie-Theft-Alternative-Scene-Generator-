@@ -1473,3 +1473,23 @@ python tools/cycle/make_scorers.py 1-22,23-44,45-66,67-87   # scorer_a..d.txt an
 - **The screen's helper scripts of v0.79 are in `$TPDB_WORK/v079`:** those of v0.78 under the same names, with `mk_oldc79.py`,
   `cmp79.py` and `oldc_byname79.py` for v0.78's three. `screen_scorers_check.py` has this test's ranges in `RNG`. `quotes_flaws.py FILE`
   looks up every quote of a write-up in the descriptions and scores of this test and the last, before `check_quotes.py` runs.
+- **A third fresh set of probes, and the washing line by hand (v0.80).** Run as v0.79's, from `$TPDB_WORK/v080/build.sh`:
+  `probes.py 5 90000`, `TPDB_SEED0=90400 probe_angle.py 2`, `probes.py 5 90100`, `TPDB_SEED0=90500 probe_angle.py 2`. The first pass
+  left 19 event types short (five at none: the two seesaws, the sandbox, the slide and the washing line). The second filled all but the
+  washing line, whose three groups all failed (the washing line not placed, or no scene cast), and the set has no washing line of its own. So `more_probes.py`, with its v0.49
+  garden groups left as they are, built its five (`TPDB_SEED0=90600`, `$TPDB_WORK/v080/more.sh`), each on its group's first seed. Draw
+  the contact sheets only after the last builder has ended. The names end at s94051; no earlier picture has a seed from 96000 to 101999,
+  so the next fresh set starts at 96001.
+- **A row can move because the counting moved (v0.80).** Before a rise or a fall is written as the readers' or the pictures', read the
+  analyst's quotes for the row and the lines it listed apart. v0.80's analyst counted a slack kite string only where the reader calls it
+  odd; v0.79's counted every slack loop a reader describes. The row fell from 5 to 2 of 10 with the slack string described as often as
+  before. Note in K7 which way each analyst went wherever the brief leaves a choice.
+- **Count from the gate, and check a history before writing it (v0.80).** The records list the fence painter as an event in 5
+  pictures, but the gate counts the type in 11: the six pictures of the dog's paint tracks hold a painter too, whose items carry the
+  fence painter's tag. So the types in exactly five are 51 by `gate.json` and 52 by the records' event lists. Take such counts from
+  `gate.json`. A claim that a screen is the first or the most of anything is read against the earlier READMEs' text
+  (`vision/readme_v0*_text.json`) before it is written: every item at full marks had happened in v0.63, v0.71 to v0.74 and v0.77.
+- **The screen's helper scripts of v0.80 are in `$TPDB_WORK/v080`:** those of v0.79 under the same names, with `mk_oldc80.py`,
+  `cmp80.py` and `oldc_byname80.py` for v0.79's three, and `quotes_flaws.py` set to this test and the last. `screen_scorers_check.py`
+  has this test's ranges in `RNG`. This time the scorers' prompt files were sent with their last newline, which v0.67 to v0.79 left off:
+  `prompt_given.py` says WORD FOR WORD when it is sent, and DIFFERS only by the file's last newline when it is not.
