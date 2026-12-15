@@ -1493,3 +1493,22 @@ python tools/cycle/make_scorers.py 1-22,23-44,45-66,67-87   # scorer_a..d.txt an
   `cmp80.py` and `oldc_byname80.py` for v0.79's three, and `quotes_flaws.py` set to this test and the last. `screen_scorers_check.py`
   has this test's ranges in `RNG`. This time the scorers' prompt files were sent with their last newline, which v0.67 to v0.79 left off:
   `prompt_given.py` says WORD FOR WORD when it is sent, and DIFFERS only by the file's last newline when it is not.
+- **A fourth fresh set of probes, and the windy hat by hand (v0.81).** Run as v0.80's, from `$TPDB_WORK/v081/build.sh`:
+  `probes.py 5 96000`, `TPDB_SEED0=96400 probe_angle.py 2`, `probes.py 5 96100`, `TPDB_SEED0=96500 probe_angle.py 2`. The first pass
+  left 35 event types short (four at none: the two seesaws, the sandbox and the slide). The second filled all but the windy hat, left
+  in one picture: each of its groups lost to a partner. `more_probes.py` (`TPDB_SEED0=96600`, its groups as they are,
+  `$TPDB_WORK/v081/more.sh`) built two in the park; its street group failed eight seeds on the sweep and its garden group eight on the
+  rake. `extra_probes.py 96700` with the two park groups that had worked built the last two on fresh seeds. The names end at
+  s101026; no earlier picture has a seed from 102000 to 107999, so the next fresh set starts at 102001.
+- **Copy the carry-over record before the comparison (v0.81).** `cmp81.py` reads the set's carry-over verdicts from
+  `$TPDB_WORK/v081/carry_scenes.json`, which is `carry_over.py`'s `carry_over.json` in the new scenes folder (after the swap,
+  `scenes/carry_over.json`). The v0.70 lesson asks for this copy and v0.80 made it by hand, but `build.sh` does not, so
+  v0.81's first run stopped. Put the copy in `build.sh`, right after the carry-over.
+- **Look at the picture when an item is under full marks (v0.81).** v0.81's one item under full marks is a setting item, "There is
+  a tree", which no gate counts: `flags_cmp.py all` and `flags_cmp.py probes` show it as `setting ... 1 under 1`. Read the description,
+  then look at the picture before writing it as the reader's miss or the drawing's; here the tree stands plainly behind the house.
+- **The screen's helper scripts of v0.81 are in `$TPDB_WORK/v081`:** those of v0.80 under the same names, with `mk_oldc81.py`,
+  `cmp81.py` and `oldc_byname81.py` for v0.80's three, and `quotes_flaws.py` set to this test and the last. `screen_scorers_check.py`
+  has this test's ranges in `RNG`; it flags every shell command a scorer runs, so read each by hand (this time two scorers ran their count
+  from the session's scratch folder, one with a check script it wrote there). `oldc_quotes.py` looks a quote up in the first picture
+  its line names, so a quote the analyst gives as "e.g. 27" after a list that starts with 18 shows as not found: read it by hand.
