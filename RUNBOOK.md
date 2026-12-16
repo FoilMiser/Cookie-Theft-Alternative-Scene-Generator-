@@ -1512,3 +1512,27 @@ python tools/cycle/make_scorers.py 1-22,23-44,45-66,67-87   # scorer_a..d.txt an
   has this test's ranges in `RNG`; it flags every shell command a scorer runs, so read each by hand (this time two scorers ran their count
   from the session's scratch folder, one with a check script it wrote there). `oldc_quotes.py` looks a quote up in the first picture
   its line names, so a quote the analyst gives as "e.g. 27" after a list that starts with 18 shows as not found: read it by hand.
+- **Check how the readers ran before comparing two tests (v0.82).** The model's name, the effort setting and the prompts can be the same and the
+  readers can still work in another way. v0.82's thought 0.3 seconds a picture, where v0.70 to v0.81 had 2.9 to 3.8, on a newer version of
+  the app; 18 parts of fifteen side rows left their range at once, some on the set's same pixels. When the readers are back, run
+  `reader_table.py 70 83` in `$TPDB_WORK/v082` (first and last test): one row a test with the app's version, the effort setting, and the
+  thinking steps, thinking time and output a picture. `reader_env.py` adds the picture sizes, and `reader_sent_diff.py` sets side by side
+  what a reader of each test was sent before its first answer. All three read the agents' own records; set the folder at their top to this
+  session's. If the readers ran differently, the marks still compare, but no side count is credited to a drawing, a placing or a picture,
+  and the write-up says so first.
+- **Count a jumped row by one rule over many tests (v0.82).** When an analyst's row jumps, count its words with one script over every test since
+  v0.72, the set's same pixels apart (`rows_alike.py`, `rows_alike2.py`). No analyst is in that count, so a jump that stays on the set's pixels is the readers'.
+  Read the lines a rule leaves out: the first rule for the man in red's moustache dropped lines with "grey" in them, and with them the man
+  under the grey bucket. Read the hits too: the rule for a bush that floats had found boxes and balloons over hedges in every earlier test.
+- **Take each row's range from a script (v0.82).** `row_ranges.py` in `$TPDB_WORK/v082` prints every row part's count in v0.72 to v0.82 from the analysts'
+  own tables, and the parts that left the range of the tests before. v0.82's first write-up took its ranges by eye, left two cells blank and so
+  counted twelve rows where there were fifteen. Run it, with the last number in its two `range` calls moved up, before any "past its range" is written.
+- **A fifth fresh set of probes (v0.82).** Run as v0.81's, from `$TPDB_WORK/v082/build.sh`, which now copies the carry-over record itself:
+  `probes.py 5 102000`, `TPDB_SEED0=102400 probe_angle.py 2`, `probes.py 5 102100`, `TPDB_SEED0=102500 probe_angle.py 2`. That left only the
+  windy hat short, at four; `more_probes.py` (`TPDB_SEED0=102600`, `more.sh`) built one in the park at its first try. The names end at
+  s106049; no picture of any release has a seed from 108000 to 113999, so the next fresh set starts at 108001.
+- **The screen's helper scripts of v0.82 are in `$TPDB_WORK/v082`:** those of v0.81 under the same names, with `mk_oldc82.py`, `cmp82.py` and
+  `oldc_byname82.py` for v0.81's three. `port82.py` moves the version names up one; counts that belong to one release (the probes and
+  the pictures) are then set by hand. `screen_readers_check.py` takes all reader ids as one argument joined by commas; given with spaces it
+  checks only the first. Keep the scorers' ids in the files in the order a to e, or `prompt_given.py` says DIFFERS. New:
+  `scorer_cmds.py` prints each command and edit of an agent, for the reading by hand.

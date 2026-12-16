@@ -35,6 +35,8 @@ for tag, sdir, pdir in ((PREV, f"scenes_v{PREV}", f"probes_v{PREV}"), (TAG, "sce
                 none[fam] += 1
                 continue
             w = WORD.findall(lines[0].lower())
+            if len(w) > 1 and w[0] == "person":      # (v0.82: "Person, centre, back: boy or young man ...")
+                w = w[1:]
             if w and w[0] in YOUNG:
                 young[fam] += 1
     print(tag, {f.split(".")[1]: "%d of %d (no line %d)" % (young[f], tot[f], none[f]) for f in PAT}, "| all four:", sum(young.values()), "of", sum(tot.values()))
