@@ -777,7 +777,10 @@ class PlacementError(Exception):
 # revision 76 (v0.82): every row of v0.81's list (vision/flaws_v081.md) says leave. Revision 76 places and draws as revision 75 does.
 #   v0.81's set was built again under it, the probes were built afresh on seeds no earlier probe used (from 102001), and the
 #   seventy-ninth blind screen read the set again with pictures that no reader had seen.
-PLACEMENT_REV = 76
+# revision 77 (v0.83): v0.82's list (vision/flaws_v082.md) asks for no drawing until its two yardsticks are counted again. Revision 77
+#   places and draws as revision 76 does. v0.82's set was built again under it, the probes were built afresh on seeds no earlier probe
+#   used (from 108001), and the eightieth blind screen read the set again with pictures that no reader had seen.
+PLACEMENT_REV = 77
 # v0.56: the revision from which v0.56's drawings of the scene act, each behind a switch of its own (TPDB_<NAME>56: "B" the new drawing,
 # "O" the drawing as v0.55 had it). The whole-scene bench sets TPDB_REV56=49, to build v0.55's own records again with them.
 REV56 = int(__import__("os").environ.get("TPDB_REV56", "50"))

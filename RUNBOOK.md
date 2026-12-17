@@ -1558,3 +1558,23 @@ python tools/cycle/make_scorers.py 1-22,23-44,45-66,67-87   # scorer_a..d.txt an
   the pictures) are then set by hand. `screen_readers_check.py` takes all reader ids as one argument joined by commas; given with spaces it
   checks only the first. Keep the scorers' ids in the files in the order a to e, or `prompt_given.py` says DIFFERS. New:
   `scorer_cmds.py` prints each command and edit of an agent, for the reading by hand.
+- **Compare with the last test whose readers worked alike (v0.83).** v0.83's readers worked as v0.70 to v0.81's had, on v0.82's app version, and,
+  by one word rule, the rows that jumped in v0.82 came back within their old range (by the analysts' counts all but two, now under it).
+  What set v0.82's readers apart is not known. So v0.83 was compared with v0.81, and v0.82 was set apart, not taken as a new
+  baseline. Run `reader_table.py 70 <this test>` (in `$TPDB_WORK/v082`) as soon as the readers are back, and pick the base from it. The scripts
+  that set two tests side by side take the base as an argument: `cmp83.py 81|82`, `flags_cmp.py MODE 81|82` and `oldc_byname83.py 81|82`;
+  `row_ranges.py` prints the newest test's out-of-range line twice, with the set-apart test in the run and without it. The analysts' tables
+  must label a row alike for these scripts: v0.83's analyst wrote `R4a` where v0.81's wrote `R4 (a)`, so that row was counted by hand.
+- **Give a prompt file's text whole (v0.83).** The scorers' prompt files end with a line break. Two of v0.83's scorers were first given the
+  text without it. They were stopped by id before they wrote anything (their records show reads only) and started again with the
+  whole text. Run `prompt_given.py` right after starting the scorers, and stop and restart any that got less.
+- **A sixth fresh set of probes (v0.83).** Run as v0.82's, from `$TPDB_WORK/v083/build.sh`: `probes.py 5 108000`, `TPDB_SEED0=108400
+  probe_angle.py 2`, `probes.py 5 108100`, `TPDB_SEED0=108500 probe_angle.py 2`. That left only the windy hat short, at three;
+  `more_probes.py` (`TPDB_SEED0=108600`, `more.sh`) built two. The names end at s113009. No picture of any release has a seed from 114000 to
+  116999; the two names from 117000 to 125999 (s117095, s121279) are tier 4, so a tier-3 probe at their seeds gets another name. The next fresh set
+  starts at 114000, and `names_check.py` catches any clash.
+- **The screen's helper scripts of v0.83 are in `$TPDB_WORK/v083`:** those of v0.82 under the same names, with `mk_oldc83.py`, `cmp83.py` and
+  `oldc_byname83.py` for v0.82's three. New: `sample_marks.py` draws marks at random (and takes every "near" and "two") and prints each beside
+  the two sentences of its description that share the most words with it, for the reading by hand. With the records out of git, these scripts
+  read the earlier tests' folders from disk: unpack the records zips first (Test records, above), and read v0.82's probes from `probes_v082/`
+  after the swap.
