@@ -1,7 +1,7 @@
 # TPDB release runbook
 
 How each release from v0.12 to v0.60 was made, written so that a fresh session can make the next one (v0.61) from this
-repository (https://github.com/FoilMiser/Cookie-Theft-Alternative-Scene-Generator-; clone it to start). The README describes the package; this file describes the work. The scripts named here are in
+repository (https://github.com/FoilMiser/Cookie-Theft-Alternative-Scene-Generator-; clone it to start, then put the test records back as "Test records" below says). The README describes the package; this file describes the work. The scripts named here are in
 `tools/cycle/`, and the work list for the next release is the newest `vision/flaws_v0XX.md`.
 
 ## Standing rules (from Sam)
@@ -29,6 +29,27 @@ not under Program Files) and cairosvg draws through the cairo in the pycairo whe
 `tools/cycle/cfg.py` reads `TPDB_VER`, from which the scripts derive TAG=024 and PREV=023, and `TPDB_WORK`. More CPU cores
 help most with the tier-4 seed searches and the Blender renders; two cores were enough but slow (a tier-4 street search
 can take hours).
+
+## Test records
+
+The test records are the files in the subfolders of `vision/`: each screen's key, descriptions and scores (`vision/v0XX/`),
+the isolation benches (`vision/isolation_v0XX/`), the design tests and their pictures. From v0.83 git leaves them out
+(`.gitignore`: `vision/*/`), and so does the release zip; the files directly in `vision/` (flaw lists, summaries, screen
+tools) stay. They are kept as zips on GitHub releases, and `vision/RECORDS.md` lists each zip with its size and SHA-256:
+`tpdb_records_to_v0.82.zip` (release `records-v0.82`) holds all of them up to v0.82, and each later release adds
+`tpdb_records_v0.XX.zip` (release `records-v0.XX`) with its own new records.
+
+- After cloning, download the zips into the repository's root and unpack them there, oldest first; each file goes back to its
+  own place under `vision/`. Keep the zips there (`.gitignore` leaves them out): `package_release.py --records` reads them.
+  Several scripts read the last screen's folder or every earlier `gate.json` (`vision/fill_readme.py`, `tools/cycle/who_cmp.py`,
+  `check_quotes.py`, `strict_count.py`, `make_readers.py`), and `fill_readme.py` stops if a `gate.json` is missing.
+- Never check out an older commit or branch in this folder and come back: those commits track the records, so git writes
+  them over the ignored copies, and coming back deletes them from disk. Read an old file with `git show <commit>:<path>`, or
+  check the commit out in a separate `git worktree`.
+- After the last packaging, `python3 package_release.py 0.XX --records` writes `tpdb_records_v0.XX.zip`: every record file that
+  no earlier records zip holds with the same bytes, checked file by file. Add its row to `vision/RECORDS.md` before the
+  release commit. Sam puts the zip on a GitHub release `records-v0.XX` (the browser tool takes 10 MB at most, and `gh` is
+  not installed); then check its size and SHA-256 there against ours.
 
 ## The cycle
 
@@ -260,7 +281,8 @@ python tools/cycle/make_scorers.py 1-22,23-44,45-66,67-87   # scorer_a..d.txt an
   table of the v0.47 section, in the history tab. The tools do not move blocks between tabs: a tab's content is sent inline, and
   `export` gives a tab back as markdown to check it against.
 - `python tools/cycle/lf.py`, then `python3 package_release.py 0.XX --single` (it checks the zip file by file); set `zip_mb` in the text JSON to the size,
-  refill the README and package again. Send the zip to Sam.
+  refill the README and package again. Send the zip to Sam. Then write the release's records zip with `--records`
+  ("Test records" above).
 - GitHub (https://github.com/FoilMiser/Cookie-Theft-Alternative-Scene-Generator-): the working folder is the clone. Work on a
   `v0.XX` branch; when the release is packaged, remove what the zip leaves out (`git rm` the previous `lib`, `out` and
   `gallery` folders; their files stay in history), squash onto `main` as one commit "TPDB v0.XX: scene generator, cast, set,

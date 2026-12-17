@@ -8,6 +8,15 @@ import glob
 import json
 import os
 
+
+def old_gate(path):
+    """An earlier screen's gate. From v0.83 git leaves the screens' folders out (vision/RECORDS.md says where they
+    are), so stop rather than print an empty column when one is not on this computer."""
+    if not os.path.exists(path):
+        raise SystemExit(f"{path} is missing: put the test records back first (vision/RECORDS.md)")
+    return json.load(open(path))
+
+
 T = open("tools/cycle/README.template.md", encoding="utf-8").read()
 TXT = json.load(open("vision/readme_v082_text.json", encoding="utf-8")) if os.path.exists("vision/readme_v082_text.json") else {}
 order = {"garden": 0, "park": 1, "street": 2, "playground": 3}
@@ -73,80 +82,80 @@ for t in REDRAWN:
                + ("—" if not b or b["meaning_mean"] is None else f"{b['meaning_mean']:.2f} ({b['meaning_items']})") + " |")
 G = json.load(open("vision/v082/gate.json"))
 by = {st: sorted(t for t, v in G.items() if v["status"] == st) for st in ("pass", "too_few", "fail")}
-g6 = json.load(open("vision/v010/gate.json")) if os.path.exists("vision/v010/gate.json") else {}
-g7 = json.load(open("vision/v011/gate.json")) if os.path.exists("vision/v011/gate.json") else {}
-g8 = json.load(open("vision/v012/gate.json")) if os.path.exists("vision/v012/gate.json") else {}
-g5 = json.load(open("vision/v09/gate.json")) if os.path.exists("vision/v09/gate.json") else {}
-g9 = json.load(open("vision/v013/gate.json")) if os.path.exists("vision/v013/gate.json") else {}
-gr = json.load(open("vision/v09_retest/gate.json")) if os.path.exists("vision/v09_retest/gate.json") else {}
-g10 = json.load(open("vision/v014/gate.json")) if os.path.exists("vision/v014/gate.json") else {}
-g11 = json.load(open("vision/v015/gate.json")) if os.path.exists("vision/v015/gate.json") else {}
-g12 = json.load(open("vision/v016/gate.json")) if os.path.exists("vision/v016/gate.json") else {}
-g13 = json.load(open("vision/v017/gate.json")) if os.path.exists("vision/v017/gate.json") else {}
-g14 = json.load(open("vision/v018/gate.json")) if os.path.exists("vision/v018/gate.json") else {}
-g15 = json.load(open("vision/v019/gate.json")) if os.path.exists("vision/v019/gate.json") else {}
-g16 = json.load(open("vision/v020/gate.json")) if os.path.exists("vision/v020/gate.json") else {}
-g17 = json.load(open("vision/v021/gate.json")) if os.path.exists("vision/v021/gate.json") else {}
-g18 = json.load(open("vision/v022/gate.json")) if os.path.exists("vision/v022/gate.json") else {}
-g19 = json.load(open("vision/v023/gate.json")) if os.path.exists("vision/v023/gate.json") else {}
-g20 = json.load(open("vision/v024/gate.json")) if os.path.exists("vision/v024/gate.json") else {}
-g21 = json.load(open("vision/v025/gate.json")) if os.path.exists("vision/v025/gate.json") else {}
-g22 = json.load(open("vision/v026/gate.json")) if os.path.exists("vision/v026/gate.json") else {}
-g23 = json.load(open("vision/v027/gate.json")) if os.path.exists("vision/v027/gate.json") else {}
-g24 = json.load(open("vision/v028/gate.json")) if os.path.exists("vision/v028/gate.json") else {}
-g25 = json.load(open("vision/v029/gate.json")) if os.path.exists("vision/v029/gate.json") else {}
-g26 = json.load(open("vision/v030/gate.json")) if os.path.exists("vision/v030/gate.json") else {}
-g27 = json.load(open("vision/v031/gate.json")) if os.path.exists("vision/v031/gate.json") else {}
-g28 = json.load(open("vision/v032/gate.json")) if os.path.exists("vision/v032/gate.json") else {}
-g29 = json.load(open("vision/v033/gate.json")) if os.path.exists("vision/v033/gate.json") else {}
-g30 = json.load(open("vision/v034/gate.json")) if os.path.exists("vision/v034/gate.json") else {}
-g31 = json.load(open("vision/v035/gate.json")) if os.path.exists("vision/v035/gate.json") else {}
-g32 = json.load(open("vision/v036/gate.json")) if os.path.exists("vision/v036/gate.json") else {}
-g33 = json.load(open("vision/v037/gate.json")) if os.path.exists("vision/v037/gate.json") else {}
-g34 = json.load(open("vision/v038/gate.json")) if os.path.exists("vision/v038/gate.json") else {}
-g35 = json.load(open("vision/v039/gate.json")) if os.path.exists("vision/v039/gate.json") else {}
-g36 = json.load(open("vision/v040/gate.json")) if os.path.exists("vision/v040/gate.json") else {}
-g37 = json.load(open("vision/v041/gate.json")) if os.path.exists("vision/v041/gate.json") else {}
-g38 = json.load(open("vision/v042/gate.json")) if os.path.exists("vision/v042/gate.json") else {}
-g39 = json.load(open("vision/v043/gate.json")) if os.path.exists("vision/v043/gate.json") else {}
-g40 = json.load(open("vision/v044/gate.json")) if os.path.exists("vision/v044/gate.json") else {}
-g41 = json.load(open("vision/v045/gate.json")) if os.path.exists("vision/v045/gate.json") else {}
-g42 = json.load(open("vision/v046/gate.json")) if os.path.exists("vision/v046/gate.json") else {}
-g43 = json.load(open("vision/v047/gate.json")) if os.path.exists("vision/v047/gate.json") else {}
-g44 = json.load(open("vision/v048/gate.json")) if os.path.exists("vision/v048/gate.json") else {}
-g45 = json.load(open("vision/v049/gate.json")) if os.path.exists("vision/v049/gate.json") else {}
-g46 = json.load(open("vision/v050/gate.json")) if os.path.exists("vision/v050/gate.json") else {}
-g47 = json.load(open("vision/v051/gate.json")) if os.path.exists("vision/v051/gate.json") else {}
-g48 = json.load(open("vision/v052/gate.json")) if os.path.exists("vision/v052/gate.json") else {}
-g49 = json.load(open("vision/v053/gate.json")) if os.path.exists("vision/v053/gate.json") else {}
-g50 = json.load(open("vision/v054/gate.json")) if os.path.exists("vision/v054/gate.json") else {}
-g51 = json.load(open("vision/v055/gate.json")) if os.path.exists("vision/v055/gate.json") else {}
-g52 = json.load(open("vision/v056/gate.json")) if os.path.exists("vision/v056/gate.json") else {}
-g53 = json.load(open("vision/v057/gate.json")) if os.path.exists("vision/v057/gate.json") else {}
-g54 = json.load(open("vision/v058/gate.json")) if os.path.exists("vision/v058/gate.json") else {}
-g55 = json.load(open("vision/v059/gate.json")) if os.path.exists("vision/v059/gate.json") else {}
-g56 = json.load(open("vision/v060/gate.json")) if os.path.exists("vision/v060/gate.json") else {}
-g57 = json.load(open("vision/v061/gate.json")) if os.path.exists("vision/v061/gate.json") else {}
-g58 = json.load(open("vision/v062/gate.json")) if os.path.exists("vision/v062/gate.json") else {}
-g59 = json.load(open("vision/v063/gate.json")) if os.path.exists("vision/v063/gate.json") else {}
-g60 = json.load(open("vision/v064/gate.json")) if os.path.exists("vision/v064/gate.json") else {}
-g61 = json.load(open("vision/v065/gate.json")) if os.path.exists("vision/v065/gate.json") else {}
-g62 = json.load(open("vision/v066/gate.json")) if os.path.exists("vision/v066/gate.json") else {}
-g63 = json.load(open("vision/v067/gate.json")) if os.path.exists("vision/v067/gate.json") else {}
-g64 = json.load(open("vision/v068/gate.json")) if os.path.exists("vision/v068/gate.json") else {}
-g65 = json.load(open("vision/v069/gate.json")) if os.path.exists("vision/v069/gate.json") else {}
-g66 = json.load(open("vision/v070/gate.json")) if os.path.exists("vision/v070/gate.json") else {}
-g67 = json.load(open("vision/v071/gate.json")) if os.path.exists("vision/v071/gate.json") else {}
-g68 = json.load(open("vision/v072/gate.json")) if os.path.exists("vision/v072/gate.json") else {}
-g69 = json.load(open("vision/v073/gate.json")) if os.path.exists("vision/v073/gate.json") else {}
-g70 = json.load(open("vision/v074/gate.json")) if os.path.exists("vision/v074/gate.json") else {}
-g71 = json.load(open("vision/v075/gate.json")) if os.path.exists("vision/v075/gate.json") else {}
-g72 = json.load(open("vision/v076/gate.json")) if os.path.exists("vision/v076/gate.json") else {}
-g73 = json.load(open("vision/v077/gate.json")) if os.path.exists("vision/v077/gate.json") else {}
-g74 = json.load(open("vision/v078/gate.json")) if os.path.exists("vision/v078/gate.json") else {}
-g75 = json.load(open("vision/v079/gate.json")) if os.path.exists("vision/v079/gate.json") else {}
-g76 = json.load(open("vision/v080/gate.json")) if os.path.exists("vision/v080/gate.json") else {}
-g77 = json.load(open("vision/v081/gate.json")) if os.path.exists("vision/v081/gate.json") else {}
+g6 = old_gate("vision/v010/gate.json")
+g7 = old_gate("vision/v011/gate.json")
+g8 = old_gate("vision/v012/gate.json")
+g5 = old_gate("vision/v09/gate.json")
+g9 = old_gate("vision/v013/gate.json")
+gr = old_gate("vision/v09_retest/gate.json")
+g10 = old_gate("vision/v014/gate.json")
+g11 = old_gate("vision/v015/gate.json")
+g12 = old_gate("vision/v016/gate.json")
+g13 = old_gate("vision/v017/gate.json")
+g14 = old_gate("vision/v018/gate.json")
+g15 = old_gate("vision/v019/gate.json")
+g16 = old_gate("vision/v020/gate.json")
+g17 = old_gate("vision/v021/gate.json")
+g18 = old_gate("vision/v022/gate.json")
+g19 = old_gate("vision/v023/gate.json")
+g20 = old_gate("vision/v024/gate.json")
+g21 = old_gate("vision/v025/gate.json")
+g22 = old_gate("vision/v026/gate.json")
+g23 = old_gate("vision/v027/gate.json")
+g24 = old_gate("vision/v028/gate.json")
+g25 = old_gate("vision/v029/gate.json")
+g26 = old_gate("vision/v030/gate.json")
+g27 = old_gate("vision/v031/gate.json")
+g28 = old_gate("vision/v032/gate.json")
+g29 = old_gate("vision/v033/gate.json")
+g30 = old_gate("vision/v034/gate.json")
+g31 = old_gate("vision/v035/gate.json")
+g32 = old_gate("vision/v036/gate.json")
+g33 = old_gate("vision/v037/gate.json")
+g34 = old_gate("vision/v038/gate.json")
+g35 = old_gate("vision/v039/gate.json")
+g36 = old_gate("vision/v040/gate.json")
+g37 = old_gate("vision/v041/gate.json")
+g38 = old_gate("vision/v042/gate.json")
+g39 = old_gate("vision/v043/gate.json")
+g40 = old_gate("vision/v044/gate.json")
+g41 = old_gate("vision/v045/gate.json")
+g42 = old_gate("vision/v046/gate.json")
+g43 = old_gate("vision/v047/gate.json")
+g44 = old_gate("vision/v048/gate.json")
+g45 = old_gate("vision/v049/gate.json")
+g46 = old_gate("vision/v050/gate.json")
+g47 = old_gate("vision/v051/gate.json")
+g48 = old_gate("vision/v052/gate.json")
+g49 = old_gate("vision/v053/gate.json")
+g50 = old_gate("vision/v054/gate.json")
+g51 = old_gate("vision/v055/gate.json")
+g52 = old_gate("vision/v056/gate.json")
+g53 = old_gate("vision/v057/gate.json")
+g54 = old_gate("vision/v058/gate.json")
+g55 = old_gate("vision/v059/gate.json")
+g56 = old_gate("vision/v060/gate.json")
+g57 = old_gate("vision/v061/gate.json")
+g58 = old_gate("vision/v062/gate.json")
+g59 = old_gate("vision/v063/gate.json")
+g60 = old_gate("vision/v064/gate.json")
+g61 = old_gate("vision/v065/gate.json")
+g62 = old_gate("vision/v066/gate.json")
+g63 = old_gate("vision/v067/gate.json")
+g64 = old_gate("vision/v068/gate.json")
+g65 = old_gate("vision/v069/gate.json")
+g66 = old_gate("vision/v070/gate.json")
+g67 = old_gate("vision/v071/gate.json")
+g68 = old_gate("vision/v072/gate.json")
+g69 = old_gate("vision/v073/gate.json")
+g70 = old_gate("vision/v074/gate.json")
+g71 = old_gate("vision/v075/gate.json")
+g72 = old_gate("vision/v076/gate.json")
+g73 = old_gate("vision/v077/gate.json")
+g74 = old_gate("vision/v078/gate.json")
+g75 = old_gate("vision/v079/gate.json")
+g76 = old_gate("vision/v080/gate.json")
+g77 = old_gate("vision/v081/gate.json")
 gl = [f"| Gate outcome | v0.9 | v0.9 retest | v0.10 | v0.11 | v0.12 | v0.13 | v0.14 | v0.15 | v0.16 | v0.17 | v0.18 | v0.19 | v0.20 | v0.21 | v0.22 | v0.23 | v0.24 | v0.25 | v0.26 | v0.27 | v0.28 | v0.29 | v0.30 | v0.31 | v0.32 | v0.33 | v0.34 | v0.35 | v0.36 | v0.37 | v0.38 | v0.39 | v0.40 | v0.41 | v0.42 | v0.43 | v0.44 | v0.45 | v0.46 | v0.47 | v0.48 | v0.49 | v0.50 | v0.51 | v0.52 | v0.53 | v0.54 | v0.55 | v0.56 | v0.57 | v0.58 | v0.59 | v0.60 | v0.61 | v0.62 | v0.63 | v0.64 | v0.65 | v0.66 | v0.67 | v0.68 | v0.69 | v0.70 | v0.71 | v0.72 | v0.73 | v0.74 | v0.75 | v0.76 | v0.77 | v0.78 | v0.79 | v0.80 | v0.81 | v0.82 |", "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
 for st, l in (("pass", "Pass (mean at least 0.9, at least two pictures, no misread)"), ("too_few", "Read well, but in fewer than two pictures"), ("fail", "Fail")):
     cnt = lambda g: sum(1 for v in g.values() if v['status'] == st) if g else '—'

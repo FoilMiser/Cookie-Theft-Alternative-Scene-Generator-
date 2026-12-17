@@ -1,0 +1,28 @@
+# The test records
+
+The test records are the files in the subfolders of `vision/`: each screen's key, the readers' descriptions and the
+scorers' marks (`vision/v0XX/`), the isolation benches and their rounds (`vision/isolation_v0XX/`), the design tests and
+their pictures (`vision/design_tests_v0XX/`), the review of v0.55's pictures (`vision/review_v055/`) and the fork tests
+(`vision/fork_tests_v08/`). Up to v0.82 git kept them with everything else. From v0.83 git leaves them out
+(`.gitignore`: `vision/*/`), and so does the release zip. The files directly in `vision/` (the flaw lists, the summaries
+of the screens and benches, the README texts and the screen tools) stay in git.
+
+The records are kept as zips on the repository's GitHub releases
+(https://github.com/FoilMiser/Cookie-Theft-Alternative-Scene-Generator-/releases):
+
+| GitHub release | Zip | Files | Bytes | SHA-256 | What it holds |
+|---|---|---|---|---|---|
+| `records-v0.82` | `tpdb_records_to_v0.82.zip` | 20,026 | 945,634,349 | `f631df3a20151f91fbd3388df87731732cae95af0449f6017f4a27c515fbcb3c` | Every subfolder of `vision/`, v0.4 to v0.82, as at commit febf5d776 |
+
+Each release from v0.83 adds a row: `python3 package_release.py 0.XX --records` writes `tpdb_records_v0.XX.zip`, with
+every record file that no earlier records zip holds with the same bytes, and it goes on a GitHub release `records-v0.XX`.
+
+To put the records back, download the zips into the repository's root and unpack them there, oldest first. Every file
+goes back to its own place under `vision/`. Keep the zips there too: `.gitignore` leaves them out, and
+`package_release.py --records` reads them.
+
+Never check out an older commit or branch in this folder and come back. Those commits track the records, so git writes
+them over the ignored copies, and coming back deletes them from disk. Read an old file with `git show <commit>:<path>`,
+or check the commit out in a separate `git worktree`.
+
+The old files also stay in the repository's history, so a full clone is no smaller than before.

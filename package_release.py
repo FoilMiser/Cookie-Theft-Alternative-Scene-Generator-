@@ -2,6 +2,7 @@
 """Package a TPDB release so it is usable from Google Drive.
 
     python3 package_release.py 0.18 --single                      # one zip, tpdb_v0.18.zip (the default release)
+    python3 package_release.py 0.83 --records                     # the release's new test records, tpdb_records_v0.83.zip
     python3 package_release.py 0.18                               # zip parts for browsing in Google Drive
     python3 package_release.py 0.17 --from-zip tpdb_v0.17.zip     # re-split an existing single-zip release
     python3 package_release.py 0.17 --verify-only --from-zip tpdb_v0.17.zip
@@ -30,6 +31,13 @@ With --single the same tree goes into one zip, tpdb_v<version>.zip (or --out), c
 file against the source the same way; over 100 MB, Drive asks to confirm its download because it
 cannot scan it, and the file downloads as normal after that.
 
+With --records it writes tpdb_records_v<version>.zip (or --out) instead. The test records are the
+files in the subfolders of vision/; from v0.83 git and the release leave them out, and they are kept
+as zips on GitHub releases (vision/RECORDS.md). The zip holds every record file that no earlier
+tpdb_records_*.zip next to this script holds with the same bytes, at its own path (vision/...), so
+that unpacking the zips in the repository's root, oldest first, puts every file back. It is then
+checked file by file against what was read.
+
 The script only adds files to a new output folder: it does not delete or overwrite anything.
 Only the Python standard library is used. After building, it checks every part against the
 source (see verify()) and exits non-zero if anything differs.
@@ -37,6 +45,7 @@ source (see verify()) and exits non-zero if anything differs.
 import argparse
 import datetime
 import fnmatch
+import glob
 import hashlib
 import os
 import re
@@ -45,6 +54,7 @@ import subprocess
 import sys
 import time
 import zipfile
+import zlib
 from dataclasses import dataclass
 from typing import Callable, Optional
 
@@ -73,7 +83,8 @@ def groups_for(tag):
          [f'assets/cast/out{tag}/', f'assets/cast/gallery{tag}/']),
         ('cast-lib', f'Every cast variant the scenes and probes use (`assets/cast/lib{tag}/`)',
          [f'assets/cast/lib{tag}/']),
-        ('vision', 'The blind screens, isolation bench, design tests, flaw lists and screen tools (`vision/`)',
+        ('vision', 'The flaw lists, the summaries of the screens and benches, and the screen tools (`vision/`; '
+                   'the test records are in `tpdb_records_*.zip`, see `vision/RECORDS.md`)',
          ['vision/']),
     ]
 
@@ -164,7 +175,9 @@ def collect_tree(root, version, tag, scenes, probes):
     add_tree(probes, 'probes')
     add_tree(f'site{tag}', 'site')
     add_tree('garden', 'garden')
-    add_tree('vision', 'vision')
+    for f in sorted(os.listdir(need('vision'))):      # v0.83: only the files directly in vision/; the test records
+        if os.path.isfile(os.path.join(root, 'vision', f)):   # in its subfolders go in tpdb_records_v<version>.zip
+            add_file(f'vision/{f}', f'vision/{f}')
     if os.path.isdir(os.path.join(root, 'tools')):
         add_tree('tools', 'tools')                    # v0.23: the release-cycle scripts (RUNBOOK.md)
     return [it for rel, it in sorted(items.items()) if not excluded(rel)]
@@ -513,6 +526,9 @@ def main():
                                   'must not exist or be empty')
     ap.add_argument('--single', action='store_true', help='write the whole release as one zip, '
                     'tpdb_v<version>.zip next to this script (or --out, a file path), and verify it')
+    ap.add_argument('--records', action='store_true', help='write the test records that no earlier '
+                    'tpdb_records_*.zip holds with the same bytes to tpdb_records_v<version>.zip next to this '
+                    'script (or --out, a file path), and verify it')
     ap.add_argument('--verify-only', action='store_true', help='only check an existing output folder, against '
                     '--from-zip if given, otherwise against its SHA256SUMS.txt')
     a = ap.parse_args()
@@ -526,6 +542,12 @@ def main():
             os.nice(10)                                   # the machine is shared; stay out of the way
     except OSError:
         pass
+
+    if a.records:
+        if a.single or a.verify_only or a.from_zip:
+            sys.exit('--records stands alone')
+        build_records(a)
+        return
 
     if a.single:
         build_single(a, tag, prefix)
@@ -628,6 +650,98 @@ def verify_single(zpath, prefix, items):
     if not problems:
         print(f'{len(got):,} files in the zip, {len(ref):,} in the release')
     return problems
+
+
+# ---------------------------------------------------------------- test records (v0.83)
+def record_files(root):
+    """Every file in a subfolder of vision/, as (rel, path), but what the release leaves out anyway."""
+    base = os.path.join(root, 'vision')
+    out = []
+    for d in sorted(os.listdir(base)):
+        if not os.path.isdir(os.path.join(base, d)):
+            continue
+        for dirpath, dirnames, filenames in os.walk(os.path.join(base, d)):
+            dirnames.sort()
+            for f in sorted(filenames):
+                src = os.path.join(dirpath, f)
+                rel = os.path.relpath(src, root).replace(os.sep, '/')
+                if not excluded(rel):
+                    out.append((rel, src))
+    return out
+
+
+def records_version(path):
+    m = re.search(r'v(\d+(?:\.\d+)+)\.zip$', os.path.basename(path))
+    if not m:
+        sys.exit(f'cannot read a version in {path}')
+    return tuple(int(x) for x in m.group(1).split('.'))
+
+
+def build_records(a):
+    """The release's new test records as one zip, then every entry read back and checked."""
+    zpath = os.path.abspath(a.out or os.path.join(HERE, f'tpdb_records_v{a.version}.zip'))
+    if os.path.exists(zpath):
+        sys.exit(f'{zpath} exists; choose another --out (nothing is overwritten)')
+    earlier = sorted((z for z in glob.glob(os.path.join(HERE, 'tpdb_records_*.zip'))
+                      if os.path.abspath(z) != zpath), key=records_version)
+    if not earlier:
+        sys.exit('no earlier tpdb_records_*.zip next to this script: download them first (vision/RECORDS.md)')
+    held = {}                                         # each file as the newest zip that holds it has it
+    for zp in earlier:
+        with zipfile.ZipFile(zp) as z:
+            for zi in z.infolist():
+                if not zi.is_dir():
+                    held[zi.filename] = (zi.file_size, zi.CRC)
+    t0 = time.time()
+    new, same = [], 0
+    for rel, src in record_files(HERE):
+        with open(src, 'rb') as f:
+            data = f.read()
+        if held.get(rel) == (len(data), zlib.crc32(data)):
+            same += 1
+        else:
+            new.append((file_item(src, rel), hashlib.sha256(data).hexdigest()))
+    print(f'{same:,} record files are in the earlier zips ({len(earlier)}) with the same bytes; '
+          f'{len(new):,} are new or changed', flush=True)
+    if not new:
+        sys.exit('nothing new: no records zip written')
+    tmp = zpath + '.partial'
+    with zipfile.ZipFile(tmp, 'x') as z:
+        for it, h in new:
+            data = it.read()
+            if hashlib.sha256(data).hexdigest() != h:
+                sys.exit(f'{it.rel} changed while packaging')
+            zi = zipfile.ZipInfo(it.rel, it.date_time)
+            zi.external_attr = it.attr
+            if os.path.splitext(it.rel)[1].lower() in STORE_EXT:
+                z.writestr(zi, data, compress_type=zipfile.ZIP_STORED)
+            else:
+                z.writestr(zi, data, compress_type=zipfile.ZIP_DEFLATED, compresslevel=9)
+    os.rename(tmp, zpath)
+    problems = []
+    ref = {it.rel: h for it, h in new}
+    with zipfile.ZipFile(zpath) as z:
+        bad = z.testzip()
+        if bad:
+            problems.append(f'CRC error in {bad}')
+        got = {zi.filename: hashlib.sha256(z.read(zi)).hexdigest() for zi in z.infolist() if not zi.is_dir()}
+    problems += [f'missing from the zip: {n}' for n in sorted(set(ref) - set(got))]
+    problems += [f'not read from vision/: {n}' for n in sorted(set(got) - set(ref))]
+    problems += [f'differs from what was read: {n}' for n in sorted(set(ref) & set(got)) if ref[n] != got[n]]
+    if shutil.which('unzip'):
+        r = subprocess.run(['unzip', '-tq', zpath], capture_output=True, text=True)
+        if r.returncode != 0:
+            problems.append('unzip -t: ' + (r.stdout + r.stderr).strip()[:300])
+    h = hashlib.sha256()
+    with open(zpath, 'rb') as f:
+        for block in iter(lambda: f.read(1 << 20), b''):
+            h.update(block)
+    print(f'wrote {zpath} ({os.path.getsize(zpath):,} bytes, {len(got):,} files) in {time.time() - t0:.0f} s; '
+          f'SHA-256 {h.hexdigest()}')
+    if problems:
+        report_single(problems)
+    print('\nVERIFY OK: the records zip opens and tests clean and holds exactly the new and changed record '
+          'files, byte for byte. Add its row to vision/RECORDS.md.')
 
 
 def report_single(problems):
