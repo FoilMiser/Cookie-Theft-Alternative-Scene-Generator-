@@ -48,8 +48,11 @@ tools) stay. They are kept as zips on GitHub releases, and `vision/RECORDS.md` l
   check the commit out in a separate `git worktree`.
 - After the last packaging, `python3 package_release.py 0.XX --records` writes `tpdb_records_v0.XX.zip`: every record file that
   no earlier records zip holds with the same bytes, checked file by file. Add its row to `vision/RECORDS.md` before the
-  release commit. Sam puts the zip on a GitHub release `records-v0.XX` (the browser tool takes 10 MB at most, and `gh` is
-  not installed); then check its size and SHA-256 there against ours.
+  release commit. On Sam's yes, put the zip on its own GitHub release `records-v0.XX` with the GitHub CLI (`gh`, signed in
+  from v0.84; on this computer call it by its full path, `C:/Program Files/GitHub CLI/gh.exe`, as Git Bash does not find it):
+  `gh release create records-v0.XX tpdb_records_v0.XX.zip --repo FoilMiser/Cookie-Theft-Alternative-Scene-Generator- --title
+  "TPDB test records, v0.XX" --notes-file <notes>`. Then download GitHub's copy into a new, empty folder and check its size and
+  SHA-256 against ours. The browser tool takes 10 MB at most, so it is not the way.
 
 ## The cycle
 
@@ -1578,3 +1581,23 @@ python tools/cycle/make_scorers.py 1-22,23-44,45-66,67-87   # scorer_a..d.txt an
   the two sentences of its description that share the most words with it, for the reading by hand. With the records out of git, these scripts
   read the earlier tests' folders from disk: unpack the records zips first (Test records, above), and read v0.82's probes from `probes_v082/`
   after the swap.
+- **Compare with the last tests whose readers worked alike (v0.84).** v0.84's readers worked as v0.83's did, so v0.84 was compared with
+  v0.83 and v0.81, and v0.82 stays set apart. The side-by-side scripts take the base as an argument, now with v0.83 first: `cmp84.py
+  83|81|82`, `flags_cmp.py MODE 83|81|82` and `oldc_byname84.py 83|81|82`; `row_ranges.py` prints each test's out-of-range line with the
+  set-apart test in the run and without it. v0.84's analyst labelled the walker's row `R4(a)` (v0.81's `R4 (a)`,
+  v0.83's `R4a`), so it was read by hand against v0.83.
+- **A row can move with the analyst (v0.84).** On the set's same pixels a kite's string went from 4 to 0 of 5 because v0.84's analyst
+  listed apart or left uncounted the slack loops that v0.83's counted; counted v0.83's way it is 4 of 5, the same four pictures. Before a row's move is taken, read its
+  quotes in both tables (`oldc_v0XX.md`, "Quotes by row" and "Unsure cases"), and give a row that analysts count two ways both ways.
+- **Start each scorer when its range is described (v0.84).** Count `desc_pic_*.md` against each scorer's range and start
+  those whose ranges are complete. In v0.84 the check found four complete and one a file short; the four were started at once and the
+  fifth once its range was complete. All five
+  got their prompt whole (`prompt_given.py`, run on each as soon as it starts).
+- **A seventh fresh set of probes (v0.84).** Run as v0.83's, from `$TPDB_WORK/v084/build.sh`: `probes.py 5 114000`, `TPDB_SEED0=114400
+  probe_angle.py 2`, `probes.py 5 114100`, `TPDB_SEED0=114500 probe_angle.py 2`. None was left short, so `more_probes.py` was not needed.
+  The names end at s119009. From 120000 to 125999 one name has a seed (s121279, tier 4, so a tier-3 probe at that seed gets another name),
+  and none from 126000 to 131999 (`$TPDB_WORK/v084/next_seeds.py`). The next fresh set starts at 120000, and `names_check.py` catches any clash.
+- **The screen's helper scripts of v0.84 are in `$TPDB_WORK/v084`:** those of v0.83 under the same names, with `mk_oldc84.py`, `cmp84.py` and
+  `oldc_byname84.py` for v0.83's three. New: `port84.py` copies a script of the last release one version up and prints every line it
+  changed, for reading before it runs; `next_seeds.py` lists the seeds that names already use. Unpack the records zips first (Test records,
+  above), and read v0.83's probes from `probes_v083/` after the swap.
