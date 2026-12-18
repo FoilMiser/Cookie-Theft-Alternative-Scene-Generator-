@@ -1625,3 +1625,44 @@ python tools/cycle/make_scorers.py 1-22,23-44,45-66,67-87   # scorer_a..d.txt an
 - **The screen's helper scripts of v0.85 are in `$TPDB_WORK/v085`:** those of v0.84 under the same names, with `mk_oldc85.py`, `cmp85.py` and
   `oldc_byname85.py` for v0.84's three, and `port85.py` for `port84.py`. Unpack the records zips first (Test records, above), and read
   v0.84's probes from `probes_v084/` after the swap.
+- **Note the app's version with every test (v0.86).** Between v0.85 and v0.86 the app that runs the helpers went from 2.1.347 to 2.1.352.
+  The prompt was the same but the folder, the count and the pictures. The standing instructions the app gives a helper were another text,
+  the tool texts changed, the note ahead of the prompt had a new lead-in, and the memory index's frame, the list of tools on offer and the
+  connectors' instructions changed too. `reader_table.py` prints the version on each line; `reader_sent_diff.py` sets one
+  reader's record beside a reader's of the test before, line by line; `first_note.py` prints the note (its rule on line 13 names the
+  lead-in, so widen it when the app's wording changes: it printed "(no copied words)" for every helper until then). Run all three when the
+  first five readers are back. Run `reader_sent_diff.py` with `python -I -X utf8` and read its log to the end: under `-I` python takes the
+  console's code page whatever `PYTHONIOENCODING` says, and v0.86's first log stopped partway at a character it could not print, which the
+  audit found. `note_words.py` looks for the note's own words in everything the helpers wrote. If the version moved, say so in the findings, and treat a side count that is up by one picture as counted
+  under another app: count it again before anything is drawn for it.
+- **A yardstick missed by one is missed, and is said so (v0.86).** The branch under a thing in a tree was called odd in 5 of 19 pictures
+  where 6 start a drawing test. Read each counted remark in its file, look at one of the pictures, and write down what the readers' words
+  are about (here three of the five were a straight bar read as a plank or shelf, which the yardstick's own test would not touch) and
+  which of them the analyst marked as borderline. `branch_set.py` shows whether the same set pictures drew the remark in earlier tests.
+  Do not start the drawing test on a near miss; tell Sam plainly that it is one short, so Sam can decide.
+- **Say where the analyst drew its lines, from the analysts' own tables (v0.86).** Each test has its own analyst. One row moved this time
+  partly by the counting, the kite's string: v0.83's analyst counted slack loops only, v0.84's and v0.85's listed them apart as explained,
+  and v0.86's counted four loops named plainly, a string by the fence and one close to a child. `p2_loops.py` counts the slack loop by
+  one word rule beside the analysts (5 of 10 in each test from v0.81). The pointer and the pond's edge were counted as before: a
+  pointer's other target raised and ruled out is listed apart by every analyst since v0.83, and a figure placed at the pond's edge is
+  counted since v0.84. Before writing that an analyst drew a line differently, read the earlier analysts' tables
+  (`$TPDB_WORK/v0NN/oldc_v0NN.md`): v0.86's first write-up had this wrong for the pointer and for the kite's string, and the audit found
+  it. `row_ranges.py` prints the parts out of range on two footings, with v0.82 counted in and with it set apart; quote the one the
+  findings' runs use (set apart: eight in v0.86, seven with v0.82 counted in). `set_rows.py` shows the set's rows that moved.
+  v0.86's analyst also kept running notes by shell commands in the session's scratch folder; `analyst_check.py` lists them, and each is
+  read by hand (`analyst_cmds.log`) to see that it touches only its own notes and table.
+- **A ninth fresh set of probes (v0.86).** Run as v0.85's, from `$TPDB_WORK/v086/build.sh`: `probes.py 5 126000`, `TPDB_SEED0=126400
+  probe_angle.py 2`, `probes.py 5 126100`, `TPDB_SEED0=126500 probe_angle.py 2`. One event type was left short (the hat in the wind, in
+  two pictures of five), so `more_probes.py` ran twice (`$TPDB_WORK/v086/more.sh`, `TPDB_SEED0=126600`, then `126800`) and built three
+  more, and `TPDB_SEED0=126900 probe_angle.py 2` then built nothing. The names run from s126004 to s130007. From 132000 to 137999 one
+  name has a seed (s134299, tier 4), and from 138000 to 149999 none has (`$TPDB_WORK/v086/next_seeds.py`). The next fresh set starts at
+  132000, and `names_check.py` catches any clash.
+- **The screen's helper scripts of v0.86 are in `$TPDB_WORK/v086`:** those of v0.85 under the same names, with `mk_oldc86.py`, `cmp86.py` and
+  `oldc_byname86.py` for v0.85's three, and `port86.py` for `port85.py`. New, each reading only: `r12_check.py` (the last test's half
+  marks, looked up again), `gate_under.py` (the templates and items under 1), `names_of.py` (a blind number's picture and planned events),
+  `odd_spots.py` (the scorers' odd spots with set or new), `habit.py` (a readers' habit by a written rule), `branch_set.py`, and for the
+  findings file `quotes_pairs.py` (every quote looked up, the marks paired in order), `quotes_where.py` (each quote in the picture the
+  file names) and `carried_check.py` (the figures carried over from the last findings file). Added after the audit: `p2_loops.py` (the
+  kite's slack loop by one word rule, six tests; `p2_loops_show.py` prints the sentences), `note_words.py` (the note's own words in the
+  helpers' writing) and `sync_site.py` (the root copy of the page brought level after a rebuild). Unpack the records zips first (Test
+  records, above), and read v0.85's probes from `probes_v085/` after the swap.
