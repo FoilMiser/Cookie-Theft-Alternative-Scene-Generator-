@@ -1601,3 +1601,27 @@ python tools/cycle/make_scorers.py 1-22,23-44,45-66,67-87   # scorer_a..d.txt an
   `oldc_byname84.py` for v0.83's three. New: `port84.py` copies a script of the last release one version up and prints every line it
   changed, for reading before it runs; `next_seeds.py` lists the seeds that names already use. Unpack the records zips first (Test records,
   above), and read v0.83's probes from `probes_v083/` after the swap.
+- **Give every helper its effort setting, and read it back (v0.85).** v0.85's session ran on Claude Fable 5.2. Under it an Opus helper
+  started without an effort value ran at `medium`, not at the session's `xhigh`: the first six readers took 0.48 thinking steps a picture
+  and wrote 402 words a description (1.14 and 602 at `xhigh`). The audit found that every reader of v0.45 to v0.59 and v0.64 to v0.67 had run at `medium` the same way, under sessions on Fable 5.2 (`$TPDB_WORK/v085/older_readers.py` lists every test's readers by setting, with the session's model). So put the effort (`xhigh`) and the model (`opus`) on every start of a
+  reader, scorer, analyst, auditor, look or blind-check agent. When the first readers are back, and before more than five have run, run
+  `$TPDB_WORK/v085/early_table.py 1,2` (`reader_table.py`'s own table on those readers): the effort line must say `xhigh` and the steps
+  must be near 1.1. If not, stop the rest, move the files written so far to a subfolder of the screen's folder (checksums before and
+  after; they stay in the records), ask Sam, and have the same bundles read by new readers.
+- **Readers at one setting can still differ (v0.85).** At `xhigh`, v0.85's readers spent 5.6 seconds thinking on a picture where v0.84's
+  spent 3.3, on the same instructions, tools and prompt. `per_reader.py` prints the spread reader by reader, and `first_note.py` the note
+  each helper had ahead of its prompt: in v0.85 a copy of the user's last words to the session, in v0.82 to v0.84 "At this point Claude was
+  answered or interrupted ...", so it changes from test to test. Write down what it held. A count that is up from the last test is then given with that caution.
+- **Compare with the last tests whose readers worked alike (v0.85).** The side-by-side scripts take the base as an argument, now with
+  v0.84 first: `cmp85.py 84|83|81|82`, `flags_cmp.py MODE 84|83|81|82` and `oldc_byname85.py 84|83|81|82`. New, each reading those logs:
+  `flags_moved.py` (the event types whose flags moved), `set_rows.py` (how many of the set's row parts moved), `row_tops.py` (the row
+  parts at the top or the bottom of their run), `rows_table.py` (every row across the tests, for the findings table) and
+  `analyst_table.py` (the analysts' own steps, time and output). v0.83's analyst wrote `R4a` where the others write `R4 (a)`, so that row
+  is still read by hand against v0.83.
+- **An eighth fresh set of probes (v0.85).** Run as v0.84's, from `$TPDB_WORK/v085/build.sh`: `probes.py 5 120000`, `TPDB_SEED0=120400
+  probe_angle.py 2`, `probes.py 5 120100`, `TPDB_SEED0=120500 probe_angle.py 2`. None was left short, so `more_probes.py` was not needed.
+  The names run from s120004 to s125056. From 126000 to 131999 no name has a seed, and from 132000 to 137999 one has (s134299, tier 4)
+  (`$TPDB_WORK/v085/next_seeds.py`). The next fresh set starts at 126000, and `names_check.py` catches any clash.
+- **The screen's helper scripts of v0.85 are in `$TPDB_WORK/v085`:** those of v0.84 under the same names, with `mk_oldc85.py`, `cmp85.py` and
+  `oldc_byname85.py` for v0.84's three, and `port85.py` for `port84.py`. Unpack the records zips first (Test records, above), and read
+  v0.84's probes from `probes_v084/` after the swap.

@@ -49,22 +49,22 @@ DESCR = {
 }
 
 # the screens the page compares: the current one and the one before it
-PREV, CUR = "v083", "v084"
+PREV, CUR = "v084", "v085"
 
-# v0.84: v0.83's set under placement revision 78, which places and draws as revision 77 does (v0.75's switch, scene.sw75, and v0.70's
-# switches, scene.sw70, act unchanged). Nothing new was drawn or tested. No figure changed: the cast is v0.83's (builder 0.68.0). The set's
-# 21 pictures are v0.83's to the pixel, under new blind numbers. v0.83's 113 probes were set aside and 99 new ones were built on new seeds,
-# under names no earlier set picture or probe had. The final test is vision/flaws_v084.md
+# v0.85: v0.84's set under placement revision 79, which places and draws as revision 78 does (v0.75's switch, scene.sw75, and v0.70's
+# switches, scene.sw70, act unchanged). Nothing new was drawn or tested. No figure changed: the cast is v0.84's (builder 0.68.0). The set's
+# 21 pictures are v0.84's to the pixel, under new blind numbers. v0.84's 99 probes were set aside and 104 new ones were built on new seeds,
+# under names no earlier set picture or probe had. The final test is vision/flaws_v085.md
 REDRAWN_NOTES = {}
 
-# the next list: every template under 0.9, and every one that fails the gate. v0.84 has none of either; the list for v0.85 is vision/flaws_v084.md
+# the next list: every template under 0.9, and every one that fails the gate. v0.85 has none of either; the list for v0.86 is vision/flaws_v085.md
 WEAK_NOTES = {}
-SCREEN_NOTE = ("In the final test, 15 AI readers described 120 pictures: the 21 of the set, the same to the pixel as in the last release, and 99 new test pictures that no reader had seen. "
+SCREEN_NOTE = ("In the final test, 16 AI readers described 125 pictures: the 21 of the set, the same to the pixel as in the last release, and 104 new test pictures that no reader had seen. "
                "Each event was read in at least five pictures, and each angle of an animal in at least two. "
-               "All 64 events pass, all of them at 1.00. 1,299 of the 1,300 things to find had full marks; the one is a tree in a new garden picture that its reader did not name, and it belongs to no event. "
-               "The readers worked as in the last test: they spent about as long thinking on each picture, and their remarks stayed down. "
-               "So this test is compared with the last one and the one three releases back, and the remarks of the test two releases back are still set apart. "
-               "In two of the 4 new swing pictures a reader said that the swing hangs straight down though lines show it moving; in the set's swing picture none said so. "
+               "All 64 events pass, 62 of them at 1.00. 1,349 of the 1,351 things to find had full marks; the other two had half marks, each where a reader gave the meant reading only as one of two. "
+               "The readers worked as in the last two tests but thought longer on each picture, and they remarked on a few more things. "
+               "So this test is compared with the last two with that caution, and the remarks of the test three releases back are still set apart. "
+               "In one of the 4 new swing pictures a reader said that the swing hangs straight down though lines show it moving; two more readers, one of them on the set's swing picture, said so and excused it at once. "
                "Nothing was changed after the test. "
                "AI readers describe everything they see, so this test finds drawings that cannot be read. It cannot say how hard each event is for people. That is the job of the pilot study.")
 

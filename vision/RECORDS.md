@@ -15,6 +15,7 @@ The records are kept as zips on the repository's GitHub releases
 | `records-v0.82` | `tpdb_records_to_v0.82.zip` | 20,026 | 945,634,349 | `f631df3a20151f91fbd3388df87731732cae95af0449f6017f4a27c515fbcb3c` | Every subfolder of `vision/`, v0.4 to v0.82, as at commit febf5d776 |
 | `records-v0.83` | `tpdb_records_v0.83.zip` | 154 | 295,405 | `fd895593e92430923fa9fb4b73e319d9388b462d672be7612a596b9691fb7ee4` | v0.83's new records: `vision/v083/`, the eightieth screen's key, descriptions, scores and gate (every earlier record file is in the zip above with the same bytes) |
 | `records-v0.84` | `tpdb_records_v0.84.zip` | 140 | 281,907 | `176c51840a494c199dd2b23315aa4614251000064b58eb58ee7243eac5b21c30` | v0.84's new records: `vision/v084/`, the eighty-first screen's key, descriptions, scores and gate (every earlier record file is in the zips above with the same bytes) |
+| `records-v0.85` | `tpdb_records_v0.85.zip` | 193 | 357,764 | `28001da7f564cde13d18185a9197696c4aa9a56796bdfe972ab29fb894b782a1` | v0.85's new records: `vision/v085/`, the eighty-second screen's key, descriptions, scores and gate (145 files), and `vision/v085/first_six_medium/`, the 48 descriptions that the first six readers wrote at the effort setting medium, set aside unscored (every earlier record file is in the zips above with the same bytes) |
 
 Each release from v0.83 adds a row: `python3 package_release.py 0.XX --records` writes `tpdb_records_v0.XX.zip`, with
 every record file that no earlier records zip holds with the same bytes, and it goes on a GitHub release `records-v0.XX`.
