@@ -7666,11 +7666,12 @@ class PaintTracks(T):
             et = sc.svg(sc.eid("tray"), "Paint tray", tray, ty, tbb, "scored")
             pts = []
             n = 7
-            hx = d.X + f * 40 * s
+            t87 = SCN.sw87("TRACKS") != "O"         # (v0.87, switch TRACKS: the toes lead the way walked, draw.paw_prints)
+            hx = d.X + f * (58 if t87 else 40) * s  # (with them the trail ends a little sooner: the last print's toes stop short of the dog's hind paw)
             for i in range(n):
                 t = (i + 1) / (n + 1)
                 pts.append((tx + (hx - tx) * t, ty + 6 * s + (dy - ty) * t))
-            prints = D.paw_prints(pts, lambda y: sz(y) * 1.35, col=pc56)
+            prints = D.paw_prints(pts, lambda y: sz(y) * 1.35, col=pc56, turned=t87)
             epr = sc.svg(sc.eid("prints"), "Paint paw prints", prints, ty + 1, (min(tx, hx) - 10, ty - 10, max(tx, hx) + 10, dy + 10), "scored")
             if SCN.PLACEMENT_REV >= 6:
                 # revision 6: paint on the dog's paws too (white paws leaving blue prints read as odd)

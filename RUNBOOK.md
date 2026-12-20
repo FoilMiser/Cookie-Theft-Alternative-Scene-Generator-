@@ -191,6 +191,7 @@ python tools/cycle/carry_over.py scenes scenes$TAG; python tools/cycle/carry_ove
                                       # extra_probes.py for the templates that changed. An isomorph is built again from its source's new record
                                       # After it, still run probe_angle.py 2 and probes.py 3 (step 6) on the carried set: a cell that comes back OTHER, on a
                                       # new seed, can turn an animal to another angle (v0.63's tier-4 playground took one of the two side-on bird thieves)
+python tools/cycle/items_same.py scenes scenes$TAG    # after a carry-over with a changed cast (v0.87): every picture whose scored items changed; say each
 bash tools/cycle/t4_search.sh street <previous street base seed> 400000   # one per tier-4 cell still missing
 python tools/cycle/yield_set.py 6 playground 6043 3 '<forced set as JSON>'   # does a forced set place and land in the band? (seconds)
 python tools/cycle/forced_cell.py street 4 v047street 430752,447752        # a cell from a forced set, when the free search has failed
@@ -1666,3 +1667,50 @@ python tools/cycle/make_scorers.py 1-22,23-44,45-66,67-87   # scorer_a..d.txt an
   kite's slack loop by one word rule, six tests; `p2_loops_show.py` prints the sentences), `note_words.py` (the note's own words in the
   helpers' writing) and `sync_site.py` (the root copy of the page brought level after a rebuild). Unpack the records zips first (Test
   records, above), and read v0.85's probes from `probes_v085/` after the swap.
+- **Level counts do not say that nothing needs drawing (v0.87).** v0.86's findings ended "by the yardsticks nothing is drawn for v0.87".
+  Sam then looked at the pictures and named three things no reader of v0.86 had called a fault: paw prints facing the wrong way, humps on the
+  animals' backs, and the hands. The readers say what a picture shows and what puzzles them; they pass over a drawing that is clumsy
+  but clear. So write "the readers' counts start no drawing test", never "nothing needs drawing", and when a list would hold no
+  drawing work, send Sam the gallery sheets and ask what Sam sees before planning the release.
+- **A drawing that goes in on Sam's eye (v0.87).** The paw prints and the animals' backs had no reader's count for a drawing test to
+  move, so there was none, and the README says so. What was done in its place: each change sits behind a switch whose old value gives
+  the released pixels again (`TPDB_TRACKS87=O` for the scene's drawing, which a record of the earlier revision also gets, and
+  `TPDB_BACK87=O` for the cast; both checked to the pixel before anything else; `TPDB_REV87=80` is the other way round, the new
+  drawing in an earlier record, for the old-beside-new sheets); Sam was sent the old-beside-new sheets and said to release the two; then the final test was read as a check for harm with two scripts of the
+  session's own, `drawn_cmp.py` (the items about the redrawn families, last test beside this one, the set by name) and
+  `backs_words.py` (what readers wrote about the thing in both tests, every hit read by hand). Say in the findings that this shows no
+  harm and cannot show a gain.
+- **Build again only the families that change (v0.87).** The same cast code does not give the same pixels twice in a few views of the
+  people. So the new cast folder is a copy of the last one (`mk_out87.py`, md5 read back) with only the changed families built into it
+  (`build_cast.py <out> <family> ...` keeps the catalog and rewrites those entries), and `mk_cast_dirs.py` copies the library and the
+  gallery and marks the changed families' renders to be drawn again. Blender leaves a `.blend1` backup for each file it saves over;
+  move those out before the folder is compared or packaged.
+- **A redraw can change what a carried picture holds and what it asks (v0.87).** A figure whose outline moves by a few pixels can tip
+  a rule of the planner. In v0.87 one street picture gained a rubbish bin (its slot was 3 pixels inside a zone the stalking cat keeps
+  clear, and is now 3 outside), and two pictures' keys ask two other things of the setting each (`planner.finalize` picks them from
+  every item's measured size). `carry_over.py` reports plan, cast and places; it called all three pictures drawn again and no more.
+  So after every carry-over with a changed cast: run `tools/cycle/items_same.py <old scenes> scenes`, make the old-beside-new sheets
+  (`carry_look.py`), look at every region that differs in every picture, and tell Sam each thing that came or went. New hands will
+  move every person's outline, so expect more of these.
+- **Stop a fix that does not converge (v0.87).** The hands were reshaped view by view, pose by pose, for many rounds, each round
+  mending what Sam had named and breaking something else, until Sam said the work was getting worse and asked for one model of a
+  hand used for everything. After two or three rounds of small fixes on one drawing that do not settle, stop and tell Sam that the
+  approach may be the fault, and put the alternative on the table. The parked work is in `$TPDB_WORK/v087/hands_parked/`; it is not
+  in the release and is not to be built on.
+- **What a helper is sent can also lose a part (v0.87).** Under app 2.1.353 no helper got the note with the session's last message
+  that 2.1.352 put ahead of every prompt; the standing instructions and the tool texts were the same to the line. `note_of.py <id>
+  ...` reads from each helper's own record whether a note stood ahead of its prompt, with the app's version, the model and the
+  effort setting. The list of changed files still reaches every helper, and in a release that draws something it names the code
+  files that changed (in v0.87 `assets/cast/build_cast.py` and `assets/cast/castlib/animals.py`). Say in the findings which file names a helper saw; a local commit before the test would empty the list, and
+  that is Sam's to allow.
+- **A tenth fresh set of probes (v0.87).** Run as v0.86's, from `$TPDB_WORK/v087/build.sh`: `probes.py 5 132000`, `TPDB_SEED0=132400
+  probe_angle.py 2`, `probes.py 5 132100`, `TPDB_SEED0=132500 probe_angle.py 2`. The second round left nothing short, so
+  `more_probes.py` was not needed. 100 probes; the names run from s132004 to s137106. From 138000 to 143999 no name has a seed. The
+  next fresh set starts at 138000, and `names_check.py` catches any clash.
+- **The screen's helper scripts of v0.87 are in `$TPDB_WORK/v087`:** those of v0.86 under the same names, with `mk_oldc87.py`,
+  `cmp87.py` and `oldc_byname87.py` for v0.86's three. New, each reading only: `note_of.py`, `early_table.py` (the reader table for
+  the first readers back, given as `N=id` lines), `drawn_cmp.py`, `backs_words.py`, `hands_words.py`, `carry_look.py`,
+  `keys_same.py` and `keys_diff.py` (a screen's keys beside the last one's, by picture name), `r4_83.py` (two rows that v0.83's
+  table names otherwise) and `per_reader.py`. Three take arguments that are easy to get wrong: `oldc_quotes.py <table> <screen
+  folder>`, `screen_scorers_check.py` with one `letter=id` for each scorer, and `merge_scores.py vision/v087 abcde`. `set_rows.py`
+  reads the `oldc_byname87_base*.log` files, so run `oldc_byname87.py` for every base first.

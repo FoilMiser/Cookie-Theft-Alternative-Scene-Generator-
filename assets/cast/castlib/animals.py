@@ -1423,6 +1423,49 @@ def _anat48(kind, L, dn=0.0):
         tails={"goat": [(0.335, 0.040, 0.024), (0.365, 0.070, 0.023), (0.383, 0.104, 0.019), (0.388, 0.136, 0.012)]})
 
 
+# v0.87 (TPDB_BACK87; Sam, 2026-12-18: "weird humps on animals backs"; tpdb_work/v087_drawing_list.md part 2). In v0.86 the tail of a dog, a
+# cat and the goat left the rump 0.04 below the top of the back, and the rump ran on behind and under the tail's root, so a standing or walking
+# animal had a knob at the rump with a notch between it and the tail. "B": the rump's last two nodes lowered behind into a croup that slopes
+# gently down to where the tail is set on, and the tail's root set at the end of the croup, its top line carrying on from the back's (the rest
+# of the tail as it was, a little further back); and the poses that drew a hump (sniff, graze, stalk_paw, down_read, the sitting-up poses:
+# see BACK87_Q) drawn again with a back that reads as a back. "O": v0.86's drawing, by its own code path
+BACK87 = os.environ.get("TPDB_BACK87", "B")
+# (by kind: rump, the trunk's last two nodes from the rump forward, each (y, z above the hips, half width, half depth); tail, the tail's nodes
+#  by the tail's kind, each (y, z above the hips, radius), as _anat48 gives them)
+BACK87_A = {
+    # (the rump's end a small node on the tail's root, so the body tapers into the tail: a larger end, or one further back, stood out under
+    #  the tail as a seat of its own; the tail's root inside the rump, set on at the end of the croup: put out at the end of the body, its root
+    #  showed as a bulb, and on the goat the tail stood off the body. tpdb_work/v087/w_backs, trials B1 to B6)
+    "dog": dict(rump=[(0.300, 0.056, 0.030, 0.030), (0.250, 0.018, 0.084, 0.086)],
+                tails={"dog": [(0.250, 0.054, 0.031), (0.292, 0.058, 0.030), (0.330, 0.078, 0.024), (0.362, 0.116, 0.020), (0.382, 0.165, 0.017),
+                               (0.392, 0.220, 0.013), (0.388, 0.268, 0.009)],
+                       "curl": [(0.250, 0.054, 0.032), (0.292, 0.058, 0.031), (0.328, 0.084, 0.027), (0.352, 0.130, 0.024), (0.364, 0.188, 0.021),
+                                (0.358, 0.246, 0.017), (0.340, 0.290, 0.012)]}),
+    "cat": dict(rump=[(0.270, 0.044, 0.026, 0.026), (0.228, 0.010, 0.074, 0.080)],
+                tails={"cat": [(0.228, 0.044, 0.026), (0.268, 0.044, 0.025), (0.305, 0.060, 0.022), (0.336, 0.100, 0.020), (0.356, 0.160, 0.019),
+                               (0.364, 0.232, 0.017), (0.356, 0.305, 0.013)]}),
+    "goat": dict(rump=[(0.358, 0.062, 0.028, 0.028), (0.315, 0.026, 0.084, 0.086)],
+                 tails={"goat": [(0.318, 0.062, 0.028), (0.358, 0.066, 0.025), (0.383, 0.098, 0.019), (0.393, 0.136, 0.012)]}),
+}
+for _k, _v in json.loads(os.environ.get("TPDB_BACK87_A", "{}")).items():
+    BACK87_A[_k].update(_v)
+
+
+def _back87(kind, A):
+    """v0.87 (TPDB_BACK87 "B"): _anat48's animal with the rump and the tail's root of BACK87_A (the trunk's weights kept)."""
+    q = BACK87_A[kind]
+    A = dict(A)
+    hz = A["hip"][1]
+    tr = list(A["trunk"])
+    for i, (y, z, rx, rz) in enumerate(q["rump"]):
+        tr[i] = (y, hz + z, rx, rz, tr[i][4])
+    A["trunk"] = tr
+    A["tails"] = dict(A["tails"])
+    for nm, t in q["tails"].items():
+        A["tails"][nm] = [tuple(n) for n in t]
+    return A
+
+
 def _lump48(name, c, radii, matkey, cut=None, taper=0.0, sq=None, rot=None, seg=20, rings=12):
     """A rounded lump of the v0.48 animals. cut: a paw, flat below (the ball cut off at that share of its half height under its middle, c the
     middle of the sole). taper: an ear flap, narrowed by that share toward its top."""
@@ -1489,6 +1532,8 @@ def build_quadruped48(spec):
     elif kind == "cat":
         L *= 0.91       # (the cats' legs shorter: see _anat48)
     A = _anat48(kind, L, dn)
+    if BACK87 != "O":
+        A = _back87(kind, A)        # v0.87 (TPDB_BACK87): see the switch
     hx = A["hx"]
     hip_z, chest_z = A["hip"][1], A["chest"][1]
 
@@ -1876,6 +1921,23 @@ SLEEP62_P.update(json.loads(os.environ.get("TPDB_SLEEP62_P", "{}")))
 DOOR56 = os.environ.get("TPDB_DOOR56", "O")
 DOOR56_P = dict(pitch=24.0, neck=(0, -0.20, 1), side="L", y=-0.150, z=0.215, x=0.070)
 DOOR56_P.update(json.loads(os.environ.get("TPDB_DOOR56_P", "{}")))
+# v0.87 (TPDB_BACK87, the switch beside _back87): the poses' numbers under "B". sniff: the hips lowered on more bent hind legs (in leg
+# lengths, the chest as v0.86 lowers it), so the back runs level from the rump to the withers and the hips no longer stand up as a hump; the
+# muzzle where it was. graze: the chest a little lower than the hips and the neck reaching down more steeply from it, the head tipped less, so
+# the back is level and the withers do not rise round the bend into the neck; the tail out behind on the line of the croup (aimed up from
+# inside the rump it stood up as a corner). The mouth at the grass and the collar where they were. stalk (STALK60 "B" only): the hips down
+# to the chest's height, so the back is one level line and the rump no longer the top of a hump, the tail low and straight out along the line
+# of the back; the legs, the paws and the head as STALK60 places them. down: lying, the pelvis tipped and the hips a little lower, so the croup
+# slopes down behind into the ground and the hindquarters are no mound behind the back. upright (beg, sit_up_hold, sit_read): the pelvis
+# tipped nearly as far as the trunk leans (kink degrees less; v0.86 tipped it 58 under a trunk leaning 80 to 84, and the back bent out at the
+# loin), the hips dz higher so the rump stays on the ground
+BACK87_Q = dict(sniff=dict(hip=0.050, chest=0.050),
+                graze=dict(hip=0.0, chest=0.015, neck=(0, -0.76, -0.65), pitch=-38.0, tail=((0, 1.0, 0.12), (0, 0.55, 0.85), (0, 0.25, 1.0))),
+                stalk=dict(hip=(0.0, 0.185), chest=(0.0, 0.180), tail=((0, 1.0, -0.12), (0, 1.0, -0.04), (0, 1.0, 0.15))),
+                down=dict(dz=0.012, pitch=18.0),
+                upright=dict(kink=12.0, dz=0.0))
+for _k, _v in json.loads(os.environ.get("TPDB_BACK87_Q", "{}")).items():
+    BACK87_Q.setdefault(_k, {}).update(_v)
 
 
 def make_quadruped_poses48(rig, S, kind, A):
@@ -2100,6 +2162,12 @@ def make_quadruped_poses48(rig, S, kind, A):
     def upright(lean, yh=0.16, sc=(1.10, 0.84, 1.10), pitch=58):
         """Sitting up on the haunches, the trunk lean degrees from level, drawn a little shorter and rounder."""
         a = math.radians(lean)
+        if BACK87 != "O":
+            # v0.87 (TPDB_BACK87): the pelvis tipped nearly as far as the trunk leans (see BACK87_Q)
+            q = BACK87_Q["upright"]
+            zh = SIT_Z + q["dz"]
+            torso(hip=(yh, zh), chest=(yh - Ls * math.cos(a), zh + Ls * math.sin(a)), hip_pitch=lean - q["kink"], spine_scale=sc)
+            return rig.tail("spine") / S
         torso(hip=(yh, SIT_Z), chest=(yh - Ls * math.cos(a), SIT_Z + Ls * math.sin(a)), hip_pitch=pitch, spine_scale=sc)
         ch = rig.tail("spine") / S
         return ch
@@ -2198,7 +2266,12 @@ def make_quadruped_poses48(rig, S, kind, A):
     def down_read():
         # v0.43 (TPDB_READ43 "A"): lying like a sphinx, the trunk short, the forepaws out in front on a paper laid open on the ground (the
         # scene draws it), the head bowed over them and turned a little to the viewer
-        torso(hip=(hip_y - 0.05, LIE_Z[0]), chest=(-0.10, LIE_Z[1]), spine_scale=(1.10, 0.86, 1.08))
+        if BACK87 != "O":
+            # v0.87 (TPDB_BACK87): the pelvis tipped and the hips lower (see BACK87_Q)
+            q = BACK87_Q["down"]
+            torso(hip=(hip_y - 0.05, LIE_Z[0] - q["dz"]), chest=(-0.10, LIE_Z[1]), spine_scale=(1.10, 0.86, 1.08), hip_pitch=q["pitch"])
+        else:
+            torso(hip=(hip_y - 0.05, LIE_Z[0]), chest=(-0.10, LIE_Z[1]), spine_scale=(1.10, 0.86, 1.08))
         look(neck=(0, -0.60, 0.80), pitch=-40, turn=-15)
         lie_fore("L", 0.16, x=0.055)
         lie_fore("R", 0.14, x=0.055)
@@ -2269,7 +2342,12 @@ def make_quadruped_poses48(rig, S, kind, A):
     # ---- on the feet, low
     def sniff():
         # the nose down at the ground ahead of the forepaws: the chest lowered on bent forelegs, the neck reaching down, the tail level
-        torso(chest=(chest_y, chest_z - 0.050 * L))
+        if BACK87 != "O":
+            # v0.87 (TPDB_BACK87): the hips lowered too, on more bent hind legs (see BACK87_Q)
+            q = BACK87_Q["sniff"]
+            torso(hip=(hip_y, hip_z - q["hip"] * L), chest=(chest_y, chest_z - q["chest"] * L))
+        else:
+            torso(chest=(chest_y, chest_z - 0.050 * L))
         if cat:
             look(neck=(0, -1.0, -0.60), pitch=-36)
         else:
@@ -2299,6 +2377,8 @@ def make_quadruped_poses48(rig, S, kind, A):
         if STALK60 != "O":
             # v0.60 (TPDB_STALK60): see the switch
             q = STALK60_P
+            if BACK87 != "O" and STALK60 == "B":
+                q = dict(STALK60_P, **BACK87_Q["stalk"])        # v0.87 (TPDB_BACK87): see BACK87_Q
             torso(hip=(hip_y + q["hip"][0], hip_z - q["hip"][1]), chest=(chest_y + q["chest"][0], chest_z - q["chest"][1]),
                   hip_pitch=q.get("hip_pitch", 0.0), spine_scale=q.get("spine_scale"))
             look(neck=tuple(q["neck"]), pitch=q["pitch"], turn=q.get("turn", 0.0))
@@ -2332,6 +2412,17 @@ def make_quadruped_poses48(rig, S, kind, A):
 
     def graze():
         # grazing: the back level on straight legs, the neck reaching forward and down, the muzzle at the grass ahead of the forefeet
+        if BACK87 != "O":
+            # v0.87 (TPDB_BACK87): see BACK87_Q
+            q = BACK87_Q["graze"]
+            torso(hip=(hip_y, hip_z - q["hip"]), chest=(chest_y, chest_z - q["chest"]))
+            look(neck=tuple(q["neck"]), pitch=q["pitch"])
+            fore("R")
+            fore("L", fy0 - 0.050)
+            hind("R", by0 + 0.015)
+            hind("L", by0 - 0.060)
+            tail(*[tuple(t) for t in q["tail"]])
+            return
         torso()
         look(neck=(0, -0.78, -0.62), pitch=-48)
         fore("R")

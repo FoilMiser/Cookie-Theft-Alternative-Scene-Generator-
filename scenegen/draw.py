@@ -1566,9 +1566,37 @@ def empty_pot65(x, y, s=1.0, f=1):
     return svg, (min(bx, mx + f * 23 * s) - 2 * s, y - 38 * s, max(bx, mx + f * 23 * s) + 2 * s, y + 1 * s)
 
 
-def paw_prints(pts, s_fn, col=None):
+PAW87_K = 4.0 / 7.0      # how much the ground's depth is squeezed on the picture: a print's pad is 7 wide and 4 deep
+PAW87_P = dict(side=4.5, toes=((10.0, -6.6, 2.5), (12.6, 0.0, 2.7), (10.0, 6.6, 2.5)), toe_ry=0.62)
+PAW87_P.update(__import__("json").loads(__import__("os").environ.get("TPDB_PAW87_P", "{}")))
+
+
+def paw_prints(pts, s_fn, col=None, turned=False):
+    """The paint tracks' paw prints, pts running from the tray to the dog.
+    turned (v0.87, the scene's switch TRACKS; Sam, 2026-12-18: "tracks facing the wrong way"): each print's three toes lead the way the
+    dog walked. The way is taken on the ground from the print before to the print after (a step up the picture is 1 / PAW87_K as long
+    on the ground as it is drawn), the toes stand ahead of the pad along it (PAW87_P toes: how far ahead, how far to the side, the
+    toe's radius), and the left and right paws fall to either side of the line walked (side). Without it, v0.86's prints: the toes
+    above every pad, toward the top of the picture, whichever way the dog went, and the paws set apart along x. For a dog that walks
+    straight up the picture the two drawings' toes stand in the same place."""
     col = col or C["paint"]
     svg = ""
+    if turned:
+        n, p = len(pts), PAW87_P
+        for i, (x, y) in enumerate(pts):
+            s = s_fn(y)
+            ax, ay = pts[max(i - 1, 0)]
+            bx, by = pts[min(i + 1, n - 1)]
+            gx, gy = bx - ax, (by - ay) / PAW87_K
+            ln = math.hypot(gx, gy) or 1.0
+            ux, uy = gx / ln, gy / ln                      # along the walk, on the ground
+            px, py = -uy, ux                               # across it
+            side = p["side"] if i % 2 else -p["side"]
+            svg += ell(x + side * px * s, y + side * py * PAW87_K * s, 7 * s, 4 * s, col, 0)
+            for a, c, r in p["toes"]:
+                c += side
+                svg += ell(x + (a * ux + c * px) * s, y + (a * uy + c * py) * PAW87_K * s, r * s, r * p["toe_ry"] * s, col, 0)
+        return svg
     for i, (x, y) in enumerate(pts):
         s = s_fn(y)
         off = (6 if i % 2 else -6) * s

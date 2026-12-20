@@ -789,7 +789,18 @@ class PlacementError(Exception):
 # revision 80 (v0.86): v0.85's list (vision/flaws_v085.md) meets neither of its two yardsticks, so nothing is drawn. Revision 80
 #   places and draws as revision 79 does. v0.85's set was built again under it, the probes were built afresh on seeds no earlier probe
 #   used (from 126001), and the eighty-third blind screen read the set again with pictures that no reader had seen.
-PLACEMENT_REV = 80
+# revision 81 (v0.87): a drawing release. v0.86's list (vision/flaws_v086.md) says that by its yardsticks nothing is to be drawn; Sam, who
+#   looks at the pictures, disagreed (2026-12-18: "there are still details that need refinement, like hands, tracks facing the wrong
+#   way, weird humps on animals backs, and other issues"). No reader of v0.86 had called any of the three a fault, so each was found and is
+#   checked by looking at the drawing itself, old beside new. Of the scene's own drawings one changes, behind a switch (sw87, below):
+#   TRACKS, the paw prints of the paint tracks (draw.paw_prints). Every print had its three toes above its pad, toward the top of
+#   the picture, whichever way the dog went, and the dog walks off sideways; and the left and right paws were set apart along the
+#   line walked, so the prints fell in overlapping pairs. Now the toes lead the way the dog walked, from the tray to the dog, worked
+#   out on the ground from the line of the prints, and the left and right paws fall to either side of that line. The second is
+#   the cast's (builder 0.69.0): the line of the dogs', the cats' and the goat's backs (animals.BACK87). The third, the people's
+#   hands, is not in v0.87: a rework that shaped the hand view by view was stopped by Sam on 2026-12-20 ("what is actually needed
+#   is a model of a hand" used for everything), and the hands of v0.87 are v0.86's. They are for a later release.
+PLACEMENT_REV = 81
 # v0.56: the revision from which v0.56's drawings of the scene act, each behind a switch of its own (TPDB_<NAME>56: "B" the new drawing,
 # "O" the drawing as v0.55 had it). The whole-scene bench sets TPDB_REV56=49, to build v0.55's own records again with them.
 REV56 = int(__import__("os").environ.get("TPDB_REV56", "50"))
@@ -1043,6 +1054,22 @@ def sw75(name):
     if env.get("TPDB_ONLY75") is not None and name not in env["TPDB_ONLY75"].split(","):
         return "O"         # (a bench arm: only the named switches act)
     return env.get("TPDB_" + name + "75", SW75_DEFAULT.get(name, "B"))
+
+
+# v0.87: the revision from which v0.87's drawings of the scene act, each behind a switch of its own (TPDB_<NAME>87: "B" the new drawing,
+# "O" the drawing as v0.86 had it). TPDB_REV87=80 builds v0.86's own records again with them, to look at old beside new.
+REV87 = int(__import__("os").environ.get("TPDB_REV87", "81"))
+SW87_DEFAULT = {}      # a switch that is not named here is "B"; one that was not taken is named here with "O"
+
+
+def sw87(name):
+    """The value of v0.87's switch NAME for the record being built: "O" under revision REV87, else TPDB_<NAME>87 or its default."""
+    env = __import__("os").environ
+    if PLACEMENT_REV < REV87:
+        return "O"
+    if env.get("TPDB_ONLY87") is not None and name not in env["TPDB_ONLY87"].split(","):
+        return "O"         # (only the named switches act)
+    return env.get("TPDB_" + name + "87", SW87_DEFAULT.get(name, "B"))
 
 
 EDGE49 = __import__("os").environ.get("TPDB_EDGE49", "B")      # "O": revision 45's 4 px

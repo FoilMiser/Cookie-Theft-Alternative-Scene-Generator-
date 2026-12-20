@@ -49,27 +49,36 @@ DESCR = {
 }
 
 # the screens the page compares: the current one and the one before it
-PREV, CUR = "v085", "v086"
+PREV, CUR = "v086", "v087"
 
-# v0.86: v0.85's set under placement revision 80, which places and draws as revision 79 does (v0.75's switch, scene.sw75, and v0.70's
-# switches, scene.sw70, act unchanged). Nothing new was drawn or tested. No figure changed: the cast is v0.85's (builder 0.68.0). The set's
-# 21 pictures are v0.85's to the pixel, under new blind numbers. v0.85's 104 probes were set aside and 114 new ones were built on new seeds,
-# under names no earlier set picture or probe had. The final test is vision/flaws_v086.md
+# v0.87: v0.86's set under placement revision 81, which places as revision 80 does and draws the paw prints of the paint tracks otherwise
+# (scene.sw87, switch TRACKS). The cast is builder 0.69.0: the two dogs, the two cats and the goat have a new line of the back
+# (animals.BACK87); the other thirteen families are v0.86's files. Both drawings went in on Sam's word, with no drawing test of their own.
+# The hands are v0.86's. 5 of the set's 21 pictures are v0.86's to the pixel; 16 have a redrawn animal. v0.86's 114 probes were set aside
+# and 100 new ones were built on new seeds. The final test is vision/flaws_v087.md
 REDRAWN_NOTES = {}
 
-# the next list: every template under 0.9, and every one that fails the gate. v0.86 has none of either; the list for v0.87 is vision/flaws_v086.md
+# the next list: every template under 0.9, and every one that fails the gate. v0.87 has none of either; the list for v0.88 is vision/flaws_v087.md
 WEAK_NOTES = {}
-SCREEN_NOTE = ("In the final test, 17 AI readers described 135 pictures: the 21 of the set, the same to the pixel as in the last release, and 114 new test pictures that no reader had seen. "
+SCREEN_NOTE = ("In the final test, 16 AI readers described 121 pictures: the 21 of the set, 16 of them with a dog, a cat or the goat drawn again, and 100 new test pictures that no reader had seen. "
                "Each event was read in at least five pictures, and each angle of an animal in at least two. "
-               "All 64 events pass, 63 of them at 1.00. 1,452 of the 1,453 things to find had full marks; the other one had half marks, where a reader said that a duck swims next to the bread and not that it came to eat it. "
-               "The readers worked as in the two tests before the last one, whose readers had thought longer. "
-               "The app that runs the readers was a newer version this time, so the readers' remarks are compared with the last two tests' with that caution, and the remarks of the test four releases back are still set apart. "
-               "In one of the 4 new swing pictures, and in the set's swing picture, a reader said that the swing hangs straight or still though lines show it moving. "
+               "All 64 events pass, every one at 1.00. 1,321 of the 1,322 things to find had full marks; the other one had none, where a reader did not name the clouds over a town square. "
+               "Everything about one of the redrawn animals had full marks, as in the last test, and so had the paw prints. That shows the new drawings did no harm; it cannot show that they look better. "
+               "The readers worked as in the last test, under the same standing instructions. "
+               "In two of the 4 new swing pictures a reader said that the swing hangs straight or still though lines show it moving. "
                "Nothing was changed after the test. "
                "AI readers describe everything they see, so this test finds drawings that cannot be read. It cannot say how hard each event is for people. That is the job of the pilot study.")
 
 
-FIXES = []
+# the first tile pair is one new picture drawn by the earlier rule (TPDB_TRACKS87=O, tpdb_work/v087/site_old.py) and as released
+FIXES = [("crop:tpdb_work/v087/site_old/T3_garden_s134023.png@620,690,900,815>probes/T3_garden_s134023.png@620,690,900,815", "The paw prints",
+          "Before: every print had its toes toward the top of the picture, whichever way the dog went, and the prints fell in pairs that ran into each other. Now: the toes lead from the tray to the dog, and left and right prints fall to either side of the line. Both tiles are the same new picture; the first is drawn by the earlier rule. No reader of the last test had called the prints turned the wrong way. Sam saw it."),
+         ("animal.dog_02__sniff__neutral__y090", "The sniffing dog",
+          "Before: the back rose to a hump over the hips. Now: it runs level into the tail. Both dogs, both cats and the goat have the new line of the back in every pose; lying asleep and in the play bow it changes only at the tail's root."),
+         ("animal.goat_01__graze__neutral__y090", "The grazing goat",
+          "Before: a peak over the hips, with a notch above the tail. Now: a level back that rounds into the tail."),
+         ("animal.cat_01__stalk_paw__alert__y090", "The stalking cat",
+          "Before: the hips stood up as a hump behind a low chest. Now: one low, level line from the neck to the tail.")]
 
 
 
