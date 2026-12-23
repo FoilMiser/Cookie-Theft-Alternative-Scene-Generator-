@@ -497,6 +497,10 @@ def render_family(cfg, out_dir, blend_path, samples, cel=True):
     outline, cel_tones = bench_overrides(outline, cel_tones)
     if outline["method"] == "lineart":
         setup_outline(scene, root, outline["width_px"], outline.get("silhouette_px"), outline.get("unlit", False))
+        # v0.88: the line thins from the wrist to the fingertips (assets/hand_model; does nothing to a figure without those hands)
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "hand_model"))
+        import hand_model
+        hand_model.fine_lines(scene)
     if cel:
         to_cel({s.material for o in asset_objects(root) for s in o.material_slots}, **(cel_tones or {}))
 

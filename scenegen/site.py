@@ -49,36 +49,36 @@ DESCR = {
 }
 
 # the screens the page compares: the current one and the one before it
-PREV, CUR = "v086", "v087"
+PREV, CUR = "v087", "v088"
 
-# v0.87: v0.86's set under placement revision 81, which places as revision 80 does and draws the paw prints of the paint tracks otherwise
-# (scene.sw87, switch TRACKS). The cast is builder 0.69.0: the two dogs, the two cats and the goat have a new line of the back
-# (animals.BACK87); the other thirteen families are v0.86's files. Both drawings went in on Sam's word, with no drawing test of their own.
-# The hands are v0.86's. 5 of the set's 21 pictures are v0.86's to the pixel; 16 have a redrawn animal. v0.86's 114 probes were set aside
-# and 100 new ones were built on new seeds. The final test is vision/flaws_v087.md
+# v0.88: v0.87's set under the same placement rules (revision 81), with one jointed hand for every person and pose (assets/hand_model, builder 0.70.0). The animals
+# are v0.87's files. 17 of the 21 pictures keep their plan, people and places, 2 have things in new places, 2 became other pictures with the same events. v0.87's 100 probes were
+# set aside and 103 new ones were built on new seeds. The hands went in on Sam's word, with no drawing test of their own. The final test is vision/flaws_v088.md
 REDRAWN_NOTES = {}
 
-# the next list: every template under 0.9, and every one that fails the gate. v0.87 has none of either; the list for v0.88 is vision/flaws_v087.md
+# the next list: every template under 0.9, and every one that fails the gate. v0.88 has none of either; the list for v0.89 is vision/flaws_v088.md
 WEAK_NOTES = {}
-SCREEN_NOTE = ("In the final test, 16 AI readers described 121 pictures: the 21 of the set, 16 of them with a dog, a cat or the goat drawn again, and 100 new test pictures that no reader had seen. "
+SCREEN_NOTE = ("In the final test, 16 AI readers described 124 pictures: the 21 of the set and 103 new test pictures that no reader had seen. "
                "Each event was read in at least five pictures, and each angle of an animal in at least two. "
-               "All 64 events pass, every one at 1.00. 1,321 of the 1,322 things to find had full marks; the other one had none, where a reader did not name the clouds over a town square. "
-               "Everything about one of the redrawn animals had full marks, as in the last test, and so had the paw prints. That shows the new drawings did no harm; it cannot show that they look better. "
-               "The readers worked as in the last test, under the same standing instructions. "
-               "In two of the 4 new swing pictures a reader said that the swing hangs straight or still though lines show it moving. "
-               "Nothing was changed after the test. "
+               "All 64 events pass, every one at 1.00, and all 1,347 things to find had full marks. "
+               "No reader called a hand misshapen. That shows the new hands did no harm; it cannot show that they look good. "
+               "Three hands that were wrong were mended after the test, and 20 pictures were read again by fresh readers, with full marks again. "
+               "The readers are a newer AI model than the last test's and remark on more, so the odd spots a picture went from 0.48 to 1.65. The same model named nearly as many on the last release's own set pictures. "
                "AI readers describe everything they see, so this test finds drawings that cannot be read. It cannot say how hard each event is for people. That is the job of the pilot study.")
 
 
-# the first tile pair is one new picture drawn by the earlier rule (TPDB_TRACKS87=O, tpdb_work/v087/site_old.py) and as released
-FIXES = [("crop:tpdb_work/v087/site_old/T3_garden_s134023.png@620,690,900,815>probes/T3_garden_s134023.png@620,690,900,815", "The paw prints",
-          "Before: every print had its toes toward the top of the picture, whichever way the dog went, and the prints fell in pairs that ran into each other. Now: the toes lead from the tray to the dog, and left and right prints fall to either side of the line. Both tiles are the same new picture; the first is drawn by the earlier rule. No reader of the last test had called the prints turned the wrong way. Sam saw it."),
-         ("animal.dog_02__sniff__neutral__y090", "The sniffing dog",
-          "Before: the back rose to a hump over the hips. Now: it runs level into the tail. Both dogs, both cats and the goat have the new line of the back in every pose; lying asleep and in the play bow it changes only at the tail's root."),
-         ("animal.goat_01__graze__neutral__y090", "The grazing goat",
-          "Before: a peak over the hips, with a notch above the tail. Now: a level back that rounds into the tail."),
-         ("animal.cat_01__stalk_paw__alert__y090", "The stalking cat",
-          "Before: the hips stood up as a hump behind a low chest. Now: one low, level line from the neck to the tail.")]
+# the tiles are the same gallery drawing in v0.87 and v0.88, cut to the hands and enlarged (tpdb_work/v088/site_tiles.py)
+T88 = "crop:tpdb_work/v088/site_tiles/old_%s.png@0,0,420,420>tpdb_work/v088/site_tiles/new_%s.png@0,0,420,420"
+FIXES = [(T88 % (("walk_dog_rosa",) * 2), "Walking the dog",
+          "Before: two mitts. Now: the near hand is closed round the leash, and the far hand hangs open. Every person has the same hand, posed by its bones."),
+         (T88 % (("walk_read_open_dev",) * 2), "Reading on the walk",
+          "Before: a round fist below the book. Now: the hand holds the book by its lower edge, with the thumb in front."),
+         (T88 % (("rake_dev",) * 2), "Holding the rake",
+          "Before: a ball with a thumb beside the handle. Now: four fingers close round it, and the lower hand, half in the tile, holds it too."),
+         (T88 % (("wave_kai",) * 2), "The wave",
+          "Before: short fingers lost in their own outline. Now: four fingers and a thumb, with a line that thins toward the tips."),
+         (T88 % (("balloon_leo",) * 2), "Holding a balloon",
+          "Before: the free hand was a curled mitt. Now: it hangs with its fingers together, and the other hand is closed on the string.")]
 
 
 

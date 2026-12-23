@@ -33,7 +33,7 @@ READING_POSES = {"sit_read", "walk_read_open", "walk_read", "seesaw_low_read", "
 # v0.16 (revision 14): poses that walk or run somewhere; the ground just ahead of the leading foot stays clear of other
 # events' people, animals and things ("child walking toward the ladder might bump into it", "girl and dog walking toward
 # the hose ... might trip over it": an unintended "about to happen" beside the real ones)
-WALK_POSES = {"walk", "walk_dog", "walk_bag", "walk_box", "walk_basket", "walk_balloon", "walk_ice_cream", "walk_umbrella",
+WALK_POSES = {"walk", "walk_dog", "walk_barrow", "walk_bag", "walk_box", "walk_basket", "walk_balloon", "walk_ice_cream", "walk_umbrella",
               "run", "push", "carry_box", "carry_bag"}
 
 # where free-standing characters prefer to go: big, near the front in Tier 1; smaller, further

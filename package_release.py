@@ -110,7 +110,7 @@ def excluded(rel):
         return True
     if not rel.endswith('/') and fnmatch.fnmatch(parts[-1], '.*.cfg.json'):
         return True
-    if len(parts) >= 3 and parts[0] == 'vision' and fnmatch.fnmatch(parts[1], 'v0*') and parts[2] == 'blind':
+    if len(parts) >= 3 and parts[0] == 'vision' and fnmatch.fnmatch(parts[1], 'v[0-9]*') and parts[2] == 'blind':    # (v0.88: v188 and the like too; copies of pictures that a package holds)
         return True
     return False
 
@@ -164,6 +164,8 @@ def collect_tree(root, version, tag, scenes, probes):
     for f in ('build_cast.py', 'render_set.py', 'sheet.py', 'gapcheck.py'):
         add_file(f'assets/cast/{f}', f'assets/cast/{f}')
     add_tree('assets/cast/castlib', 'assets/cast/castlib')
+    if os.path.isdir(os.path.join(root, 'assets/hand_model')):
+        add_tree('assets/hand_model', 'assets/hand_model')    # v0.88: the cast's hands
     out = f'assets/cast/out{tag}'
     for f in sorted(os.listdir(need(out))):            # cp out/*.blend out/*.json (no dotfiles, no folders)
         if not f.startswith('.') and f.endswith(('.blend', '.json')) and os.path.isfile(os.path.join(root, out, f)):

@@ -4459,6 +4459,10 @@ RIDE58_POSE = "seesaw_high"
 SEATFIT58_KNEE = 15.0
 SEAT50_POSES += (RIDE58_POSE,)
 GRIP32 += (RIDE58_POSE,)
+# v0.88: whoever rides the low end at play sits in `seesaw_ride`, the cast's `sit` with both fists on the bar draw.seesaw stands before that seat (assets/hand_model,
+# hand_jobs.SAME). In `sit` the jointed hands lay on the knees, where the bar comes down ("his grip is a bit hard to make out", v0.88's screen, twice)
+RIDE88_POSE = "seesaw_ride"
+SEAT50_POSES += (RIDE88_POSE,)
 SEAT57_D = dict(over=6.0, knee=42.0, pad=46.0, lo=1.0, hi=26.0)     # (D) how far inside the hips' rear the back's face stands; how far short
 #                                                                     of a low rider's near foot the pad ends; a child's pad; the back's range
 
@@ -4516,7 +4520,7 @@ class SeesawPlay(T):
 
     def bind(self):
         sc = self.sc
-        pa = pb = "sit"
+        pa = pb = RIDE88_POSE
         if SCN.PLACEMENT_REV >= 8:
             # revision 8: two children of a size where they are free; a teenager with a child sits on the
             # low end with the feet on the ground, the child up high holding on (a teenager on a seesaw
@@ -4545,7 +4549,7 @@ class SeesawPlay(T):
             # or bowed over fists at the chin (seesaw_stuck). Which end rises is known in place(): the pose is asked for both riders here,
             # beside the draws above, which stay as they were
             for v_ in (self.va, self.vb):
-                if v_[1] in ("sit", "seesaw_stuck"):
+                if v_[1] in (RIDE88_POSE, "seesaw_stuck"):
                     self.hi58[v_] = sc.need(v_[0], RIDE58_POSE, v_[2], 90)
                     ride_parts(sc, self.hi58[v_])
 
@@ -9543,7 +9547,9 @@ BIKE56 = dict(pose="hold_bike", grip="bike_grip", behind=8.0, size=(0.8, 1.45), 
 # `front`: how far nearer than the barrow's line the figure stands, in units, so that the fists are drawn over the grips. `lane`: how far
 # ahead of the wheel the ground is kept clear of other events and of standing things, in units (a walker's own lane is 170 from the foot;
 # at 120 v0.57's tier-4 garden set placed the barrow on none of its seeds, at 90 on its third, as with no lane at all).
-BARROW58H = dict(pose="walk_dog", expr="smile", size=(1.1, 1.65), front=3.0, lane=90.0)
+# v0.88: `walk_barrow`, the dog walker's pose with a hand closed on each grip (assets/hand_model, hand_jobs.SAME): the jointed hands made a leash's
+# fist and an open hand of the two mitts that had stood for both.
+BARROW58H = dict(pose="walk_barrow", expr="smile", size=(1.1, 1.65), front=3.0, lane=90.0)
 # v0.67 (the scene's switch BARROWPOSE of sw67; vision/flaws_v066.md R1): whoever wheels the barrow stands in a pose of its own,
 # `push_barrow` (castlib.actions, TPDB_PUSH67: the trunk leans into the push, both arms go down and forward to the grips, the rear leg
 # is stretched back and the leading knee bent), and v0.66's turn of the whole figure (BARROW66_LEAN) is not added to it. "O": v0.66's,

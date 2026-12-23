@@ -1714,3 +1714,29 @@ python tools/cycle/make_scorers.py 1-22,23-44,45-66,67-87   # scorer_a..d.txt an
   table names otherwise) and `per_reader.py`. Three take arguments that are easy to get wrong: `oldc_quotes.py <table> <screen
   folder>`, `screen_scorers_check.py` with one `letter=id` for each scorer, and `merge_scores.py vision/v087 abcde`. `set_rows.py`
   reads the `oldc_byname87_base*.log` files, so run `oldc_byname87.py` for every base first.
+- **When the readers' model changes, read the last set again first (v0.88).** v0.88's helpers ran as Claude Opus 5.6, v0.87's as 5.5. The odd spots a picture
+  went from 0.48 to 1.65, and several old complaints jumped. The control settled it: `mk_control.py` builds a screen of the last release's 21 set pictures
+  (`vision/v188`, three readers, one scorer, the same prompts), and `ctrl88.py` prints the three columns: old pictures and old readers, old pictures and new
+  readers, new pictures and new readers. Compare the first two for the reader and the last two for the drawing. Run it whenever `reader_table.py` shows
+  another model or a jump in the thinking time.
+- **Read the scorers' and readers' small remarks one by one, before the report (v0.88).** Every mark was full, and Sam had been told that both hand spots were mended.
+  Then one sentence in one description turned out to name a third: an open hand where strings are held, in five set pictures. It had been in the
+  records since the first scores. So list every remark that touches what the release drew (`hands_words.py`, `hand_remarks.png`), look at each place enlarged,
+  and only then say what is left.
+- **A pose without a line in `hand_jobs.JOBS` keeps an open hand, and nothing warns (v0.88).** When a hand is to hold something that the scene draws (strings, a leash,
+  a bar), the pose needs a job with `at="grip"` or `at="seat"`. List the poses in use that leave a hand without a job after every change of the cast.
+- **How a mend after the test is done (v0.88).** Keep the old files (`pre5/`, `pre6/`). Change the table, try one person (`fit_cast.py`, six seconds), put the hands on all
+  ten (`build_cast.py --hands`), and compare every pose of every person, old and new (`f6_acts.py`, `f7_run.py`): only the pose meant may differ. Draw
+  the changed variants, build the pictures again from their own seeds (`carry_over.py scenes <out> <names>`, a mirrored twin with its source in the
+  same call), and compare the items. Then fresh readers (`mk_reread.py`, `mk_reread3.py`), `merge3.py`, and every count again. Write what will be looked at into the log before a
+  reader starts. A mended figure can lose its place: one full park went to another seed, after five seeds had failed.
+- **Moving the hands on the cast (v0.88).** `assets/hand_model/README.md` has it all. Look at people cut out of the finished pictures and enlarged, not only
+  at the gallery: the gallery has no bar, no strings and no barrow in the hands.
+- **After the swap `fix_summary.py` has no folder to read (v0.88).** It reads `scenes$TAG/`. A set picture replaced later needs its row in `scenes/showcase_summary.json`
+  written by the same rule (attempts = the record's attempts + 1), and its name in the key map, the keys and `carry_scenes.json`.
+- **Records of helpers sit in the session that started them (v0.88).** A release that runs over two sessions has them in two folders: `reader_table.py` and `per_reader.py`
+  look in both.
+- **An eleventh fresh set of probes (v0.88).** 103 probes; the names run from s138005 to s142403. The next fresh set starts at 144000; check it with `names_check.py`.
+- **The screen's helper scripts of v0.88 are in `$TPDB_WORK/v088`:** those of v0.87 under the same names with 88 for 87. New: `ctrl88.py`,
+  `themes.py` (what readers remark on, by loose word rules; `show "<theme>"` prints the sentences), and `flags_moved.py` only read; `f7_why.py` builds into a folder of its own. `oldc_byname88.py` pairs the set by name and takes an
+  analyst's table with "26 of 26" as well as "26/26".

@@ -2,6 +2,7 @@
 TPDB stand-in cast builder, v0.4 (Blender 5.2, bpy).
 
     python build_cast.py <out_dir> [family ...]
+    python build_cast.py --hands <cast_dir> <out_dir> [person ...]     the hands alone, put on a finished cast (v0.88)
 
 Builds every family (10 people, 5 quadrupeds, 3 birds) as <family>.blend plus a render
 config <family>.json, and writes cast_catalog.json: labels, actions (with their props,
@@ -17,6 +18,7 @@ Modules (castlib/):
 """
 import json
 import os
+import subprocess
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -35,7 +37,8 @@ from castlib.actions import make_people_actions  # noqa: E402
 from castlib.animals import build_bird, build_quadruped  # noqa: E402
 from castlib.specs import BIRDS, PEOPLE, PERSON_AFFORDANCES, QUAD_AFFORDANCES, QUADRUPEDS  # noqa: E402
 
-BUILDER_VERSION = "0.69.0"      # (v0.87: the dogs', the cats' and the goat's backs, animals.BACK87 "B", taken. Only those five families were built
+BUILDER_VERSION = "0.70.0"      # (v0.88: the people's hands are the one jointed model of assets/hand_model, TPDB_HAND88 "B". They were put on v0.87's
+                                # people with --hands, so all but the hands, the arms that carry them and where two things are held (a spade, a book) is v0.87's; the animals are v0.87's files. Before it, v0.87: the dogs', the cats' and the goat's backs, animals.BACK87 "B", taken. Only those five families were built
                                 # again, into a copy of v0.86's folder; the people, the birds and the duck are v0.86's files, and their configs still say
                                 # 0.68.0. Before it, v0.68's: the wave's open hand, actions.WAVE68 "B", taken; DUCKLOOK68 not taken. Before it, v0.63's: v0.64 changed no
                                 # figure (WALK64, LIP64 and SITAIR64 were tested and not taken), v0.65 neither (ROD65, ROLLER65), v0.66 had no cast
@@ -69,6 +72,53 @@ INK46 = os.environ.get("TPDB_INK46", "B")
 FLAT48 = os.environ.get("TPDB_FLAT48", "B")
 if FLAT48 == "B":
     SHADE46 = 1.0
+
+
+# v0.88 (Sam, 2026-12-20: "what is actually needed is a model of a hand whish is used for everything"): one jointed hand for every person, pose and
+# view, put on each finished person by assets/hand_model/fit_cast.py. "O": the hands of v0.87 and before, made of parts pose by pose
+HAND88 = os.environ.get("TPDB_HAND88", "B")
+
+
+def put_hands(src, out_dir, fams=None):
+    """The hands on the people of the finished cast in src, into out_dir (which may be src): one Blender a person, five side by side. The other
+    files of src are copied, unless persons are named."""
+    import shutil
+    from concurrent.futures import ThreadPoolExecutor
+    sys.path.insert(0, os.path.join(os.path.dirname(HERE), "hand_model"))
+    import fit_cast
+    src, out_dir = os.path.abspath(src), os.path.abspath(out_dir)
+    os.makedirs(out_dir, exist_ok=True)
+    if fams and len(fams) == 1:
+        fit_cast.main(src, fams[0], out_dir)
+        p = os.path.join(out_dir, fams[0] + ".json")
+        cfg = json.load(open(p))
+        cfg["builder_version"] = BUILDER_VERSION
+        json.dump(cfg, open(p, "w"), indent=1)
+        return
+    people = list(fams or PEOPLE)
+    if not fams and os.path.abspath(src) != os.path.abspath(out_dir):
+        for f in sorted(os.listdir(src)):
+            if f.endswith((".blend", ".json")) and f.rsplit(".", 1)[0] not in PEOPLE and f != "cast_catalog.json":
+                shutil.copy2(os.path.join(src, f), os.path.join(out_dir, f))
+    head = [bpy.app.binary_path, "-b", "--factory-startup", "--python-exit-code", "1", "-P", os.path.abspath(__file__), "--"] if bpy.app.binary_path \
+        else [sys.executable, os.path.abspath(__file__)]
+
+    def one(fam):
+        return fam, subprocess.run(head + ["--hands", src, out_dir, fam], capture_output=True, text=True, encoding="utf-8", errors="replace")
+    bad = []
+    with ThreadPoolExecutor(5) as ex:
+        for fam, r in ex.map(one, people):
+            print("\n".join(x for x in r.stdout.splitlines() if x.startswith(("NOTE", "FITTED"))), flush=True)
+            if r.returncode:
+                bad.append(fam)
+                print(fam, "FAILED", r.stdout[-1500:], r.stderr[-1500:], flush=True)
+    if bad:
+        raise RuntimeError(f"no hands on {bad}")
+    fit_cast.fit_catalog(src, out_dir)
+    p = os.path.join(out_dir, "cast_catalog.json")
+    cat = json.load(open(p))
+    cat["builder_version"] = BUILDER_VERSION
+    json.dump(cat, open(p, "w"), indent=1)
 
 
 def write_config(out_dir, fam, cls, labels, poses, expressions, states, affordances, prop_objects=(), extra=None):
@@ -189,7 +239,14 @@ def main(out_dir, only=None):
         catalog["families"][fam] = {"class": "animal", "kind": spec["kind"], "labels": spec["labels"], "poses": names, "expressions": exprs}
         print("built", fam, len(names), "poses")
     json.dump(catalog, open(cat_path, "w"), indent=1)
+    built = [f for f in PEOPLE if not only or f in only]
+    if HAND88 == "B" and built:
+        put_hands(out_dir, out_dir, built)
+        from fit_cast import fit_catalog
+        fit_catalog(out_dir, out_dir)
 
 
-if __name__ == "__main__":
+if __name__ == "__main__" and sys.argv[1:2] == ["--hands"]:
+    put_hands(sys.argv[2], sys.argv[3], sys.argv[4:] or None)
+elif __name__ == "__main__":
     main(sys.argv[1] if len(sys.argv) > 1 else "out4", sys.argv[2:] or None)
