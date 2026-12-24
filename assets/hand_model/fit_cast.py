@@ -498,7 +498,7 @@ class Fitter:
                 if o.parent_type == "BONE" and o.parent_bone.split("_")[0] in ("hand", "forearm"):
                     self.world[o.name] = Matrix.Translation(by) @ self.world[o.name]
             self.g0 = {sd: g + by for sd, g in self.g0.items()}
-        jobs = {sd: hand_jobs.job(A, sd) for sd in "LR"}
+        jobs = {sd: hand_jobs.job(A, sd, self.long_sleeve) for sd in "LR"}
         if all(j and j["do"] == "rod" and j.get("at") == "grip" for j in jobs.values()):
             # two hands on one bar lie side by side with half a hand's room between them: closer, the two fists read as one row of eight fingers
             ax = nrm(jobs["L"]["axis"])
@@ -612,6 +612,8 @@ def main(cast, fam, out, only=None):
     k = ln / (0.055 / 0.66 if child else 0.075)
     same_poses(cfg)
     f = Fitter(arm, cfg, k)
+    # (people.build_person's own rule)
+    f.long_sleeve = PEOPLE[fam].get("top") in ("long", "hoodie", "cardigan") or PEOPLE[fam].get("sleeves") == "long"
     f.par = {o.name: o.parent_bone for o in bpy.data.objects if o.parent_type == "BONE"}
     for A in sorted(cfg["poses"]):
         if only and A not in only:

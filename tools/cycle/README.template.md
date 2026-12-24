@@ -1,24 +1,26 @@
-# TPDB v0.88: one hand for everyone
+# TPDB v0.89: four small drawings put right
 
 TPDB makes cartoon pictures for picture-description tests. Each picture holds people, animals and events that a person should notice. Some hold something impossible. Code builds every picture. AI readers then describe it without seeing the answer key.
 
-Until now the people had mittens: a rounded hand with a line or two on it, drawn again for each view. Sam asked for one model of a hand that serves every pose. v0.88 has it, on all ten people.
+v0.88 gave everyone new hands. v0.89 is a small release: it mends four places where a drawing did not look like the real thing.
 
 **What is new**
 
-- **The hands.** One hand, modelled once in 3D with four fingers and a thumb, and posed by its bones. It closes round a rake, a cone or a leash, holds a book by its edge, points, waves and rests. One table says what each hand does in each pose (`assets/hand_model/hand_jobs.py`); no hand is shaped for one picture or one view (cast builder 0.70.0). `assets/hand_model/README.md` says how to pose it by hand.
-- **Only the hands, the arms and two things they hold changed** (a spade and a book, held elsewhere now). The animals are v0.87's files, byte for byte, and the people's bodies, faces and clothes are v0.87's.
-- **The set carried over.** 17 of its 21 pictures keep their plan, their people and their places. Two keep their plan with things in new places. Two no longer fitted once a hand's outline had changed, and became other pictures with the same events.
-- **Full marks on everything.** All 1,347 things to find have full marks, and all 64 event types pass, every one at 1.00. No reader called a hand misshapen.
-- **Three hands that were wrong, mended and read again.** The low child on the seesaw had its hands on its knees and not on the bar; the far hand showed as a sliver at the hip of whoever waters the plants; and a hand that held balloon strings was open. Two of the three came in with the new hands; the one at the hip was in v0.87 too, a little shorter. 20 pictures went to fresh readers after the mend, with full marks again.
-- **A new reader model.** The AI readers are Claude Opus 5.6; v0.87's were Opus 5.5. They think less and remark more: 1.65 odd spots a picture, against 0.48. So v0.87's own set pictures were read again by the new model, and most of that rise is there too. So it is mostly the reader's.
-- **One old drawing has earned a test.** The branch under a thing in a tree was called odd in 10 of 19 pictures. A second is one reader short: two of the sixteen readers say that a bush seems to float or looks like a cut-out, for it has no shadow. Both are drawn as before, and both are on the list for v0.89 (`vision/flaws_v088.md`).
-- **New probes (test pictures).** v0.87's 100 were set aside and 103 new ones were built, on new seeds, under names that no earlier set picture or probe had.
-- **The test records are a release of their own,** as from v0.83: `tpdb_records_v0.88.zip`, for the GitHub release `records-v0.88`; `vision/RECORDS.md` lists them all.
+- **The dustpan** beside a swept heap lies flat on the paving, open to the heap. Before, it stood tilted with nobody holding it, and readers wondered about it.
+- **The giant fork** that somebody sweeps with has a whole handle. Before, a grown sweeper's shirt cut a notch out of its upper end.
+- **The yellow dress** covers the bent knee when its wearer runs or digs. Before, a patch of bare skin came through the cloth.
+- **The far sleeve at a book.** Whoever sits or stands with a book in long sleeves now holds the cover from below. Before, the end of the sleeve showed as a dark blob or a thick dark edge under the book.
+- **The rest is v0.88's.** 20 of the set's 21 pictures are v0.88's to the pixel. The other one, `T3_street_s7133`, has the new dustpan and fork.
+- **All 64 event types pass.** 1,365 of 1,366 things to find have full marks, and no reader doubts any of the four mended places.
+- **One drawing was tried and not taken.** The branch under a thing in a tree was drawn anew in three forms, and each was tested blind against the old one. None met the rule that was set before the first test, so v0.88's tree stays (`vision/isolation_v089.md`).
+- **New probes (test pictures).** v0.88's 103 were set aside and 106 new ones were built, on new seeds, under names that no earlier set picture or probe had.
+- **The test records are a release of their own,** as from v0.83: `tpdb_records_v0.89.zip`, for the GitHub release `records-v0.89`; `vision/RECORDS.md` lists them all.
 
-**What the readers cannot say** is whether the hands look good. They describe what a picture shows, and no reader of v0.86, the last test before Sam named the hands, had called the mittens a fault either. That is for the eye.
+**Still to mend.** The readers' remarks led to four more small faults, all in v0.88's drawings too: the child on the slide sits on its near edge and not down inside it; the painted dog has one paw's paint on its shin or beside its foot; the garden hose meets the hand from below, apart from its nozzle; and the old man's far sleeve makes a small loop at the broom. They head the list for v0.90 (`vision/flaws_v089.md`). The first is an old one: four other places for the child were tried in earlier releases, and none was taken.
 
-**Kept by Sam's decision:** the frightened face of the girl on the seesaw.
+**What the readers cannot say** is whether a drawing looks good. The bare knee was in ten pictures of earlier tests, and no reader named it. The dark sleeve end was in five pictures of v0.88's test and nobody named it there; one reader of v0.82 had, and it was passed over. Both were found by looking. That stays a matter for the eye.
+
+**Kept by Sam's decision:** the frightened face of the girl on the seesaw, and the branch in the tree.
 
 __INTRO_RESULT__
 
@@ -28,41 +30,45 @@ Source and release history: https://github.com/FoilMiser/Cookie-Theft-Alternativ
 
 ## What the readers made of the new pictures
 
-The test read 124 pictures: the set's 21 and 103 new probes. The readers were another model than v0.87's, so counts of remarks do not compare with v0.87's directly. The middle column is the bridge: v0.87's own set pictures, read again by today's model. It covers the 19 pictures that both sets hold.
+The test read 127 pictures: the set's 21 and 106 new probes. The readers are the same AI model as v0.88's, at the same setting. Twenty of the set's pictures did not change, so whatever moves on them is the reading and not the drawing.
 
-| The 19 set pictures in both releases | v0.87's pictures, v0.87's readers | v0.87's pictures, today's readers | v0.88's pictures, today's readers |
+| The 20 set pictures that did not change | v0.88's readers | v0.89's readers |
+|---|---|---|
+| Things with full marks | 274 of 274 | 274 of 274 |
+| Judgement calls per 100 items | 12.4 | 10.9 |
+| Odd spots a picture | 1.95 | 1.40 |
+
+| All pictures | v0.87 | v0.88 | v0.89 |
 |---|---|---|---|
-| Things with full marks | 240 of 241 | 241 of 241 | 240 of 240 |
-| Odd spots a picture | 0.63 | 1.79 | 1.95 |
-| Judgement calls per 100 items | 9.1 | 10.4 | 12.9 |
-| The branch under a thing in a tree called odd | 1 picture | 5 pictures | 6 pictures |
-| The man in red's moustache named plainly | 1 picture | 6 pictures | 7 pictures |
+| Event types that pass | 64 of 64, all at 1.00 | 64 of 64, all at 1.00 | **64 of 64**, 63 at 1.00 |
+| Things with full marks | 1,321 of 1,322 | 1,347 of 1,347 | **1,365 of 1,366** |
+| The new probes | 1,031 of 1,031 | 1,057 of 1,057 | 1,075 of 1,076 |
+| A grown figure called young first | 9 of 117 | 1 of 112 | 2 of 114 |
+| Odd spots a picture | 0.48 (another reader model) | 1.65 | 1.02 |
 
-| All pictures | v0.86 | v0.87 | v0.88 |
-|---|---|---|---|
-| Event types that pass | 64 of 64, 63 at 1.00 | 64 of 64, all at 1.00 | **64 of 64**, all at 1.00 |
-| Things with full marks | 1,452 of 1,453 | 1,321 of 1,322 | **1,347 of 1,347** |
-| The new probes | 1,162 of 1,162 | 1,031 of 1,031 | 1,057 of 1,057 |
-| A grown figure called young first | 2 of 128 | 9 of 117 | 1 of 112 |
-| Odd spots a picture | 0.48 | 0.48 | 1.65 (another reader model; 1.56 by the first readings) |
-
-**How to read these tables.** From the first column to the second the reader changes, and with it the scorer and the analyst. From the second to the third the drawings change. Chance has its share in both: a difference of three or four pictures is no evidence by itself. v0.88's readers worked as v0.82's did (0.3 seconds of thinking a picture, against 3.6 in v0.87), and many counts stand where v0.82's stood. The counts come from the readers' own files, read by one analyst for the test and one for the control with the same brief (`vision/flaws_v088.md`).
+**How to read these tables.** The odd spots fell from 1.65 to 1.02 a picture, but they also fell on pictures that are the same to the pixel. So part of the fall is the readers', and it is no proof that the drawings are better. What the test does show is that the four mends did no harm: the mended places draw no doubts. One analyst counted the old complaints from the readers' own files, with v0.88's brief (`vision/flaws_v089.md`).
 
 ## The drawing tests
 
-There was none in this release. The hands went in because Sam asked for them. Each person was looked at in the finished pictures, enlarged, and the final test is their check for harm. It is no measure of a gain. The last drawing test is v0.75's (`vision/isolation_v075.md`).
+One drawing was tested alone, three times: the branch under a ball, a kite, a fish or a bird in a tree. Each time 16 fresh readers read the same 17 pictures: eight read them with the old tree and eight with the new, 34 readings of each. The rule: at least six fewer remarks on the branch, and nothing else worse.
+
+| The new tree | Remarks on the branch, old and new | What else rose | Rule |
+|---|---|---|---|
+| With a shaded part inside the crown | 22 and 9 of 34 | the shaded part named as an opening or a hole: 14 | not met |
+| The same, with a softer edge | 17 or 18 and 10 or 11 of 34 | the same: 13; the fish called very large: 3 | not met |
+| With no shaded part | 14 and 12 or 13 of 34 | nothing | not met |
+
+Two counters read every text apart from each other; where they differ, both numbers are given. The third try was the last. The four drawings that did change had no such test: Sam saw each one before and after, and the final test is their check for harm.
 
 __DESIGN_TESTS__
 
-## Placement revision 81
+## Placement revision 82
 
-Every record stores the placement revision it was made with. v0.88 pictures use revision 81, as v0.87's do: the rules did not change. The header comment of `scenegen/scene.py` says what each rule does and what it costs.
+Every record stores the placement revision it was made with. v0.89 pictures use revision 82: the flat dustpan takes more paving than the old one. The header comment of `scenegen/scene.py` says what each rule does and what it costs.
 
-The cast is builder 0.70.0. The hands were put on v0.87's ten people (`build_cast.py --hands <finished cast> <new folder>`), so nothing else about them changed but where the spade and the book are held; `TPDB_HAND88=O` builds a person with the old hands. Two poses are new, each another pose with a hand's job changed: `walk_barrow` (from the dog walker's) and `seesaw_ride` (from the sitter's). The renderer thins the drawn line from the wrist to the fingertips.
+The cast is builder 0.71.0. Ten people were built again; the animals are v0.88's files. Each new drawing has a switch that brings the old one back: `TPDB_FORK89=O` (the fork), `TPDB_SKIRT89=O` (the dress) and `TPDB_SLEEVE89=O` (the sleeve) when a person is built, and `PANFLAT` in `scene.sw89` (the dustpan) when a picture is.
 
-A hand a few pixels longer or shorter moves a figure's outline, and the planner measures outlines. So a redrawn figure can move a full picture to another seed, and it can change which things of the setting a picture asks: `tools/cycle/items_same.py` prints every such picture, and in v0.88 there are three.
-
-A v0.87 record rebuilds with the v0.87 package, and a v0.88 record with v0.88's.
+A v0.88 record rebuilds with the v0.88 package, and a v0.89 record with v0.89's.
 
 __INSPECTION__
 
@@ -102,14 +108,14 @@ from frequency when choosing the pilot's pictures). Before the pilot, check the 
 | `assets/hand_model/` | The cast's hand: the model with its bones (`hand.blend`, `hand_model.py`), the grip that closes on a thing (`grasp.py`), the table of what each hand does (`hand_jobs.py`), and the script that puts it on a character (`fit_cast.py`). Its `README.md` says how to pose it |
 | `assets/cast/gapcheck.py` | Finds body parts that come apart in any pose |
 | `assets/cast/render_set.py` | Renders a list of variants |
-| `assets/cast/out088/` | The 18 `.blend` families, their render configs and `cast_catalog.json`: v0.87's, with the hand of `assets/hand_model/` on the ten people (builder 0.70.0); the eight animal families are v0.87's files |
-| `assets/cast/lib088/` | Every variant the generated scenes and probes use (458): 396 of people, drawn again or new, and 62 of animals |
-| `assets/cast/gallery088/` | v0.87's gallery renders, with the 133 of people drawn again: every action the templates use, every animal pose, lineups, expressions (__GALLERY_N__, all pass the validator) |
-| `scenegen/` | The generator (0.88.0, placement revision 81, with no switch of its own; v0.87's switch is `scene.sw87` and `SW87_DEFAULT`; v0.75's switch is `scene.sw75` and `SW75_DEFAULT`, v0.70's switches are `scene.sw70` and `SW70_DEFAULT`, v0.69's `scene.sw69` and `SW69_DEFAULT`, v0.68's `scene.sw68` and `SW68_DEFAULT`, v0.67's `scene.sw67` and `SW67_DEFAULT`, v0.66's `scene.sw66` and `SW66_DEFAULT`, v0.65's `scene.sw65` and `SW65_DEFAULT`, v0.64's `scene.sw64` and `SW64_DEFAULT`, v0.63's `scene.sw63` and `SW63_DEFAULT`, v0.62's `scene.sw62` and `SW62_DEFAULT`, v0.61's `scene.sw61` and `SW61_DEFAULT`, v0.60's `scene.sw60` and `SW60_DEFAULT`, v0.59's `scene.sw59` and `SW59_DEFAULT`, v0.58's `scene.sw58` and `SW58_DEFAULT`, v0.57's `scene.sw57` and `SW57_DEFAULT`, v0.56's `scene.sw56` and `SW56_DEFAULT`); `draw.py` holds the square wheel's three bench drawings (`SQUARE_STYLE20`), the barrow's two bench legs (`LEG23`), the riders' bench offsets (`RIDE24`), the bench values of `BARROW_SHADOW25`, `BIRD25` and `PAW25`, the swept heap's two drawings (`SWEEP26`) the bicycle's two wheels (`WHEEL27`), the fallen ice cream's three drawings (`SPLAT28`), the seesaw's inset (`SEESAW_IN28`) and its handle raised with a rider (`up`), the swing's three bench drawings (`SWING35`), the long box (`long_box`), the hose through its points (`hose_through`) and its end over a figure (`hose_tail`), the laundry basket's bundles drawn as cloth (`laundry_basket`, `cloth`) and a water drop (`drop`); `library.py` the shadow's two (`SHADOW28`), the sleeper's wider one (`SHADOW29`) and a figure turned about a point (`Placed.rot`, the child on a swung seat); `difficulty.py` (the item model, `zipf`, `aoa`); `norms/aoa_kuperman2012.tsv` (the AoA excerpt); `cairo_compat.py` (cairosvg on the pycairo wheel's cairo where the system has none); `reach.py` lists the poses the templates can ask for |
-| `scenes/` | The v0.88 set: SVG, colour PNG, grayscale PNG, thumbnail and JSON record per picture |
-| `probes/` | Probe pictures that put every template in front of the readers at least five times (three until v0.71); screened, not part of the set. v0.88's 103 are new, on new seeds, under names that no earlier set picture or probe had |
+| `assets/cast/out089/` | The 18 `.blend` families, their render configs and `cast_catalog.json` (builder 0.71.0): the ten people built again with v0.89's three mends, and the eight animal families, v0.88's files |
+| `assets/cast/lib089/` | Every variant the generated scenes and probes use (442): 380 of people and 62 of animals. 395 are v0.88's files, 37 are new to the library and 10 are drawn again |
+| `assets/cast/gallery089/` | v0.88's gallery renders, with two of people drawn again (the giant fork and the seated reader): every action the templates use, every animal pose, lineups, expressions (__GALLERY_N__, all pass the validator) |
+| `scenegen/` | The generator (0.89.0, placement revision 82; its switches are `scene.sw89` and `SW89_DEFAULT`: `PANFLAT`, on, and `BOWER`, the tree that was not taken, off; v0.87's switch is `scene.sw87` and `SW87_DEFAULT`; v0.75's switch is `scene.sw75` and `SW75_DEFAULT`, v0.70's switches are `scene.sw70` and `SW70_DEFAULT`, v0.69's `scene.sw69` and `SW69_DEFAULT`, v0.68's `scene.sw68` and `SW68_DEFAULT`, v0.67's `scene.sw67` and `SW67_DEFAULT`, v0.66's `scene.sw66` and `SW66_DEFAULT`, v0.65's `scene.sw65` and `SW65_DEFAULT`, v0.64's `scene.sw64` and `SW64_DEFAULT`, v0.63's `scene.sw63` and `SW63_DEFAULT`, v0.62's `scene.sw62` and `SW62_DEFAULT`, v0.61's `scene.sw61` and `SW61_DEFAULT`, v0.60's `scene.sw60` and `SW60_DEFAULT`, v0.59's `scene.sw59` and `SW59_DEFAULT`, v0.58's `scene.sw58` and `SW58_DEFAULT`, v0.57's `scene.sw57` and `SW57_DEFAULT`, v0.56's `scene.sw56` and `SW56_DEFAULT`); `draw.py` holds the square wheel's three bench drawings (`SQUARE_STYLE20`), the barrow's two bench legs (`LEG23`), the riders' bench offsets (`RIDE24`), the bench values of `BARROW_SHADOW25`, `BIRD25` and `PAW25`, the swept heap's two drawings (`SWEEP26`) the bicycle's two wheels (`WHEEL27`), the fallen ice cream's three drawings (`SPLAT28`), the seesaw's inset (`SEESAW_IN28`) and its handle raised with a rider (`up`), the swing's three bench drawings (`SWING35`), the long box (`long_box`), the hose through its points (`hose_through`) and its end over a figure (`hose_tail`), the laundry basket's bundles drawn as cloth (`laundry_basket`, `cloth`) and a water drop (`drop`); `library.py` the shadow's two (`SHADOW28`), the sleeper's wider one (`SHADOW29`) and a figure turned about a point (`Placed.rot`, the child on a swung seat); `difficulty.py` (the item model, `zipf`, `aoa`); `norms/aoa_kuperman2012.tsv` (the AoA excerpt); `cairo_compat.py` (cairosvg on the pycairo wheel's cairo where the system has none); `reach.py` lists the poses the templates can ask for |
+| `scenes/` | The v0.89 set: SVG, colour PNG, grayscale PNG, thumbnail and JSON record per picture |
+| `probes/` | Probe pictures that put every template in front of the readers at least five times (three until v0.71); screened, not part of the set. v0.89's 106 are new, on new seeds, under names that no earlier set picture or probe had |
 | `site/` | The showcase page |
-| `vision/` | The isolation bench (`isolation_bench.py`, `isolation_v012.md` to `isolation_v075.md` and their rounds; none in v0.21, v0.37, v0.71 to v0.74 or v0.76 to v0.88), flaw lists (`flaws_v04.md` to `flaws_v088.md`), the test-retest (`retest_v09.md`, `v09_retest/`), the design tests (`fork_tests_v08.md`, `design_tests_v09.md` to `design_tests_v061.md`), screen tools and prompts (`screen_prompts.md`, `remark_topics.py`) and `screen_summary.json`. Its subfolders are not in this package or in git: they are zips on the GitHub releases named `records-v0.XX`, which `vision/RECORDS.md` lists (v0.88's goes up as `records-v0.88`). They hold the keys, descriptions and scores and each screen's `gate.json` of all eighty-five screens (v0.4 to v0.88), v0.60's set read again (`v060r/`), the review of v0.55's pictures that v0.56's list comes from (`review_v055/`), the benches' rounds and the design tests' pictures |
+| `vision/` | The isolation bench (`isolation_bench.py`, `isolation_v012.md` to `isolation_v075.md` and `isolation_v089.md`, and their rounds; none in v0.21, v0.37, v0.71 to v0.74 or v0.76 to v0.88), flaw lists (`flaws_v04.md` to `flaws_v089.md`), the test-retest (`retest_v09.md`, `v09_retest/`), the design tests (`fork_tests_v08.md`, `design_tests_v09.md` to `design_tests_v061.md`), screen tools and prompts (`screen_prompts.md`, `remark_topics.py`) and `screen_summary.json`. Its subfolders are not in this package or in git: they are zips on the GitHub releases named `records-v0.XX`, which `vision/RECORDS.md` lists (v0.89's goes up as `records-v0.89`). They hold the keys, descriptions and scores and each screen's `gate.json` of all eighty-six screens (v0.4 to v0.89), v0.60's set read again (`v060r/`), the review of v0.55's pictures that v0.56's list comes from (`review_v055/`), the benches' rounds and the design tests' pictures |
 | `combos.json`, `calibration.json` | Combination counts; measured inference difficulty per template (also the planner's priors) |
 | `garden/` | The v0.3 Garden prototype, kept for comparison |
 | `RUNBOOK.md`, `tools/` | How each release is made, step by step, and the scripts that set up, build, search, verify, prune and screen a release; from v0.47 `tools/cycle/forced_cell.py` builds a cell from forced template sets and `tools/cycle/yield_set.py` counts how often a forced set places, with a rule's switch at each of its values; new in v0.48, the helper scripts that earlier releases kept in a scratch folder: `probe_angle.py`, `more_probes.py`, `iso_t4_wide.py`, `merge_iso.py`, `gate_yaw.py`, `strict_count.py` and `who_called.py`; and from v0.50 `tools/cycle/age_scenes.py`, which builds pictures of the last screen again with trial casts and counts what their figures are called; and from v0.51 `tools/cycle/extra_probes.py`, which forces probes for a carrier that the counts by template do not see; and from v0.52 `tools/cycle/fig_pairs.py`, which makes the sheets and prompts of a blind bench of two drawings of the same figures, and `tools/cycle/who_build.py`, which builds the last screen's pictures again with a trial cast; and from v0.53 `tools/cycle/bench_build.py`, `bench_prepare.py` and `bench_tally.py`, a bench in whole scenes that asks two questions of one set of readers, `tools/cycle/calib_cmp.py`, which counts what moved between two calibrations, and `tools/cycle/crops.py`, which cuts named elements out of built pictures onto a sheet; and from v0.54 `tools/cycle/pixcmp.py`, which says which pictures of a folder are another folder's to the pixel, `tools/cycle/who_pose.py`, which counts what a screen's readers called a figure by its pose, and `tools/cycle/retest.py` (v0.53's), which compares the scores of the pictures that came back with the last screen's; and from v0.55 `tools/cycle/sit_screen.py`, which prints what two screens' readers doubted about the seated figures of the same pictures ; and from v0.56 `tools/cycle/bench_round2.py` and `bench_tally2.py`, a bench's second round and its readers' lines (`tools/cycle/fig_pairs.py` and `fig_pairs_tally.py` are v0.56's own); and from v0.57 `tools/cycle/carry_over.py`, which builds every record of the last release again under the new revision from its own regeneration data for a like-for-like release, `tools/cycle/t4_cell_iso.py`, which searches for a tier-4 cell together with its isomorph, and `tools/cycle/retest.py`, which compares two screens item for item by group of pictures (the three `bench_*.py`, `bench_round2.py` and `bench_tally2.py` are v0.57's own: the last screen's reading as an arm, and from v0.58 a reader with a row's pictures in one arm only in both rounds); and from v0.64 `tools/cycle/fix_summary.py` is run after a carry-over too, as `carry_over.py` copies the last release's `showcase_summary.json` |
@@ -121,8 +127,8 @@ from frequency when choosing the pilot's pictures). Before the pilot, check the 
 python -m venv .venv && source tools/env.sh      # from Git Bash on Windows too
 pip install -r requirements.txt                  # the cast needs Blender 5.2.3 LTS: installed, or pip install bpy==5.2.3 on Python 3.13
 
-python assets/cast/build_cast.py assets/cast/out088                 # build the cast (under a minute)
-cd assets/cast && python gapcheck.py out088 person.kai && cd ../..  # check one character's poses for parts that come apart
+python assets/cast/build_cast.py assets/cast/out089                 # build the cast (under a minute)
+cd assets/cast && python gapcheck.py out089 person.kai && cd ../..  # check one character's poses for parts that come apart
 python -m scenegen.generate --tier 3 --setting playground --seed 7 --out scenes
 python -m scenegen.generate --from-record __REBUILD_EXAMPLE__ --out tpdb_work/check   # exact rebuild
 python -m scenegen.reach --out reach.json                          # the poses the templates can ask for
@@ -132,16 +138,16 @@ python -m scenegen.calibrate --out calibration.json
 python -m scenegen.difficulty --check-aoa <the original Kuperman et al. file>   # compare the bundled AoA rows
 python -m scenegen.combos --out combos.json
 TPDB_TRIP48=O python vision/isolation_bench.py tpdb_work/bench tpwN_1 tpwN_2   # one template alone, cropped (here with revision 44's trip)
-python vision/prepare_screen.py scenes,probes vision/v088   # then describe and score: vision/screen_prompts.md
+python vision/prepare_screen.py scenes,probes vision/v089   # then describe and score: vision/screen_prompts.md
 bash tools/cycle/summarize.sh                               # add the screen to vision/screen_summary.json
-python vision/gate.py vision/v088 scenes,probes
-python -m scenegen.site --scenes scenes --gallery assets/cast/gallery088 --old-gallery <v0.87 renders of the same variants> \
+python vision/gate.py vision/v089 scenes,probes
+python -m scenegen.site --scenes scenes --gallery assets/cast/gallery089 --old-gallery <v0.88 renders of the same variants> \
     --combos combos.json --screen vision/screen_summary.json --out site
-python3 package_release.py 0.88 --single   # the release as one zip, tpdb_v0.88.zip
-python3 package_release.py 0.88 --records  # this release's test records, tpdb_records_v0.88.zip (vision/RECORDS.md)
+python3 package_release.py 0.89 --single   # the release as one zip, tpdb_v0.89.zip
+python3 package_release.py 0.89 --records  # this release's test records, tpdb_records_v0.89.zip (vision/RECORDS.md)
 ```
 
-The release is one zip, `tpdb_v0.88.zip`, about __ZIP_MB__ MB. Google Drive does not virus-scan a file over 100 MB, so it asks to confirm the download ("can't scan this file for viruses"); the file downloads as normal after that. `package_release.py` checks, file by file, that the zip holds every file of the release. Without `--single` it writes the same release as zip parts under 50 MB each, with the README and the set's pictures beside them, for browsing in Drive.
+The release is one zip, `tpdb_v0.89.zip`, about __ZIP_MB__ MB. Google Drive does not virus-scan a file over 100 MB, so it asks to confirm the download ("can't scan this file for viruses"); the file downloads as normal after that. `package_release.py` checks, file by file, that the zip holds every file of the release. Without `--single` it writes the same release as zip parts under 50 MB each, with the README and the set's pictures beside them, for browsing in Drive.
 
 Exact rebuilds hold within a release: a v0.63 record rebuilds with the v0.63 package. They also depend on Pillow, pinned in `requirements.txt`: Pillow 13 resamples RGBA differently from 12, and every embedded asset changes. A different cairo moves a few pixels by one level and leaves the SVG identical. Renders from an installed Blender differ from the Linux module's only in sub-pixel anti-aliasing on the outlines, with identical anchors and geometry, so the library mixes the two.
 

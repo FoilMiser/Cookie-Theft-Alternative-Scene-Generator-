@@ -134,6 +134,16 @@ SKIRT56 = __import__("os").environ.get("TPDB_SKIRT56", "O")
 # along the lap and at the hem; veil, in metres, how far inside the hem the panel between the thighs stands. TPDB_SKIRT56_P, a JSON dict, changes some for a trial)
 SKIRT56_P = dict(pad=0.005, sag=0.0, hem_sag=0.50, veil=0.004, alpha=65.0, scoop=0.30, wall=0.83, wall_hem=0.83, wall_run=0.40, hug=1, flare=0.0, n_arc=10, n_wall=6, n_span=12, n_in=6)
 SKIRT56_P.update(__import__("json").loads(__import__("os").environ.get("TPDB_SKIRT56_P", "{}")))
+# v0.89 (TPDB_SKIRT89; the task log is v089_notes.md): a dress that ends below the knee, over a leading leg that bends. The bell's cloth goes with the
+# thighs, so when one of them swings forward with its knee bent the knee came out through the front of the dress as a patch of skin, in `run` and in
+# `dig_lift` (v0.67 had straightened the leading leg of whoever pushes for the same reason). "B": in those two poses (build_cast.KNEE89) the dress is
+# another object, SkirtKnee, the same bell with the front half of its cloth pushed out over a smooth thigh (KneeForm, which is never drawn itself) and
+# then over the bare leg, eased after each. The back half, the hem's flat lid and every other pose are as they were. "O": v0.88's
+SKIRT89 = __import__("os").environ.get("TPDB_SKIRT89", "B")
+# front: how much of the depth, from the front, goes with the leg, and where that ends; form: the thigh's rings (how far down the thigh, radius and how
+# far back, metres of a standard adult); stack: what the cloth goes over, by how much, and how often it is eased; sub: how fine the cloth is
+SKIRT89_P = dict(front=(0.45, 0.62), form=((0.0, 0.080, 0.0), (0.5, 0.078, -0.004), (0.98, 0.066, -0.004)), sub=4,
+                 stack=(("form", 0.004), ("legs", 0.014), ("ease", 12), ("form", 0.004), ("legs", 0.010), ("ease", 4), ("legs", 0.008)))
 # TPDB_CARDI47 "B": a cardigan shows the top under it in a V below the collar and closes in a line down the front, its buttons on the line;
 # "O" is v0.46's strip of the inner colour from collar to hem with the buttons beside it ("a plank", off the middle in a turned view)
 CARDI47 = __import__("os").environ.get("TPDB_CARDI47", "B")
@@ -769,6 +779,8 @@ def build_person(spec):
             wts += [{f"thigh_{sd}": 1.0}, {f"thigh_{sd}": 0.5, f"shin_{sd}": 0.5}, {f"shin_{sd}": 1.0}]
             edges += [(i0, i0 + 1), (i0 + 1, i0 + 2)]
         skin_object("Legs", verts, edges, radii, spec["skin"], rig, wts)
+        if SKIRT89 == "B" and bottom == "dress" and hem_z < J["knee"]:
+            drape_knee89(rig, k, bcol)
     sit55 = build_seat55(rig, P, J, S, s, k, hx, B, LB, TI, dp, bottom, bcol, spec, top55, tucked) if SEAT55 == "B" else []
 
     if __import__("os").environ.get("TPDB_DRESS", "B") == "B" and bottom == "dress" and MID39 not in ("B", "C"):
@@ -1316,6 +1328,48 @@ def shoe47(name, ankle, s, k, S, matkey, rig, bone):
     upd()
     rig.attach(so, bone)
     no_isect(so)
+    return ob
+
+
+def drape_knee89(rig, k, bcol):
+    """v0.89 (SKIRT89): SkirtKnee, the dress over a leading knee, and KneeForm, the smooth thighs its cloth goes over. See the switch."""
+    q = SKIRT89_P
+    bell, legs = bpy.data.objects["Skirt"], bpy.data.objects["Legs"]
+    ob = bell.copy()
+    ob.data = bell.data.copy()
+    ob.name = ob.data.name = "SkirtKnee"
+    bpy.context.scene.collection.objects.link(ob)
+    verts, radii, wts, edges = [], [], [], []
+    for sd in "LR":
+        b, i0 = rig.arm.data.bones[f"thigh_{sd}"], len(verts)
+        for t, r, back in q["form"]:
+            verts.append(b.head_local.lerp(b.tail_local, t) + Vector((0, back * k, 0)))
+            radii.append(r * k)
+            wts.append({f"thigh_{sd}": 1.0})
+        edges += [(i0 + i, i0 + i + 1) for i in range(len(q["form"]) - 1)]
+    form = skin_object("KneeForm", verts, edges, radii, bcol, rig, wts)
+    # the cloth's side, not the flat lid at the hem; the front of it wholly, the back of it not at all
+    me = ob.data
+    side = {i for f in me.polygons if f.normal.z >= -0.9 for i in f.vertices}
+    ys = [v.co.y for v in me.vertices]
+    f0, f1 = q["front"]
+    grp = ob.vertex_groups.new(name="drape")
+    for v in me.vertices:
+        w = min(1.0, (f1 - (v.co.y - min(ys)) / (max(ys) - min(ys))) / (f1 - f0))
+        if v.index in side and w > 0:
+            grp.add([v.index], w, "REPLACE")
+    for m in ob.modifiers:
+        if m.type == "SUBSURF":
+            m.levels = m.render_levels = q["sub"]
+    for i, (what, v) in enumerate(q["stack"]):
+        if what == "ease":
+            m = ob.modifiers.new(f"Ease{i}", "SMOOTH")
+            m.iterations, m.factor = v, 0.5
+        else:
+            m = ob.modifiers.new(f"Drape{i}", "SHRINKWRAP")
+            m.target = form if what == "form" else legs
+            m.wrap_method, m.wrap_mode, m.offset = "NEAREST_SURFACEPOINT", "OUTSIDE", v
+        m.vertex_group = "drape"
     return ob
 
 

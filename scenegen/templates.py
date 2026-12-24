@@ -4185,6 +4185,10 @@ class BirdPerched(T):
                             br62, fr62, lbb = _bough62(T_, (x - side * 44 * ws, fy + 5 * ws), (x + side * 46 * ws, fy + 4 * ws), 12 * ws)
                             sc.svgs["perch_%d" % sc.n_eid]["svg"] = br62          # (the perch just drawn)
                             lsvg = ""
+                            if SCN.sw89("BOWER") != "O":
+                                # v0.89 (BOWER; _bower89): the bird on a limb of the trunk's fork, its feet on the limb's outline
+                                sc.svgs["perch_%d" % sc.n_eid]["svg"] = fr62 = ""
+                                lsvg, lbb = _bower89(T_, pb, (x, fy - 2.7 * ws), 12 * ws)
                             if SCN.sw68("TREELEAF") == "C":
                                 # v0.68 (TREELEAF "C"; _bird_leaf68): no branch; leaves of the crown's own green over the bird's feet, drawn in
                                 # front of the bird by the element "crownleaves" below
@@ -6008,6 +6012,12 @@ class StuckInTree(T):
                     # v0.62 (BOUGH; _bough62): the ball on a branch that comes out from behind the leaves, its inner rim behind them
                     # (all in one drawing, as the ball, its twig and its leaves were: the area it covers sets how hard the item is. `wide` keeps the
                     #  share of it that stands off in grey)
+                    if SCN.sw89("BOWER") != "O":
+                        # v0.89 (BOWER; _bower89): the ball alone; the limb under it is the tree's (place() draws it). It is measured by what v0.88's ball,
+                        # branch and leaves covered together (mask89), so that a scene's plan does not turn on the switch
+                        br62, fr62, _ = _bough62(T_, (x + side * 0.9 * r, y + 1.14 * r), (x - side * 1.75 * r, y + 1.12 * r), 0.44 * r, rr=0.74 * r)
+                        self.mask89 = br62 + D.beach_ball(x, y, r, C["blue"], wide=BALL62_WIDE) + fr62
+                        return D.beach_ball(x, y, r, C["blue"], wide=BALL62_WIDE), (x - r, y - r, x + r, y + r)
                     if SCN.sw68("TREELEAF") != "O":
                         # v0.68 (TREELEAF; _ball_leaf68): no branch and no opening; leaves of the crown's own green over the ball's lower part
                         return D.beach_ball(x, y, r, C["blue"], wide=BALL62_WIDE) + _ball_leaf68(T_, x, y, r, side), (x - r, y - r, x + r, y + r)
@@ -6045,6 +6055,8 @@ class StuckInTree(T):
         svg, bb = self.draw_thing(x, y)
         tree_base = T_["bbox"][3]
         eo = sc.svg(sc.eid(self.thing + "intree"), f"{self.thing.capitalize()} stuck in the tree", svg, tree_base + 0.5, bb, "scored")
+        if SCN.sw89("BOWER") != "O" and getattr(self, "mask89", None):
+            sc.svgs[eo]["mask_svg"] = self.mask89          # v0.89 (BOWER)
         if (SCN.PLACEMENT_REV >= 26 and self.thing == "ball" and SCN.sw62("BOUGH") != "O" and SCN.sw68("TREELEAF") == "O" and SCN.sw67("TREEHOLD") == "O"
                 and SCN.sw70("TREEFORK") == "B"):
             # v0.70 (TREEFORK; _fork70): a second arm of the branch rises from under the ball's outer side, so the ball sits in a fork. Its own element
@@ -6059,6 +6071,8 @@ class StuckInTree(T):
             lsvg, lbb = _limb_to(T_, *self.limb_end)
             if SCN.sw62("BOUGH") != "O":
                 lsvg = ""           # v0.62 (BOUGH): the branch is drawn with the ball (draw_thing)
+                if SCN.sw89("BOWER") != "O":
+                    lsvg, lbb = _bower89(T_, bb, (x, y + 1.02 * self.k3(31, 27, 25)), 0.44 * self.k3(31, 27, 25))        # v0.89 (BOWER)
             sc.svg(sc.eid("limb"), "Limb of the tree", lsvg, tree_base + 0.2, lbb, "background")
         if SCN.PLACEMENT_REV >= 12 and self.thing == "ball":
             # revision 12: and leaf clusters of the same kind spread over the crown, as with the kite
@@ -6293,6 +6307,88 @@ def _fork70(s, e, hb, he, bh):
     edge = (f'<path d="M {D.P(*sa)} L {D.P(*a1)} Q {D.P(*cap)} {D.P(*b1)} L {D.P(*sb)}" fill="none" stroke="{D.OUT}" '
             f'stroke-width="{D.OW * 0.8:.1f}" stroke-linecap="round" stroke-linejoin="round"/>')
     return fill + edge
+
+
+# v0.89 (the scene's switch BOWER of sw89; vision/flaws_v088.md R5): the branch under a kite, a ball, a fish or a bird in a tree called "on top of
+# the leaves", "stuck on", "a shelf", "a notch in the leaves", "rather than growing from the trunk" in 10 of v0.88's 17 pictures. The crown was one
+# flat sheet of green with a level stick on its front, and v0.63, v0.67, v0.68 and v0.70 changed the stick or the leaves beside it. "B": the tree is
+# built as a tree. The trunk goes on up over the leaves and forks; one limb goes out under the thing, the other goes up on the other side, and both
+# end in round tips inside the crown. The thing stays where it was, whole. The kite's limb passes out over the crown's edge, where the string is wound
+# round it, and ends in three leaves inside the picture.
+# Two earlier forms had the fork in a shaded inside of the crown; readers named the shade an opening, a hollow or a hole in 14 and in 13 readings of 34,
+# so it is gone. NOT taken: tested blind in three forms (vision/isolation_v089.md); in this last one the branch was remarked on in 12 or 13 of 34
+# readings, against 14 with the old drawing. Sam's word is that the old tree stays.
+def _bez89(p0, p1, p2, p3, n):
+    return [tuple((1 - u) ** 3 * a + 3 * (1 - u) ** 2 * u * b + 3 * (1 - u) * u * u * c + u ** 3 * d for a, b, c, d in zip(p0, p1, p2, p3)) for u in (i / n for i in range(n + 1))]
+
+
+def _ribbon89(pts, w0, w1, pw):
+    """A limb along pts, w0 wide at its root and w1 at its round tip: path data."""
+    a_, b_, n = [], [], len(pts) - 1
+    for i, (x, y) in enumerate(pts):
+        q0, q1 = pts[max(0, i - 1)], pts[min(n, i + 1)]
+        dx, dy = q1[0] - q0[0], q1[1] - q0[1]
+        m = math.hypot(dx, dy) or 1.0
+        h = 0.5 * (w0 + (w1 - w0) * (i / n) ** pw)
+        a_.append((x - dy / m * h, y + dx / m * h))
+        b_.append((x + dy / m * h, y - dx / m * h))
+    (x, y), (px, py) = pts[-1], pts[-2]
+    m = math.hypot(x - px, y - py) or 1.0
+    cap = (x + (x - px) / m * w1 * 0.7, y + (y - py) / m * w1 * 0.7)
+    return "M " + " L ".join(D.P(*q) for q in a_) + f" Q {D.P(*cap)} {D.P(*b_[-1])} L " + " L ".join(D.P(*q) for q in reversed(b_[:-1])) + " Z"
+
+
+def _leaf89(x, y, deg, n, col):
+    a = math.radians(deg)
+    ux, uy = math.cos(a), math.sin(a)
+    mx, my, h = x + ux * n * 0.45, y + uy * n * 0.45, 0.51 * n
+    return (f'<path d="M {D.P(x, y)} Q {D.P(mx - uy * h, my + ux * h)} {D.P(x + ux * n, y + uy * n)} Q {D.P(mx + uy * h, my - ux * h)} {D.P(x, y)} Z" fill="{col}" '
+            f'stroke="{D.OUT}" stroke-width="{D.OW * 0.6:.1f}" stroke-linejoin="round"/>')
+
+
+def _bower89(tree, box, seat, w, tip=None):
+    """v0.89 (BOWER): the trunk goes on up over the crown's leaves and forks, drawn on the tree and under the thing. box: the thing's own box; seat: where it
+    rests, on the limb's upper edge; w: the limb's width there; tip: where the limb ends when it ends outside the crown (the kite's). Returns the svg and its
+    box."""
+    tx, cy, R = tree["canopy"]
+    tw, col, (sx, sy) = tree["trunk_w"], tree["col"], seat
+    g = 1 if sx >= tx else -1
+
+    def low_at(x):          # the crown's lower outline at x
+        return max([b + math.sqrt(r * r - (x - a) ** 2) for a, b, r in tree["parts"] if abs(x - a) < r] or [cy + R])
+
+    def side_at(y):         # the crown's outline at y on the thing's side, as a distance from the trunk's middle
+        return max([g * (a - tx) + math.sqrt(r * r - (y - b) ** 2) for a, b, r in tree["parts"] if abs(y - b) < r] or [R])
+    low = max(low_at(tx + tw * i / 8) for i in range(-4, 5))               # (across the trunk's whole width, so that none of the crown's outline is left on it)
+    yb, hw, ow = low + D.OW * 0.5 + 1.0, tw / 2 - D.OW / 2, 0.9 * D.OW
+    fy = max(min(low - 0.16 * R, sy + 0.42 * R), sy + 0.13 * R)            # where the trunk forks
+    w0, w1, pw = 2.04 * hw, (0.62 if tip else 0.44) * w, 0.62               # the limb's width at the fork and at its tip; it narrows most near the fork
+    my = sy + 0.5 * (w0 + (w1 - w0) * (20 / 34) ** pw) + ow                        # the limb's middle line under the thing
+    out = min(g * ((box[2] if g > 0 else box[0]) - tx) + 0.23 * R, side_at(my) - 0.08 * R)     # the limb's end, past the thing and inside the crown
+    end = tip or (tx + g * out, my - 0.085 * R)
+    near = bool(tip) and (D.W - tip[0] if g > 0 else tip[0]) < 2.0 * w + 8         # (the picture's own edge is too near for the leaves at the tip)
+    if near:
+        end = (tip[0] - g * 0.4 * w, tip[1])
+    limb = _bez89((tx + g * 0.02 * tw, fy + 0.24 * R), (tx + g * 0.08 * tw, fy - 0.08 * R), (sx - g * 0.36 * R, my + 0.06 * R), (sx, my), 20)
+    limb += _bez89((sx, my), (sx + g * 0.12 * R, my - 0.023 * R), (end[0] - g * 0.10 * R, end[1] + 0.035 * R), end, 14)[1:]
+    other = _bez89((tx - g * 0.03 * tw, fy + 0.24 * R), (tx - g * 0.09 * tw, fy - 0.08 * R), (tx - g * 0.24 * R, fy - 0.16 * R), (tx - g * 0.40 * R, fy - 0.50 * R), 20)
+    # the trunk from the fork's foot down to below the crown's outline and the limbs' own roots, its edges on the tree's own
+    y0, y1 = fy + 0.21 * R, max(yb, fy + 0.24 * R + 2 * ow) + 6
+    limb_d = _ribbon89(limb, w0, w1, pw)
+    wood = [(_ribbon89(other, 2.02 * hw, w * 0.48, 0.85), ow), (limb_d, ow)]
+    stem = "".join(f'<path d="M {D.P(x_, y1)} L {D.P(x_, y0)}" fill="none" stroke="{D.OUT}" stroke-width="{D.OW:.1f}"/>' for x_ in (tx - tw / 2, tx + tw / 2))
+    stem += f'<path d="M {D.P(tx - hw, y1)} L {D.P(tx - hw, y0)} L {D.P(tx + hw, y0)} L {D.P(tx + hw, y1)} Z" fill="{C["wood"]}"/>'
+
+    def timber(paths):      # one outline round them all, so no line runs across a joint
+        return ("".join(f'<path d="{d}" fill="{C["wood"]}" stroke="{D.OUT}" stroke-width="{2 * o:.1f}" stroke-linejoin="round"/>' for d, o in paths)
+                + "".join(f'<path d="{d}" fill="{C["wood"]}"/>' for d, _ in paths))
+    svg = timber(wood) + stem
+    if tip:
+        # three leaves at the tip
+        for dx, dy, a, n_ in ((0.2, 0, -8, 1.8), (-0.05, -3, -62, 1.6), (0.0, 3, 52, 1.5))[1 if near else 0:]:
+            svg += _leaf89(end[0] + g * dx * w, end[1] + dy, a if g > 0 else 180 - a, n_ * w, col)
+    xs, m = (other[-1][0], end[0] + g * (2.0 * w if tip else 0)), 0.5 * w + 2 * ow
+    return svg, (min(xs) - m, min(other[-1][1], end[1] - (1.4 * w if tip else 0)) - m, max(xs) + m, y1)
 
 
 def _leaf_clusters(tree, clusters, cid):
@@ -6630,6 +6726,10 @@ class KiteInTree(StuckInTree):
                                                                        (x - g * 50 * k, y + 43 * k, 18 * k, m62 + g * 19, 69)),
                                           under=(f'<path d="M {D.P(*top)} L {D.P(*kp(34, 0))} L {D.P(*low)} L {D.P(*kp(-34, 0))} Z"/>',))      # (v0.63, BOUGH: and over the kite)
             self.bough62 = (br62, box62)
+            if SCN.sw89("BOWER") != "O":
+                # v0.89 (BOWER; _bower89): the kite on a limb of the trunk's fork, which ends where the branch ended; no leaves over the kite
+                self.leaves62 = fr62
+                self.bough62, fr62 = _bower89(T_, (x - 56 * k, y - 44 * k, x + 56 * k, y + 36 * k), (x + g * 4 * k, y + 12 * k), 13 * k, tip=tip), ""
         hw = bw / 2 + D.OW + 2.5
         c0 = kp(0, 3)
         svg += (f'<path d="M {D.P(*c0)} Q {D.P((c0[0] + wx) / 2, (c0[1] + wy) / 2 + 12 * k)} {D.P(wx - g * 3 * k, wy - hw)}" fill="none" '
@@ -6642,6 +6742,8 @@ class KiteInTree(StuckInTree):
         # one clump of leaves, over the kite's top corner alone
         ux, uy = math.sin(a), -math.cos(a)
         lobes = [[(top[0] + ux * 5 * k, top[1] + uy * 5 * k, 19 * k), (top[0] - g * 10 * k, top[1] + 18 * k, 14 * k), (top[0] + g * 12 * k, top[1] - 15 * k, 13 * k)]]
+        if SCN.sw89("BOWER") != "O":
+            self.mask89 = svg + self.leaves62             # v0.89 (BOWER): measured by what v0.88's kite and leaves covered together
         svg += fr62 if bough62 else _leaf_clusters(T_, lobes, "kc%d%d" % (abs(int(x)), abs(int(y))))
         pts = [top, low, kp(34, 0), kp(-34, 0), tip]
         return svg, (min(q[0] for q in pts) - 14 * k, min(q[1] for q in pts) - 8 * k, max(q[0] for q in pts) + 14 * k, low[1] + 92 * k)
@@ -6848,6 +6950,8 @@ class KiteInTree(StuckInTree):
         if not p:
             return False
         eo = sc.svg(sc.eid("kiteintree"), "Kite caught in the tree", svg, tree_base + 0.5, bb, "scored")
+        if SCN.sw89("BOWER") != "O" and getattr(self, "mask89", None):
+            sc.svgs[eo]["mask_svg"] = self.mask89          # v0.89 (BOWER)
         if kite56:
             # v0.56 (KITE): the limb the kite lies on, from the trunk to its tip beyond the kite's tail end (as the fish's, revision 28)
             lsvg, lbb = _limb_to(T_, *self.limb_end, tip=True)
@@ -9170,7 +9274,12 @@ class SweepFork(Sweep):
         px = fx + f * 20 * s
         pile = "".join(f'<circle cx="{px + f * dx * s:.1f}" cy="{y + dy * s:.1f}" r="{r * s:.1f}" fill="#b9b2a4" fill-opacity="0.55"/>'
                        for dx, dy, r in ((-14, -19, 7), (-3, -25, 9), (-22, -9, 5)))
-        pan, pbb, end = D.dustpan_open(px + f * 14 * s, y - 2 * s, sp, f, dust=FORK47_DUST)
+        flat89 = SCN.sw89("PANFLAT") != "O"
+        if flat89:
+            # v0.89 (PANFLAT; draw.dustpan_flat): the pan lies flat on the paving, its lip at the heap's far foot, its handle on the ground
+            pan, pbb, (end, back) = D.dustpan_flat(px + f * 12 * s, y - 2 * s, sp, f)
+        else:
+            pan, pbb, end = D.dustpan_open(px + f * 14 * s, y - 2 * s, sp, f, dust=FORK47_DUST)
         pile += pan
         if FORK47 == "D":
             # a low ragged heap, wider than it is high, with fine grit in it and loose grit on the swept ground behind it; nothing at its ends
@@ -9197,7 +9306,7 @@ class SweepFork(Sweep):
         marks = "".join(f'<path d="M {D.P(fx - f * (12 + 10 * k) * ms, y + (2 + 3 * k) * ms)} q {-f * 22 * ms:.1f} {-4 * ms:.1f} {-f * 46 * ms:.1f} 0" fill="none" stroke="{D.OUT}" stroke-width="2" stroke-opacity="0.45" stroke-linecap="round"/>' for k in range(3))
         bb = (min(px - 28 * s, fx - f * 80 * ms, pbb[0]), min(y - 35 * s, pbb[1]), max(px + 28 * s, fx - f * 80 * ms, pbb[2]), max(y + 5 * s, pbb[3]))
         self.ground_bb = (min(px - 22 * s, pbb[0]), min(y - 15 * s, pbb[1]), max(px + 22 * s, pbb[2]), max(y + 5 * s, pbb[3]))
-        self.heap_x, self.pan_end, self.pan_back = px, end, y - 2 * s - 14 * sp
+        self.heap_x, self.pan_end, self.pan_back = px, end, back if flat89 else y - 2 * s - 14 * sp
         return pile, marks, bb
 
     def place(self):
@@ -9232,7 +9341,9 @@ class SweepFork(Sweep):
                 f_ = 1 if fx > p.X else -1
                 if SCN.PLACEMENT_REV >= 44 and FORK47 != "O":
                     # revision 44 (templates.FORK47): the heap where it now lies, and the whole pan, on the paving
-                    if not (on_path(A, self.heap_x, p.Y, 10) and on_path(A, self.pan_end, p.Y, 4) and on_path(A, self.pan_end, self.pan_back, 4)):
+                    # (v0.89, PANFLAT: the lying handle's end, and its shadow, clear of the paving's edge)
+                    m89 = 8 if SCN.sw89("PANFLAT") != "O" else 4
+                    if not (on_path(A, self.heap_x, p.Y, 10) and on_path(A, self.pan_end, p.Y, m89) and on_path(A, self.pan_end, self.pan_back, m89)):
                         return None
                 elif not on_path(A, fx + f_ * 24 * sz(p.Y) * 1.7, p.Y, 10):
                     return None
@@ -9984,6 +10095,8 @@ class FishInTree(T):
                         e70 = _fork70_tip(T_, s70, (s70[0] - g62 * 15 * k62, y - 24 * k62), turn=False)
                         br62 += _fork70(s70, e70, 4.4 * k62, 2.0 * k62, 4.4 * k62)
                     lsvg = br62 + fr62
+                    if SCN.sw89("BOWER") != "O":
+                        lsvg, lbb = _bower89(T_, bb, (x, y + 16 * k62), 12 * k62)         # v0.89 (BOWER)
                     if SCN.sw67("TREEHOLD") != "O":
                         # v0.67 (TREEHOLD; _fish_hold67): no branch; the fish in an opening in the leaves, its belly on a leaf bump. The opening
                         # is the tree's (this element); the bump over the belly is drawn again with the fish. Where the crown has no room, v0.66's

@@ -49,36 +49,33 @@ DESCR = {
 }
 
 # the screens the page compares: the current one and the one before it
-PREV, CUR = "v087", "v088"
+PREV, CUR = "v088", "v089"
 
-# v0.88: v0.87's set under the same placement rules (revision 81), with one jointed hand for every person and pose (assets/hand_model, builder 0.70.0). The animals
-# are v0.87's files. 17 of the 21 pictures keep their plan, people and places, 2 have things in new places, 2 became other pictures with the same events. v0.87's 100 probes were
-# set aside and 103 new ones were built on new seeds. The hands went in on Sam's word, with no drawing test of their own. The final test is vision/flaws_v088.md
+# v0.89: v0.88's set, 20 of 21 pictures to the pixel, under placement revision 82 (the flat dustpan) with a cast of builder 0.71.0 (the giant fork's handle, the dress over a
+# bent knee, the long sleeve at a book). v0.88's 103 probes were set aside and 106 new ones were built on new seeds. The four drawings went in on Sam's word, with no drawing test
+# of their own; a fifth, the branch in the tree, was tested three times and not taken (vision/isolation_v089.md). The final test is vision/flaws_v089.md
 REDRAWN_NOTES = {}
 
-# the next list: every template under 0.9, and every one that fails the gate. v0.88 has none of either; the list for v0.89 is vision/flaws_v088.md
+# the next list: every template under 0.9, and every one that fails the gate. v0.89 has none of either; the list for v0.90 is vision/flaws_v089.md
 WEAK_NOTES = {}
-SCREEN_NOTE = ("In the final test, 16 AI readers described 124 pictures: the 21 of the set and 103 new test pictures that no reader had seen. "
+SCREEN_NOTE = ("In the final test, 16 AI readers described 127 pictures: the 21 of the set and 106 new test pictures that no reader had seen. "
                "Each event was read in at least five pictures, and each angle of an animal in at least two. "
-               "All 64 events pass, every one at 1.00, and all 1,347 things to find had full marks. "
-               "No reader called a hand misshapen. That shows the new hands did no harm; it cannot show that they look good. "
-               "Three hands that were wrong were mended after the test, and 20 pictures were read again by fresh readers, with full marks again. "
-               "The readers are a newer AI model than the last test's and remark on more, so the odd spots a picture went from 0.48 to 1.65. The same model named nearly as many on the last release's own set pictures. "
+               "All 64 events pass, and 1,365 of 1,366 things to find had full marks. The one half mark is a woman with an ice cream, whose reader was not sure that she was eating it. "
+               "No reader doubted any of the four mended places. "
+               "The odd spots a picture went from 1.65 to 1.02. They fell on the 20 set pictures that did not change too, so that is no proof of better drawings. "
                "AI readers describe everything they see, so this test finds drawings that cannot be read. It cannot say how hard each event is for people. That is the job of the pilot study.")
 
 
-# the tiles are the same gallery drawing in v0.87 and v0.88, cut to the hands and enlarged (tpdb_work/v088/site_tiles.py)
-T88 = "crop:tpdb_work/v088/site_tiles/old_%s.png@0,0,420,420>tpdb_work/v088/site_tiles/new_%s.png@0,0,420,420"
-FIXES = [(T88 % (("walk_dog_rosa",) * 2), "Walking the dog",
-          "Before: two mitts. Now: the near hand is closed round the leash, and the far hand hangs open. Every person has the same hand, posed by its bones."),
-         (T88 % (("walk_read_open_dev",) * 2), "Reading on the walk",
-          "Before: a round fist below the book. Now: the hand holds the book by its lower edge, with the thumb in front."),
-         (T88 % (("rake_dev",) * 2), "Holding the rake",
-          "Before: a ball with a thumb beside the handle. Now: four fingers close round it, and the lower hand, half in the tile, holds it too."),
-         (T88 % (("wave_kai",) * 2), "The wave",
-          "Before: short fingers lost in their own outline. Now: four fingers and a thumb, with a line that thins toward the tips."),
-         (T88 % (("balloon_leo",) * 2), "Holding a balloon",
-          "Before: the free hand was a curled mitt. Now: it hangs with its fingers together, and the other hand is closed on the string.")]
+# the tiles are the same place of the same drawing in v0.88 and v0.89, enlarged (tpdb_work/v089/site_tiles.py)
+T89 = "crop:tpdb_work/v089/site_tiles/old_%s.png@0,0,420,420>tpdb_work/v089/site_tiles/new_%s.png@0,0,420,420"
+FIXES = [(T89 % (("dustpan",) * 2), "The dustpan",
+          "Before: tilted, with its handle in the air and nobody holding it. Now: flat on the paving, open to the heap."),
+         (T89 % (("fork",) * 2), "The giant fork",
+          "Before: on the grown people, the shirt cut a notch out of the handle's upper end. Now: the end is whole."),
+         (T89 % (("dress",) * 2), "The dress over the knee",
+          "Before: a patch of bare skin came through the cloth. Now: the dress covers the bent knee."),
+         (T89 % (("sleeve",) * 2), "The sleeve at the book",
+          "Before: the far sleeve ended in a dark blob under the book. Now: the hand holds the cover from below, and the sleeve runs up to it.")]
 
 
 

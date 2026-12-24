@@ -1740,3 +1740,24 @@ python tools/cycle/make_scorers.py 1-22,23-44,45-66,67-87   # scorer_a..d.txt an
 - **The screen's helper scripts of v0.88 are in `$TPDB_WORK/v088`:** those of v0.87 under the same names with 88 for 87. New: `ctrl88.py`,
   `themes.py` (what readers remark on, by loose word rules; `show "<theme>"` prints the sentences), and `flags_moved.py` only read; `f7_why.py` builds into a folder of its own. `oldc_byname88.py` pairs the set by name and takes an
   analyst's table with "26 of 26" as well as "26/26".
+- **A helper is shown every message of Sam's since the conversation was last shortened (v0.89).** Not the last one, nor the last two. So a message that names a drawing
+  reaches every blind reader until the conversation is shortened (`/compact`), and one more plain "Yes" does not push it out; nor does starting the reader
+  from another helper. Before every bench and screen, ask one fresh helper to copy out what it was sent, without opening a file (`shown.py` reads the same from the
+  records). If a drawing is named, hold the readers and say so. Ask Sam for the go-ahead in words that a plain "yes" can answer.
+- **The list of changed files names what a release drew (v0.89).** Two files of the hand model were hidden from it while the readers and scorers worked:
+  `git update-index --skip-worktree <file>`. The files are untouched. Put them back before any commit (`--no-skip-worktree`), and check with
+  `git ls-files -v | grep "^S"`, which must print nothing; a file left hidden stays out of the commit without a word.
+- **Say before a drawing test how often it may be tried (v0.89).** The branch in the tree went through three forms and three tests of 16 readers. The first two mended one
+  thing and brought in another, and the third met only the other half of the rule. Sam ended it by naming the third as the last. The same old
+  pictures drew the remark in 22, 17 or 18, and 14 of 34 readings, so a rule that asks for six fewer is near the readers' own swing.
+- **A set that carries over to the pixel is its own control (v0.89).** `carry_over.py` kept 20 of 21 pictures. `ctrl89.py` compares their two readings, old readers and
+  new, on the same pictures: what moves there is the reader. No separate control screen is needed while the model stays the same.
+- **Look at every person enlarged, in every pose the pictures use (v0.89).** The bare knee was in ten pictures of the tests from v0.79 to v0.87 and no
+  reader named it. The dark sleeve end was named by one reader of v0.82, logged, and passed over until v0.89. So read the old logs of odd spots too. `pairs.py` lists the pose and view pairs in use; draw them all for a person whose clothes differ (the one dress below the knee, the long sleeves).
+- **Look up a fault's history before proposing its mend (v0.89).** The slide's child was put down as new, with a mend that v0.50 had tried. The audit found it. `scenegen/scene.py`'s header
+  and the `isolation_v0*.md` files say what was tried: search them for the thing before a row goes on the list or a mend is suggested to Sam.
+- **A twelfth fresh set of probes (v0.89).** 106 probes; the names run from s144004 to s149015. The next fresh set starts at 150000; check it with `names_check.py`.
+- **The screen's helper scripts of v0.89 are in `$TPDB_WORK/v089`:** those of v0.88 under the same names with 89 for 88. New: `ctrl89.py`, `shown.py` (what each helper was sent of
+  Sam's words), `pairs.py`, `verify_part.py` (one part of the probes, for five runs side by side), `cast_check7.py` (which poses moved, person by person),
+  `mk_bench89.py`, `mk_count89.py` and `tally89.py` (a drawing test on whole pictures: the deal, the two counters' briefs, the count). `themes.py` counts by loose words
+  ("scoop" took in the ice cream), so look at the sentences before giving a number.

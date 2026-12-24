@@ -1882,6 +1882,14 @@ def giant_fork(P, G0, d, ncam=(-0.72, -0.62, 0.0), name="fork"):
     return (lambda y: G0 + d * (y * u)), w
 
 
+# v0.89 (TPDB_FORK89; vision/flaws_v088.md R11, "almost like a spanner end"): the fork's handle has had a round end since v0.8, but on all the grown
+# people it lay partly inside the chest, and the shirt cut a notch out of it (on the teenager, a slighter figure, it showed whole). "B": the
+# handle's upper end lies 11 cm further forward, clear of the chest, the tines where they were; on (Sam, 2026-12-23). "O": v0.88's
+FORK89 = _os44.environ.get("TPDB_FORK89", "B")
+FORK89_P = {"E": (-0.14, -0.27, 0.26)}
+FORK89_P.update(__import__("json").loads(_os44.environ.get("TPDB_FORK89_P", "{}")))
+
+
 def up_sweep_giant_fork(P):
     """Sweeping with a giant dining fork held like a broom: the four tines on the ground ahead and to
     the left, the flat face to the viewer, the handle up across the body to the right hand."""
@@ -1889,7 +1897,7 @@ def up_sweep_giant_fork(P):
     pel = P.lm("pelvis")
     G0 = pel + Vector((0.56, -0.40, 0.0)) * u
     G0.z = 0.004 * u
-    E = pel + Vector((-0.14, -0.16, 0.26)) * u
+    E = pel + Vector((-0.14, -0.16, 0.26) if FORK89 == "O" else FORK89_P["E"]) * u
     d = nrm(E - G0)
     # hands first (a prop rides the hand it is attached to), then the fork between them
     P.arms({"L": (G0 + d * 0.92 * u, (1, 0.3, -0.6)), "R": (G0 + d * 1.16 * u, (-1, 0.5, -0.5))})

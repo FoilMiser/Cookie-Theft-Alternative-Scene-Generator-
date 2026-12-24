@@ -110,6 +110,12 @@ JOBS["walk_barrow"] = dict(both=HANDLE)
 # hand on each knee, and whoever rides the seesaw's low end.
 SAME = {"walk_barrow": ("walk_dog", ("loop",), "wheeling a barrow"),
         "seesaw_ride": ("sit", (), "riding the low end of a seesaw, holding the handle")}
+# v0.89 (TPDB_SLEEVE89; the task log is v089_notes.md): the far hand on a book, for whoever wears long sleeves. Its elbow went out to the side, so from the
+# front quarter the forearm pointed at the viewer, and all there was to see of the sleeve was its end, a ring round the hand that the outlines filled:
+# on the cardigan "a black blob under the book". "B": the elbow hangs down and in, the sleeve comes up under the book in plain sight, and the hand holds
+# the cover from below by its side. Bare forearms have no such ring and stay as they were. "O": v0.88's
+SLEEVE89 = __import__("os").environ.get("TPDB_SLEEVE89", "B")
+LONG89 = {a: dict(L=dict(do="flat", part=("coverL", "coverR"), edge="side", along=-0.8, lean=75, elbow=(-0.4, 0.4, -1))) for a in ("read", "sit_read")}
 # how far apart the middles of two hands on one bar are, and what the hands carry that is not where the pose had it (metres of a grown figure)
 APART = 0.200
 MOVED = {"sand_build": (0.050, 0.030, 0.015), "walk_read_open": (0.0, 0.0, 0.100), "seesaw_low_read": (0.0, 0.0, 0.025)}
@@ -117,8 +123,10 @@ MOVED = {"sand_build": (0.050, 0.030, 0.015), "walk_read_open": (0.0, 0.0, 0.100
 OPEN = dict(hands_to_face="flat", shrug="open", cone_dropped="cup", feed_birds_low="offer", throw_ball="open", throw_bread="open")
 
 
-def job(action, sd):
+def job(action, sd, long_sleeve=False):
     j = JOBS.get(action, {})
+    if long_sleeve and SLEEVE89 == "B":
+        j = dict(j, **LONG89.get(action, {}))
     j = j.get(sd) or j.get("both") if (sd in j or "both" in j) else None
     if j is None:
         return None

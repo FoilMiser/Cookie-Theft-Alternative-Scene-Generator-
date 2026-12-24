@@ -37,7 +37,8 @@ from castlib.actions import make_people_actions  # noqa: E402
 from castlib.animals import build_bird, build_quadruped  # noqa: E402
 from castlib.specs import BIRDS, PEOPLE, PERSON_AFFORDANCES, QUAD_AFFORDANCES, QUADRUPEDS  # noqa: E402
 
-BUILDER_VERSION = "0.70.0"      # (v0.88: the people's hands are the one jointed model of assets/hand_model, TPDB_HAND88 "B". They were put on v0.87's
+BUILDER_VERSION = "0.71.0"      # (v0.89: the ten people are built anew, and these differ from v0.88's: sweep_giant_fork (actions.FORK89), Mei's dress in run and dig_lift (people.SKIRT89), and read and sit_read in long sleeves (hand_jobs.SLEEVE89); the animals
+                                # are v0.88's files. Before it, v0.88: the people's hands are the one jointed model of assets/hand_model, TPDB_HAND88 "B". They were put on v0.87's
                                 # people with --hands, so all but the hands, the arms that carry them and where two things are held (a spade, a book) is v0.87's; the animals are v0.87's files. Before it, v0.87: the dogs', the cats' and the goat's backs, animals.BACK87 "B", taken. Only those five families were built
                                 # again, into a copy of v0.86's folder; the people, the birds and the duck are v0.86's files, and their configs still say
                                 # 0.68.0. Before it, v0.68's: the wave's open hand, actions.WAVE68 "B", taken; DUCKLOOK68 not taken. Before it, v0.63's: v0.64 changed no
@@ -45,6 +46,8 @@ BUILDER_VERSION = "0.70.0"      # (v0.88: the people's hands are the one jointed
                                 # switch, and v0.67's one, PUSH67, was tested and not taken.)
 # the postures with both thighs swung forward of the trunk, in which a skirt is drawn as a wrap of the thighs (people.py, TPDB_SEAT47)
 SEATED47 = {"sit", "sit_swing", "sit_ground", "sit_dangle", "sit_hang", "sit_low", "sit_slide", "crouch", "jump_tuck"}
+# v0.89 (people.py, TPDB_SKIRT89): the poses in which a dress that ends below the knee is drawn over the leading leg's bent knee
+KNEE89 = {"run", "dig_lift"}
 # v0.55: the postures drawn with the seated lower body (people.py, TPDB_SEAT55): on a seat, the thighs forward of the trunk and the knees bent
 SEATED55 = set(os.environ.get("TPDB_SEATED55", "sit,sit_swing,sit_dangle,sit_hang,sit_low,sit_slide").split(","))
 # v0.56 (people.py, TPDB_SKIRT56): postures of SEATED47 that are not in SEATED55 in which a skirt would be drawn as the seated postures' sheet
@@ -170,6 +173,10 @@ def main(out_dir, only=None):
             for _n, _m in P.meta.items():
                 # (the lobes over the thighs lie inside the wrap and are not needed with it)
                 P.hides.setdefault(_n, []).extend(["Skirt", "SkirtLap"] if _m["lower"] in SEATED47 else ["SkirtSeat", "SkirtSeatLid"])
+        if bpy.data.objects.get("SkirtKnee"):
+            # v0.89 (TPDB_SKIRT89): the dress over a bent knee in KNEE89, the bell in the rest; the form under it is never drawn
+            for _n in P.meta:
+                P.hides.setdefault(_n, []).extend(["KneeForm"] + (["Skirt", "SkirtLap"] if _n in KNEE89 else ["SkirtKnee"]))
         if getattr(ctx, "sit55", None):
             # v0.55 (TPDB_SEAT55): the seated lower body in the seated postures, the standing one in the rest
             for _n, _m in P.meta.items():

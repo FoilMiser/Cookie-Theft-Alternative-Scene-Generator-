@@ -2019,6 +2019,41 @@ def dustpan_open(x, y, s=1.0, f=1, col=None, dust=None, turn=60.0):
     return svg, (min(p[0] for p in pts) - 2, min(p[1] for p in pts) - 2, max(p[0] for p in pts) + 2, max(p[1] for p in pts) + 2), end
 
 
+def dustpan_flat(x, y, s=1.0, f=1, col=None, turn=22.0):
+    """v0.89 (the scene's switch PANFLAT of sw89; vision/flaws_v088.md R10): a dustpan lying flat on the ground, let go of. dustpan_open's short handle stood
+    up from the back wall, so the pan looked held by someone who was not there. Here the wide tray opens toward -f, `turn` degrees off the picture's
+    own line, its floor and low walls in full view, and the handle, a flat bar with a round end and a hole to hang it by, lies on the ground beyond the
+    back wall. The tray is empty (dust in it made it harder to make out). (x, y) is the middle of the lip. Returns the drawing, its box and the point on
+    the ground under the handle's end."""
+    col, dark = col or C["red"], "#a53030"
+    a = math.radians(turn)
+    ax, ay = math.cos(a), math.sin(a)          # the pan's axis on the ground, from the lip to the handle's end
+    nx, ny = -ay, ax
+    L, wm, wb, hh = 22.0, 16.0, 12.5, 5.5      # the tray's depth, its half-widths at the lip and at the back wall, the walls' height
+    e, hw, th = L + 15.5, 4.4, 2.2             # the handle's end, half its width, its thickness
+
+    def pt(u, w, h=0.0):
+        """u along the axis, w across it, h up; the ground's depth drawn at a little over half its length"""
+        return (x + f * (u * ax + w * nx) * s, y - (0.55 * (u * ay + w * ny) + h) * s)
+
+    def bar(h):
+        tip = [pt(e - hw + hw * math.sin(math.pi * i / 10), hw * math.cos(math.pi * i / 10), h) for i in range(11)]
+        return [pt(L - 1, 3.0, h), pt(L + 4, hw * 0.9, h)] + tip + [pt(L + 4, -hw * 0.9, h), pt(L - 1, -3.0, h)]
+
+    M1, M2, B1, B2, T1, T2 = pt(0, wm), pt(0, -wm), pt(L, wb), pt(L, -wb), pt(L, wb, hh), pt(L, -wb, hh)
+    under = [pt(-1, -wm - 2.0), pt(L + 1.5, -wb - 3.0), pt(L + 3, -hw - 3.2), pt(e, -hw - 3.2), pt(e + 2.5, -1), pt(e, hw), pt(L, hw)]
+    lo, li = OW * 0.62, OW * 0.42
+    svg = '<path d="M ' + " L ".join(P(*q) for q in under) + ' Z" fill="#000" fill-opacity="0.16"/>'       # its shadow on the ground
+    svg += poly(bar(0), dark, lo) + poly(bar(th), col, lo)                                         # the handle: its edge, then its face
+    c = pt(e - hw - 0.3, 0, th)
+    svg += f'<ellipse cx="{c[0]:.1f}" cy="{c[1]:.1f}" rx="{1.9 * s:.1f}" ry="{1.15 * s:.1f}" fill="{OUT}"/>'
+    svg += poly([M1, M2, B2, T2, T1], dark, lo)                                                    # the whole tray, in its floor's colour
+    svg += poly([M1, B1, T1], col, li) + poly([B1, B2, T2, T1], col, li)                           # the far side wall and the back wall
+    svg += poly([M2, B2, T2], col, lo)                                                             # the near side wall
+    pts = [M1, M2, B1, B2, T1, T2] + bar(0) + bar(th) + under
+    return svg, (min(p[0] for p in pts) - 2, min(p[1] for p in pts) - 2, max(p[0] for p in pts) + 2, max(p[1] for p in pts) + 2), pt(e, 0)
+
+
 def hose_tail(pts, start, s=1.0, col=None):
     """v0.30: the last of a hose_through from point `start` on, to draw over a figure: the same curve, its fill starting a point further back than its edge, so no seam crosses the hose."""
     col = col or C["hose"]

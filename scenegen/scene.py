@@ -800,7 +800,13 @@ class PlacementError(Exception):
 #   the cast's (builder 0.69.0): the line of the dogs', the cats' and the goat's backs (animals.BACK87). The third, the people's
 #   hands, is not in v0.87: a rework that shaped the hand view by view was stopped by Sam on 2026-12-20 ("what is actually needed
 #   is a model of a hand" used for everything), and the hands of v0.87 are v0.86's. They are for a later release.
-PLACEMENT_REV = 81
+# revision 82 (v0.89): v0.88's list (vision/flaws_v088.md) had two small faults (R10, R11) that are mended here, each behind a switch.
+#   PANFLAT (sw89, below; R10): the dustpan beside the giant fork's heap lies flat on the ground (draw.dustpan_flat). Its handle stood up from the
+#   back wall, "with its handle in the air", and nobody held it. It is a little longer on the ground than the old one, so a sweeper on a narrow
+#   path can come to stand elsewhere, and the pan's far end is kept 8 units inside the paving. The other is the cast's (builder 0.71.0,
+#   actions.FORK89; R11): the giant fork's round handle end lies in front of the chest and no longer partly inside it. (The builder has two more, people.SKIRT89 and hand_jobs.SLEEVE89, that no list had.) A fifth drawing, BOWER,
+#   was tested blind three times and not taken (vision/isolation_v089.md). No other rule changes.
+PLACEMENT_REV = 82
 # v0.56: the revision from which v0.56's drawings of the scene act, each behind a switch of its own (TPDB_<NAME>56: "B" the new drawing,
 # "O" the drawing as v0.55 had it). The whole-scene bench sets TPDB_REV56=49, to build v0.55's own records again with them.
 REV56 = int(__import__("os").environ.get("TPDB_REV56", "50"))
@@ -1070,6 +1076,22 @@ def sw87(name):
     if env.get("TPDB_ONLY87") is not None and name not in env["TPDB_ONLY87"].split(","):
         return "O"         # (only the named switches act)
     return env.get("TPDB_" + name + "87", SW87_DEFAULT.get(name, "B"))
+
+
+# v0.89: the revision from which v0.89's drawings of the scene act, each behind a switch of its own (TPDB_<NAME>89: "B" the new drawing,
+# "O" the drawing as v0.88 had it). A whole-picture bench sets TPDB_REV89=81, to build v0.88's own records again with them.
+REV89 = int(__import__("os").environ.get("TPDB_REV89", "82"))
+SW89_DEFAULT = {"BOWER": "O", "PANFLAT": "B"}      # a switch that is not named here is "B"; one that was not taken is named here with "O"
+
+
+def sw89(name):
+    """The value of v0.89's switch NAME for the record being built: "O" under revision REV89, else TPDB_<NAME>89 or its default."""
+    env = __import__("os").environ
+    if PLACEMENT_REV < REV89:
+        return "O"
+    if env.get("TPDB_ONLY89") is not None and name not in env["TPDB_ONLY89"].split(","):
+        return "O"         # (a bench arm: only the named switches act)
+    return env.get("TPDB_" + name + "89", SW89_DEFAULT.get(name, "B"))
 
 
 EDGE49 = __import__("os").environ.get("TPDB_EDGE49", "B")      # "O": revision 45's 4 px

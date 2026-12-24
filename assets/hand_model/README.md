@@ -4,7 +4,7 @@ One hand, modelled once in 3D and used for every pose, every view and every pers
 smooth mesh. Nothing in here is shaped for a particular pose or a particular camera. If a hand looks wrong in a picture, change what it is
 doing (`hand_jobs.py`) or the hand itself (`SHAPE` in `hand_model.py`), never the drawing of one view.
 
-**It is in the cast from v0.88** (`assets/cast/out088`), on all ten people.
+**It is in the cast from v0.88** (now `assets/cast/out089`), on all ten people.
 
 | file | what it is |
 |---|---|
@@ -112,6 +112,13 @@ No reader of the test called a hand misshapen. A few doubted what a hand was doi
 - On all ten people nothing else moved.
 - The lesson: a pose with no line in the table hangs or stays open, and nothing warns of it. After adding a pose, or a thing that a scene draws into a hand, list
   the poses in use that leave a hand without a job and look at each of them.
+
+## One more in v0.89 (2026-12-23)
+
+- `read`, `sit_read`, for whoever wears long sleeves (Rosa, Leo and Tomas): the far elbow went out to the side, so the forearm pointed at the viewer, and all that showed of
+  the sleeve was its end, a dark blob under Rosa's book and a thick dark edge on Leo and Tomas. (`walk_read_open` is as it was.) The elbow hangs down and in now, and the hand holds the cover from below by its side (`LONG89`;
+  `TPDB_SLEEVE89=O` gives v0.88's). Bare forearms have no such ring and stay as they were.
+- Of the same family and still to do: `sweep` on Tomas, whose far sleeve makes a small loop behind his fist (`vision/flaws_v089.md`, V4).
 
 ## What to look at first
 
